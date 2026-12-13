@@ -1,14 +1,43 @@
 from sft.geocode import Geocoder, address_queries
 
 
-def test_address_queries_drop_city_and_try_numbered_part():
+class Offline:
+    """A client that finds nothing, so tests never touch the network."""
+
+    def get(self, *a, **k):
+        class R:
+            def raise_for_status(self):
+                pass
+
+            def json(self):
+                return []
+
+        return R()
+
+
+def test_clean_address_formats():
+    from sft.geocode import clean_address
+
+    assert clean_address("אבן גבירול157", "תל אביב - יפו") == "אבן גבירול 157"
+    assert clean_address("רח' דרויאנוב 5", "תל אביב - יפו") == "דרויאנוב 5"
+    assert clean_address("שד` רוטשילד 14, תל אביב", "תל אביב - יפו") == "שדרות רוטשילד 14"
+    assert clean_address("החשמונאים 84 פינת קרליבך", "תל אביב - יפו") == "החשמונאים 84"
+    assert clean_address("הכשרת הישוב 3 , ראשון לציון , ישראל", "ראשון לציון") == "הכשרת הישוב 3"
+    assert clean_address('הלח"י 28', "בני ברק") == "הלחי 28"
+
+
+def test_address_queries_order():
+    q = address_queries("121 שדרות ירושליים", "ראשון לציון")
+    assert q[0] == ("121 שדרות ירושליים, ראשון לציון, ישראל", "address")
+    assert q[1] == ("שדרות ירושליים 121, ראשון לציון, ישראל", "address")
+    assert q[2] == ("שדרות ירושליים, ראשון לציון, ישראל", "street")
     q = address_queries("קניון חולון, גולדה מאיר 7 חולון", "חולון")
-    assert q[0] == "קניון, גולדה מאיר 7, חולון, ישראל"
-    assert q[1] == "גולדה מאיר 7, חולון, ישראל"
+    assert q[0] == ("גולדה מאיר 7, חולון, ישראל", "address")
+    assert q[1] == ("גולדה מאיר, חולון, ישראל", "street")
 
 
 def test_store_rejects_far_address_and_falls_back_to_city(tmp_path, monkeypatch):
-    g = Geocoder(client=object(), pause_s=0)
+    g = Geocoder(client=Offline(), pause_s=0)
     g.cache = {
         "חולון, ישראל": [32.0108, 34.78],
         "הרצל 1, חולון, ישראל": [32.79, 34.99],  # Haifa: wrong match
@@ -18,7 +47,7 @@ def test_store_rejects_far_address_and_falls_back_to_city(tmp_path, monkeypatch)
 
 
 def test_store_accepts_near_address():
-    g = Geocoder(client=object(), pause_s=0)
+    g = Geocoder(client=Offline(), pause_s=0)
     g.cache = {"חולון, ישראל": [32.0108, 34.78], "סוקולוב 40, חולון, ישראל": [32.015, 34.775]}
     assert g.store("סוקולוב 40", "חולון") == ((32.015, 34.775), "address")
 

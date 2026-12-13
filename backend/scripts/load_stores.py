@@ -176,19 +176,20 @@ def render(results, centre_name, radius, lookups, totals) -> str:
         f" `backend/scripts/load_stores.py`. Active branches in the database: {totals[0]};"
         f" in the area: {totals[1]}. New geocoding lookups this run: {lookups}.",
         "",
-        "| Chain | Source | Branches | In area | Address-level | City-level | No location"
+        "| Chain | Source | Branches | In area | Address | Street | City only | No location"
         " | Online | Closed since last run |",
-        "| --- | --- | --- | --- | --- | --- | --- | --- | --- |",
+        "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |",
     ]
     for r in results:
         c = r["chain"]
         if r["status"] != "ok":
-            lines.append(f"| {c.name_en} | {c.source} | error: {r['error']} | | | | | | |")
+            lines.append(f"| {c.name_en} | {c.source} | error: {r['error']} | | | | | | | |")
             continue
         p = r["precision"]
         lines.append(
             f"| {c.name_en} | {c.source} | {r['total']} | {len(r['in_area'])} |"
-            f" {p.get('address', 0)} | {p.get('city', 0)} | {p.get(None, 0)} |"
+            f" {p.get('address', 0)} | {p.get('street', 0)} | {p.get('city', 0)} |"
+            f" {p.get(None, 0)} |"
             f" {r['online']} | {r['deactivated']} |"
         )
     lines += ["", "## Sub-chains", ""]

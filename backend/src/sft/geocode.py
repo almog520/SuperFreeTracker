@@ -95,28 +95,66 @@ class Geocoder:
     def store(
         self, address: str | None, city_he: str
     ) -> tuple[tuple[float, float] | None, str | None]:
-        """Coordinates of a branch and their precision: 'address', 'city' or None."""
+        """Coordinates of a branch and their precision: 'address', 'street', 'city' or None."""
         centre = self.city(city_he)
         if address:
-            for query in address_queries(address, city_he):
+            for query, precision in address_queries(address, city_he):
                 point = self.lookup(query)
                 if point and (centre is None or haversine_km(point, centre) <= MAX_KM_FROM_CITY):
-                    return point, "address"
+                    return point, precision
         return (centre, "city") if centre else (None, None)
 
 
-def address_queries(address: str, city_he: str) -> list[str]:
-    """Queries to try, most specific first. The city name is dropped from the address part."""
-    addr = " ".join(address.replace(city_he, " ").split())
-    addr = re.sub(r"\s+,", ",", addr).strip(" ,-")
-    queries = []
-    if addr:
-        queries.append(f"{addr}, {city_he}, ישראל")
-        # "קניון חולון, גולדה מאיר 7" -> try the part with a house number alone
-        parts = [p.strip() for p in addr.split(",") if p.strip()]
-        numbered = [p for p in parts if any(ch.isdigit() for ch in p)]
-        if len(parts) > 1 and numbered:
-            queries.append(f"{numbered[-1]}, {city_he}, ישראל")
+_PREFIXES = [
+    (r"\bרחוב\s+", ""),
+    (r"\bרח[\'`׳.]\s*", ""),
+    (r"\bשד(?:רות)?[\'`׳.]?\s+", "שדרות "),
+    (r"\bשד[\'`׳.]", "שדרות "),
+    (r"\bכיכר\s+", "כיכר "),
+]
+
+
+def clean_address(address: str, city_he: str) -> str:
+    """Normalise a published Hebrew address for OpenStreetMap search."""
+    a = address
+    for name in {city_he, *re.split(r"\s[\-–]\s", city_he)}:
+        if len(name) >= 3:
+            a = a.replace(name, " ")
+    a = re.sub(r"\(.*?\)", " ", a)
+    a = re.split(r"\bפינת\b|\bפנת\b", a)[0]  # "X 5 פינת Y" -> "X 5"
+    a = re.sub(r"\bישראל\b", " ", a)
+    for pattern, repl in _PREFIXES:
+        a = re.sub(pattern, repl, a)
+    a = re.sub(r"(?<=[\u0590-\u05FF])(?=\d)|(?<=\d)(?=[\u0590-\u05FF])", " ", a)  # גבירול157
+    a = a.replace('"', "").replace("״", "")
+    a = " ".join(a.split())
+    a = re.sub(r"\s+,", ",", a)
+    return a.strip(" ,-.")
+
+
+def address_queries(address: str, city_he: str) -> list[tuple[str, str]]:
+    """(query, precision) pairs to try, most specific first."""
+    addr = clean_address(address, city_he)
+    if not addr:
+        return []
+    parts = [p.strip() for p in addr.split(",") if p.strip()]
+    numbered = [p for p in parts if re.search(r"\d", p)]
+    candidates: list[tuple[str, str]] = []
+    if numbered:
+        main = numbered[0]
+        candidates.append((main, "address"))
+        # "121 שדרות ירושלים" -> "שדרות ירושלים 121"
+        m = re.fullmatch(r"(\d+)\s+(\D+)", main)
+        if m:
+            candidates.append((f"{m.group(2).strip()} {m.group(1)}", "address"))
+        street = re.sub(r"\s*\d+[א-ת]?\b.*$", "", re.sub(r"^\d+\s+", "", main)).strip()
+        if len(street) >= 3:
+            candidates.append((street, "street"))
+    else:
+        for p in parts:
+            if len(p) >= 3:
+                candidates.append((p, "street"))
+    queries = [(f"{q}, {city_he}, ישראל", prec) for q, prec in candidates]
     return list(dict.fromkeys(queries))
 
 
