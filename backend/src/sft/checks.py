@@ -20,7 +20,7 @@ MIN_ITEM_RATIO = 0.5  # error when a branch's newest list has under half its pre
 MAX_CHANGED_SHARE = 0.4  # warning when more of a branch's prices change in one day
 MIN_PRICE_AGOROT, MAX_PRICE_AGOROT = 10, 300_000  # ₪0.10 .. ₪3,000: outside is suspicious
 MAX_OUTLIER_SHARE = 0.001  # warning above 0.1% of a chain's current prices
-DB_WARN_MB, DB_ERROR_MB = 400, 480  # Neon free plan: 0.5 GB per project
+DB_WARN_MB, DB_ERROR_MB = 800, 950  # Neon free plan: 1 GB per project (plan, Dec 2026)
 
 
 @dataclass(frozen=True)
@@ -123,7 +123,7 @@ def check_chain(conn, chain, today: date) -> list[Finding]:
 def check_database(conn) -> list[Finding]:
     mb = conn.execute("select pg_database_size(current_database()) / 1048576").fetchone()[0]
     if mb >= DB_ERROR_MB:
-        return [Finding("error", "", f"database is {mb} MB, at Neon's free 0.5 GB limit")]
+        return [Finding("error", "", f"database is {mb} MB, near Neon's free 1 GB limit")]
     if mb >= DB_WARN_MB:
-        return [Finding("warning", "", f"database is {mb} MB of Neon's free 0.5 GB")]
+        return [Finding("warning", "", f"database is {mb} MB of Neon's free 1 GB")]
     return []

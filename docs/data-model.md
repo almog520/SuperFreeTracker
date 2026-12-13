@@ -15,7 +15,8 @@ Tables in Neon Postgres, created by the migrations in `backend/sql/` (applied in
 | `club` | club or credit card of a chain | `chain_key` + `label` (as published), `club_type` (1 club, 2 credit card), `is_public` |
 | `promotion` | promotion of a chain | `chain_key` + `promotion_id`, `club_any`, `other_condition`, `min_basket_agorot`, `is_priced` |
 | `promotion_item` | product in a promotion | `promo_pk`, `product_id`, `min_qty`, `unit_price_agorot` or `discount_pct` |
-| `promotion_store` | branch running a promotion | `store_pk`, `promo_pk`, `last_seen` |
+| `promotion_store` | branch running a promotion | `store_pk`, `promo_pk` |
+| `promo_load` | branch and day of promotions loaded | `store_pk`, `promo_date`, `promo_count` |
 | `promo_offer` (view) | deal price today per branch and product | `deal_agorot`, `regular_agorot` |
 | `effective_prices(store, clubs, basket)` (function) | product at a branch | cheapest applicable price for a shopper |
 
@@ -51,8 +52,10 @@ Each case has a test in `backend/tests/test_merge_db.py`.
 ## Promotions and effective price
 
 A promotion is stored once per chain and linked to every branch whose newest PromoFull lists it
-(`promotion_store`). Each day a branch's links are replaced by its newest file; a promotion no
-branch runs any more is deleted a week after it ends.
+(`promotion_store`). Each day a branch's links follow its newest file: links are added or
+removed only when they change, and a promotion or item row is rewritten only when its terms
+change (so a chain-wide deal is not rewritten once per branch). A file older than the branch's
+last loaded day is refused. A promotion no branch runs any more is deleted a week after it ends.
 
 Each deal is turned into a price for **one unit** (or kg):
 
@@ -71,6 +74,17 @@ everyone, ₪5.00 for a cardholder. Tests: `backend/tests/test_promo_db_db.py`.
 
 ## Size
 
-Money is stored as whole agorot (integers) and keys are integers, so a price row is about
-50 bytes plus indexes. The first load (145 branches) took 150 MB for 882,618 rows. Daily growth
-is only the changed prices.
+Neon's free plan allows 1 GB per project, so size is watched: the daily checks warn at 800 MB
+and fail at 950 MB, and the **Storage report** workflow shows where the space goes
+([generated/storage.md](generated/storage.md)).
+
+Money is stored as whole agorot (integers) and keys are integers. A price row is about 50 bytes
+of data plus about 60 bytes of indexes (the primary key and the one-current-row index). Daily
+growth is only the changed prices.
+
+Savings made in milestone 7 (267 MB to 174 MB, Dec 13 2026):
+
+- Promotions were rewritten once per branch, leaving dead rows; now only changes are written
+  and the tables are vacuumed after each load (89 MB to 32 MB).
+- The `(product_id, valid_from)` index was dropped; the primary key serves product lookups at
+  the area's branches.

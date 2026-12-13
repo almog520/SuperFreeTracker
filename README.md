@@ -25,12 +25,24 @@ Kaggle daily ──┴─> GitHub Actions job ─> Neon Postgres
   dataset          (daily, Python)        (price history, SCD type 2)
 ```
 
+## Data jobs (GitHub Actions)
+
+| Workflow | When | What |
+| --- | --- | --- |
+| **Daily** | 06:17 and 15:17 Israel time (07:17 and 16:17 in summer) | Prices, then promotions, then data checks. A failed check fails the run and GitHub emails you. Report: [docs/generated/checks.md](docs/generated/checks.md) |
+| **Stores and area** | Sundays | Branch list, addresses, distance from Holon |
+| **Prices**, **Promotions** | by hand, or from Daily | One step of the daily pipeline |
+| **Backfill prices** | by hand | Rebuilds history from the Kaggle versions still served |
+| **Storage report** | by hand | Database size per table; optional VACUUM FULL |
+
+Run any of them from the repository's **Actions** tab: pick the workflow, then **Run workflow**.
+
 ## Repository layout
 
 | Path | What it holds |
 | --- | --- |
 | `backend/` | Python: ingestion, data model, API (from milestone 9) |
-| `backend/scripts/` | One-off and scheduled jobs (`check_db.py`, `check_kaggle.py`, `explore_day.py`) |
+| `backend/scripts/` | Scheduled and one-off jobs: `load_stores.py`, `load_prices.py`, `load_promos.py`, `check_data.py`, `backfill_prices.py`, `storage_report.py`, and the early checks |
 | `app/` | Flutter Android app (from milestone 11) |
 | `docs/` | Setup guide, data notes, data model, backfill findings, backlog; `docs/generated/` holds reports written by CI |
 | `.github/workflows/` | CI, data jobs and (later) the APK build and Patrol tests |

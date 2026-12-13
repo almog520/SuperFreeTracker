@@ -20,7 +20,7 @@ on:
       max_db_mb:
         description: "Stop when the database grows past this many MB"
         required: false
-        default: "400"
+        default: "700"
 
 permissions:
   contents: write  # commits the report

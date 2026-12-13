@@ -1,0 +1,265 @@
+"""SuperFreeTracker API (milestone 9). Read-only price data for the app.
+
+Run locally: ``uvicorn sft.api.app:app --reload`` with DATABASE_URL set.
+Money is in agorot (integers): 790 means ₪7.90.
+"""
+
+from __future__ import annotations
+
+from contextlib import asynccontextmanager
+from datetime import date, datetime
+from decimal import Decimal
+from typing import Annotated
+from zoneinfo import ZoneInfo
+
+from fastapi import Depends, FastAPI, HTTPException, Query, Request
+from pydantic import BaseModel, Field
+
+from sft.api import queries as q
+from sft.db import database_url
+from sft.geo import HOLON
+
+ISRAEL = ZoneInfo("Asia/Jerusalem")
+
+
+def today() -> date:
+    return datetime.now(ISRAEL).date()
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    from psycopg_pool import ConnectionPool
+
+    pool = ConnectionPool(
+        database_url(), min_size=1, max_size=5, open=True, check=ConnectionPool.check_connection
+    )  # noqa: E501
+    app.state.pool = pool
+    try:
+        yield
+    finally:
+        pool.close()
+
+
+app = FastAPI(
+    title="SuperFreeTracker API",
+    version="0.1.0",
+    description="Supermarket prices near you, from the chains' price transparency files.",
+    lifespan=lifespan,
+)
+
+
+def get_conn(request: Request):
+    with request.app.state.pool.connection() as conn:
+        conn.read_only = True
+        yield conn
+
+
+def get_today() -> date:
+    return today()
+
+
+Conn = Annotated[object, Depends(get_conn)]
+Today = Annotated[date, Depends(get_today)]
+Lat = Annotated[float, Query(ge=29.0, le=34.0, description="Latitude (Israel)")]
+Lon = Annotated[float, Query(ge=34.0, le=36.0, description="Longitude (Israel)")]
+Radius = Annotated[float, Query(gt=0, le=q.MAX_RADIUS_KM, description="Radius in km")]
+Clubs = Annotated[list[int], Query(description="Club ids the shopper has")]
+
+
+# --- request bodies -------------------------------------------------------------------------
+
+
+class ListItem(BaseModel):
+    product_id: int
+    qty: Decimal = Field(default=Decimal(1), gt=0, le=1000)
+
+
+class Basket(BaseModel):
+    items: list[ListItem] = Field(min_length=1, max_length=200)
+    lat: float = Field(default=HOLON[0], ge=29.0, le=34.0)
+    lon: float = Field(default=HOLON[1], ge=34.0, le=36.0)
+    radius_km: float = Field(default=5.0, gt=0, le=q.MAX_RADIUS_KM)
+    clubs: list[int] = Field(default_factory=list)
+
+
+# --- endpoints ------------------------------------------------------------------------------
+
+
+@app.get("/health")
+def health(conn: Conn):
+    conn.execute("select 1")
+    return {"status": "ok"}
+
+
+@app.get("/chains")
+def chains(conn: Conn):
+    """Chains and every club or credit card found in their promotions."""
+    return q.chains(conn)
+
+
+@app.get("/stores/near")
+def stores_near(conn: Conn, lat: Lat, lon: Lon, radius_km: Radius = 5.0):
+    """Branches with prices within radius_km of the point, nearest first."""
+    return q.stores_near(conn, lat, lon, radius_km)
+
+
+@app.get("/products/search")
+def search(conn: Conn, q_: Annotated[str, Query(alias="q", min_length=2, max_length=80)],
+           limit: Annotated[int, Query(ge=1, le=50)] = 20):  # fmt: skip
+    """By barcode (digits) or by words in the name."""
+    return q.search_products(conn, q_, limit)
+
+
+@app.get("/products/barcode/{code}")
+def product_by_barcode(code: str, conn: Conn, lat: Lat = HOLON[0], lon: Lon = HOLON[1],
+                       radius_km: Radius = 5.0, clubs: Clubs = []):  # noqa: B006  # fmt: skip
+    """A scanned product and its price at each nearby branch, cheapest first."""
+    if not code.isdigit() or not 7 <= len(code) <= 14:
+        raise HTTPException(422, "A barcode is 7 to 14 digits")
+    product = q.product_by_barcode(conn, code)
+    if not product:
+        raise HTTPException(404, "Unknown barcode")
+    return product | {"prices": _prices_near(conn, product["product_id"], lat, lon, radius_km,
+                                             clubs)}  # fmt: skip
+
+
+@app.get("/products/{product_id}")
+def product(product_id: int, conn: Conn, lat: Lat = HOLON[0], lon: Lon = HOLON[1],
+            radius_km: Radius = 5.0, clubs: Clubs = []):  # noqa: B006  # fmt: skip
+    """A product and its price at each nearby branch, cheapest first."""
+    p = q.product_by_id(conn, product_id)
+    if not p:
+        raise HTTPException(404, "Unknown product")
+    return p | {"prices": _prices_near(conn, product_id, lat, lon, radius_km, clubs)}
+
+
+def _prices_near(conn, product_id, lat, lon, radius_km, clubs) -> list[dict]:
+    near = {s["store_id"]: s for s in q.stores_near(conn, lat, lon, radius_km)}
+    baskets = q.baskets(conn, list(near), {product_id: Decimal(1)}, clubs)
+    out = []
+    for sid, b in baskets.items():
+        line = b.lines.get(product_id)
+        if line:
+            out.append(near[sid] | _line(line))
+    return sorted(out, key=lambda r: (r["price"], r["distance_km"]))
+
+
+def _line(line: q.Line) -> dict:
+    return {
+        "regular_price": line.regular,
+        "price": line.deal if line.deal is not None and line.min_qty <= 1 else line.regular,
+        "deal_price": line.deal,
+        "deal_min_qty": float(line.min_qty) if line.deal is not None else None,
+        "deal_text": line.promo_text,
+    }
+
+
+@app.get("/products/{product_id}/history")
+def history(product_id: int, conn: Conn, now: Today,
+            store_id: Annotated[int, Query(description="Branch (store_id from /stores/near)")],
+            days: Annotated[int, Query(ge=7, le=730)] = 90):  # fmt: skip
+    """Price periods of the product at the branch (a step chart), with last-30-day stats."""
+    if not q.product_by_id(conn, product_id):
+        raise HTTPException(404, "Unknown product")
+    return q.price_history(conn, product_id, store_id, days, now)
+
+
+@app.post("/compare")
+def compare(basket: Basket, conn: Conn):
+    """The list's total at each nearby branch: complete baskets first, then cheapest."""
+    items = _items(basket)
+    near = {s["store_id"]: s for s in q.stores_near(conn, basket.lat, basket.lon, basket.radius_km)}
+    found = q.baskets(conn, list(near), items, basket.clubs)
+    names = q.products_by_ids(conn, list(items))
+    rows = []
+    for sid, b in found.items():
+        if not b.lines:
+            continue
+        rows.append(
+            near[sid]
+            | {
+                "total": b.total,
+                "regular_total": b.regular_total,
+                "saving": b.regular_total - b.total,
+                "items_found": len(b.lines),
+                "items_missing": [pid for pid in items if pid not in b.lines],
+                "lines": [
+                    {
+                        "product_id": pid,
+                        "name_he": names.get(pid, {}).get("name_he"),
+                        "qty": float(line.qty),
+                        "total": line.total,
+                        **_line(line),
+                    }  # fmt: skip
+                    for pid, line in b.lines.items()
+                ],
+            }
+        )
+    rows.sort(key=lambda r: (len(r["items_missing"]), r["total"], r["distance_km"]))
+    return {"items": len(items), "stores": rows}
+
+
+@app.post("/clubs/savings")
+def club_savings(basket: Basket, conn: Conn):
+    """For each public club the shopper does not have: how much cheaper the list gets at that
+    chain's best nearby branch by joining. Only branches with every item count."""
+    items = _items(basket)
+    near = q.stores_near(conn, basket.lat, basket.lon, basket.radius_km)
+    by_chain: dict[str, list[int]] = {}
+    for s in near:
+        by_chain.setdefault(s["chain"], []).append(s["store_id"])
+    out = []
+    for chain in q.chains(conn):
+        stores = by_chain.get(chain["chain"])
+        if not stores:
+            continue
+        without = _best_complete(q.baskets(conn, stores, items, basket.clubs), len(items))
+        if without is None:
+            continue
+        for club in chain["clubs"]:
+            if not club["is_public"] or club["club_id"] in basket.clubs:
+                continue
+            with_club = _best_complete(
+                q.baskets(conn, stores, items, [*basket.clubs, club["club_id"]]), len(items)
+            )
+            out.append(
+                {
+                    "club_id": club["club_id"],
+                    "chain": chain["chain"],
+                    "name_he": club["name_he"],
+                    "name_en": club["name_en"],
+                    "kind": club["kind"],
+                    "join_info_he": club["join_info_he"],
+                    "join_info_en": club["join_info_en"],
+                    "total_without": without,
+                    "total_with": with_club,
+                    "saving": without - with_club,
+                }  # fmt: skip
+            )
+    out.sort(key=lambda r: (-r["saving"], r["club_id"]))
+    return out
+
+
+def _best_complete(baskets: dict, n_items: int) -> int | None:
+    totals = [b.total for b in baskets.values() if len(b.lines) == n_items]
+    return min(totals) if totals else None
+
+
+def _items(basket: Basket) -> dict[int, Decimal]:
+    items: dict[int, Decimal] = {}
+    for it in basket.items:
+        items[it.product_id] = items.get(it.product_id, Decimal(0)) + it.qty
+    return items
+
+
+@app.get("/deals")
+def deals(conn: Conn, now: Today, lat: Lat = HOLON[0], lon: Lon = HOLON[1],
+          radius_km: Radius = 5.0, clubs: Clubs = [],  # noqa: B006
+          limit: Annotated[int, Query(ge=1, le=100)] = 30):  # fmt: skip
+    """Deals of the day: the biggest savings near you, one per product, at its best branch."""
+    near = {s["store_id"]: s for s in q.stores_near(conn, lat, lon, radius_km)}
+    found = q.deals(conn, list(near), clubs, now, limit)
+    names = q.products_by_ids(conn, [d["product_id"] for d in found])
+    return [
+        d | {"product": names.get(d["product_id"]), "store": near[d["store_id"]]} for d in found
+    ]

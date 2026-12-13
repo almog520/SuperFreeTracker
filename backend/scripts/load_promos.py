@@ -150,8 +150,8 @@ def render(stats, savings, clubs, sizes, removed) -> str:
         f"Database: {promos:,} promotions, {items:,} promotion items, {links:,} branch links,"
         f" {db_size}. Removed {removed:,} ended promotions.",
         "",
-        "| Chain | Branches loaded | File date(s) | Promotions | Priced | Club only | Items"
-        " | Unknown items | Errors | Seconds |",
+        "| Chain | Branches loaded | File date(s) | Promotions | Priced | Club only"
+        " | Items written | Unknown items | Errors | Seconds |",
         "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |",
     ]
     for s in stats.values():
@@ -163,7 +163,8 @@ def render(stats, savings, clubs, sizes, removed) -> str:
     lines += [
         "",
         "Promotions are counted per branch (a chain-wide deal counts once per branch). Unknown"
-        " items are promotion items with no price at any branch yet; they are skipped.",
+        " items are promotion items with no price at any branch yet; they are skipped. Items"
+        " written: promotion items new or changed since the last load.",
         "",
         "## Deals at one branch per chain",
         "",
