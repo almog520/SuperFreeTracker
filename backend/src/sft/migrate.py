@@ -9,11 +9,25 @@ import psycopg
 SQL_DIR = Path(__file__).resolve().parents[2] / "sql"
 
 
+MIGRATION_LOCK = 742_001  # any fixed number; jobs that start together wait for each other
+
+
 def migrate(conn: psycopg.Connection) -> list[str]:
+    """Apply new migrations. A Postgres advisory lock makes concurrent callers run one at a time."""
+    conn.execute("select pg_advisory_lock(%s)", (MIGRATION_LOCK,))
+    try:
+        return _migrate(conn)
+    finally:
+        conn.execute("select pg_advisory_unlock(%s)", (MIGRATION_LOCK,))
+        conn.commit()
+
+
+def _migrate(conn: psycopg.Connection) -> list[str]:
     conn.execute(
         "create table if not exists schema_migration ("
         " name text primary key, applied_at timestamptz not null default now())"
     )
+    conn.commit()
     done = {r[0] for r in conn.execute("select name from schema_migration")}
     applied = []
     for path in sorted(SQL_DIR.glob("*.sql")):

@@ -1,0 +1,49 @@
+# Data model
+
+Tables in Neon Postgres, created by the migrations in `backend/sql/` (applied in name order by
+`sft.migrate`, each once).
+
+| Table | One row per | Key columns |
+| --- | --- | --- |
+| `chain` | chain | `chain_key`, `source` (`direct` or `kaggle`) |
+| `store` | branch | `chain_key` + `branch_code`, `sub_chain_name` (brand), `lat`/`lon`, `geo_precision`, `distance_km`, `in_area`, `is_online`, `is_active` |
+| `app_setting` | setting | `area_center_lat`, `area_center_lon`, `area_radius_km` |
+| `product` | product | `item_key`: GTIN-14 for barcoded items, `<chain>:<code>` for internal codes |
+| `price_history` | price period of a product at a branch | `store_pk`, `product_id`, `price_agorot`, `valid_from`, `valid_to` |
+| `price_load` | branch and day loaded | `store_pk`, `price_date`, `source_file`, `item_count` |
+| `current_price` (view) | current price | `valid_to is null`, prices in shekels |
+
+## Price history (SCD type 2)
+
+A row says "this branch sold this product at this price from `valid_from` until the day before
+`valid_to`". `valid_to` is empty for the current price. A new row is written only when the
+price changes.
+
+Example: milk costs ₪7.90 from Dec 1, drops to ₪6.90 on Dec 30.
+
+| product | price_agorot | valid_from | valid_to |
+| --- | --- | --- | --- |
+| milk | 790 | 2026-12-01 | 2026-12-30 |
+| milk | 690 | 2026-12-30 | *(empty)* |
+
+The price on any day D: the row with `valid_from <= D` and (`valid_to` empty or `valid_to > D`).
+
+The daily merge (`sft/merge.py`) compares each branch's full price list for day D with its
+current rows:
+
+| Case | What is written |
+| --- | --- |
+| Same price | nothing |
+| Price changed | close the old row (`valid_to = D`), insert a new row from D |
+| New product | insert a row from D |
+| Product missing from the list | close its row (`valid_to = D`) |
+| Day D loaded again | rows that started on D are corrected in place |
+| D older than the branch's last loaded day | refused, nothing written |
+
+Each case has a test in `backend/tests/test_merge_db.py`.
+
+## Size
+
+Money is stored as whole agorot (integers) and keys are integers, so a price row is about
+50 bytes plus indexes. The first load (145 branches) took 150 MB for 882,618 rows. Daily growth
+is only the changed prices.
