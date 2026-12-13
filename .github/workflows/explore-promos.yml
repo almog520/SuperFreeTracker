@@ -1,0 +1,42 @@
+name: "Explore promotions"
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["backend/scripts/explore_promos.py", ".github/workflows/explore-promos.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: explore-promos
+
+jobs:
+  explore:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+      KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+      KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: backend/pyproject.toml
+      - run: pip install -e backend
+      - working-directory: backend
+        run: OUT_DIR=../out/promos python scripts/explore_promos.py > /dev/null
+      - name: Commit the report
+        if: always()
+        run: |
+          test -f out/promos/report.md || exit 0
+          mkdir -p docs/generated && cp out/promos/report.md docs/generated/explore-promos.md
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/generated
+          git diff --cached --quiet || git commit -m "Promotions exploration report [skip ci]"
+          git pull --rebase && git push
