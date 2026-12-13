@@ -68,7 +68,9 @@ class Geocoder:
             json.dumps(self.cache, ensure_ascii=False, indent=0, sort_keys=True), encoding="utf-8"
         )
 
-    def lookup(self, query: str) -> tuple[float, float] | None:
+    def lookup(self, query: str, structured: dict | None = None) -> tuple[float, float] | None:
+        """Free-text search for ``query``; with ``structured``, a street/city search instead
+        (cached under ``query``)."""
         if query in self.cache:
             hit = self.cache[query]
             return tuple(hit) if hit else None
@@ -77,10 +79,9 @@ class Geocoder:
             time.sleep(wait)
         self._last = time.monotonic()
         self.lookups += 1
-        resp = self.client.get(
-            NOMINATIM_URL,
-            params={"q": query, "format": "jsonv2", "limit": 1, "countrycodes": "il"},
-        )
+        params = {"format": "jsonv2", "limit": 1, "countrycodes": "il"}
+        params.update(structured or {"q": query})
+        resp = self.client.get(NOMINATIM_URL, params=params)
         resp.raise_for_status()
         data = resp.json()
         point = [float(data[0]["lat"]), float(data[0]["lon"])] if data else None
@@ -98,11 +99,25 @@ class Geocoder:
         """Coordinates of a branch and their precision: 'address', 'street', 'city' or None."""
         centre = self.city(city_he)
         if address:
+            short = city_short(city_he)
             for query, precision in address_queries(address, city_he):
-                point = self.lookup(query)
-                if point and (centre is None or haversine_km(point, centre) <= MAX_KM_FROM_CITY):
-                    return point, precision
+                part = query.removesuffix(f", {city_he}, ישראל")
+                variants = [(query, None)]
+                if short != city_he:
+                    variants.append((f"{part}, {short}, ישראל", None))
+                variants.append((f"S|{part}|{short}", {"street": part, "city": short}))
+                for q, structured in variants:
+                    point = self.lookup(q, structured)
+                    if point and (
+                        centre is None or haversine_km(point, centre) <= MAX_KM_FROM_CITY
+                    ):
+                        return point, precision
         return (centre, "city") if centre else (None, None)
+
+
+def city_short(city_he: str) -> str:
+    """'תל אביב - יפו' -> 'תל אביב'; 'יהוד-מונוסון' -> 'יהוד'; other names unchanged."""
+    return re.split(r"\s*[\-–]\s*", city_he)[0].strip() or city_he
 
 
 _PREFIXES = [

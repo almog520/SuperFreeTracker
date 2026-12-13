@@ -55,7 +55,7 @@ def run(mod, monkeypatch, tmp_path, stores_by_chain, fail=()):
                 "סוקולוב 40, חולון, ישראל": [32.015, 34.775],
             }
 
-        def lookup(self, query):
+        def lookup(self, query, structured=None):
             hit = self.cache.get(query)
             return tuple(hit) if hit else None
 

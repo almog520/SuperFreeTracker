@@ -96,3 +96,20 @@ def test_is_online():
     assert is_online("חצי חינם משלוחים", "https://shop.hazi-hinam.co.il/", None)
     assert is_online("סניף", "רחוב 1", "וולט")
     assert not is_online("שופרסל דיל חולון", "סוקולוב 40", "שופרסל דיל")
+
+
+def test_city_short():
+    from sft.geocode import city_short
+
+    assert city_short("תל אביב - יפו") == "תל אביב"
+    assert city_short("יהוד-מונוסון") == "יהוד"
+    assert city_short("חולון") == "חולון"
+
+
+def test_store_tries_short_city_and_structured_search():
+    g = Geocoder(client=Offline(), pause_s=0)
+    g.cache = {
+        "תל אביב - יפו, ישראל": [32.0853, 34.7818],
+        "S|יהודה מכבי 81|תל אביב": [32.0905, 34.7795],
+    }
+    assert g.store("יהודה מכבי 81", "תל אביב - יפו") == ((32.0905, 34.7795), "address")
