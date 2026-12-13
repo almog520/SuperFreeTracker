@@ -1,6 +1,6 @@
 # Kaggle check: erlichsefi/israeli-supermarkets-2024
 
-Checked 2026-12-13T16:31:04.482533+00:00 by `backend/scripts/check_kaggle.py`.
+Checked 2026-12-13T16:32:24.623914+00:00 by `backend/scripts/check_kaggle.py`.
 
 | Fact | Value |
 | --- | --- |
@@ -15,8 +15,8 @@ Checked 2026-12-13T16:31:04.482533+00:00 by `backend/scripts/check_kaggle.py`.
 
 | Version | Files listed | Size | Download test |
 | --- | --- | --- | --- |
-| 740 | ? | ? | ValueError: Invalid dataset specification erlichsefi/israeli-supermarkets-2024/versions/740 |
-| 745 | ? | ? | ValueError: Invalid dataset specification erlichsefi/israeli-supermarkets-2024/versions/745 |
+| 740 | 279 | 4.9 GB | ok: meshnatyosef1/store_file_meshmat_yosef_1.csv (391.0 B) |
+| 745 | 358 | 19.4 GB | ok: hetcohennewsource/store_file_het_cohen_new_source.csv (520.0 B) |
 
 ## Newest version: size by file kind
 
@@ -73,6 +73,46 @@ Checked 2026-12-13T16:31:04.482533+00:00 by `backend/scripts/check_kaggle.py`.
 | superpharm_superpharm | 3.0 MB |
 | supersapir_supersapir | 2.7 MB |
 | maayan2000_maayan2000 | 2.5 MB |
+
+## CSV sample (hazihinam/)
+
+### hazihinam/price_file_hazi_hinam.csv
+- rows: 2034, distinct stores: 11
+- columns: found_folder, file_name, chainid, subchainid, storeid, bikoretno, priceupdatetime, itemcode, lastsaledatetime, itemtype, itemname, manufacturename, manufacturecountry, manufactureitemdescription, unitqty, quantity, unitofmeasure, bisweighted, qtyinpackage, itemprice, unitofmeasureprice, allowdiscount, itemstatus
+- file_name: Price7290700100008-000-201-20261210-023955.gz.xml .. Price7290700100008-000-217-20261211-105917.gz.xml (193 distinct)
+- priceupdatetime: '' .. 2026-12-11T10:35:56.000 (388 distinct)
+- lastsaledatetime: '' .. 2026-12-11T10:57:00.000 (1249 distinct)
+
+### hazihinam/price_full_file_hazi_hinam.csv
+- rows: 366980, distinct stores: 13
+- columns: found_folder, file_name, chainid, subchainid, storeid, bikoretno, priceupdatetime, itemcode, lastsaledatetime, itemtype, itemname, manufacturename, manufacturecountry, manufactureitemdescription, unitqty, quantity, unitofmeasure, bisweighted, qtyinpackage, itemprice, unitofmeasureprice, allowdiscount, itemstatus
+- file_name: PriceFull7290700100008-000-103-20261210-001612.gz.xml .. PriceFull7290700100008-000-219-20261211-095706.gz.xml (61 distinct)
+- priceupdatetime: 2020-08-17T08:53:20.000 .. 2026-12-10T17:21:13.000 (8006 distinct)
+- lastsaledatetime: 2026-09-10T07:22:00.000 .. 2026-12-11T09:53:00.000 (28433 distinct)
+
+### hazihinam/promo_file_hazi_hinam.csv
+- rows: 316, distinct stores: 11
+- columns: found_folder, file_name, chainid, subchainid, storeid, bikoretno, promotionupdatetime, allowmultiplediscounts, promotionid, promotiondescription, promotionstartdatetime, promotionenddatetime, promotionstarthour, promotionendhour, promotiondays, redemptionlimit, minnoofitemoffered, clubid, additionaliscoupon, additionalrestrictions, remarks, groups, isgiftitem
+- file_name: Promo7290700100008-000-201-20261210-070319.gz.xml .. Promo7290700100008-000-217-20261210-154105.gz.xml (80 distinct)
+- promotionupdatetime: 2026-01-01T11:24:11.000 .. 2026-12-11T08:43:13.000 (103 distinct)
+- promotionstartdatetime: 2026-01-01T00:00:00.000 .. 2026-12-11T00:00:00.000 (7 distinct)
+- promotionenddatetime: 2026-12-10T04:00:00.000 .. 2027-01-31T23:59:59.000 (9 distinct)
+
+### hazihinam/promo_full_file_hazi_hinam.csv
+- rows: 56623, distinct stores: 13
+- columns: found_folder, file_name, chainid, subchainid, storeid, bikoretno, promotionupdatetime, allowmultiplediscounts, promotionid, promotiondescription, promotionstartdatetime, promotionenddatetime, promotionstarthour, promotionendhour, promotiondays, redemptionlimit, minnoofitemoffered, clubid, additionaliscoupon, additionalrestrictions, remarks, groups, isgiftitem
+- file_name: PromoFull7290700100008-000-103-20261210-001625.gz.xml .. PromoFull7290700100008-000-219-20261211-095707.gz.xml (61 distinct)
+- promotionupdatetime: 2025-10-09T20:43:13.000 .. 2026-12-11T08:13:57.000 (2622 distinct)
+- promotionstartdatetime: 2020-01-03T00:00:00.000 .. 2026-12-11T00:00:00.000 (42 distinct)
+- promotionenddatetime: 2026-12-12T23:59:59.000 .. 2027-01-31T23:59:59.000 (15 distinct)
+
+### hazihinam/store_file_hazi_hinam.csv
+- rows: 26, distinct stores: 13
+- columns: found_folder, file_name, chainid, chainname, lastupdatedate, lastupdatetime, subchainid, subchainname, storeid, bikoretno, storetype, storename, address, city, zipcode
+- file_name: StoresFull7290700100008-000-20261210-011126.gz.xml .. StoresFull7290700100008-000-20261211-003120.gz.xml (2 distinct)
+- lastupdatedate: 2025-06-26 .. 2025-06-26 (1 distinct)
+- lastupdatetime: 14:16:00.000 .. 14:16:00.000 (1 distinct)
+
 
 ## Version dates (first 5, last 5)
 
