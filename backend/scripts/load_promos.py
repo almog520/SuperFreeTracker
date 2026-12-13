@@ -18,7 +18,7 @@ from pathlib import Path
 from sft.chains import CHAINS
 from sft.db import connect
 from sft.migrate import migrate
-from sft.promo_db import cleanup, save_store_promos
+from sft.promo_db import StalePromos, cleanup, save_store_promos
 from sft.promos import snapshots_direct, snapshots_kaggle
 from sft.sources import kaggle_api
 
@@ -58,9 +58,14 @@ def main() -> int:
                     if isinstance(snap, Exception):
                         st["errors"].append(str(snap))
                         continue
-                    r = save_store_promos(
-                        conn, chain, codes[snap.branch_code], snap.day, snap.promos
-                    )
+                    try:
+                        r = save_store_promos(
+                            conn, chain, codes[snap.branch_code], snap.day, snap.promos,
+                            snap.source_file,
+                        )  # fmt: skip
+                    except StalePromos as exc:
+                        st["errors"].append(str(exc))
+                        continue
                     st["loaded"] += 1
                     st["dates"].add(snap.day.isoformat())
                     st["unknown_sample"] = st["unknown_sample"] or r.pop("unknown_sample")
@@ -74,6 +79,10 @@ def main() -> int:
             print(f"   loaded {st['loaded']}/{len(codes)}, errors {len(st['errors'])}", flush=True)
 
         removed = cleanup(conn, date.today())
+        conn.commit()
+        conn.autocommit = True  # vacuum cannot run in a transaction
+        conn.execute("vacuum (analyze) promotion, promotion_item, promotion_store")
+        conn.autocommit = False
         savings = compare(conn, [c for c in CHAINS if c.key in stats])
         clubs = conn.execute(
             "select c.chain_key, c.club_type, c.label, c.name_en, c.is_public,"

@@ -40,14 +40,8 @@ def load(conn, store, day, items, changed=0):
 
 def promo_seen(conn, store, day):
     conn.execute(
-        "insert into promotion (chain_key, promotion_id, is_priced, last_seen)"
-        " values ('shufersal', %s, true, %s) on conflict do nothing",
-        (f"p{store}", day),
-    )
-    conn.execute(
-        "insert into promotion_store (promo_pk, store_pk, last_seen)"
-        " select promo_pk, %s, %s from promotion where promotion_id = %s",
-        (store, day, f"p{store}"),
+        "insert into promo_load (store_pk, promo_date, promo_count) values (%s, %s, 1)",
+        (store, day),
     )
 
 

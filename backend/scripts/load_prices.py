@@ -18,9 +18,9 @@ from pathlib import Path
 
 from sft.chains import CHAINS
 from sft.db import connect
-from sft.merge import StaleSnapshot, merge_store_snapshot, upsert_products
+from sft.merge import StaleSnapshot
 from sft.migrate import migrate
-from sft.prices import Snapshot, snapshots_direct, snapshots_kaggle
+from sft.prices import load_snapshot, snapshots_direct, snapshots_kaggle
 from sft.sources import kaggle_api
 
 OUT = Path(os.environ.get("OUT_DIR", "out/prices"))
@@ -32,13 +32,6 @@ def snapshots_for(chain, codes, api_holder):
     if "api" not in api_holder:
         api_holder["api"] = kaggle_api()
     return snapshots_kaggle(chain, codes, api_holder["api"])
-
-
-def load_snapshot(conn, store_pk: int, snap: Snapshot):
-    ids = upsert_products(conn, [line.product for line in snap.lines])
-    conn.commit()
-    prices = {ids[line.product.item_key]: (line.price, line.unit_price) for line in snap.lines}
-    return merge_store_snapshot(conn, store_pk, snap.price_date, prices, snap.source_file)
 
 
 def main() -> int:

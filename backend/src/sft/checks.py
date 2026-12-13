@@ -100,8 +100,8 @@ def check_chain(conn, chain, today: date) -> list[Finding]:
         """
         select count(*) from store s
         where s.chain_key = %s and s.in_area and s.is_active and not exists (
-            select 1 from promotion_store ps
-            where ps.store_pk = s.store_pk and ps.last_seen >= %s::date - %s)
+            select 1 from promo_load pl
+            where pl.store_pk = s.store_pk and pl.promo_date >= %s::date - %s)
         """,
         (chain.key, today, lag),
     ).fetchone()[0]

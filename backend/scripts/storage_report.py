@@ -2,7 +2,7 @@
 
 Many branches of a chain publish identical prices. For each chain this counts the distinct
 current price lists among its in-area branches ("zones") and the rows a per-zone store would
-need. Read-only. Writes out/storage/report.md.
+need. Read-only, unless VACUUM_FULL=true. Writes out/storage/report.md.
 """
 
 from __future__ import annotations
@@ -20,6 +20,11 @@ OUT = Path(os.environ.get("OUT_DIR", "out/storage"))
 def main() -> int:
     OUT.mkdir(parents=True, exist_ok=True)
     with connect() as conn:
+        if os.environ.get("VACUUM_FULL") == "true":
+            # Rewrites every table without dead rows. Locks each table while it runs.
+            conn.autocommit = True
+            conn.execute("vacuum (full, analyze)")
+            conn.autocommit = False
         tables = conn.execute(
             """
             select c.relname, pg_size_pretty(pg_total_relation_size(c.oid)),

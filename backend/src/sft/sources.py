@@ -7,6 +7,7 @@ the Kaggle dataset (see docs/backfill.md).
 from __future__ import annotations
 
 import tempfile
+from contextlib import contextmanager
 from pathlib import Path
 
 from sft.chains import Chain
@@ -55,22 +56,78 @@ def kaggle_api():
     return api
 
 
-def kaggle_csv(api, file_name: str, usecols: list[str] | None = None):
-    """Download one CSV from the newest dataset version into a DataFrame of strings."""
+def kaggle_csv(api, file_name: str, usecols: list[str] | None = None, version: int | None = None):
+    """Download one CSV from the dataset (newest version unless ``version``) into a DataFrame
+    of strings."""
     import pandas as pd
 
-    with tempfile.TemporaryDirectory() as tmp:
-        api.dataset_download_file(KAGGLE_DATASET, file_name, path=tmp, force=True, unzip=True)
-        path = next(p for p in Path(tmp).rglob("*") if p.is_file())
+    with _kaggle_file(api, file_name, version) as path:
         wanted = None
         if usecols:
             header = pd.read_csv(path, nrows=0).columns
             wanted = [c for c in usecols if c in header]
         df = pd.read_csv(path, dtype=str, low_memory=False, usecols=wanted)
-        for c in usecols or ():
-            if c not in df.columns:
-                df[c] = None
-        return df
+        return _add_missing(df, usecols)
+
+
+def kaggle_csv_filtered(
+    api,
+    file_name: str,
+    usecols: list[str],
+    keep,
+    extra_file_columns: tuple[str, ...] = (),
+    version: int | None = None,
+    chunk_rows: int = 500_000,
+):
+    """Like kaggle_csv for big files: reads in chunks, carries file-level columns down across
+    chunk borders, and keeps only rows where ``keep(chunk)`` is true."""
+    import pandas as pd
+
+    parts, carry = [], None
+    with _kaggle_file(api, file_name, version) as path:
+        header = pd.read_csv(path, nrows=0).columns
+        wanted = [c for c in usecols if c in header]
+        for chunk in pd.read_csv(
+            path, dtype=str, low_memory=False, usecols=wanted, chunksize=chunk_rows
+        ):
+            chunk = _add_missing(chunk, usecols)
+            cols = [c for c in (*FILE_LEVEL_COLUMNS, *extra_file_columns) if c in chunk.columns]
+            if carry is not None:
+                chunk = pd.concat([carry.to_frame().T, chunk], ignore_index=True)
+            chunk = fill_file_columns(chunk, extra=extra_file_columns)
+            if carry is not None:
+                chunk = chunk.iloc[1:]
+            carry = chunk.iloc[-1][cols].reindex(chunk.columns) if len(chunk) else carry
+            parts.append(chunk[keep(chunk)])
+    df = pd.concat(parts, ignore_index=True) if parts else pd.DataFrame(columns=usecols)
+    return df
+
+
+def _add_missing(df, usecols):
+    for c in usecols or ():
+        if c not in df.columns:
+            df[c] = None
+    return df
+
+
+@contextmanager
+def _kaggle_file(api, file_name: str, version: int | None):
+    spec = KAGGLE_DATASET if version is None else f"{KAGGLE_DATASET}/{version}"
+    with tempfile.TemporaryDirectory() as tmp:
+        api.dataset_download_file(spec, file_name, path=tmp, force=True, unzip=True)
+        yield next(p for p in Path(tmp).rglob("*") if p.is_file())
+
+
+def kaggle_versions(api) -> list[int]:
+    """Dataset version numbers Kaggle still serves, oldest first."""
+    from kagglesdk.datasets.types.dataset_api_service import ApiGetDatasetRequest
+
+    owner, slug = KAGGLE_DATASET.split("/")
+    with api.build_kaggle_client() as k:
+        req = ApiGetDatasetRequest()
+        req.owner_slug, req.dataset_slug = owner, slug
+        ds = k.datasets.dataset_api_client.get_dataset(req)
+    return sorted(v.version_number for v in (ds.versions or []) if v is not None)
 
 
 # Columns that describe the whole published file. In the Kaggle CSVs they are filled only on

@@ -1,8 +1,13 @@
 name: "Storage report"
 
-# Read-only: table sizes, shared price lists per chain, daily change counts.
+# Table sizes, shared price lists per chain, daily change counts.
 on:
   workflow_dispatch:
+    inputs:
+      vacuum_full:
+        description: "Run VACUUM FULL first to give dead rows' space back (locks tables briefly)"
+        type: boolean
+        default: false
   push:
     branches: [main]
     paths: ["backend/scripts/storage_report.py", ".github/workflows/storage.yml"]
@@ -14,8 +19,11 @@ jobs:
   report:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    concurrency:
+      group: daily  # never during the daily load
     env:
       DATABASE_URL: ${{ secrets.DATABASE_URL }}
+      VACUUM_FULL: ${{ inputs.vacuum_full }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6

@@ -15,6 +15,11 @@ import psycopg
 from sft.chains import Chain
 from sft.promos import Promo, item_key
 
+
+class StalePromos(Exception):
+    """A branch's promotion file is older than the one already loaded."""
+
+
 CLUB_SEED = Path(__file__).resolve().parents[2] / "seed" / "clubs.json"
 
 
@@ -53,12 +58,23 @@ def ensure_clubs(conn: psycopg.Connection, chain: Chain, promos: list[Promo]) ->
 
 
 def save_store_promos(
-    conn: psycopg.Connection, chain: Chain, store_pk: int, day: date, promos: list[Promo]
+    conn: psycopg.Connection,
+    chain: Chain,
+    store_pk: int,
+    day: date,
+    promos: list[Promo],
+    source_file: str | None = None,
 ) -> dict:
     """Upsert one branch's promotions for ``day`` and replace its links, and commit."""
     if conn.info.transaction_status != psycopg.pq.TransactionStatus.IDLE:
         conn.commit()  # so this branch is its own transaction, kept even if a later one fails
     stats = {"promotions": 0, "priced": 0, "club_only": 0, "items": 0, "unknown_items": 0}
+    latest = conn.execute(
+        "select max(promo_date) from promo_load where store_pk = %s", (store_pk,)
+    ).fetchone()[0]
+    conn.commit()
+    if latest is not None and latest > day:
+        raise StalePromos(f"store {store_pk}: have promotions of {latest}, got older {day}")
     with conn.transaction(), conn.cursor() as cur:
         clubs = ensure_clubs(conn, chain, promos)
         cur.execute(
@@ -120,6 +136,14 @@ def save_store_promos(
                 min_basket_agorot = excluded.min_basket_agorot, max_qty = excluded.max_qty,
                 is_priced = excluded.is_priced, reason_unpriced = excluded.reason_unpriced,
                 last_seen = greatest(promotion.last_seen, excluded.last_seen)
+            where promotion.last_seen < excluded.last_seen
+               or (promotion.description, promotion.starts_at, promotion.ends_at,
+                   promotion.club_any, promotion.other_condition, promotion.min_basket_agorot,
+                   promotion.max_qty, promotion.is_priced, promotion.reason_unpriced)
+                  is distinct from
+                  (excluded.description, excluded.starts_at, excluded.ends_at,
+                   excluded.club_any, excluded.other_condition, excluded.min_basket_agorot,
+                   excluded.max_qty, excluded.is_priced, excluded.reason_unpriced)
             """,
             args,
         )
@@ -136,6 +160,10 @@ def save_store_promos(
             on conflict (promo_pk, product_id) do update set
                 min_qty = excluded.min_qty, unit_price_agorot = excluded.unit_price_agorot,
                 discount_pct = excluded.discount_pct
+            where (promotion_item.min_qty, promotion_item.unit_price_agorot,
+                   promotion_item.discount_pct)
+                  is distinct from (excluded.min_qty, excluded.unit_price_agorot,
+                                    excluded.discount_pct)
             """,
             args,
         ).rowcount
@@ -147,15 +175,31 @@ def save_store_promos(
         stats["unknown_sample"] = [k for (k,) in unknown[:: max(1, len(unknown) // 5)][:5]]
         cur.execute(
             """
-            insert into promotion_store (promo_pk, store_pk, last_seen)
-            select p.promo_pk, %(s)s, %(d)s from stg_promo t
-            join promotion p on p.chain_key = %(c)s and p.promotion_id = t.promotion_id
-            on conflict (store_pk, promo_pk) do update set last_seen = excluded.last_seen
+            delete from promotion_store ps
+            where ps.store_pk = %(s)s and not exists (
+                select 1 from stg_promo t join promotion p
+                  on p.chain_key = %(c)s and p.promotion_id = t.promotion_id
+                where p.promo_pk = ps.promo_pk)
             """,
             args,
         )
         cur.execute(
-            "delete from promotion_store where store_pk = %(s)s and last_seen < %(d)s", args
+            """
+            insert into promotion_store (promo_pk, store_pk)
+            select p.promo_pk, %(s)s from stg_promo t
+            join promotion p on p.chain_key = %(c)s and p.promotion_id = t.promotion_id
+            on conflict do nothing
+            """,
+            args,
+        )
+        cur.execute(
+            """
+            insert into promo_load (store_pk, promo_date, source_file, promo_count)
+            values (%(s)s, %(d)s, %(f)s, %(n)s)
+            on conflict (store_pk, promo_date) do update set source_file = excluded.source_file,
+                promo_count = excluded.promo_count, loaded_at = now()
+            """,
+            args | {"f": source_file, "n": stats["promotions"]},
         )
         cur.execute("drop table stg_promo; drop table stg_item")
     return stats

@@ -15,8 +15,8 @@ from israeli_prices.chains.base import parse_filename
 from israeli_prices.gtin import to_gtin14
 
 from sft.chains import Chain
-from sft.merge import ProductRow, to_agorot
-from sft.sources import fill_file_columns, kaggle_csv, norm_code
+from sft.merge import MergeResult, ProductRow, merge_store_snapshot, to_agorot, upsert_products
+from sft.sources import kaggle_csv_filtered, norm_code
 
 
 @dataclass
@@ -108,6 +108,14 @@ def file_date(file_name: str) -> date | None:
         return None
 
 
+def load_snapshot(conn, store_pk: int, snap: Snapshot) -> MergeResult:
+    """Upsert a snapshot's products, then merge its prices into the branch's history."""
+    ids = upsert_products(conn, [line.product for line in snap.lines])
+    conn.commit()
+    prices = {ids[line.product.item_key]: (line.price, line.unit_price) for line in snap.lines}
+    return merge_store_snapshot(conn, store_pk, snap.price_date, prices, snap.source_file)
+
+
 # --- direct, via israeli-prices --------------------------------------------------------
 
 
@@ -157,35 +165,51 @@ KAGGLE_PRICE_COLUMNS = [
 ]  # fmt: skip
 
 
-def snapshots_kaggle(chain: Chain, branch_codes: set[str], api) -> Iterator[Snapshot | Exception]:
-    """The newest PriceFull of each wanted branch, from the newest Kaggle version."""
-    df = kaggle_csv(api, chain.kaggle_file("price_full"), usecols=KAGGLE_PRICE_COLUMNS)
-    df = fill_file_columns(df, extra=("storeid",))
-    from_name = df["file_name"].map(lambda n: norm_code(parse_filename(str(n))[1] or ""))
-    df["branch"] = df["storeid"].map(norm_code).where(df["storeid"].notna(), from_name)
-    df.loc[df["branch"] == "", "branch"] = from_name
-    present = set(df["branch"])
-    df = df[df["branch"].isin(branch_codes)]
+def snapshots_kaggle(
+    chain: Chain, branch_codes: set[str], api, version: int | None = None, all_days: bool = False
+) -> Iterator[Snapshot | Exception]:
+    """The newest PriceFull of each wanted branch from one Kaggle version (default: newest).
+    With ``all_days``, one snapshot per branch and day instead (the day's newest file), oldest
+    day first: a version holds one to three days."""
+    from_name = _branch_from_file_name
+
+    def keep(chunk):
+        branch = chunk["storeid"].map(norm_code).where(chunk["storeid"].notna(), "")
+        branch = branch.where(branch != "", chunk["file_name"].map(from_name))
+        chunk["branch"] = branch
+        return branch.isin(branch_codes)
+
+    df = kaggle_csv_filtered(
+        api, chain.kaggle_file("price_full"), KAGGLE_PRICE_COLUMNS + ["branch"], keep,
+        extra_file_columns=("storeid",), version=version,
+    )  # fmt: skip
     missing = sorted(branch_codes - set(df["branch"]))
     if missing:
-        sample = ", ".join(sorted(present)[:15])
         yield LookupError(
             f"{chain.key}: {len(missing)} branches not in the Kaggle price file"
-            f" ({', '.join(missing[:10])}); it has {len(present)} branches, e.g. {sample}"
+            f" ({', '.join(missing[:10])})"
         )
+    df["day"] = df["file_name"].map(file_date)
+    for name in sorted(set(df.loc[df["day"].isna(), "file_name"]))[:5]:
+        yield ValueError(f"{chain.key}: no date in {name}")
+    df = df[df["day"].notna()]
     for code, part in df.groupby("branch"):
-        newest_file = part["file_name"].max()
-        part = part[part["file_name"] == newest_file]
-        d = file_date(newest_file)
-        if d is None:
-            yield ValueError(f"{chain.key} branch {code}: no date in {newest_file}")
-            continue
-        snap = Snapshot(code, d, newest_file)
-        for r in part.itertuples(index=False):
-            line = make_line(
-                chain, r.itemcode, r.itemname, r.itemprice, r.unitofmeasureprice,
-                r.manufacturename, r.quantity, r.unitqty, r.unitofmeasure, r.bisweighted,
-            )  # fmt: skip
-            if line:
-                snap.lines.append(line)
-        yield snap
+        if all_days:
+            files = part.groupby("day")["file_name"].max().sort_index().items()
+        else:
+            newest = part["file_name"].max()
+            files = [(file_date(newest), newest)]
+        for day, file_name in files:
+            snap = Snapshot(code, day, file_name)
+            for r in part[part["file_name"] == file_name].itertuples(index=False):
+                line = make_line(
+                    chain, r.itemcode, r.itemname, r.itemprice, r.unitofmeasureprice,
+                    r.manufacturename, r.quantity, r.unitqty, r.unitofmeasure, r.bisweighted,
+                )  # fmt: skip
+                if line:
+                    snap.lines.append(line)
+            yield snap
+
+
+def _branch_from_file_name(name) -> str:
+    return norm_code(parse_filename(str(name))[1] or "")

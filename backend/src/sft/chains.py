@@ -24,7 +24,8 @@ class Chain:
     ip_slug: str | None
     scraper_name: str | None
     geo_blocked: bool = False
-    kaggle_folder: str | None = None  # folder in the Kaggle dataset, for geo-blocked chains
+    kaggle_folder: str | None = None  # folder in the Kaggle dataset (daily for geo-blocked
+    # chains; backfill for all)
 
     @property
     def source(self) -> str:
@@ -37,8 +38,24 @@ class Chain:
 
 
 CHAINS: tuple[Chain, ...] = (
-    Chain("shufersal", "Shufersal", "שופרסל", "7290027600007", "shufersal", "SHUFERSAL"),
-    Chain("rami-levy", "Rami Levy", "רמי לוי", "7290058140886", "rami-levy", "RAMI_LEVY"),
+    Chain(
+        "shufersal",
+        "Shufersal",
+        "שופרסל",
+        "7290027600007",
+        "shufersal",
+        "SHUFERSAL",
+        kaggle_folder="shufersal",
+    ),  # fmt: skip
+    Chain(
+        "rami-levy",
+        "Rami Levy",
+        "רמי לוי",
+        "7290058140886",
+        "rami-levy",
+        "RAMI_LEVY",
+        kaggle_folder="ramilevy",
+    ),  # fmt: skip
     Chain(
         "victory",
         "Victory",
@@ -49,8 +66,24 @@ CHAINS: tuple[Chain, ...] = (
         geo_blocked=True,
         kaggle_folder="victorynewsource",
     ),
-    Chain("yochananof", "Yochananof", "יוחננוף", "7290803800003", "yochananof", "YOHANANOF"),
-    Chain("osher-ad", "Osher Ad", "אושר עד", "7290103152017", "osher-ad", "OSHER_AD"),
+    Chain(
+        "yochananof",
+        "Yochananof",
+        "יוחננוף",
+        "7290803800003",
+        "yochananof",
+        "YOHANANOF",
+        kaggle_folder="yohananof",
+    ),  # fmt: skip
+    Chain(
+        "osher-ad",
+        "Osher Ad",
+        "אושר עד",
+        "7290103152017",
+        "osher-ad",
+        "OSHER_AD",
+        kaggle_folder="osherad",
+    ),  # fmt: skip
     # Yeinot Bitan's branches were rebranded Carrefour in 2023; both publish via Carrefour.
     Chain(
         "yeinot-bitan",
@@ -72,7 +105,15 @@ CHAINS: tuple[Chain, ...] = (
         geo_blocked=True,
         kaggle_folder="hazihinam",
     ),
-    Chain("tiv-taam", "Tiv Taam", "טיב טעם", "7290873255550", "tiv-taam", "TIV_TAAM"),
+    Chain(
+        "tiv-taam",
+        "Tiv Taam",
+        "טיב טעם",
+        "7290873255550",
+        "tiv-taam",
+        "TIV_TAAM",
+        kaggle_folder="tivtaam",
+    ),  # fmt: skip
     # Neto Hischon branches publish under Super Sapir's chain (confirmed by the user).
     Chain(
         "neto-hischon",
@@ -81,6 +122,7 @@ CHAINS: tuple[Chain, ...] = (
         "7290058156016",
         "super-sapir",
         "SUPER_SAPIR",
+        kaggle_folder="supersapir",
     ),
 )
 

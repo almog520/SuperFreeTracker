@@ -9,7 +9,7 @@ import pytest
 from sft.chains import CHAINS
 from sft.merge import ProductRow, merge_store_snapshot, upsert_products
 from sft.migrate import migrate
-from sft.promo_db import cleanup, save_store_promos
+from sft.promo_db import StalePromos, cleanup, save_store_promos
 from sft.promos import EVERYONE, ClubRule, DealItem, Promo
 
 SHUF = next(c for c in CHAINS if c.key == "shufersal")
@@ -159,3 +159,22 @@ def test_each_branch_is_committed(conn):
     conn.execute("select 1")
     conn.rollback()  # a later chain failing must not undo earlier branches
     assert eff(conn)[MILK] == 600
+
+
+def test_older_file_is_refused_and_unchanged_rows_not_rewritten(conn):
+    save_store_promos(conn, SHUF, 1, D2, [promo("A", [DealItem(MILK, Decimal(1), 600)])])
+    with pytest.raises(StalePromos):
+        save_store_promos(conn, SHUF, 1, D1, [])
+    assert eff(conn)[MILK] == 600
+
+    def xmins():
+        return conn.execute(
+            "select (select xmin::text from promotion), (select xmin::text from promotion_item),"
+            " (select xmin::text from promotion_store)"
+        ).fetchone()
+
+    before = xmins()
+    save_store_promos(conn, SHUF, 1, D2, [promo("A", [DealItem(MILK, Decimal(1), 600)])])
+    assert xmins() == before  # same day, same terms: nothing rewritten
+    loads = conn.execute("select promo_date, promo_count from promo_load").fetchall()
+    assert loads == [(D2, 1)]
