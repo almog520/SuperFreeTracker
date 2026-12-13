@@ -24,6 +24,16 @@ class Chain:
     ip_slug: str | None
     scraper_name: str | None
     geo_blocked: bool = False
+    kaggle_folder: str | None = None  # folder in the Kaggle dataset, for geo-blocked chains
+
+    @property
+    def source(self) -> str:
+        return "kaggle" if self.geo_blocked else "direct"
+
+    def kaggle_file(self, kind: str) -> str:
+        """Path of a CSV in the Kaggle dataset, e.g. kind='store' or 'price_full'."""
+        assert self.kaggle_folder and self.scraper_name
+        return f"{self.kaggle_folder}/{kind}_file_{self.scraper_name.lower()}.csv"
 
 
 CHAINS: tuple[Chain, ...] = (
@@ -37,6 +47,7 @@ CHAINS: tuple[Chain, ...] = (
         "victory",
         "VICTORY_NEW_SOURCE",
         geo_blocked=True,
+        kaggle_folder="victorynewsource",
     ),
     Chain("yochananof", "Yochananof", "יוחננוף", "7290803800003", "yochananof", "YOHANANOF"),
     Chain("osher-ad", "Osher Ad", "אושר עד", "7290103152017", "osher-ad", "OSHER_AD"),
@@ -49,6 +60,7 @@ CHAINS: tuple[Chain, ...] = (
         "carrefour",
         "YAYNO_BITAN_AND_CARREFOUR",
         geo_blocked=True,
+        kaggle_folder="yaynotbitanandcarrefour",
     ),
     Chain(
         "hatzi-hinam",
@@ -58,6 +70,7 @@ CHAINS: tuple[Chain, ...] = (
         "hatzi-hinam",
         "HAZI_HINAM",
         geo_blocked=True,
+        kaggle_folder="hazihinam",
     ),
     Chain("tiv-taam", "Tiv Taam", "טיב טעם", "7290873255550", "tiv-taam", "TIV_TAAM"),
     # Neto Hischon branches publish under Super Sapir's chain (confirmed by the user).
@@ -69,8 +82,6 @@ CHAINS: tuple[Chain, ...] = (
         "super-sapir",
         "SUPER_SAPIR",
     ),
-    # Not found in either library's chain list (built from gov.il). Step 3 checks why.
-    Chain("universe", "Universe", "יוניברס", None, None, None),
 )
 
 BY_KEY = {c.key: c for c in CHAINS}

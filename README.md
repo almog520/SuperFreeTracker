@@ -15,7 +15,7 @@ files Israeli chains must publish every day under the price transparency law.
 - Hebrew and English, right-to-left layout, Google sign-in so lists and settings are saved.
 
 Area: branches within 10 km of Holon. Chains: Shufersal, Rami Levy, Victory, Yochananof,
-Osher Ad, Yeinot Bitan (now Carrefour), Hatzi Hinam, Tiv Taam, Neto Hischon, Universe.
+Osher Ad, Yeinot Bitan (now Carrefour), Hatzi Hinam, Tiv Taam, Neto Hischon (Universe dropped for now: it does not publish price files).
 
 ## How it fits together
 

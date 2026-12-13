@@ -8,7 +8,7 @@ on:
         required: false
         default: ""
   push:
-    paths: ["backend/scripts/explore_day.py", "backend/src/sft/chains.py", ".github/workflows/explore-day.yml"]
+    paths: ["backend/scripts/explore_day.py", ".github/workflows/explore-day.yml"]
 
 permissions:
   contents: write  # commits the report to docs/generated/
@@ -21,8 +21,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
       - run: pip install -e backend
@@ -33,7 +33,7 @@ jobs:
           OUT_DIR=out/explore python backend/scripts/explore_day.py
           cat out/explore/report.md >> "$GITHUB_STEP_SUMMARY"
       - name: Keep the raw files for 7 days (not in git)
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v5
         with:
           name: raw-files-${{ github.run_id }}
           path: out/explore/raw
