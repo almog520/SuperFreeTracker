@@ -3,7 +3,7 @@
 An Android app that compares supermarket prices at the branches near you, using the price
 files Israeli chains must publish every day under the price transparency law.
 
-**Status:** milestones 1 to 3 done (setup, backfill check, one-day exploration). Next: milestone 4, stores and area.
+**Status:** milestones 1 to 4 done (setup, backfill check, one-day exploration, stores and area). Next: milestone 5, prices with history.
 
 ## What it will do (version 1)
 
@@ -15,7 +15,7 @@ files Israeli chains must publish every day under the price transparency law.
 - Hebrew and English, right-to-left layout, Google sign-in so lists and settings are saved.
 
 Area: branches within 10 km of Holon. Chains: Shufersal, Rami Levy, Victory, Yochananof,
-Osher Ad, Yeinot Bitan (now Carrefour), Hatzi Hinam, Tiv Taam, Neto Hischon (Universe dropped for now: it does not publish price files).
+Osher Ad, Yeinot Bitan (now Carrefour), Hatzi Hinam, Tiv Taam, Neto Hischon (under Super Sapir), Universe (under Shufersal).
 
 ## How it fits together
 

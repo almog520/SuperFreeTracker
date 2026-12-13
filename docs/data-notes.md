@@ -9,11 +9,34 @@ What the chains' price files look like, from one day of real files (2026-12-13) 
 | --- | --- | --- |
 | Shufersal, Rami Levy, Yochananof, Osher Ad, Tiv Taam, Neto Hischon | Direct, via `israeli-prices` (MIT) | Portals answer from GitHub's US runners |
 | Victory, Carrefour / Yeinot Bitan, Hatzi Hinam | Kaggle daily dataset | Portals block non-Israeli IPs (timeout or HTTP 403) |
-| Universe | none yet | Not on the gov.il roster of 32 publishing chains |
+| Universe | Included in Shufersal | Universe (יוניברס) is Shufersal sub-chain 8, with 31 branches |
 
-Neto Hischon publishes under **Super Sapir** (chain 7290058156016), as the user pointed out.
-Super Sapir has 131 branches, including Holon (city code 6600). Step 4 lists its sub-chains to
-separate Neto Hischon branches from Super Sapir ones, if the file distinguishes them.
+**Brands are sub-chains.** Each stores file has a `sub_chain_name`, which is the brand on the
+shop sign, so the app shows it per branch:
+
+- Shufersal: שופרסל שלי, שופרסל דיל, שופרסל אקספרס, Be, יש, יש חסד, **יוניברס (Universe, 31
+  branches)**, Cash&Carry.
+- Super Sapir (chain 7290058156016): סופר ספיר, ספיר בשכונה, **נטו חיסכון (sub-chain 003, 14
+  branches) and נטו בשכונה (010, 5)**, franchisees, and 46 Wolt listings (online, excluded).
+
+## Stores and area (milestone 4)
+
+Report: [generated/stores.md](generated/stores.md). As of 2026-12-13: 1,004 active branches,
+**188 within 10 km of Holon**: 137 located by exact address, 22 by street, 29 by city centre only.
+
+- City codes are named from the official locality list (data.gov.il, cached in
+  `backend/seed/localities.json`). Yochananof publishes city code 0, so its town is read from the
+  address ("אזור התעשייה" is not the town Azor).
+- Addresses are geocoded with OpenStreetMap Nominatim after cleaning Hebrew formats
+  (`רח'`, `שד'`, `גבירול157`, `פינת ...`). Answers are cached in `backend/seed/geocode_cache.json`,
+  so a branch is looked up once. Some streets are missing from OpenStreetMap's Hebrew names
+  (e.g. כישור in Holon); those branches keep the city centre and are marked approximate.
+- Online and delivery stores (web addresses, "משלוחים", Wolt listings) are flagged `is_online`
+  and never count as nearby.
+- The area is a setting: `app_setting` holds the centre and `area_radius_km` (10). The Stores
+  workflow can override the radius for one run. Branches that disappear are marked inactive.
+- Kaggle CSVs fill file-level columns (file name, sub-chain) only on each file's first row; the
+  loader carries them down. The price loader must do the same.
 
 Licences: `israeli-prices` is MIT. The Kaggle dataset is CC BY-NC-SA (non-commercial), see
 [backfill.md](backfill.md). `il-supermarket-scraper` (non-commercial) is not used in our code.
