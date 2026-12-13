@@ -1,6 +1,6 @@
 # Stores within 10 km of Holon
 
-Generated 2026-12-13T21:46+00:00 by `backend/scripts/load_stores.py`. Active branches in the database: 1004; in the area: 188. New geocoding lookups this run: 0.
+Generated 2026-12-13T22:26+00:00 by `backend/scripts/load_stores.py`. Active branches in the database: 1004; in the area: 188. New geocoding lookups this run: 0.
 
 | Chain | Source | Branches | In area | Address | Street | City only | No location | Online | Closed since last run |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -9,7 +9,7 @@ Generated 2026-12-13T21:46+00:00 by `backend/scripts/load_stores.py`. Active bra
 | Victory | kaggle | 70 | 15 | 24 | 0 | 39 | 7 | 1 | 0 |
 | Yochananof | direct | 51 | 7 | 1 | 1 | 36 | 13 | 0 | 0 |
 | Osher Ad | direct | 24 | 3 | 4 | 2 | 18 | 0 | 0 | 0 |
-| Yeinot Bitan / Carrefour | kaggle | 147 | 28 | 36 | 9 | 91 | 11 | 3 | 0 |
+| Yeinot Bitan / Carrefour | kaggle | 147 | 28 | 37 | 9 | 90 | 11 | 3 | 0 |
 | Hatzi Hinam | kaggle | 13 | 8 | 7 | 0 | 5 | 1 | 1 | 0 |
 | Tiv Taam | direct | 54 | 24 | 23 | 3 | 28 | 0 | 0 | 0 |
 | Super Sapir (incl. Neto Hischon) | direct | 130 | 7 | 10 | 1 | 47 | 72 | 58 | 0 |
