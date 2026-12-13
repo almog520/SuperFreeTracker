@@ -131,14 +131,14 @@ def main() -> int:
     for number in dict.fromkeys(probe):
         check: dict = {"version": number}
         try:
-            old_files = list_all_files(api, f"{DATASET}/versions/{number}")
+            old_files = list_all_files(api, f"{DATASET}/{number}")
             check["listed_files"] = len(old_files)
             check["bytes"] = sum(f.total_bytes or 0 for f in old_files)
             smallest = min(old_files, key=lambda f: f.total_bytes or 0) if old_files else None
             if smallest is not None:
                 with tempfile.TemporaryDirectory() as tmp:
                     api.dataset_download_file(
-                        f"{DATASET}/versions/{number}", smallest.name, path=tmp, force=True
+                        f"{DATASET}/{number}", smallest.name, path=tmp, force=True
                     )
                     got = sum(p.stat().st_size for p in Path(tmp).rglob("*") if p.is_file())
                 check["downloaded_file"] = smallest.name
@@ -149,12 +149,45 @@ def main() -> int:
         old_checks.append(check)
     summary["old_version_checks"] = old_checks
 
+    # 4. Sample the CSVs of one geo-blocked chain: columns, rows, date range, branches.
+    summary["csv_samples"] = sample_csvs(api, [r["name"] for r in rows])
+
     (OUT / "summary.json").write_text(
         json.dumps(summary, ensure_ascii=False, indent=2, default=str), encoding="utf-8"
     )
     (OUT / "report.md").write_text(render(summary), encoding="utf-8")
     print(render(summary))
     return 0
+
+
+SAMPLE_PREFIX = "hazihinam/"
+
+
+def sample_csvs(api, names: list[str]) -> list[dict]:
+    import pandas as pd
+
+    out = []
+    for name in sorted(n for n in names if n.startswith(SAMPLE_PREFIX) and n.endswith(".csv")):
+        info: dict = {"file": name}
+        try:
+            with tempfile.TemporaryDirectory() as tmp:
+                api.dataset_download_file(DATASET, name, path=tmp, force=True, unzip=True)
+                path = next(p for p in Path(tmp).rglob("*") if p.is_file())
+                df = pd.read_csv(path, low_memory=False)
+            info["rows"] = len(df)
+            info["columns"] = list(df.columns)
+            info["head"] = df.head(3).astype(str).to_dict(orient="records")
+            for col in df.columns:
+                low = col.lower()
+                if any(k in low for k in ("date", "time", "file_name")) and df[col].notna().any():
+                    vals = df[col].dropna().astype(str)
+                    info.setdefault("ranges", {})[col] = [vals.min(), vals.max(), vals.nunique()]
+                if low in ("storeid", "store_id", "storeid_x") and df[col].notna().any():
+                    info["distinct_stores"] = int(df[col].nunique())
+        except Exception as exc:  # noqa: BLE001
+            info["error"] = f"{type(exc).__name__}: {exc}"[:300]
+        out.append(info)
+    return out
 
 
 def render(s: dict) -> str:
@@ -202,6 +235,17 @@ def render(s: dict) -> str:
     ]
     for chain, b in list(s.get("latest_bytes_by_chain", {}).items())[:40]:
         lines.append(f"| {chain} | {human(b)} |")
+    lines += ["", f"## CSV sample ({SAMPLE_PREFIX})", ""]
+    for c in s.get("csv_samples", []):
+        lines.append(f"### {c['file']}")
+        if c.get("error"):
+            lines.append(f"Error: {c['error']}")
+            continue
+        lines.append(f"- rows: {c.get('rows')}, distinct stores: {c.get('distinct_stores')}")
+        lines.append(f"- columns: {', '.join(c.get('columns', []))}")
+        for col, (lo, hi, n) in c.get("ranges", {}).items():
+            lines.append(f"- {col}: {lo} .. {hi} ({n} distinct)")
+        lines.append("")
     lines += ["", "## Version dates (first 5, last 5)", ""]
     vs = s.get("versions", [])
     for v in (
