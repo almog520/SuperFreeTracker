@@ -1,8 +1,14 @@
 name: "Prices"
 
 # Loads today's prices for every in-area branch into price_history.
-# Run by hand from the Actions tab for now; milestone 7 adds the daily schedule and data checks.
+# Runs twice a day from daily.yml; can also be run by hand from the Actions tab.
 on:
+  workflow_call:
+    inputs:
+      chains:
+        type: string
+        required: false
+        default: ""
   workflow_dispatch:
     inputs:
       chains:
@@ -31,7 +37,7 @@ jobs:
       DATABASE_URL: ${{ secrets.DATABASE_URL }}
       KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
       KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
-      CHAINS: ${{ github.event.inputs.chains }}
+      CHAINS: ${{ inputs.chains }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6

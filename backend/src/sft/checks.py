@@ -1,0 +1,129 @@
+"""Data checks run after each daily load. Errors fail the workflow (GitHub then emails the
+owner); warnings are listed in the report.
+
+Every limit is a named constant below, so a check that fires can be read and tuned in one place.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+from datetime import date
+
+import psycopg
+
+from sft.chains import CHAINS
+
+# Days a branch's newest prices may lag behind today. Kaggle chains lag 1 to 2 days by nature.
+MAX_LAG_DAYS = {"direct": 2, "kaggle": 4}
+MIN_FRESH_SHARE = 0.5  # error when fewer of a chain's in-area branches are fresh
+MIN_ITEM_RATIO = 0.5  # error when a branch's newest list has under half its previous items
+MAX_CHANGED_SHARE = 0.4  # warning when more of a branch's prices change in one day
+MIN_PRICE_AGOROT, MAX_PRICE_AGOROT = 10, 300_000  # ₪0.10 .. ₪3,000: outside is suspicious
+MAX_OUTLIER_SHARE = 0.001  # warning above 0.1% of a chain's current prices
+DB_WARN_MB, DB_ERROR_MB = 400, 480  # Neon free plan: 0.5 GB per project
+
+
+@dataclass(frozen=True)
+class Finding:
+    level: str  # "error" or "warning"
+    chain: str  # chain key, or "" for the whole database
+    message: str
+
+
+def run_checks(conn: psycopg.Connection, today: date) -> list[Finding]:
+    out: list[Finding] = []
+    for chain in CHAINS:
+        out += check_chain(conn, chain, today)
+    out += check_database(conn)
+    return out
+
+
+def check_chain(conn, chain, today: date) -> list[Finding]:
+    out = []
+
+    def err(msg):
+        out.append(Finding("error", chain.key, msg))
+
+    def warn(msg):
+        out.append(Finding("warning", chain.key, msg))
+
+    lag = MAX_LAG_DAYS[chain.source]
+    rows = conn.execute(
+        """
+        select s.store_pk, s.branch_code, s.name, l.price_date, l.item_count, l.changed,
+               prev.item_count
+        from store s
+        left join lateral (
+            select price_date, item_count, changed from price_load
+            where store_pk = s.store_pk order by price_date desc limit 1
+        ) l on true
+        left join lateral (
+            select item_count from price_load
+            where store_pk = s.store_pk and price_date < l.price_date
+            order by price_date desc limit 1
+        ) prev on true
+        where s.chain_key = %s and s.in_area and s.is_active
+        order by s.branch_code
+        """,
+        (chain.key,),
+    ).fetchall()
+    if not rows:
+        return out
+    fresh = [r for r in rows if r[3] and (today - r[3]).days <= lag]
+    stale = [r for r in rows if r not in fresh]
+    if len(fresh) < MIN_FRESH_SHARE * len(rows):
+        err(
+            f"only {len(fresh)} of {len(rows)} in-area branches have prices from the last {lag}"
+            " days"
+        )
+    if stale:
+        names = ", ".join(f"{r[1]} ({r[3] or 'never'})" for r in stale[:12])
+        warn(f"{len(stale)} branches without prices from the last {lag} days: {names}")
+    for _pk, code, name, _day, items, changed, prev in rows:
+        if items is not None and prev and items < MIN_ITEM_RATIO * prev:
+            err(f"branch {code} {name or ''}: {items:,} items, down from {prev:,}".strip())
+        if items and prev and changed > MAX_CHANGED_SHARE * items:
+            warn(f"branch {code}: {changed:,} of {items:,} prices changed in one day")
+
+    total, outliers = conn.execute(
+        """
+        select count(*), count(*) filter (where h.price_agorot < %s or h.price_agorot > %s)
+        from price_history h join store s using (store_pk)
+        where s.chain_key = %s and s.in_area and h.valid_to is null
+        """,
+        (MIN_PRICE_AGOROT, MAX_PRICE_AGOROT, chain.key),
+    ).fetchone()
+    if total and outliers > MAX_OUTLIER_SHARE * total:
+        warn(f"{outliers:,} of {total:,} current prices are below ₪0.10 or above ₪3,000")
+
+    no_promo = conn.execute(
+        """
+        select count(*) from store s
+        where s.chain_key = %s and s.in_area and s.is_active and not exists (
+            select 1 from promotion_store ps
+            where ps.store_pk = s.store_pk and ps.last_seen >= %s::date - %s)
+        """,
+        (chain.key, today, lag),
+    ).fetchone()[0]
+    if no_promo == len(rows):
+        err(f"no branch has promotions from the last {lag} days")
+    elif no_promo:
+        warn(f"{no_promo} of {len(rows)} branches have no promotions from the last {lag} days")
+
+    unlocated = conn.execute(
+        "select count(*) from store where chain_key = %s and is_active and not is_online"
+        " and lat is null",
+        (chain.key,),
+    ).fetchone()[0]
+    if unlocated:
+        warn(f"{unlocated} active branches have no location, so they may be in the area unseen")
+    return out
+
+
+def check_database(conn) -> list[Finding]:
+    mb = conn.execute("select pg_database_size(current_database()) / 1048576").fetchone()[0]
+    if mb >= DB_ERROR_MB:
+        return [Finding("error", "", f"database is {mb} MB, at Neon's free 0.5 GB limit")]
+    if mb >= DB_WARN_MB:
+        return [Finding("warning", "", f"database is {mb} MB of Neon's free 0.5 GB")]
+    return []
