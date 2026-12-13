@@ -8,5 +8,8 @@
   "yochananof|מועדון עובדים": {"name_he": "מועדון העובדים של יוחננוף", "name_en": "Yochananof employees' club", "is_public": false, "join_info_he": "לעובדי הרשת בלבד", "join_info_en": "Chain employees only"},
   "tiv-taam|המועדון החדש": {"name_he": "מועדון טיב טעם", "name_en": "Tiv Taam club", "is_public": true, "join_info_he": null, "join_info_en": null},
   "yeinot-bitan|מועדון קרפור אשראי": {"name_he": "כרטיס האשראי של קרפור", "name_en": "Carrefour credit card", "is_public": true, "join_info_he": null, "join_info_en": null},
-  "yeinot-bitan|מועדון אפליקציה": {"name_he": "מועדון האפליקציה של קרפור", "name_en": "Carrefour app club", "is_public": true, "join_info_he": null, "join_info_en": null}
+  "yeinot-bitan|מועדון אפליקציה": {"name_he": "מועדון האפליקציה של קרפור", "name_en": "Carrefour app club", "is_public": true, "join_info_he": null, "join_info_en": null},
+  "shufersal|עמותת לשובע-אשראי & עמותת לשובע": {"name_he": "חברי עמותת לשובע", "name_en": "Leshova charity members", "is_public": false, "join_info_he": "לחברי העמותה בלבד", "join_info_en": "Charity members only"},
+  "victory|מועדון אשראי של הקמעונאי": {"name_he": "כרטיס האשראי של ויקטורי", "name_en": "Victory credit card", "is_public": true, "join_info_he": null, "join_info_en": null},
+  "yeinot-bitan|לקוח זמני אשראי": {"name_he": "לקוח זמני אשראי קרפור", "name_en": "Carrefour temporary credit customer", "is_public": false, "join_info_he": null, "join_info_en": null}
 }

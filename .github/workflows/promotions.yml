@@ -16,6 +16,7 @@ on:
       - "backend/src/sft/promo_db.py"
       - "backend/src/sft/promos.py"
       - "backend/sql/005_promotions.sql"
+      - "backend/seed/clubs.json"
       - ".github/workflows/promotions.yml"
 
 permissions:

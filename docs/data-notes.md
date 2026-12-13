@@ -41,6 +41,26 @@ Report: [generated/stores.md](generated/stores.md). As of 2026-12-13: 1,004 acti
 Licences: `israeli-prices` is MIT. The Kaggle dataset is CC BY-NC-SA (non-commercial), see
 [backfill.md](backfill.md). `il-supermarket-scraper` (non-commercial) is not used in our code.
 
+## Promotions and clubs (milestone 6)
+
+Loaded by `backend/scripts/load_promos.py` (workflow **Promotions**, after **Prices**); latest
+report in [generated/promotions.md](generated/promotions.md). First full load, Dec 13 2026: all
+188 in-area branches, 27,418 promotions (about 90% priced), 115,900 promotion items.
+
+- **Clubs barely matter, except at Tiv Taam.** At one branch per chain, a shopper in every public
+  club gets 0 to 13 more deals than anyone else, except Tiv Taam: 3,125 items on deal for
+  everyone, 7,291 for club members. So the "join this club" screen is most useful for Tiv Taam.
+- **Clubs found:** Shufersal credit card; Rami Levy club, social club and credit card; Victory
+  credit card; Carrefour credit card and app club; Tiv Taam club. Not public, never applied:
+  Yochananof employees' club, Shufersal "עמותת לשובע" (charity members), Carrefour "temporary
+  credit customer". Display names are in `backend/seed/clubs.json`; how to join each club is not
+  yet filled in (null = unknown, never guessed).
+- **Deals average 21% to 29% off** the regular price of the items they cover.
+- **Many promotion items have no price anywhere** (Hatzi Hinam 87%, Carrefour 58%, Rami Levy 12%,
+  others under 20%). The samples are real barcodes, so promotions list products the in-area
+  branches do not sell; they are skipped. Milestone 7 checks keep an eye on this rate.
+- **Kaggle promo JSON** writes `NO_BODY` (text) where a part is missing; the reader skips it.
+
 ## One sample branch per chain
 
 | Chain | Branches | Near Holon* | Items | Barcoded | Weighed | Promotions | Club-only | Median price |

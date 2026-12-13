@@ -3,7 +3,7 @@
 An Android app that compares supermarket prices at the branches near you, using the price
 files Israeli chains must publish every day under the price transparency law.
 
-**Status:** milestones 1 to 5 done (setup, backfill check, exploration, stores and area, prices with history). Next: milestone 6, promotions and clubs.
+**Status:** milestones 1 to 6 done (setup, backfill check, exploration, stores and area, prices with history, promotions and clubs). Next: milestone 7, daily schedule and data checks.
 
 ## What it will do (version 1)
 
