@@ -3,7 +3,7 @@
 An Android app that compares supermarket prices at the branches near you, using the price
 files Israeli chains must publish every day under the price transparency law.
 
-**Status:** milestones 1 to 4 done (setup, backfill check, one-day exploration, stores and area). Next: milestone 5, prices with history.
+**Status:** milestones 1 to 5 done (setup, backfill check, exploration, stores and area, prices with history). Next: milestone 6, promotions and clubs.
 
 ## What it will do (version 1)
 
@@ -32,7 +32,7 @@ Kaggle daily ──┴─> GitHub Actions job ─> Neon Postgres
 | `backend/` | Python: ingestion, data model, API (from milestone 9) |
 | `backend/scripts/` | One-off and scheduled jobs (`check_db.py`, `check_kaggle.py`, `explore_day.py`) |
 | `app/` | Flutter Android app (from milestone 11) |
-| `docs/` | Setup guide, data notes, backfill findings; `docs/generated/` holds reports written by CI |
+| `docs/` | Setup guide, data notes, data model, backfill findings, backlog; `docs/generated/` holds reports written by CI |
 | `.github/workflows/` | CI, data jobs and (later) the APK build and Patrol tests |
 
 ## Setup
