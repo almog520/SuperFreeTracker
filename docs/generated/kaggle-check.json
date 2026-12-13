@@ -1,0 +1,1607 @@
+{
+  "dataset": "erlichsefi/israeli-supermarkets-2024",
+  "checked_at": "2026-12-13T16:31:04.482533+00:00",
+  "title": "israeli-supermarkets-data",
+  "license": "Attribution-NonCommercial-ShareAlike 3.0 IGO (CC BY-NC-SA 3.0 IGO)",
+  "total_bytes": 33853143260,
+  "last_updated": "2026-12-11T13:03:14.860000",
+  "current_version": 749,
+  "version_count": 10,
+  "first_version": {
+    "number": 740,
+    "created": "2026-12-02T06:08:39.853000",
+    "notes": "Update-Time: 2026-12-02 07:53:30.326107+02:00, Scrapers:BAREKET,YAYNO_BITAN_AND_CARREFOUR,CITY_MARKET_KIRYATGAT,CITY_MARKET_SHOPS,DOR_ALON,GOOD_PHARM,HAZI_HINAM,HET_COHEN_NEW_SOURCE,KESHET,KING_STORE,",
+    "status": "Ready"
+  },
+  "last_version": {
+    "number": 749,
+    "created": "2026-12-11T13:03:14.860000",
+    "notes": "Update-Time: 2026-12-11 14:07:34.279076+02:00, Scrapers:BAREKET,YAYNO_BITAN_AND_CARREFOUR,CITY_MARKET_KIRYATGAT,CITY_MARKET_SHOPS,DOR_ALON,GOOD_PHARM,HAZI_HINAM,HET_COHEN_NEW_SOURCE,KESHET,KING_STORE,",
+    "status": "Ready"
+  },
+  "versions": [
+    {
+      "number": 740,
+      "created": "2026-12-02T06:08:39.853000",
+      "notes": "Update-Time: 2026-12-02 07:53:30.326107+02:00, Scrapers:BAREKET,YAYNO_BITAN_AND_CARREFOUR,CITY_MARKET_KIRYATGAT,CITY_MARKET_SHOPS,DOR_ALON,GOOD_PHARM,HAZI_HINAM,HET_COHEN_NEW_SOURCE,KESHET,KING_STORE,",
+      "status": "Ready"
+    },
+    {
+      "number": 741,
+      "created": "2026-12-02T18:42:46.593000",
+      "notes": "Update-Time: 2026-12-02 20:15:39.037248+02:00, Scrapers:BAREKET,YAYNO_BITAN_AND_CARREFOUR,CITY_MARKET_KIRYATGAT,CITY_MARKET_SHOPS,DOR_ALON,GOOD_PHARM,HAZI_HINAM,HET_COHEN_NEW_SOURCE,KESHET,KING_STORE,",
+      "status": "Ready"
+    },
+    {
+      "number": 742,
+      "created": "2026-12-04T02:50:58.410000",
+      "notes": "Update-Time: 2026-12-04 03:52:20.691564+02:00, Scrapers:BAREKET,YAYNO_BITAN_AND_CARREFOUR,CITY_MARKET_KIRYATGAT,CITY_MARKET_SHOPS,DOR_ALON,GOOD_PHARM,HAZI_HINAM,HET_COHEN_NEW_SOURCE,KESHET,KING_STORE,",
+      "status": "Ready"
+    },
+    {
+      "number": 743,
+      "created": "2026-12-04T10:55:16.777000",
+      "notes": "Update-Time: 2026-12-04 12:43:41.579407+02:00, Scrapers:BAREKET,YAYNO_BITAN_AND_CARREFOUR,CITY_MARKET_KIRYATGAT,CITY_MARKET_SHOPS,DOR_ALON,GOOD_PHARM,HAZI_HINAM,HET_COHEN_NEW_SOURCE,KESHET,KING_STORE,",
+      "status": "Ready"
+    },
+    {
+      "number": 744,
+      "created": "2026-12-06T03:02:38.577000",
+      "notes": "Update-Time: 2026-12-06 04:30:29.510325+02:00, Scrapers:BAREKET,YAYNO_BITAN_AND_CARREFOUR,CITY_MARKET_KIRYATGAT,CITY_MARKET_SHOPS,DOR_ALON,GOOD_PHARM,HAZI_HINAM,HET_COHEN_NEW_SOURCE,KESHET,KING_STORE,",
+      "status": "Ready"
+    },
+    {
+      "number": 745,
+      "created": "2026-12-07T04:14:47.010000",
+      "notes": "Update-Time: 2026-12-07 05:34:43.514188+02:00, Scrapers:BAREKET,YAYNO_BITAN_AND_CARREFOUR,CITY_MARKET_KIRYATGAT,CITY_MARKET_SHOPS,DOR_ALON,GOOD_PHARM,HAZI_HINAM,HET_COHEN_NEW_SOURCE,KESHET,KING_STORE,",
+      "status": "Ready"
+    },
+    {
+      "number": 746,
+      "created": "2026-12-08T03:09:11.020000",
+      "notes": "Update-Time: 2026-12-08 04:33:19.137831+02:00, Scrapers:BAREKET,YAYNO_BITAN_AND_CARREFOUR,CITY_MARKET_KIRYATGAT,CITY_MARKET_SHOPS,DOR_ALON,GOOD_PHARM,HAZI_HINAM,HET_COHEN_NEW_SOURCE,KESHET,KING_STORE,",
+      "status": "Ready"
+    },
+    {
+      "number": 747,
+      "created": "2026-12-09T06:49:16.613000",
+      "notes": "Update-Time: 2026-12-09 08:08:58.027907+02:00, Scrapers:BAREKET,YAYNO_BITAN_AND_CARREFOUR,CITY_MARKET_KIRYATGAT,CITY_MARKET_SHOPS,DOR_ALON,GOOD_PHARM,HAZI_HINAM,HET_COHEN_NEW_SOURCE,KESHET,KING_STORE,",
+      "status": "Ready"
+    },
+    {
+      "number": 748,
+      "created": "2026-12-10T10:19:37.893000",
+      "notes": "Update-Time: 2026-12-10 11:50:41.760433+02:00, Scrapers:BAREKET,YAYNO_BITAN_AND_CARREFOUR,CITY_MARKET_KIRYATGAT,CITY_MARKET_SHOPS,DOR_ALON,GOOD_PHARM,HAZI_HINAM,HET_COHEN_NEW_SOURCE,KESHET,KING_STORE,",
+      "status": "Ready"
+    },
+    {
+      "number": 749,
+      "created": "2026-12-11T13:03:14.860000",
+      "notes": "Update-Time: 2026-12-11 14:07:34.279076+02:00, Scrapers:BAREKET,YAYNO_BITAN_AND_CARREFOUR,CITY_MARKET_KIRYATGAT,CITY_MARKET_SHOPS,DOR_ALON,GOOD_PHARM,HAZI_HINAM,HET_COHEN_NEW_SOURCE,KESHET,KING_STORE,",
+      "status": "Ready"
+    }
+  ],
+  "latest_files": [
+    {
+      "name": "bareket/bareket.json",
+      "bytes": 457240
+    },
+    {
+      "name": "bareket/bareket_price_file.json",
+      "bytes": 44632
+    },
+    {
+      "name": "bareket/bareket_price_full_file.json",
+      "bytes": 45896
+    },
+    {
+      "name": "bareket/bareket_promo_file.json",
+      "bytes": 178416
+    },
+    {
+      "name": "bareket/bareket_promo_full_file.json",
+      "bytes": 48964
+    },
+    {
+      "name": "bareket/bareket_store_file.json",
+      "bytes": 4936
+    },
+    {
+      "name": "bareket/price_file_bareket.csv",
+      "bytes": 2081182
+    },
+    {
+      "name": "bareket/price_full_file_bareket.csv",
+      "bytes": 25963325
+    },
+    {
+      "name": "bareket/promo_file_bareket.csv",
+      "bytes": 169397
+    },
+    {
+      "name": "bareket/promo_full_file_bareket.csv",
+      "bytes": 22273843
+    },
+    {
+      "name": "bareket/store_file_bareket.csv",
+      "bytes": 2244
+    },
+    {
+      "name": "citymarketkiryatgat/city_market_kiryatgat_price_file.json",
+      "bytes": 235801
+    },
+    {
+      "name": "citymarketkiryatgat/city_market_kiryatgat_price_full_file.json",
+      "bytes": 90272
+    },
+    {
+      "name": "citymarketkiryatgat/city_market_kiryatgat_promo_file.json",
+      "bytes": 98631
+    },
+    {
+      "name": "citymarketkiryatgat/city_market_kiryatgat_promo_full_file.json",
+      "bytes": 112549
+    },
+    {
+      "name": "citymarketkiryatgat/city_market_kiryatgat_store_file.json",
+      "bytes": 5176
+    },
+    {
+      "name": "citymarketkiryatgat/citymarketkiryatgat.json",
+      "bytes": 752361
+    },
+    {
+      "name": "citymarketkiryatgat/price_file_city_market_kiryatgat.csv",
+      "bytes": 5564007
+    },
+    {
+      "name": "citymarketkiryatgat/price_full_file_city_market_kiryatgat.csv",
+      "bytes": 32877623
+    },
+    {
+      "name": "citymarketkiryatgat/promo_file_city_market_kiryatgat.csv",
+      "bytes": 22947
+    },
+    {
+      "name": "citymarketkiryatgat/promo_full_file_city_market_kiryatgat.csv",
+      "bytes": 5735972
+    },
+    {
+      "name": "citymarketkiryatgat/store_file_city_market_kiryatgat.csv",
+      "bytes": 7858
+    },
+    {
+      "name": "citymarketshops/city_market_shops_price_file.json",
+      "bytes": 250455
+    },
+    {
+      "name": "citymarketshops/city_market_shops_price_full_file.json",
+      "bytes": 110182
+    },
+    {
+      "name": "citymarketshops/city_market_shops_promo_file.json",
+      "bytes": 56762
+    },
+    {
+      "name": "citymarketshops/city_market_shops_promo_full_file.json",
+      "bytes": 111801
+    },
+    {
+      "name": "citymarketshops/city_market_shops_store_file.json",
+      "bytes": 3551
+    },
+    {
+      "name": "citymarketshops/citymarketshops.json",
+      "bytes": 723954
+    },
+    {
+      "name": "citymarketshops/price_file_city_market_shops.csv",
+      "bytes": 40393
+    },
+    {
+      "name": "citymarketshops/price_full_file_city_market_shops.csv",
+      "bytes": 137649873
+    },
+    {
+      "name": "citymarketshops/promo_file_city_market_shops.csv",
+      "bytes": 61329
+    },
+    {
+      "name": "citymarketshops/promo_full_file_city_market_shops.csv",
+      "bytes": 29903685
+    },
+    {
+      "name": "citymarketshops/store_file_city_market_shops.csv",
+      "bytes": 6877
+    },
+    {
+      "name": "doralon/dor_alon_price_file.json",
+      "bytes": 276525
+    },
+    {
+      "name": "doralon/dor_alon_price_full_file.json",
+      "bytes": 495909
+    },
+    {
+      "name": "doralon/dor_alon_promo_file.json",
+      "bytes": 4962
+    },
+    {
+      "name": "doralon/dor_alon_promo_full_file.json",
+      "bytes": 495437
+    },
+    {
+      "name": "doralon/dor_alon_store_file.json",
+      "bytes": 4957
+    },
+    {
+      "name": "doralon/doralon.json",
+      "bytes": 1660642
+    },
+    {
+      "name": "doralon/price_file_dor_alon.csv",
+      "bytes": 365271
+    },
+    {
+      "name": "doralon/price_full_file_dor_alon.csv",
+      "bytes": 217647767
+    },
+    {
+      "name": "doralon/promo_file_dor_alon.csv",
+      "bytes": 3584
+    },
+    {
+      "name": "doralon/promo_full_file_dor_alon.csv",
+      "bytes": 533416693
+    },
+    {
+      "name": "doralon/store_file_dor_alon.csv",
+      "bytes": 25624
+    },
+    {
+      "name": "freshmarketandsuperdosh/fresh_market_and_super_dosh_price_file.json",
+      "bytes": 167133
+    },
+    {
+      "name": "freshmarketandsuperdosh/fresh_market_and_super_dosh_price_full_file.json",
+      "bytes": 176336
+    },
+    {
+      "name": "freshmarketandsuperdosh/fresh_market_and_super_dosh_promo_file.json",
+      "bytes": 8500
+    },
+    {
+      "name": "freshmarketandsuperdosh/fresh_market_and_super_dosh_promo_full_file.json",
+      "bytes": 179583
+    },
+    {
+      "name": "freshmarketandsuperdosh/fresh_market_and_super_dosh_store_file.json",
+      "bytes": 5274
+    },
+    {
+      "name": "freshmarketandsuperdosh/freshmarketandsuperdosh.json",
+      "bytes": 660163
+    },
+    {
+      "name": "freshmarketandsuperdosh/price_file_fresh_market_and_super_dosh.csv",
+      "bytes": 11850752
+    },
+    {
+      "name": "freshmarketandsuperdosh/price_full_file_fresh_market_and_super_dosh.csv",
+      "bytes": 157205891
+    },
+    {
+      "name": "freshmarketandsuperdosh/promo_file_fresh_market_and_super_dosh.csv",
+      "bytes": 9957
+    },
+    {
+      "name": "freshmarketandsuperdosh/promo_full_file_fresh_market_and_super_dosh.csv",
+      "bytes": 230425295
+    },
+    {
+      "name": "freshmarketandsuperdosh/store_file_fresh_market_and_super_dosh.csv",
+      "bytes": 11672
+    },
+    {
+      "name": "goodpharm/good_pharm_price_file.json",
+      "bytes": 1758738
+    },
+    {
+      "name": "goodpharm/good_pharm_price_full_file.json",
+      "bytes": 312190
+    },
+    {
+      "name": "goodpharm/good_pharm_promo_file.json",
+      "bytes": 744580
+    },
+    {
+      "name": "goodpharm/good_pharm_promo_full_file.json",
+      "bytes": 459646
+    },
+    {
+      "name": "goodpharm/good_pharm_store_file.json",
+      "bytes": 4986
+    },
+    {
+      "name": "goodpharm/goodpharm.json",
+      "bytes": 4699803
+    },
+    {
+      "name": "goodpharm/price_file_good_pharm.csv",
+      "bytes": 124788796
+    },
+    {
+      "name": "goodpharm/price_full_file_good_pharm.csv",
+      "bytes": 158285950
+    },
+    {
+      "name": "goodpharm/promo_file_good_pharm.csv",
+      "bytes": 6344472
+    },
+    {
+      "name": "goodpharm/promo_full_file_good_pharm.csv",
+      "bytes": 75561341
+    },
+    {
+      "name": "goodpharm/store_file_good_pharm.csv",
+      "bytes": 13420
+    },
+    {
+      "name": "hazihinam/hazi_hinam_price_file.json",
+      "bytes": 299861
+    },
+    {
+      "name": "hazihinam/hazi_hinam_price_full_file.json",
+      "bytes": 99007
+    },
+    {
+      "name": "hazihinam/hazi_hinam_promo_file.json",
+      "bytes": 125822
+    },
+    {
+      "name": "hazihinam/hazi_hinam_promo_full_file.json",
+      "bytes": 98929
+    },
+    {
+      "name": "hazihinam/hazi_hinam_store_file.json",
+      "bytes": 5026
+    },
+    {
+      "name": "hazihinam/hazihinam.json",
+      "bytes": 894741
+    },
+    {
+      "name": "hazihinam/price_file_hazi_hinam.csv",
+      "bytes": 415312
+    },
+    {
+      "name": "hazihinam/price_full_file_hazi_hinam.csv",
+      "bytes": 74190954
+    },
+    {
+      "name": "hazihinam/promo_file_hazi_hinam.csv",
+      "bytes": 444515
+    },
+    {
+      "name": "hazihinam/promo_full_file_hazi_hinam.csv",
+      "bytes": 126396127
+    },
+    {
+      "name": "hazihinam/store_file_hazi_hinam.csv",
+      "bytes": 3432
+    },
+    {
+      "name": "hetcohennewsource/het_cohen_new_source_price_file.json",
+      "bytes": 153118
+    },
+    {
+      "name": "hetcohennewsource/het_cohen_new_source_price_full_file.json",
+      "bytes": 18317
+    },
+    {
+      "name": "hetcohennewsource/het_cohen_new_source_promo_file.json",
+      "bytes": 153022
+    },
+    {
+      "name": "hetcohennewsource/het_cohen_new_source_promo_full_file.json",
+      "bytes": 18307
+    },
+    {
+      "name": "hetcohennewsource/het_cohen_new_source_store_file.json",
+      "bytes": 5179
+    },
+    {
+      "name": "hetcohennewsource/hetcohennewsource.json",
+      "bytes": 471502
+    },
+    {
+      "name": "hetcohennewsource/price_file_het_cohen_new_source.csv",
+      "bytes": 163713218
+    },
+    {
+      "name": "hetcohennewsource/price_full_file_het_cohen_new_source.csv",
+      "bytes": 17189885
+    },
+    {
+      "name": "hetcohennewsource/promo_file_het_cohen_new_source.csv",
+      "bytes": 142084358
+    },
+    {
+      "name": "hetcohennewsource/promo_full_file_het_cohen_new_source.csv",
+      "bytes": 14943513
+    },
+    {
+      "name": "hetcohennewsource/store_file_het_cohen_new_source.csv",
+      "bytes": 886
+    },
+    {
+      "name": "index.json",
+      "bytes": 22364
+    },
+    {
+      "name": "keshet/keshet.json",
+      "bytes": 528735
+    },
+    {
+      "name": "keshet/keshet_price_file.json",
+      "bytes": 141590
+    },
+    {
+      "name": "keshet/keshet_price_full_file.json",
+      "bytes": 84997
+    },
+    {
+      "name": "keshet/keshet_promo_file.json",
+      "bytes": 88631
+    },
+    {
+      "name": "keshet/keshet_promo_full_file.json",
+      "bytes": 88007
+    },
+    {
+      "name": "keshet/keshet_store_file.json",
+      "bytes": 4918
+    },
+    {
+      "name": "keshet/price_file_keshet.csv",
+      "bytes": 397059
+    },
+    {
+      "name": "keshet/price_full_file_keshet.csv",
+      "bytes": 138514935
+    },
+    {
+      "name": "keshet/promo_file_keshet.csv",
+      "bytes": 2406316
+    },
+    {
+      "name": "keshet/promo_full_file_keshet.csv",
+      "bytes": 191308383
+    },
+    {
+      "name": "keshet/store_file_keshet.csv",
+      "bytes": 3862
+    },
+    {
+      "name": "kingstore/king_store_price_file.json",
+      "bytes": 599144
+    },
+    {
+      "name": "kingstore/king_store_price_full_file.json",
+      "bytes": 153914
+    },
+    {
+      "name": "kingstore/king_store_promo_file.json",
+      "bytes": 180003
+    },
+    {
+      "name": "kingstore/king_store_promo_full_file.json",
+      "bytes": 93566
+    },
+    {
+      "name": "kingstore/king_store_store_file.json",
+      "bytes": 4984
+    },
+    {
+      "name": "kingstore/kingstore.json",
+      "bytes": 1469603
+    },
+    {
+      "name": "kingstore/price_file_king_store.csv",
+      "bytes": 102542416
+    },
+    {
+      "name": "kingstore/price_full_file_king_store.csv",
+      "bytes": 75733086
+    },
+    {
+      "name": "kingstore/promo_file_king_store.csv",
+      "bytes": 1357306
+    },
+    {
+      "name": "kingstore/promo_full_file_king_store.csv",
+      "bytes": 21216219
+    },
+    {
+      "name": "kingstore/store_file_king_store.csv",
+      "bytes": 7036
+    },
+    {
+      "name": "maayan2000/maayan2000.json",
+      "bytes": 2660446
+    },
+    {
+      "name": "maayan2000/maayan_2000_price_file.json",
+      "bytes": 1312483
+    },
+    {
+      "name": "maayan2000/maayan_2000_price_full_file.json",
+      "bytes": 122562
+    },
+    {
+      "name": "maayan2000/maayan_2000_promo_file.json",
+      "bytes": 300370
+    },
+    {
+      "name": "maayan2000/maayan_2000_promo_full_file.json",
+      "bytes": 122394
+    },
+    {
+      "name": "maayan2000/maayan_2000_store_file.json",
+      "bytes": 5002
+    },
+    {
+      "name": "maayan2000/price_file_maayan_2000.csv",
+      "bytes": 138086290
+    },
+    {
+      "name": "maayan2000/price_full_file_maayan_2000.csv",
+      "bytes": 39325209
+    },
+    {
+      "name": "maayan2000/promo_file_maayan_2000.csv",
+      "bytes": 232552
+    },
+    {
+      "name": "maayan2000/promo_full_file_maayan_2000.csv",
+      "bytes": 27995735
+    },
+    {
+      "name": "maayan2000/store_file_maayan_2000.csv",
+      "bytes": 5332
+    },
+    {
+      "name": "mahsaniashuknewsource/mahsani_ashuk_new_source_price_file.json",
+      "bytes": 2638071
+    },
+    {
+      "name": "mahsaniashuknewsource/mahsani_ashuk_new_source_price_full_file.json",
+      "bytes": 244363
+    },
+    {
+      "name": "mahsaniashuknewsource/mahsani_ashuk_new_source_promo_file.json",
+      "bytes": 50100
+    },
+    {
+      "name": "mahsaniashuknewsource/mahsani_ashuk_new_source_promo_full_file.json",
+      "bytes": 244249
+    },
+    {
+      "name": "mahsaniashuknewsource/mahsani_ashuk_new_source_store_file.json",
+      "bytes": 5262
+    },
+    {
+      "name": "mahsaniashuknewsource/mahsaniashuknewsource.json",
+      "bytes": 4353552
+    },
+    {
+      "name": "mahsaniashuknewsource/price_file_mahsani_ashuk_new_source.csv",
+      "bytes": 3076044961
+    },
+    {
+      "name": "mahsaniashuknewsource/price_full_file_mahsani_ashuk_new_source.csv",
+      "bytes": 274019304
+    },
+    {
+      "name": "mahsaniashuknewsource/promo_file_mahsani_ashuk_new_source.csv",
+      "bytes": 1049442
+    },
+    {
+      "name": "mahsaniashuknewsource/promo_full_file_mahsani_ashuk_new_source.csv",
+      "bytes": 310924247
+    },
+    {
+      "name": "mahsaniashuknewsource/store_file_mahsani_ashuk_new_source.csv",
+      "bytes": 12034
+    },
+    {
+      "name": "meshnatyosef1/meshmat_yosef_1_price_file.json",
+      "bytes": 1923
+    },
+    {
+      "name": "meshnatyosef1/meshmat_yosef_1_price_full_file.json",
+      "bytes": 1963
+    },
+    {
+      "name": "meshnatyosef1/meshmat_yosef_1_promo_file.json",
+      "bytes": 1923
+    },
+    {
+      "name": "meshnatyosef1/meshmat_yosef_1_promo_full_file.json",
+      "bytes": 1963
+    },
+    {
+      "name": "meshnatyosef1/meshmat_yosef_1_store_file.json",
+      "bytes": 1923
+    },
+    {
+      "name": "meshnatyosef1/meshnatyosef1.json",
+      "bytes": 1859
+    },
+    {
+      "name": "meshnatyosef2/meshmat_yosef_2_price_file.json",
+      "bytes": 81716
+    },
+    {
+      "name": "meshnatyosef2/meshmat_yosef_2_price_full_file.json",
+      "bytes": 14833
+    },
+    {
+      "name": "meshnatyosef2/meshmat_yosef_2_promo_file.json",
+      "bytes": 25285
+    },
+    {
+      "name": "meshnatyosef2/meshmat_yosef_2_promo_full_file.json",
+      "bytes": 14810
+    },
+    {
+      "name": "meshnatyosef2/meshmat_yosef_2_store_file.json",
+      "bytes": 5059
+    },
+    {
+      "name": "meshnatyosef2/meshnatyosef2.json",
+      "bytes": 189029
+    },
+    {
+      "name": "meshnatyosef2/price_file_meshmat_yosef_2.csv",
+      "bytes": 10872635
+    },
+    {
+      "name": "meshnatyosef2/price_full_file_meshmat_yosef_2.csv",
+      "bytes": 6658946
+    },
+    {
+      "name": "meshnatyosef2/promo_file_meshmat_yosef_2.csv",
+      "bytes": 20378
+    },
+    {
+      "name": "meshnatyosef2/promo_full_file_meshmat_yosef_2.csv",
+      "bytes": 1997533
+    },
+    {
+      "name": "meshnatyosef2/store_file_meshmat_yosef_2.csv",
+      "bytes": 990
+    },
+    {
+      "name": "netivhased/netiv_hased_price_file.json",
+      "bytes": 14228
+    },
+    {
+      "name": "netivhased/netiv_hased_price_full_file.json",
+      "bytes": 290976
+    },
+    {
+      "name": "netivhased/netiv_hased_promo_file.json",
+      "bytes": 701187
+    },
+    {
+      "name": "netivhased/netiv_hased_promo_full_file.json",
+      "bytes": 290490
+    },
+    {
+      "name": "netivhased/netiv_hased_store_file.json",
+      "bytes": 5004
+    },
+    {
+      "name": "netivhased/netivhased.json",
+      "bytes": 1846139
+    },
+    {
+      "name": "netivhased/price_file_netiv_hased.csv",
+      "bytes": 4199
+    },
+    {
+      "name": "netivhased/price_full_file_netiv_hased.csv",
+      "bytes": 185845114
+    },
+    {
+      "name": "netivhased/promo_file_netiv_hased.csv",
+      "bytes": 1744470
+    },
+    {
+      "name": "netivhased/promo_full_file_netiv_hased.csv",
+      "bytes": 119711818
+    },
+    {
+      "name": "netivhased/store_file_netiv_hased.csv",
+      "bytes": 16246
+    },
+    {
+      "name": "osherad/osher_ad_price_file.json",
+      "bytes": 269014
+    },
+    {
+      "name": "osherad/osher_ad_price_full_file.json",
+      "bytes": 187498
+    },
+    {
+      "name": "osherad/osher_ad_promo_file.json",
+      "bytes": 158943
+    },
+    {
+      "name": "osherad/osher_ad_promo_full_file.json",
+      "bytes": 187262
+    },
+    {
+      "name": "osherad/osher_ad_store_file.json",
+      "bytes": 4948
+    },
+    {
+      "name": "osherad/osherad.json",
+      "bytes": 1052428
+    },
+    {
+      "name": "osherad/price_file_osher_ad.csv",
+      "bytes": 1232594
+    },
+    {
+      "name": "osherad/price_full_file_osher_ad.csv",
+      "bytes": 128948476
+    },
+    {
+      "name": "osherad/promo_file_osher_ad.csv",
+      "bytes": 841788
+    },
+    {
+      "name": "osherad/promo_full_file_osher_ad.csv",
+      "bytes": 129248502
+    },
+    {
+      "name": "osherad/store_file_osher_ad.csv",
+      "bytes": 3730
+    },
+    {
+      "name": "parser_quality.json",
+      "bytes": 242177
+    },
+    {
+      "name": "pipeline_health.json",
+      "bytes": 36677
+    },
+    {
+      "name": "polizer/polizer.json",
+      "bytes": 239770
+    },
+    {
+      "name": "polizer/polizer_price_file.json",
+      "bytes": 127299
+    },
+    {
+      "name": "polizer/polizer_price_full_file.json",
+      "bytes": 27100
+    },
+    {
+      "name": "polizer/polizer_promo_file.json",
+      "bytes": 3436
+    },
+    {
+      "name": "polizer/polizer_promo_full_file.json",
+      "bytes": 27064
+    },
+    {
+      "name": "polizer/polizer_store_file.json",
+      "bytes": 4929
+    },
+    {
+      "name": "polizer/price_file_polizer.csv",
+      "bytes": 8170562
+    },
+    {
+      "name": "polizer/price_full_file_polizer.csv",
+      "bytes": 37306812
+    },
+    {
+      "name": "polizer/promo_file_polizer.csv",
+      "bytes": 32287
+    },
+    {
+      "name": "polizer/promo_full_file_polizer.csv",
+      "bytes": 26279557
+    },
+    {
+      "name": "polizer/store_file_polizer.csv",
+      "bytes": 1346
+    },
+    {
+      "name": "ramilevy/price_file_rami_levy.csv",
+      "bytes": 497762700
+    },
+    {
+      "name": "ramilevy/price_full_file_rami_levy.csv",
+      "bytes": 934815305
+    },
+    {
+      "name": "ramilevy/promo_file_rami_levy.csv",
+      "bytes": 19452606
+    },
+    {
+      "name": "ramilevy/promo_full_file_rami_levy.csv",
+      "bytes": 1370695835
+    },
+    {
+      "name": "ramilevy/rami_levy_price_file.json",
+      "bytes": 2402788
+    },
+    {
+      "name": "ramilevy/rami_levy_price_full_file.json",
+      "bytes": 782889
+    },
+    {
+      "name": "ramilevy/rami_levy_promo_file.json",
+      "bytes": 1127164
+    },
+    {
+      "name": "ramilevy/rami_levy_promo_full_file.json",
+      "bytes": 807736
+    },
+    {
+      "name": "ramilevy/rami_levy_store_file.json",
+      "bytes": 4968
+    },
+    {
+      "name": "ramilevy/ramilevy.json",
+      "bytes": 6711583
+    },
+    {
+      "name": "ramilevy/store_file_rami_levy.csv",
+      "bytes": 13706
+    },
+    {
+      "name": "salachdabach/price_file_salach_dabach.csv",
+      "bytes": 2336406
+    },
+    {
+      "name": "salachdabach/price_full_file_salach_dabach.csv",
+      "bytes": 31661206
+    },
+    {
+      "name": "salachdabach/promo_file_salach_dabach.csv",
+      "bytes": 4633135
+    },
+    {
+      "name": "salachdabach/promo_full_file_salach_dabach.csv",
+      "bytes": 135137209
+    },
+    {
+      "name": "salachdabach/salach_dabach_price_file.json",
+      "bytes": 45434
+    },
+    {
+      "name": "salachdabach/salach_dabach_price_full_file.json",
+      "bytes": 21186
+    },
+    {
+      "name": "salachdabach/salach_dabach_promo_file.json",
+      "bytes": 64077
+    },
+    {
+      "name": "salachdabach/salach_dabach_promo_full_file.json",
+      "bytes": 21176
+    },
+    {
+      "name": "salachdabach/salach_dabach_store_file.json",
+      "bytes": 5035
+    },
+    {
+      "name": "salachdabach/salachdabach.json",
+      "bytes": 193416
+    },
+    {
+      "name": "salachdabach/store_file_salach_dabach.csv",
+      "bytes": 1412
+    },
+    {
+      "name": "scraper_quality.json",
+      "bytes": 293828
+    },
+    {
+      "name": "shefabarcartashem/price_file_shefa_barcart_ashem.csv",
+      "bytes": 29586771
+    },
+    {
+      "name": "shefabarcartashem/price_full_file_shefa_barcart_ashem.csv",
+      "bytes": 20156052
+    },
+    {
+      "name": "shefabarcartashem/promo_file_shefa_barcart_ashem.csv",
+      "bytes": 279077
+    },
+    {
+      "name": "shefabarcartashem/promo_full_file_shefa_barcart_ashem.csv",
+      "bytes": 16020593
+    },
+    {
+      "name": "shefabarcartashem/shefa_barcart_ashem_price_file.json",
+      "bytes": 290379
+    },
+    {
+      "name": "shefabarcartashem/shefa_barcart_ashem_price_full_file.json",
+      "bytes": 73461
+    },
+    {
+      "name": "shefabarcartashem/shefa_barcart_ashem_promo_file.json",
+      "bytes": 105987
+    },
+    {
+      "name": "shefabarcartashem/shefa_barcart_ashem_promo_full_file.json",
+      "bytes": 73359
+    },
+    {
+      "name": "shefabarcartashem/shefa_barcart_ashem_store_file.json",
+      "bytes": 5140
+    },
+    {
+      "name": "shefabarcartashem/shefabarcartashem.json",
+      "bytes": 762879
+    },
+    {
+      "name": "shefabarcartashem/store_file_shefa_barcart_ashem.csv",
+      "bytes": 3444
+    },
+    {
+      "name": "shufersal/price_file_shufersal.csv",
+      "bytes": 1570775
+    },
+    {
+      "name": "shufersal/price_full_file_shufersal.csv",
+      "bytes": 773830086
+    },
+    {
+      "name": "shufersal/promo_file_shufersal.csv",
+      "bytes": 20701817
+    },
+    {
+      "name": "shufersal/promo_full_file_shufersal.csv",
+      "bytes": 1530878114
+    },
+    {
+      "name": "shufersal/shufersal.json",
+      "bytes": 8123185
+    },
+    {
+      "name": "shufersal/shufersal_price_file.json",
+      "bytes": 1246457
+    },
+    {
+      "name": "shufersal/shufersal_price_full_file.json",
+      "bytes": 1317977
+    },
+    {
+      "name": "shufersal/shufersal_promo_file.json",
+      "bytes": 1274874
+    },
+    {
+      "name": "shufersal/shufersal_promo_full_file.json",
+      "bytes": 1327271
+    },
+    {
+      "name": "shufersal/shufersal_store_file.json",
+      "bytes": 4963
+    },
+    {
+      "name": "shufersal/store_file_shufersal.csv",
+      "bytes": 66837
+    },
+    {
+      "name": "shukahir/price_file_shuk_ahir.csv",
+      "bytes": 103742484
+    },
+    {
+      "name": "shukahir/price_full_file_shuk_ahir.csv",
+      "bytes": 38319827
+    },
+    {
+      "name": "shukahir/promo_file_shuk_ahir.csv",
+      "bytes": 507817
+    },
+    {
+      "name": "shukahir/promo_full_file_shuk_ahir.csv",
+      "bytes": 33550642
+    },
+    {
+      "name": "shukahir/shuk_ahir_price_file.json",
+      "bytes": 552704
+    },
+    {
+      "name": "shukahir/shuk_ahir_price_full_file.json",
+      "bytes": 80796
+    },
+    {
+      "name": "shukahir/shuk_ahir_promo_file.json",
+      "bytes": 248183
+    },
+    {
+      "name": "shukahir/shuk_ahir_promo_full_file.json",
+      "bytes": 83878
+    },
+    {
+      "name": "shukahir/shuk_ahir_store_file.json",
+      "bytes": 4966
+    },
+    {
+      "name": "shukahir/shukahir.json",
+      "bytes": 1388464
+    },
+    {
+      "name": "shukahir/store_file_shuk_ahir.csv",
+      "bytes": 3950
+    },
+    {
+      "name": "stopmarket/price_file_stop_market.csv",
+      "bytes": 1774592
+    },
+    {
+      "name": "stopmarket/price_full_file_stop_market.csv",
+      "bytes": 66405542
+    },
+    {
+      "name": "stopmarket/promo_file_stop_market.csv",
+      "bytes": 672110012
+    },
+    {
+      "name": "stopmarket/promo_full_file_stop_market.csv",
+      "bytes": 6405423993
+    },
+    {
+      "name": "stopmarket/stop_market_price_file.json",
+      "bytes": 128529
+    },
+    {
+      "name": "stopmarket/stop_market_price_full_file.json",
+      "bytes": 36942
+    },
+    {
+      "name": "stopmarket/stop_market_promo_file.json",
+      "bytes": 54537
+    },
+    {
+      "name": "stopmarket/stop_market_promo_full_file.json",
+      "bytes": 33808
+    },
+    {
+      "name": "stopmarket/stop_market_store_file.json",
+      "bytes": 4999
+    },
+    {
+      "name": "stopmarket/stopmarket.json",
+      "bytes": 327659
+    },
+    {
+      "name": "stopmarket/store_file_stop_market.csv",
+      "bytes": 1802
+    },
+    {
+      "name": "superpharm/price_file_super_pharm.csv",
+      "bytes": 75626
+    },
+    {
+      "name": "superpharm/price_full_file_super_pharm.csv",
+      "bytes": 1199361203
+    },
+    {
+      "name": "superpharm/promo_file_super_pharm.csv",
+      "bytes": 289007
+    },
+    {
+      "name": "superpharm/promo_full_file_super_pharm.csv",
+      "bytes": 3312655553
+    },
+    {
+      "name": "superpharm/store_file_super_pharm.csv",
+      "bytes": 61054
+    },
+    {
+      "name": "superpharm/super_pharm_price_file.json",
+      "bytes": 168031
+    },
+    {
+      "name": "superpharm/super_pharm_price_full_file.json",
+      "bytes": 974589
+    },
+    {
+      "name": "superpharm/super_pharm_promo_file.json",
+      "bytes": 66587
+    },
+    {
+      "name": "superpharm/super_pharm_promo_full_file.json",
+      "bytes": 974046
+    },
+    {
+      "name": "superpharm/super_pharm_store_file.json",
+      "bytes": 5011
+    },
+    {
+      "name": "superpharm/superpharm.json",
+      "bytes": 3177607
+    },
+    {
+      "name": "supersapir/price_file_super_sapir.csv",
+      "bytes": 338079151
+    },
+    {
+      "name": "supersapir/price_full_file_super_sapir.csv",
+      "bytes": 128490495
+    },
+    {
+      "name": "supersapir/promo_file_super_sapir.csv",
+      "bytes": 229274
+    },
+    {
+      "name": "supersapir/promo_full_file_super_sapir.csv",
+      "bytes": 82835369
+    },
+    {
+      "name": "supersapir/store_file_super_sapir.csv",
+      "bytes": 20606
+    },
+    {
+      "name": "supersapir/super_sapir_price_file.json",
+      "bytes": 1341303
+    },
+    {
+      "name": "supersapir/super_sapir_price_full_file.json",
+      "bytes": 297176
+    },
+    {
+      "name": "supersapir/super_sapir_promo_file.json",
+      "bytes": 95811
+    },
+    {
+      "name": "supersapir/super_sapir_promo_full_file.json",
+      "bytes": 249124
+    },
+    {
+      "name": "supersapir/super_sapir_store_file.json",
+      "bytes": 5011
+    },
+    {
+      "name": "supersapir/supersapir.json",
+      "bytes": 2832491
+    },
+    {
+      "name": "superyuda/price_file_super_yuda.csv",
+      "bytes": 2950579
+    },
+    {
+      "name": "superyuda/price_full_file_super_yuda.csv",
+      "bytes": 54006859
+    },
+    {
+      "name": "superyuda/promo_full_file_super_yuda.csv",
+      "bytes": 45204736
+    },
+    {
+      "name": "superyuda/store_file_super_yuda.csv",
+      "bytes": 4336
+    },
+    {
+      "name": "superyuda/super_yuda_price_file.json",
+      "bytes": 110771
+    },
+    {
+      "name": "superyuda/super_yuda_price_full_file.json",
+      "bytes": 89408
+    },
+    {
+      "name": "superyuda/super_yuda_promo_file.json",
+      "bytes": 51567
+    },
+    {
+      "name": "superyuda/super_yuda_promo_full_file.json",
+      "bytes": 93370
+    },
+    {
+      "name": "superyuda/super_yuda_store_file.json",
+      "bytes": 4984
+    },
+    {
+      "name": "superyuda/superyuda.json",
+      "bytes": 446170
+    },
+    {
+      "name": "tivtaam/price_file_tiv_taam.csv",
+      "bytes": 1879417
+    },
+    {
+      "name": "tivtaam/price_full_file_tiv_taam.csv",
+      "bytes": 199515663
+    },
+    {
+      "name": "tivtaam/promo_file_tiv_taam.csv",
+      "bytes": 5253266
+    },
+    {
+      "name": "tivtaam/promo_full_file_tiv_taam.csv",
+      "bytes": 777182713
+    },
+    {
+      "name": "tivtaam/store_file_tiv_taam.csv",
+      "bytes": 7908
+    },
+    {
+      "name": "tivtaam/tiv_taam_price_file.json",
+      "bytes": 751711
+    },
+    {
+      "name": "tivtaam/tiv_taam_price_full_file.json",
+      "bytes": 171942
+    },
+    {
+      "name": "tivtaam/tiv_taam_promo_file.json",
+      "bytes": 662632
+    },
+    {
+      "name": "tivtaam/tiv_taam_promo_full_file.json",
+      "bytes": 170261
+    },
+    {
+      "name": "tivtaam/tiv_taam_store_file.json",
+      "bytes": 4948
+    },
+    {
+      "name": "tivtaam/tivtaam.json",
+      "bytes": 2316132
+    },
+    {
+      "name": "victorynewsource/price_file_victory_new_source.csv",
+      "bytes": 2229244471
+    },
+    {
+      "name": "victorynewsource/price_full_file_victory_new_source.csv",
+      "bytes": 224652181
+    },
+    {
+      "name": "victorynewsource/promo_file_victory_new_source.csv",
+      "bytes": 622179009
+    },
+    {
+      "name": "victorynewsource/promo_full_file_victory_new_source.csv",
+      "bytes": 218683206
+    },
+    {
+      "name": "victorynewsource/store_file_victory_new_source.csv",
+      "bytes": 10186
+    },
+    {
+      "name": "victorynewsource/victory_new_source_price_file.json",
+      "bytes": 2197441
+    },
+    {
+      "name": "victorynewsource/victory_new_source_price_full_file.json",
+      "bytes": 228871
+    },
+    {
+      "name": "victorynewsource/victory_new_source_promo_file.json",
+      "bytes": 2179419
+    },
+    {
+      "name": "victorynewsource/victory_new_source_promo_full_file.json",
+      "bytes": 228847
+    },
+    {
+      "name": "victorynewsource/victory_new_source_store_file.json",
+      "bytes": 5160
+    },
+    {
+      "name": "victorynewsource/victorynewsource.json",
+      "bytes": 6736404
+    },
+    {
+      "name": "wolt/price_full_file_wolt.csv",
+      "bytes": 73435916
+    },
+    {
+      "name": "wolt/promo_full_file_wolt.csv",
+      "bytes": 6839098
+    },
+    {
+      "name": "wolt/store_file_wolt.csv",
+      "bytes": 8204
+    },
+    {
+      "name": "wolt/wolt.json",
+      "bytes": 1075280
+    },
+    {
+      "name": "wolt/wolt_price_file.json",
+      "bytes": 1835
+    },
+    {
+      "name": "wolt/wolt_price_full_file.json",
+      "bytes": 116908
+    },
+    {
+      "name": "wolt/wolt_promo_file.json",
+      "bytes": 1835
+    },
+    {
+      "name": "wolt/wolt_promo_full_file.json",
+      "bytes": 116631
+    },
+    {
+      "name": "wolt/wolt_store_file.json",
+      "bytes": 4882
+    },
+    {
+      "name": "yaynotbitanandcarrefour/price_file_yayno_bitan_and_carrefour.csv",
+      "bytes": 10554530
+    },
+    {
+      "name": "yaynotbitanandcarrefour/price_full_file_yayno_bitan_and_carrefour.csv",
+      "bytes": 520105571
+    },
+    {
+      "name": "yaynotbitanandcarrefour/promo_file_yayno_bitan_and_carrefour.csv",
+      "bytes": 7575809
+    },
+    {
+      "name": "yaynotbitanandcarrefour/promo_full_file_yayno_bitan_and_carrefour.csv",
+      "bytes": 856694373
+    },
+    {
+      "name": "yaynotbitanandcarrefour/store_file_yayno_bitan_and_carrefour.csv",
+      "bytes": 27700
+    },
+    {
+      "name": "yaynotbitanandcarrefour/yayno_bitan_and_carrefour_price_file.json",
+      "bytes": 1029387
+    },
+    {
+      "name": "yaynotbitanandcarrefour/yayno_bitan_and_carrefour_price_full_file.json",
+      "bytes": 543649
+    },
+    {
+      "name": "yaynotbitanandcarrefour/yayno_bitan_and_carrefour_promo_file.json",
+      "bytes": 1099945
+    },
+    {
+      "name": "yaynotbitanandcarrefour/yayno_bitan_and_carrefour_promo_full_file.json",
+      "bytes": 543535
+    },
+    {
+      "name": "yaynotbitanandcarrefour/yayno_bitan_and_carrefour_store_file.json",
+      "bytes": 5257
+    },
+    {
+      "name": "yaynotbitanandcarrefour/yaynotbitanandcarrefour.json",
+      "bytes": 4384308
+    },
+    {
+      "name": "yellow/price_file_yellow.csv",
+      "bytes": 130758
+    },
+    {
+      "name": "yellow/price_full_file_yellow.csv",
+      "bytes": 136379439
+    },
+    {
+      "name": "yellow/promo_file_yellow.csv",
+      "bytes": 161590
+    },
+    {
+      "name": "yellow/promo_full_file_yellow.csv",
+      "bytes": 2091628554
+    },
+    {
+      "name": "yellow/store_file_yellow.csv",
+      "bytes": 46612
+    },
+    {
+      "name": "yellow/yellow.json",
+      "bytes": 2440298
+    },
+    {
+      "name": "yellow/yellow_price_file.json",
+      "bytes": 327920
+    },
+    {
+      "name": "yellow/yellow_price_full_file.json",
+      "bytes": 746884
+    },
+    {
+      "name": "yellow/yellow_promo_file.json",
+      "bytes": 39825
+    },
+    {
+      "name": "yellow/yellow_promo_full_file.json",
+      "bytes": 747330
+    },
+    {
+      "name": "yellow/yellow_store_file.json",
+      "bytes": 4927
+    },
+    {
+      "name": "yohananof/price_file_yohananof.csv",
+      "bytes": 6425747
+    },
+    {
+      "name": "yohananof/price_full_file_yohananof.csv",
+      "bytes": 151875034
+    },
+    {
+      "name": "yohananof/promo_file_yohananof.csv",
+      "bytes": 9506846
+    },
+    {
+      "name": "yohananof/promo_full_file_yohananof.csv",
+      "bytes": 130093899
+    },
+    {
+      "name": "yohananof/store_file_yohananof.csv",
+      "bytes": 5728
+    },
+    {
+      "name": "yohananof/yohananof.json",
+      "bytes": 3003237
+    },
+    {
+      "name": "yohananof/yohananof_price_file.json",
+      "bytes": 994500
+    },
+    {
+      "name": "yohananof/yohananof_price_full_file.json",
+      "bytes": 150674
+    },
+    {
+      "name": "yohananof/yohananof_promo_file.json",
+      "bytes": 987772
+    },
+    {
+      "name": "yohananof/yohananof_promo_full_file.json",
+      "bytes": 150512
+    },
+    {
+      "name": "yohananof/yohananof_store_file.json",
+      "bytes": 4972
+    },
+    {
+      "name": "zolvebegadol/price_file_zol_vebegadol.csv",
+      "bytes": 110193628
+    },
+    {
+      "name": "zolvebegadol/price_full_file_zol_vebegadol.csv",
+      "bytes": 53980962
+    },
+    {
+      "name": "zolvebegadol/promo_file_zol_vebegadol.csv",
+      "bytes": 18018
+    },
+    {
+      "name": "zolvebegadol/promo_full_file_zol_vebegadol.csv",
+      "bytes": 37176492
+    },
+    {
+      "name": "zolvebegadol/store_file_zol_vebegadol.csv",
+      "bytes": 4732
+    },
+    {
+      "name": "zolvebegadol/zol_vebegadol_price_file.json",
+      "bytes": 1136086
+    },
+    {
+      "name": "zolvebegadol/zol_vebegadol_price_full_file.json",
+      "bytes": 110578
+    },
+    {
+      "name": "zolvebegadol/zol_vebegadol_promo_file.json",
+      "bytes": 113345
+    },
+    {
+      "name": "zolvebegadol/zol_vebegadol_promo_full_file.json",
+      "bytes": 113612
+    },
+    {
+      "name": "zolvebegadol/zol_vebegadol_store_file.json",
+      "bytes": 5038
+    },
+    {
+      "name": "zolvebegadol/zolvebegadol.json",
+      "bytes": 2101055
+    }
+  ],
+  "latest_file_count": 359,
+  "latest_bytes": 33853143260,
+  "latest_bytes_by_kind": {
+    "other": 67807578,
+    "price": 7003574289,
+    "pricefull": 6322574736,
+    "promo": 1530776514,
+    "promofull": 18926368359,
+    "store": 2041784
+  },
+  "latest_bytes_by_chain": {
+    "stopmarket_stop_market": 7145974756,
+    "superpharm_super_pharm": 4514630707,
+    "mahsaniashuknewsource_mahsani_ashuk_new_source": 3665232033,
+    "victorynewsource_victory_new_source": 3299608791,
+    "ramilevy_rami_levy": 2827865697,
+    "shufersal_shufersal": 2340342356,
+    "yellow_yellow": 2232654137,
+    "yaynotbitanandcarrefour_yayno_bitan_and_carrefour": 1398179756,
+    "tivtaam_tiv_taam": 985600461,
+    "doralon_dor_alon": 752736729,
+    "supersapir_super_sapir": 551643320,
+    "freshmarketandsuperdosh_fresh_market_and_super_dosh": 400040393,
+    "goodpharm_good_pharm": 368274119,
+    "hetcohennewsource_het_cohen_new_source": 338279803,
+    "keshet_keshet": 333567433,
+    "netivhased_netiv_hased": 308623732,
+    "yohananof_yohananof": 303198921,
+    "osherad_osher_ad": 261082755,
+    "maayan2000_maayan_2000": 207507929,
+    "zolvebegadol_zol_vebegadol": 202852491,
+    "hazihinam_hazi_hinam": 202078985,
+    "kingstore_king": 201887674,
+    "shukahir_shuk_ahir": 177095247,
+    "salachdabach_salach_dabach": 173926276,
+    "citymarketshops_city_market_shops": 168194908,
+    "superyuda_super_yuda": 102516610,
+    "wolt_wolt": 81600589,
+    "polizer_polizer": 72220162,
+    "shefabarcartashem_shefa_barcart_ashem": 66594263,
+    "bareket_bareket": 51270075,
+    "citymarketkiryatgat_city_market_kiryatgat": 44750836,
+    "meshnatyosef2_meshmat_yosef_2": 19692185,
+    "victorynewsource_victorynewsource": 6736404,
+    "ramilevy_ramilevy": 6711583,
+    "goodpharm_goodpharm": 4699803,
+    "yaynotbitanandcarrefour_yaynotbitanandcarrefour": 4384308,
+    "mahsaniashuknewsource_mahsaniashuknewsource": 4353552,
+    "superpharm_superpharm": 3177607,
+    "supersapir_supersapir": 2832491,
+    "maayan2000_maayan2000": 2660446,
+    "tivtaam_tivtaam": 2316132,
+    "zolvebegadol_zolvebegadol": 2101055,
+    "netivhased_netivhased": 1846139,
+    "doralon_doralon": 1660642,
+    "kingstore_kingstore": 1469603,
+    "shukahir_shukahir": 1388464,
+    "osherad_osherad": 1052428,
+    "hazihinam_hazihinam": 894741,
+    "shefabarcartashem_shefabarcartashem": 762879,
+    "citymarketkiryatgat_citymarketkiryatgat": 752361,
+    "citymarketshops_citymarketshops": 723954,
+    "freshmarketandsuperdosh_freshmarketandsuperdosh": 660163,
+    "hetcohennewsource_hetcohennewsource": 471502,
+    "superyuda_superyuda": 446170,
+    "stopmarket_stopmarket": 327659,
+    "scraper_quality": 293828,
+    "parser_quality": 242177,
+    "salachdabach_salachdabach": 193416,
+    "meshnatyosef2_meshnatyosef2": 189029,
+    "pipeline_health": 36677,
+    "index": 22364,
+    "meshnatyosef1_meshmat_yosef_1": 9695,
+    "meshnatyosef1_meshnatyosef1": 1859
+  },
+  "old_version_checks": [
+    {
+      "version": 740,
+      "error": "ValueError: Invalid dataset specification erlichsefi/israeli-supermarkets-2024/versions/740"
+    },
+    {
+      "version": 745,
+      "error": "ValueError: Invalid dataset specification erlichsefi/israeli-supermarkets-2024/versions/745"
+    }
+  ]
+}
