@@ -1,0 +1,50 @@
+name: "Step 3: Explore one day of chain files"
+
+on:
+  workflow_dispatch:
+    inputs:
+      chains:
+        description: "Comma-separated chain keys (empty = all)"
+        required: false
+        default: ""
+  push:
+    paths: ["backend/scripts/explore_day.py", "backend/src/sft/chains.py", ".github/workflows/explore-day.yml"]
+
+permissions:
+  contents: write  # commits the report to docs/generated/
+
+concurrency:
+  group: explore-day-${{ github.ref }}
+
+jobs:
+  explore:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e backend
+      - name: Download and profile
+        env:
+          CHAINS: ${{ github.event.inputs.chains }}
+        run: |
+          OUT_DIR=out/explore python backend/scripts/explore_day.py
+          cat out/explore/report.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Keep the raw files for 7 days (not in git)
+        uses: actions/upload-artifact@v4
+        with:
+          name: raw-files-${{ github.run_id }}
+          path: out/explore/raw
+          retention-days: 7
+      - name: Commit the report
+        run: |
+          mkdir -p docs/generated
+          cp out/explore/report.md docs/generated/explore-day.md
+          cp out/explore/summary.json docs/generated/explore-day.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/generated
+          git diff --cached --quiet || git commit -m "One-day exploration report [skip ci]"
+          git pull --rebase && git push

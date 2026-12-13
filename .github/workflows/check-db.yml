@@ -1,0 +1,32 @@
+name: Check Neon connection
+
+# Run by hand from the Actions tab, or on changes to the DB code.
+on:
+  workflow_dispatch:
+  push:
+    paths: ["backend/src/sft/db.py", "backend/scripts/check_db.py", ".github/workflows/check-db.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    env:
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e .
+      - name: Connect
+        run: |
+          if [ -z "$DATABASE_URL" ]; then
+            echo "::warning::DATABASE_URL secret is not set yet. See docs/setup.md."
+            exit 0
+          fi
+          python scripts/check_db.py

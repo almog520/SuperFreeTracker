@@ -1,0 +1,36 @@
+# Secrets: never commit these
+.env
+*.env
+!.env.example
+kaggle.json
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+
+# Downloaded data (kept as GitHub Actions artifacts, not in git)
+data/
+out/
+status_logs/
+
+# Flutter / Android (used from milestone 11)
+app/.dart_tool/
+app/build/
+app/.flutter-plugins*
+app/android/.gradle/
+app/android/local.properties
+*.jks
+*.keystore
+key.properties
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/
