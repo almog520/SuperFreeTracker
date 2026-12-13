@@ -5,6 +5,7 @@ Yields Snapshot objects: one store, one price date, its products and prices in a
 
 from __future__ import annotations
 
+import re
 from collections.abc import Iterator
 from dataclasses import dataclass, field
 from datetime import date
@@ -89,10 +90,22 @@ def make_line(
     return PriceLine(product, agorot, unit if unit and unit > 0 else None)
 
 
+_DATE_IN_NAME = re.compile(r"(?<!\d)(20\d{2})([01]\d)([0-3]\d)(?:\d{4}|-\d{4,6})?(?!\d)")
+
+
 def file_date(file_name: str) -> date | None:
-    name = file_name.removesuffix(".xml")
-    _, _, published = parse_filename(name)
-    return published.date() if published else None
+    """The publication date in a transparency file name, e.g. ...-20261211-050205.xml."""
+    _, _, published = parse_filename(file_name)
+    if published:
+        return published.date()
+    found = _DATE_IN_NAME.findall(file_name)
+    if not found:
+        return None
+    y, m, d = map(int, found[-1])
+    try:
+        return date(y, m, d)
+    except ValueError:
+        return None
 
 
 # --- direct, via israeli-prices --------------------------------------------------------
@@ -148,10 +161,18 @@ def snapshots_kaggle(chain: Chain, branch_codes: set[str], api) -> Iterator[Snap
     """The newest PriceFull of each wanted branch, from the newest Kaggle version."""
     df = kaggle_csv(api, chain.kaggle_file("price_full"), usecols=KAGGLE_PRICE_COLUMNS)
     df = fill_file_columns(df, extra=("storeid",))
-    df["branch"] = df["storeid"].map(norm_code)
+    from_name = df["file_name"].map(lambda n: norm_code(parse_filename(str(n))[1] or ""))
+    df["branch"] = df["storeid"].map(norm_code).where(df["storeid"].notna(), from_name)
+    df.loc[df["branch"] == "", "branch"] = from_name
+    present = set(df["branch"])
     df = df[df["branch"].isin(branch_codes)]
-    for code in sorted(branch_codes - set(df["branch"])):
-        yield LookupError(f"{chain.key} branch {code}: not in the Kaggle price file")
+    missing = sorted(branch_codes - set(df["branch"]))
+    if missing:
+        sample = ", ".join(sorted(present)[:15])
+        yield LookupError(
+            f"{chain.key}: {len(missing)} branches not in the Kaggle price file"
+            f" ({', '.join(missing[:10])}); it has {len(present)} branches, e.g. {sample}"
+        )
     for code, part in df.groupby("branch"):
         newest_file = part["file_name"].max()
         part = part[part["file_name"] == newest_file]
