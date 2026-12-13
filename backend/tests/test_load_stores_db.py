@@ -68,6 +68,7 @@ def test_load_flags_area_and_deactivates_closed(db_url, monkeypatch, tmp_path):
     first = {
         "shufersal": [store("1", "6600"), store("2", "4000"), store("3", "6600", "רחוב לא קיים 9")],
         "victory": [store("10", "6600")],
+        "hatzi-hinam": [store("103", "", "https://shop.hazi-hinam.co.il/")],
     }
     assert run(mod, monkeypatch, tmp_path, first) == 0
 
@@ -82,6 +83,9 @@ def test_load_flags_area_and_deactivates_closed(db_url, monkeypatch, tmp_path):
         assert rows["shufersal:1"] == (True, "address", True, "חולון")
         assert rows["shufersal:2"] == (False, "city", True, "חיפה")
         assert rows["shufersal:3"] == (True, "city", True, "חולון")  # address not found
+        assert conn.execute(
+            "select is_online, in_area from store where chain_key = 'hatzi-hinam'"
+        ).fetchone() == (True, False)
         assert conn.execute("select source from chain where chain_key='victory'").fetchone()[0] == (
             "kaggle"
         )
@@ -100,6 +104,7 @@ def test_load_flags_area_and_deactivates_closed(db_url, monkeypatch, tmp_path):
             "shufersal:2": False,
             "shufersal:3": True,
             "victory:10": True,
+            "hatzi-hinam:103": False,
         }
 
 

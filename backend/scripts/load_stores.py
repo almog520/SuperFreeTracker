@@ -25,7 +25,7 @@ from pathlib import Path
 from sft.chains import CHAINS, Chain
 from sft.db import connect
 from sft.geo import haversine_km
-from sft.geocode import Geocoder, load_localities
+from sft.geocode import Geocoder, is_online, load_localities, resolve_city
 from sft.migrate import migrate
 from sft.sources import kaggle_api, stores_direct, stores_kaggle
 
@@ -49,35 +49,23 @@ def fetch(chain: Chain, api_holder: dict) -> list[dict]:
     return stores_kaggle(chain, api_holder["api"])
 
 
-def city_name(city_raw: str | None, localities: dict) -> tuple[str | None, str | None]:
-    """(code, Hebrew name) from the stores file's city field."""
-    if not city_raw:
-        return None, None
-    code = city_raw.strip()
-    if code.endswith(".0"):
-        code = code[:-2]
-    if code.isdigit():
-        code = str(int(code))
-        hit = localities.get(code)
-        return code, (hit["he"] if hit else None)
-    return None, code  # some files give the name itself
-
-
 def upsert_store(conn, chain_key: str, s: dict) -> None:
     conn.execute(
         """
         insert into store (chain_key, branch_code, sub_chain_id, sub_chain_name, name, address,
                            city_code, city_name, zip_code, lat, lon, geo_precision, distance_km,
-                           in_area, is_active, last_seen)
+                           in_area, is_online, is_active, last_seen)
         values (%(chain_key)s, %(branch_code)s, %(sub_chain_id)s, %(sub_chain_name)s, %(name)s,
                 %(address)s, %(city_code)s, %(city_name)s, %(zip_code)s, %(lat)s, %(lon)s,
-                %(geo_precision)s, %(distance_km)s, %(in_area)s, true, current_date)
+                %(geo_precision)s, %(distance_km)s, %(in_area)s, %(is_online)s, true,
+                current_date)
         on conflict (chain_key, branch_code) do update set
             sub_chain_id = excluded.sub_chain_id, sub_chain_name = excluded.sub_chain_name,
             name = excluded.name, address = excluded.address, city_code = excluded.city_code,
             city_name = excluded.city_name, zip_code = excluded.zip_code, lat = excluded.lat,
             lon = excluded.lon, geo_precision = excluded.geo_precision,
             distance_km = excluded.distance_km, in_area = excluded.in_area,
+            is_online = excluded.is_online,
             is_active = true, last_seen = current_date
         """,
         {"chain_key": chain_key, **s},
@@ -111,13 +99,13 @@ def main() -> int:
             for s in raw:
                 if not s["branch_code"]:
                     continue
-                code, name_he = city_name(s.pop("city_raw"), localities)
+                code, name_he = resolve_city(s.pop("city_raw"), localities, s["address"], s["name"])
                 s["city_code"], s["city_name"] = code, name_he
                 stores[s["branch_code"]] = s  # last row wins on duplicates
 
             for s in stores.values():
                 point, precision = None, None
-                if s["city_name"]:
+                if s["city_name"] and not is_online(s["name"], s["address"], s["sub_chain_name"]):
                     city_point = geo.city(s["city_name"])
                     near = (
                         city_point and haversine_km(city_point, centre) <= radius + CITY_MARGIN_KM
@@ -129,7 +117,8 @@ def main() -> int:
                 s["lat"], s["lon"] = point if point else (None, None)
                 s["geo_precision"] = precision
                 s["distance_km"] = round(haversine_km(point, centre), 2) if point else None
-                s["in_area"] = bool(point and s["distance_km"] <= radius)
+                s["is_online"] = is_online(s["name"], s["address"], s["sub_chain_name"])
+                s["in_area"] = bool(point and s["distance_km"] <= radius and not s["is_online"])
 
             with conn.transaction():
                 conn.execute(
@@ -157,6 +146,7 @@ def main() -> int:
                 in_area=sorted((s for s in vals if s["in_area"]), key=lambda s: s["distance_km"]),
                 precision=Counter(s["geo_precision"] for s in vals),
                 no_city=sum(1 for s in vals if not s["city_name"]),
+                online=sum(1 for s in vals if s["is_online"]),
                 sub_chains=Counter((s["sub_chain_id"], s["sub_chain_name"]) for s in vals),
                 deactivated=gone,
             )
@@ -187,19 +177,19 @@ def render(results, centre_name, radius, lookups, totals) -> str:
         f" in the area: {totals[1]}. New geocoding lookups this run: {lookups}.",
         "",
         "| Chain | Source | Branches | In area | Address-level | City-level | No location"
-        " | Closed since last run |",
-        "| --- | --- | --- | --- | --- | --- | --- | --- |",
+        " | Online | Closed since last run |",
+        "| --- | --- | --- | --- | --- | --- | --- | --- | --- |",
     ]
     for r in results:
         c = r["chain"]
         if r["status"] != "ok":
-            lines.append(f"| {c.name_en} | {c.source} | error: {r['error']} | | | | | |")
+            lines.append(f"| {c.name_en} | {c.source} | error: {r['error']} | | | | | | |")
             continue
         p = r["precision"]
         lines.append(
             f"| {c.name_en} | {c.source} | {r['total']} | {len(r['in_area'])} |"
             f" {p.get('address', 0)} | {p.get('city', 0)} | {p.get(None, 0)} |"
-            f" {r['deactivated']} |"
+            f" {r['online']} | {r['deactivated']} |"
         )
     lines += ["", "## Sub-chains", ""]
     for r in results:

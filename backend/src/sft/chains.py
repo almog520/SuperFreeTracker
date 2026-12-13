@@ -76,8 +76,8 @@ CHAINS: tuple[Chain, ...] = (
     # Neto Hischon branches publish under Super Sapir's chain (confirmed by the user).
     Chain(
         "neto-hischon",
-        "Neto Hischon (Super Sapir)",
-        "נטו חיסכון (סופר ספיר)",
+        "Super Sapir (incl. Neto Hischon)",
+        "סופר ספיר (כולל נטו חיסכון)",
         "7290058156016",
         "super-sapir",
         "SUPER_SAPIR",

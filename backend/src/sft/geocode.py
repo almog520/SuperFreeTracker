@@ -118,3 +118,64 @@ def address_queries(address: str, city_he: str) -> list[str]:
         if len(parts) > 1 and numbered:
             queries.append(f"{numbered[-1]}, {city_he}, ישראל")
     return list(dict.fromkeys(queries))
+
+
+# "אזור התעשייה" (industrial zone) must not be read as the town Azor.
+_NOT_A_TOWN_AFTER = {"אזור": ("התעשי", "תעשי")}
+
+
+def resolve_city(
+    city_raw: str | None, localities: dict, *texts: str | None
+) -> tuple[str | None, str | None]:
+    """(CBS code, Hebrew name) for a branch.
+
+    Uses the city code when it is a known locality. Otherwise (code 0, empty, or a name) looks
+    for a locality name inside the city field, address or branch name, longest name first.
+    """
+    raw = (city_raw or "").strip()
+    if raw.endswith(".0"):
+        raw = raw[:-2]
+    if raw.isdigit() and str(int(raw)) in localities:
+        code = str(int(raw))
+        return code, localities[code]["he"]
+    haystack = " ".join(t for t in (raw, *texts) if t and not t.isdigit())
+    if not haystack:
+        return None, None
+    norm = " " + re.sub(r"[\s,\-–()]+", " ", haystack).strip() + " "
+    for name, code in _names_longest_first(localities):
+        start = norm.find(f" {name} ")
+        if start < 0:
+            continue
+        after = norm[start + len(name) + 2 :]
+        if any(after.startswith(w) for w in _NOT_A_TOWN_AFTER.get(name, ())):
+            continue
+        return code, localities[code]["he"]
+    return None, None
+
+
+_NAME_INDEX: dict[int, list[tuple[str, str]]] = {}
+
+
+def _names_longest_first(localities: dict) -> list[tuple[str, str]]:
+    key = id(localities)
+    if key not in _NAME_INDEX:
+        pairs = []
+        for code, names in localities.items():
+            he = names.get("he") or ""
+            variants = {he, re.sub(r"[\-–]+", " ", he)}
+            variants |= {p.strip() for p in re.split(r"\s[\-–]\s", he)}  # "תל אביב - יפו"
+            for v in variants:
+                v = " ".join(v.split())
+                if len(v) >= 3:
+                    pairs.append((v, code))
+        _NAME_INDEX[key] = sorted(set(pairs), key=lambda p: -len(p[0]))
+    return _NAME_INDEX[key]
+
+
+_ONLINE_WORDS = ("משלוח", "אונליין", "online", "אינטרנט", "וולט", "wolt", "http", "www.")
+
+
+def is_online(*texts: str | None) -> bool:
+    """True for web shops, delivery hubs and marketplace listings."""
+    text = " ".join(t for t in texts if t).lower()
+    return any(w in text for w in _ONLINE_WORDS)

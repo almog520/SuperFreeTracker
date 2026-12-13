@@ -65,8 +65,31 @@ def kaggle_csv(api, file_name: str):
         return pd.read_csv(path, dtype=str, low_memory=False)
 
 
+# Columns that describe the whole published file. In the Kaggle CSVs they are filled only on
+# the first row of each file and blank on the rest, so they are carried down.
+FILE_LEVEL_COLUMNS = (
+    "found_folder",
+    "file_name",
+    "chainid",
+    "chainname",
+    "subchainid",
+    "subchainname",
+    "bikoretno",
+    "lastupdatedate",
+    "lastupdatetime",
+)
+
+
+def fill_file_columns(df):
+    cols = [c for c in FILE_LEVEL_COLUMNS if c in df.columns]
+    if "file_name" in cols:
+        df = df.copy()
+        df[cols] = df[cols].ffill()
+    return df
+
+
 def stores_kaggle(chain: Chain, api) -> list[dict]:
-    df = kaggle_csv(api, chain.kaggle_file("store"))
+    df = fill_file_columns(kaggle_csv(api, chain.kaggle_file("store")))
     # Several store files can be in one version: keep the newest file's rows.
     if "file_name" in df.columns:
         df = df[df["file_name"] == df["file_name"].max()]
