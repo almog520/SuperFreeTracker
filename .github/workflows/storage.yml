@@ -1,0 +1,38 @@
+name: "Storage report"
+
+# Read-only: table sizes, shared price lists per chain, daily change counts.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["backend/scripts/storage_report.py", ".github/workflows/storage.yml"]
+
+permissions:
+  contents: write  # commits the report
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: backend/pyproject.toml
+      - run: pip install -e backend
+      - name: Report
+        working-directory: backend
+        run: OUT_DIR=../out/storage python scripts/storage_report.py
+      - name: Commit
+        run: |
+          cat out/storage/report.md >> "$GITHUB_STEP_SUMMARY"
+          mkdir -p docs/generated && cp out/storage/report.md docs/generated/storage.md
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/generated
+          git diff --cached --quiet || git commit -m "Storage report [skip ci]"
+          git pull --rebase && git push
