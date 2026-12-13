@@ -26,7 +26,8 @@ DATA_GOV_URL = "https://data.gov.il/api/3/action/datastore_search"
 LOCALITIES_RESOURCE = "5c78e9fa-c2e2-4771-93ff-7f400a12f7ba"  # "יישובים בישראל"
 NOMINATIM_URL = "https://nominatim.openstreetmap.org/search"
 USER_AGENT = "price-transparency-geocoder/0.1"  # generic, per Nominatim's usage policy
-MAX_KM_FROM_CITY = 6.0  # an address result farther than this from its city is rejected
+# An address result farther than this from its city centre is a wrong match (Tel Aviv is long).
+MAX_KM_FROM_CITY = 10.0
 
 
 def load_localities(client: httpx.Client | None = None) -> dict[str, dict]:
