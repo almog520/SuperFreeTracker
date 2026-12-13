@@ -1,6 +1,6 @@
 {
-  "checked_at": "2026-12-13T16:13:32.573510+00:00",
-  "runner": "GitHub Actions 1000000003",
+  "checked_at": "2026-12-13T16:18:05.913755+00:00",
+  "runner": "GitHub Actions 1000000004",
   "gov_roster": [
     {
       "slug": "shufersal",
@@ -233,14 +233,14 @@
       "name": "Shufersal",
       "ip_slug": "shufersal",
       "files_listed_by_type": {
-        "Price": 700,
+        "Price": 417,
         "PriceFull": 426,
-        "Promo": 527,
+        "Promo": 421,
         "PromoFull": 421,
         "Stores": 1
       },
       "newest_file_names": {
-        "Price": "Price7290027600007-001-001-20261213-170000.gz",
+        "Price": "Price7290027600007-001-001-20261213-180000.gz",
         "PriceFull": "PriceFull7290027600007-001-001-20261213-030000.gz",
         "Promo": "Promo7290027600007-000-878-20261207-010000.gz",
         "PromoFull": "PromoFull7290027600007-000-878-20261213-030000.gz",
@@ -505,7 +505,7 @@
         ]
       },
       "status": "ok",
-      "seconds": 10.4
+      "seconds": 12.3
     },
     {
       "key": "rami-levy",
@@ -800,7 +800,7 @@
         ]
       },
       "status": "ok",
-      "seconds": 12.5
+      "seconds": 7.3
     },
     {
       "key": "victory",
@@ -809,7 +809,7 @@
       "status": "error",
       "error": "PortalError: GET https://laibcatalog.co.il/webapi/api/getfiles failed after 3 attempts: timed out",
       "trace": "Traceback (most recent call last):\n  File \"/home/runner/work/SuperFreeTracker/SuperFreeTracker/backend/scripts/explore_day.py\", line 135, in explore_chain\n    for ref in adapter.iter_files():\n               ^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/israeli_prices/chains/laib.py\", line 34, in iter_files\n    resp = self.client.get(\n           ^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/israeli_prices/core/http.py\", line 38, in get\n    return self._request(\"GET\", url, params=params)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/israeli_prices/core/http.py\", line 62, in _request\n    raise PortalError(\nisraeli_prices.exceptions.PortalError: GET https://laibcatalog.co.il/webapi/api/getfiles failed after 3 attempts: timed out\n",
-      "seconds": 93.9
+      "seconds": 93.7
     },
     {
       "key": "yochananof",
@@ -1086,7 +1086,7 @@
         ]
       },
       "status": "ok",
-      "seconds": 10.4
+      "seconds": 5.0
     },
     {
       "key": "osher-ad",
@@ -1362,7 +1362,7 @@
         ]
       },
       "status": "ok",
-      "seconds": 7.3
+      "seconds": 4.5
     },
     {
       "key": "yeinot-bitan",
@@ -1662,13 +1662,279 @@
         ]
       },
       "status": "ok",
-      "seconds": 11.9
+      "seconds": 6.7
     },
     {
       "key": "neto-hischon",
-      "name": "Neto Hischon",
-      "ip_slug": null,
-      "status": "no_source"
+      "name": "Neto Hischon (Super Sapir)",
+      "ip_slug": "super-sapir",
+      "files_listed_by_type": {
+        "Price": 506,
+        "Promo": 195,
+        "PromoFull": 158,
+        "PriceFull": 140,
+        "Stores": 1
+      },
+      "newest_file_names": {
+        "Price": "Price7290058156016-010-275-20261213-181606.GZ",
+        "Promo": "Promo7290058156016-012-036-20261213-161227.GZ",
+        "PromoFull": "PromoFull7290058156016-012-119-20261213-054304.GZ",
+        "PriceFull": "PriceFull7290058156016-012-149-20261213-054304.GZ",
+        "Stores": "Stores7290058156016-000-20261213-053530.GZ"
+      },
+      "stores": {
+        "file": "Stores7290058156016-000-20261213-053530.GZ",
+        "total": 131,
+        "in_area_by_city_name": 21,
+        "city_is_numeric_code": 131,
+        "fill_rates": {
+          "store_id": 1.0,
+          "name": 1.0,
+          "address": 1.0,
+          "city": 1.0,
+          "zip_code": 1.0,
+          "store_type": 1.0,
+          "bikoret_no": 1.0,
+          "sub_chain_id": 1.0,
+          "sub_chain_name": 0.908
+        },
+        "area_sample": [
+          {
+            "store_id": "190",
+            "name": "סופר ספיר חולון",
+            "address": "סוקולוב 48",
+            "city": "6600",
+            "zip_code": "5832201",
+            "store_type": 1,
+            "bikoret_no": 0,
+            "sub_chain_id": "001",
+            "sub_chain_name": "סופר ספיר"
+          },
+          {
+            "store_id": "066",
+            "name": "סופר ספיר אזור ת.",
+            "address": "המצודה 8",
+            "city": "565",
+            "zip_code": "5800152",
+            "store_type": 1,
+            "bikoret_no": 0,
+            "sub_chain_id": "002",
+            "sub_chain_name": "ספיר בשכונה"
+          },
+          {
+            "store_id": "067",
+            "name": "סופר ספיר ראשל\"צ ת.",
+            "address": "ז'בוטינסקי 18",
+            "city": "8300",
+            "zip_code": "0000000",
+            "store_type": 1,
+            "bikoret_no": 0,
+            "sub_chain_id": "002",
+            "sub_chain_name": "ספיר בשכונה"
+          },
+          {
+            "store_id": "084",
+            "name": "נטו ח. בת ים* ת.",
+            "address": "ישראל וישנגרד 12",
+            "city": "6200",
+            "zip_code": "5959608",
+            "store_type": 1,
+            "bikoret_no": 0,
+            "sub_chain_id": "003",
+            "sub_chain_name": "נטו חיסכון"
+          },
+          {
+            "store_id": "196",
+            "name": "ראשל\"צ נטו ח. חונים קונים",
+            "address": "unknown",
+            "city": "0",
+            "zip_code": "0000000",
+            "store_type": 1,
+            "bikoret_no": 0,
+            "sub_chain_id": "003",
+            "sub_chain_name": "נטו חיסכון"
+          }
+        ]
+      },
+      "sample_store": {
+        "store_id": "190",
+        "name": "סופר ספיר חולון",
+        "address": "סוקולוב 48",
+        "city": "6600",
+        "zip_code": "5832201",
+        "store_type": 1,
+        "bikoret_no": 0,
+        "sub_chain_id": "001",
+        "sub_chain_name": "סופר ספיר"
+      },
+      "price_file": {
+        "file": "PriceFull7290058156016-001-190-20261213-053530.GZ",
+        "bytes": 240398
+      },
+      "prices": {
+        "items": 5437,
+        "barcoded": 5091,
+        "internal_codes": 346,
+        "weighted": 214,
+        "item_type_counts": {
+          "1": 5437
+        },
+        "unit_of_measure_top": [
+          [
+            "100 גרם",
+            2636
+          ],
+          [
+            null,
+            1122
+          ],
+          [
+            "100 מיליליטר",
+            645
+          ],
+          [
+            "1 ליטר",
+            353
+          ],
+          [
+            "1 קילוגרם",
+            285
+          ],
+          [
+            "יחידות",
+            251
+          ],
+          [
+            "1 גרם",
+            45
+          ],
+          [
+            "100 קילוגרם",
+            37
+          ]
+        ],
+        "price_min": 0.01,
+        "price_median": 12.9,
+        "price_max": 1000.0,
+        "zero_or_missing_price": 0,
+        "fill_rates": {
+          "item_code": 1.0,
+          "item_type": 1.0,
+          "name": 1.0,
+          "manufacturer": 1.0,
+          "manufacture_country": 1.0,
+          "manufacturer_description": 1.0,
+          "unit_qty": 0.798,
+          "quantity": 1.0,
+          "unit_of_measure": 0.794,
+          "is_weighted": 1.0,
+          "qty_in_package": 0.0,
+          "price": 1.0,
+          "unit_price": 0.996,
+          "allow_discount": 1.0,
+          "status": 1.0,
+          "price_update_time": 1.0,
+          "last_sale_time": 1.0
+        },
+        "sample": [
+          {
+            "item_code": "130",
+            "item_type": "1",
+            "name": "לוף/כרישה",
+            "manufacturer": "לא ידוע",
+            "manufacture_country": "unknown",
+            "manufacturer_description": "לוף/כרישה",
+            "unit_qty": "קילוגרם",
+            "quantity": "1",
+            "unit_of_measure": "1 קילוגרם",
+            "is_weighted": "True",
+            "price": "12.90",
+            "unit_price": "12.9",
+            "allow_discount": "True",
+            "status": "0",
+            "price_update_time": "2026-12-11 22:49:00",
+            "last_sale_time": "2026-12-10 07:06:00"
+          },
+          {
+            "item_code": "189",
+            "item_type": "1",
+            "name": "עשירית פיתות",
+            "manufacturer": "בית מאפה ראש פינה",
+            "manufacture_country": "unknown",
+            "manufacturer_description": "עשירית פיתות",
+            "quantity": "1",
+            "is_weighted": "False",
+            "price": "16.90",
+            "unit_price": "16.9",
+            "allow_discount": "True",
+            "status": "0",
+            "price_update_time": "2026-12-11 16:30:00",
+            "last_sale_time": "2026-12-07 07:04:00"
+          },
+          {
+            "item_code": "215",
+            "item_type": "1",
+            "name": "בצל אדום",
+            "manufacturer": "לא ידוע",
+            "manufacture_country": "NL",
+            "manufacturer_description": "בצל אדום",
+            "unit_qty": "קילוגרם",
+            "quantity": "1",
+            "unit_of_measure": "1 קילוגרם",
+            "is_weighted": "True",
+            "price": "5.90",
+            "unit_price": "5.9",
+            "allow_discount": "True",
+            "status": "0",
+            "price_update_time": "2026-12-11 22:49:00",
+            "last_sale_time": "2026-12-11 08:45:00"
+          }
+        ]
+      },
+      "promo_file": {
+        "file": "PromoFull7290058156016-001-190-20261213-053530.GZ",
+        "bytes": 51004
+      },
+      "promos": {
+        "promotions": 615,
+        "promotion_item_rows": 1835,
+        "club_only": 0,
+        "club_labels": [
+          [
+            "0",
+            615
+          ]
+        ],
+        "reward_types": [
+          [
+            "10",
+            327
+          ],
+          [
+            "3",
+            211
+          ],
+          [
+            "1",
+            77
+          ]
+        ],
+        "with_min_qty_over_1": 404,
+        "with_min_purchase_amount": 0,
+        "is_coupon": 0,
+        "sample_descriptions": [
+          "קציצות דג/נאגטס/שניצל/צ'ונגו תנובה 29.90",
+          "מאפה דונאטס בודד ++ 4ב10",
+          "רימילק חלב קפה/וניל 2 ב 20",
+          "מאמא צ'יפס 1.5 ק\"ג ++2ב40",
+          "שניצל טרי 2ב99.90",
+          "פילה עוף 2 ב99.90",
+          "פרגית קצר טרי 2ב119.90",
+          "חזה עוף חצוי טרי 3ב119.90"
+        ]
+      },
+      "status": "ok",
+      "seconds": 4.6
     },
     {
       "key": "universe",
