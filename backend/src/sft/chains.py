@@ -60,8 +60,16 @@ CHAINS: tuple[Chain, ...] = (
         geo_blocked=True,
     ),
     Chain("tiv-taam", "Tiv Taam", "טיב טעם", "7290873255550", "tiv-taam", "TIV_TAAM"),
+    # Neto Hischon branches publish under Super Sapir's chain (confirmed by the user).
+    Chain(
+        "neto-hischon",
+        "Neto Hischon (Super Sapir)",
+        "נטו חיסכון (סופר ספיר)",
+        "7290058156016",
+        "super-sapir",
+        "SUPER_SAPIR",
+    ),
     # Not found in either library's chain list (built from gov.il). Step 3 checks why.
-    Chain("neto-hischon", "Neto Hischon", "נטו חיסכון", None, None, None),
     Chain("universe", "Universe", "יוניברס", None, None, None),
 )
 
