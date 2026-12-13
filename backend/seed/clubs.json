@@ -1,0 +1,12 @@
+{
+  "_comment": "Display names for clubs as they appear in promotion files, keyed 'chain|label'. join_info is filled once verified with each chain; null means unknown.",
+  "shufersal|מועדון אשראי של הקמעונאי": {"name_he": "כרטיס האשראי של שופרסל", "name_en": "Shufersal credit card", "is_public": true, "join_info_he": null, "join_info_en": null},
+  "shufersal|מועדון הקמעונאי": {"name_he": "מועדון שופרסל", "name_en": "Shufersal club", "is_public": true, "join_info_he": null, "join_info_en": null},
+  "rami-levy|מועדון שיווק השקמה": {"name_he": "מועדון רמי לוי שיווק השקמה", "name_en": "Rami Levy club", "is_public": true, "join_info_he": null, "join_info_en": null},
+  "rami-levy|מועדון חברתי": {"name_he": "המועדון החברתי של רמי לוי", "name_en": "Rami Levy social club", "is_public": true, "join_info_he": null, "join_info_en": null},
+  "rami-levy|מועדון לקוחות אשראי": {"name_he": "כרטיס האשראי של רמי לוי", "name_en": "Rami Levy credit card", "is_public": true, "join_info_he": null, "join_info_en": null},
+  "yochananof|מועדון עובדים": {"name_he": "מועדון העובדים של יוחננוף", "name_en": "Yochananof employees' club", "is_public": false, "join_info_he": "לעובדי הרשת בלבד", "join_info_en": "Chain employees only"},
+  "tiv-taam|המועדון החדש": {"name_he": "מועדון טיב טעם", "name_en": "Tiv Taam club", "is_public": true, "join_info_he": null, "join_info_en": null},
+  "yeinot-bitan|מועדון קרפור אשראי": {"name_he": "כרטיס האשראי של קרפור", "name_en": "Carrefour credit card", "is_public": true, "join_info_he": null, "join_info_en": null},
+  "yeinot-bitan|מועדון אפליקציה": {"name_he": "מועדון האפליקציה של קרפור", "name_en": "Carrefour app club", "is_public": true, "join_info_he": null, "join_info_en": null}
+}
