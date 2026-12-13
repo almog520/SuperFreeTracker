@@ -128,3 +128,15 @@ def test_kaggle_single_item_is_a_dict_not_a_list():
     assert len(rows) == 1 and rows[0]["discounted_price"] == "2.5"
     assert kaggle_group_rows("nan") == ([], None)
     assert kaggle_group_rows("{broken") == ([], None)
+
+
+def test_kaggle_groups_with_text_parts():
+    raw = (
+        '{"group": [{"minpurchaseamount": "NO_BODY", "promotionitems": "NO_BODY"},'
+        ' "NO_BODY", {"promotionitems": {"promotionitem": ["NO_BODY",'
+        ' {"itemcode": "7290000000015", "rewardtype": "3", "minqty": "1",'
+        ' "discountedprice": "5"}]}}]}'
+    )
+    rows, mpa = kaggle_group_rows(raw)
+    assert [r["item_code"] for r in rows] == ["7290000000015"] and mpa is None
+    assert kaggle_group_rows('"NO_BODY"') == ([], None)

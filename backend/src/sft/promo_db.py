@@ -54,8 +54,10 @@ def ensure_clubs(conn: psycopg.Connection, chain: Chain, promos: list[Promo]) ->
 
 def save_store_promos(
     conn: psycopg.Connection, chain: Chain, store_pk: int, day: date, promos: list[Promo]
-) -> dict[str, int]:
-    """Upsert one branch's promotions for ``day`` and replace its links. One transaction."""
+) -> dict:
+    """Upsert one branch's promotions for ``day`` and replace its links, and commit."""
+    if conn.info.transaction_status != psycopg.pq.TransactionStatus.IDLE:
+        conn.commit()  # so this branch is its own transaction, kept even if a later one fails
     stats = {"promotions": 0, "priced": 0, "club_only": 0, "items": 0, "unknown_items": 0}
     with conn.transaction(), conn.cursor() as cur:
         clubs = ensure_clubs(conn, chain, promos)
@@ -137,10 +139,12 @@ def save_store_promos(
             """,
             args,
         ).rowcount
-        stats["unknown_items"] = cur.execute(
-            "select count(*) from stg_item i where not exists"
-            " (select 1 from product pr where pr.item_key = i.item_key)"
-        ).fetchone()[0]
+        unknown = cur.execute(
+            "select i.item_key from stg_item i where not exists"
+            " (select 1 from product pr where pr.item_key = i.item_key) order by 1"
+        ).fetchall()
+        stats["unknown_items"] = len(unknown)
+        stats["unknown_sample"] = [k for (k,) in unknown[:: max(1, len(unknown) // 5)][:5]]
         cur.execute(
             """
             insert into promotion_store (promo_pk, store_pk, last_seen)
@@ -159,6 +163,8 @@ def save_store_promos(
 
 def cleanup(conn: psycopg.Connection, today: date) -> int:
     """Delete promotions no branch publishes any more and that ended over a week ago."""
+    if conn.info.transaction_status != psycopg.pq.TransactionStatus.IDLE:
+        conn.commit()
     with conn.transaction():
         return conn.execute(
             """

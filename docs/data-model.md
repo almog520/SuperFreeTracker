@@ -12,6 +12,12 @@ Tables in Neon Postgres, created by the migrations in `backend/sql/` (applied in
 | `price_history` | price period of a product at a branch | `store_pk`, `product_id`, `price_agorot`, `valid_from`, `valid_to` |
 | `price_load` | branch and day loaded | `store_pk`, `price_date`, `source_file`, `item_count` |
 | `current_price` (view) | current price | `valid_to is null`, prices in shekels |
+| `club` | club or credit card of a chain | `chain_key` + `label` (as published), `club_type` (1 club, 2 credit card), `is_public` |
+| `promotion` | promotion of a chain | `chain_key` + `promotion_id`, `club_any`, `other_condition`, `min_basket_agorot`, `is_priced` |
+| `promotion_item` | product in a promotion | `promo_pk`, `product_id`, `min_qty`, `unit_price_agorot` or `discount_pct` |
+| `promotion_store` | branch running a promotion | `store_pk`, `promo_pk`, `last_seen` |
+| `promo_offer` (view) | deal price today per branch and product | `deal_agorot`, `regular_agorot` |
+| `effective_prices(store, clubs, basket)` (function) | product at a branch | cheapest applicable price for a shopper |
 
 ## Price history (SCD type 2)
 
@@ -41,6 +47,27 @@ current rows:
 | D older than the branch's last loaded day | refused, nothing written |
 
 Each case has a test in `backend/tests/test_merge_db.py`.
+
+## Promotions and effective price
+
+A promotion is stored once per chain and linked to every branch whose newest PromoFull lists it
+(`promotion_store`). Each day a branch's links are replaced by its newest file; a promotion no
+branch runs any more is deleted a week after it ends.
+
+Each deal is turned into a price for **one unit** (or kg):
+
+| Published deal | Stored |
+| --- | --- |
+| "ב23.90" (reward type 3) | `unit_price_agorot = 2390`, `min_qty = 1` |
+| "2 ב24" (reward types 1, 10) | `unit_price_agorot = 1200`, `min_qty = 2` |
+| 25% off (reward type 2) | `discount_pct = 25` |
+| coupon, gift, no price | promotion kept as text, `is_priced = false` |
+
+`effective_prices(store, clubs, basket)` gives every product's price at a branch for a shopper:
+the cheapest deal that is running today, is cheaper than the regular price, needs no other
+condition (vouchers, payment means), is open to everyone or to one of the shopper's `clubs`, and
+whose minimum basket is reached. Example: milk ₪7.90; a credit-card deal at ₪5.00 → ₪7.90 for
+everyone, ₪5.00 for a cardholder. Tests: `backend/tests/test_promo_db_db.py`.
 
 ## Size
 

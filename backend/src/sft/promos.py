@@ -235,6 +235,11 @@ def _as_list(v) -> list:
     return v if isinstance(v, list) else [v]
 
 
+def _dicts(v) -> list[dict]:
+    """Objects only: the CSV writes "NO_BODY" or other text where a part is missing."""
+    return [x for x in _as_list(v) if isinstance(x, dict)]
+
+
 def kaggle_group_rows(groups_raw) -> tuple[list[dict], Decimal | None]:
     """Items from the Kaggle CSV 'groups' JSON, plus the largest min purchase amount."""
     if groups_raw is None or str(groups_raw) in ("", "nan", "None"):
@@ -244,11 +249,14 @@ def kaggle_group_rows(groups_raw) -> tuple[list[dict], Decimal | None]:
     except json.JSONDecodeError:
         return [], None
     rows, min_purchase = [], None
-    for g in _as_list((data or {}).get("group")):
+    if not isinstance(data, dict):
+        return [], None
+    for g in _dicts(data.get("group")):
         mp = dec(g.get("minpurchaseamount"))
         if mp:
             min_purchase = max(min_purchase or mp, mp)
-        for it in _as_list((g.get("promotionitems") or {}).get("promotionitem")):
+        items = g.get("promotionitems")
+        for it in _dicts(items.get("promotionitem") if isinstance(items, dict) else None):
             rt = dec(it.get("rewardtype"))
             rows.append(
                 {

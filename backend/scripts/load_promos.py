@@ -63,8 +63,10 @@ def main() -> int:
                     )
                     st["loaded"] += 1
                     st["dates"].add(snap.day.isoformat())
+                    st["unknown_sample"] = st["unknown_sample"] or r.pop("unknown_sample")
                     for k, v in r.items():
-                        st[k] += v
+                        if k != "unknown_sample":
+                            st[k] += v
             except Exception as exc:  # noqa: BLE001 - a whole chain failing is reported, not fatal
                 conn.rollback()
                 st["errors"].append(f"chain failed: {type(exc).__name__}: {exc}"[:400])
@@ -172,6 +174,10 @@ def render(stats, savings, clubs, sizes, removed) -> str:
         lines.append(
             f"| {chain_key} | {kinds[t]} | {label} | {name} | {'yes' if public else 'no'} | {n:,} |"
         )
+    samples = [(s["name"], s["unknown_sample"]) for s in stats.values() if s["unknown_sample"]]
+    if samples:
+        lines += ["", "## Sample unknown item keys (one branch per chain)", ""]
+        lines += [f"- **{name}**: {', '.join(f'`{k}`' for k in ks)}" for name, ks in samples]
     errors = [(s["name"], e) for s in stats.values() for e in s["errors"]]
     if errors:
         lines += ["", "## Errors", ""]

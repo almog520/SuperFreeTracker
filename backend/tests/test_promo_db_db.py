@@ -152,3 +152,10 @@ def test_unknown_items_skipped_and_cleanup(conn):
     assert cleanup(conn, date(2026, 12, 5)) == 0  # ended less than a week ago
     assert cleanup(conn, date(2026, 12, 20)) == 1
     assert conn.execute("select count(*) from promotion_item").fetchone()[0] == 0
+
+
+def test_each_branch_is_committed(conn):
+    save_store_promos(conn, SHUF, 1, D1, [promo("A", [DealItem(MILK, Decimal(1), 600)])])
+    conn.execute("select 1")
+    conn.rollback()  # a later chain failing must not undo earlier branches
+    assert eff(conn)[MILK] == 600
