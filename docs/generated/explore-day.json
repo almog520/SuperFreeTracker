@@ -1,6 +1,6 @@
 {
-  "checked_at": "2026-12-13T16:18:05.913755+00:00",
-  "runner": "GitHub Actions 1000000004",
+  "checked_at": "2026-12-13T19:21:32.808539+00:00",
+  "runner": "GitHub Actions 1000000016",
   "gov_roster": [
     {
       "slug": "shufersal",
@@ -240,7 +240,7 @@
         "Stores": 1
       },
       "newest_file_names": {
-        "Price": "Price7290027600007-001-001-20261213-180000.gz",
+        "Price": "Price7290027600007-001-001-20261213-210000.gz",
         "PriceFull": "PriceFull7290027600007-001-001-20261213-030000.gz",
         "Promo": "Promo7290027600007-000-878-20261207-010000.gz",
         "PromoFull": "PromoFull7290027600007-000-878-20261213-030000.gz",
@@ -505,24 +505,24 @@
         ]
       },
       "status": "ok",
-      "seconds": 12.3
+      "seconds": 16.0
     },
     {
       "key": "rami-levy",
       "name": "Rami Levy",
       "ip_slug": "rami-levy",
       "files_listed_by_type": {
-        "PromoFull": 388,
-        "PriceFull": 389,
-        "Promo": 728,
-        "Price": 1404,
+        "PromoFull": 392,
+        "PriceFull": 392,
+        "Promo": 888,
+        "Price": 1630,
         "Stores": 3
       },
       "newest_file_names": {
-        "PromoFull": "PromoFull7290058140886-001-732-20261213-181152.gz",
-        "PriceFull": "PriceFull7290058140886-001-732-20261213-181130.gz",
-        "Promo": "Promo7290058140886-001-062-20261213-180123.gz",
-        "Price": "Price7290058140886-001-048-20261213-180017.gz",
+        "PromoFull": "PromoFull7290058140886-001-732-20261213-211154.gz",
+        "PriceFull": "PriceFull7290058140886-001-732-20261213-211130.gz",
+        "Promo": "Promo7290058140886-001-022-20261213-210114.gz",
+        "Price": "Price7290058140886-001-203-20261213-210020.gz",
         "Stores": "Stores7290058140886-000-20261213-050500.xml"
       },
       "stores": {
@@ -800,7 +800,7 @@
         ]
       },
       "status": "ok",
-      "seconds": 7.3
+      "seconds": 38.6
     },
     {
       "key": "victory",
@@ -809,22 +809,22 @@
       "status": "error",
       "error": "PortalError: GET https://laibcatalog.co.il/webapi/api/getfiles failed after 3 attempts: timed out",
       "trace": "Traceback (most recent call last):\n  File \"/home/runner/work/SuperFreeTracker/SuperFreeTracker/backend/scripts/explore_day.py\", line 135, in explore_chain\n    for ref in adapter.iter_files():\n               ^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/israeli_prices/chains/laib.py\", line 34, in iter_files\n    resp = self.client.get(\n           ^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/israeli_prices/core/http.py\", line 38, in get\n    return self._request(\"GET\", url, params=params)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/israeli_prices/core/http.py\", line 62, in _request\n    raise PortalError(\nisraeli_prices.exceptions.PortalError: GET https://laibcatalog.co.il/webapi/api/getfiles failed after 3 attempts: timed out\n",
-      "seconds": 93.7
+      "seconds": 93.4
     },
     {
       "key": "yochananof",
       "name": "Yochananof",
       "ip_slug": "yochananof",
       "files_listed_by_type": {
-        "Promo": 469,
-        "Price": 417,
+        "Promo": 610,
+        "Price": 558,
         "Stores": 3,
         "PromoFull": 47,
         "PriceFull": 66
       },
       "newest_file_names": {
-        "Promo": "Promo7290803800003-000-073-20261213-173959.gz",
-        "Price": "Price7290803800003-000-073-20261213-173959.gz",
+        "Promo": "Promo7290803800003-000-073-20261213-204000.gz",
+        "Price": "Price7290803800003-000-073-20261213-204000.gz",
         "Stores": "Stores7290803800003-000-20261213-010001.xml",
         "PromoFull": "PromoFull7290803800003-000-073-20261213-004033.gz",
         "PriceFull": "PriceFull7290803800003-000-073-20261213-004033.gz"
@@ -1086,22 +1086,22 @@
         ]
       },
       "status": "ok",
-      "seconds": 5.0
+      "seconds": 6.4
     },
     {
       "key": "osher-ad",
       "name": "Osher Ad",
       "ip_slug": "osher-ad",
       "files_listed_by_type": {
-        "Price": 181,
-        "Promo": 169,
+        "Promo": 176,
+        "Price": 188,
         "PromoFull": 72,
         "PriceFull": 72,
         "Stores": 3
       },
       "newest_file_names": {
-        "Price": "Price7290103152017-001-018-20261213-190001.gz",
-        "Promo": "Promo7290103152017-001-001-20261213-180050.gz",
+        "Promo": "Promo7290103152017-001-001-20261213-200102.gz",
+        "Price": "Price7290103152017-001-034-20261213-200014.gz",
         "PromoFull": "PromoFull7290103152017-001-013-20261213-141527.gz",
         "PriceFull": "PriceFull7290103152017-001-013-20261213-141502.gz",
         "Stores": "Stores7290103152017-000-20261213-080500.xml"
@@ -1362,7 +1362,7 @@
         ]
       },
       "status": "ok",
-      "seconds": 4.5
+      "seconds": 8.3
     },
     {
       "key": "yeinot-bitan",
@@ -1371,7 +1371,7 @@
       "status": "error",
       "error": "PortalError: GET https://prices.carrefour.co.il/ failed after 3 attempts: timed out",
       "trace": "Traceback (most recent call last):\n  File \"/home/runner/work/SuperFreeTracker/SuperFreeTracker/backend/scripts/explore_day.py\", line 135, in explore_chain\n    for ref in adapter.iter_files():\n               ^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/israeli_prices/chains/carrefour.py\", line 43, in iter_files\n    page = self.client.get(f\"{BASE_URL}/\").text\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/israeli_prices/core/http.py\", line 38, in get\n    return self._request(\"GET\", url, params=params)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/israeli_prices/core/http.py\", line 62, in _request\n    raise PortalError(\nisraeli_prices.exceptions.PortalError: GET https://prices.carrefour.co.il/ failed after 3 attempts: timed out\n",
-      "seconds": 93.2
+      "seconds": 93.1
     },
     {
       "key": "hatzi-hinam",
@@ -1387,15 +1387,15 @@
       "name": "Tiv Taam",
       "ip_slug": "tiv-taam",
       "files_listed_by_type": {
-        "Promo": 155,
-        "Price": 271,
+        "Promo": 308,
+        "Price": 412,
         "PromoFull": 161,
         "PriceFull": 163,
         "Stores": 3
       },
       "newest_file_names": {
-        "Promo": "Promo7290873255550-000-519-20261213-174004.gz",
-        "Price": "Price7290873255550-000-519-20261213-174004.gz",
+        "Promo": "Promo7290873255550-000-519-20261213-204004.gz",
+        "Price": "Price7290873255550-000-519-20261213-204004.gz",
         "PromoFull": "PromoFull7290873255550-000-523-20261213-120145.gz",
         "PriceFull": "PriceFull7290873255550-000-523-20261213-120145.gz",
         "Stores": "Stores7290873255550-000-20261213-050506.xml"
@@ -1662,21 +1662,21 @@
         ]
       },
       "status": "ok",
-      "seconds": 6.7
+      "seconds": 14.2
     },
     {
       "key": "neto-hischon",
       "name": "Neto Hischon (Super Sapir)",
       "ip_slug": "super-sapir",
       "files_listed_by_type": {
-        "Price": 506,
+        "Price": 625,
         "Promo": 195,
-        "PromoFull": 158,
-        "PriceFull": 140,
+        "PromoFull": 86,
+        "PriceFull": 93,
         "Stores": 1
       },
       "newest_file_names": {
-        "Price": "Price7290058156016-010-275-20261213-181606.GZ",
+        "Price": "Price7290058156016-010-275-20261213-212239.GZ",
         "Promo": "Promo7290058156016-012-036-20261213-161227.GZ",
         "PromoFull": "PromoFull7290058156016-012-119-20261213-054304.GZ",
         "PriceFull": "PriceFull7290058156016-012-149-20261213-054304.GZ",
@@ -1934,13 +1934,7 @@
         ]
       },
       "status": "ok",
-      "seconds": 4.6
-    },
-    {
-      "key": "universe",
-      "name": "Universe",
-      "ip_slug": null,
-      "status": "no_source"
+      "seconds": 7.9
     }
   ]
 }

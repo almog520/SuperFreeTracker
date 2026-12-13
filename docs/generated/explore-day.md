@@ -1,6 +1,6 @@
 # One day of chain files: raw profile
 
-Generated 2026-12-13T16:18:05.913755+00:00 on runner `GitHub Actions 1000000004` by `backend/scripts/explore_day.py`.
+Generated 2026-12-13T19:21:32.808539+00:00 on runner `GitHub Actions 1000000016` by `backend/scripts/explore_day.py`.
 
 | Chain | Status | Branches | In area (by city) | Sample branch | Items | Barcoded | Weighted | Promos | Club-only |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -13,7 +13,6 @@ Generated 2026-12-13T16:18:05.913755+00:00 on runner `GitHub Actions 1000000004`
 | Hatzi Hinam | error |  |  |   |  |  |  |  |  |
 | Tiv Taam | ok | 54 | 10 | בת ים 6200 | 16003 | 14982 | 892 | 2260 | 1388 |
 | Neto Hischon (Super Sapir) | ok | 131 | 21 | סופר ספיר חולון 6600 | 5437 | 5091 | 214 | 615 | 0 |
-| Universe | no_source |  |  |   |  |  |  |  |  |
 
 ## Errors
 
