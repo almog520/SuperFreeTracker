@@ -55,14 +55,22 @@ def kaggle_api():
     return api
 
 
-def kaggle_csv(api, file_name: str):
-    """Download one CSV from the newest dataset version into a DataFrame."""
+def kaggle_csv(api, file_name: str, usecols: list[str] | None = None):
+    """Download one CSV from the newest dataset version into a DataFrame of strings."""
     import pandas as pd
 
     with tempfile.TemporaryDirectory() as tmp:
         api.dataset_download_file(KAGGLE_DATASET, file_name, path=tmp, force=True, unzip=True)
         path = next(p for p in Path(tmp).rglob("*") if p.is_file())
-        return pd.read_csv(path, dtype=str, low_memory=False)
+        wanted = None
+        if usecols:
+            header = pd.read_csv(path, nrows=0).columns
+            wanted = [c for c in usecols if c in header]
+        df = pd.read_csv(path, dtype=str, low_memory=False, usecols=wanted)
+        for c in usecols or ():
+            if c not in df.columns:
+                df[c] = None
+        return df
 
 
 # Columns that describe the whole published file. In the Kaggle CSVs they are filled only on
@@ -80,8 +88,10 @@ FILE_LEVEL_COLUMNS = (
 )
 
 
-def fill_file_columns(df):
-    cols = [c for c in FILE_LEVEL_COLUMNS if c in df.columns]
+def fill_file_columns(df, extra: tuple[str, ...] = ()):
+    """Carry file-level columns down. ``extra`` adds columns that are file-level for a given
+    file kind (e.g. storeid in price and promo files)."""
+    cols = [c for c in (*FILE_LEVEL_COLUMNS, *extra) if c in df.columns]
     if "file_name" in cols:
         df = df.copy()
         df[cols] = df[cols].ffill()

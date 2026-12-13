@@ -1,0 +1,81 @@
+"""End-to-end run of scripts/load_prices.py with fake snapshots, against a real Postgres."""
+
+import importlib.util
+from datetime import date
+from pathlib import Path
+
+import psycopg
+
+from sft.chains import BY_KEY
+from sft.migrate import migrate
+from sft.prices import Snapshot, make_line
+
+SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "load_prices.py"
+
+
+def load_script():
+    spec = importlib.util.spec_from_file_location("load_prices", SCRIPT)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def seed(db_url):
+    with psycopg.connect(db_url) as c:
+        migrate(c)
+        c.execute("insert into chain values ('shufersal','Shufersal','שופרסל',null,'direct')")
+        c.execute("insert into chain values ('victory','Victory','ויקטורי',null,'kaggle')")
+        for chain, code, area in [
+            ("shufersal", "1", True),
+            ("shufersal", "2", True),
+            ("shufersal", "3", False),
+            ("victory", "5", True),
+        ]:
+            c.execute(
+                "insert into store (chain_key, branch_code, in_area) values (%s, %s, %s)",
+                (chain, code, area),
+            )
+
+
+def snap(chain, code, day, items):
+    s = Snapshot(code, day, f"PriceFull-{code}-{day}")
+    s.lines = [make_line(BY_KEY[chain], c, n, p) for c, n, p in items]
+    return s
+
+
+def test_load_prices_end_to_end(db_url, monkeypatch, tmp_path):
+    seed(db_url)
+    mod = load_script()
+    monkeypatch.setattr(mod, "OUT", tmp_path)
+    monkeypatch.setenv("CHAINS", "shufersal,victory")
+    asked = {}
+
+    def fake_snapshots(chain, codes, api_holder):
+        asked[chain.key] = codes
+        d = date(2026, 12, 13)
+        if chain.key == "shufersal":
+            yield snap("shufersal", "1", d, [("7290000000015", "חלב", "7.90")])
+            yield snap(
+                "shufersal", "2", d, [("7290000000015", "חלב", "7.50"), ("2001", "עגבניה", "8.90")]
+            )
+        else:
+            yield LookupError("victory branch 5: not in the Kaggle price file")
+
+    monkeypatch.setattr(mod, "snapshots_for", fake_snapshots)
+    assert mod.main() == 1  # Victory loaded nothing: the run is marked failed
+
+    assert asked["shufersal"] == {"1", "2"}  # only in-area branches are requested
+    with psycopg.connect(db_url) as c:
+        assert c.execute("select count(*) from product").fetchone()[0] == 2
+        prices = c.execute(
+            "select s.branch_code, p.item_key, h.price_agorot from price_history h"
+            " join store s using (store_pk) join product p using (product_id) order by 1, 2"
+        ).fetchall()
+        assert prices == [
+            ("1", "07290000000015", 790),
+            ("2", "07290000000015", 750),
+            ("2", "shufersal:2001", 890),
+        ]
+    report = (tmp_path / "report.md").read_text(encoding="utf-8")
+    assert "| Shufersal | 2/2 | 2026-12-13 |" in report
+    assert "not in the Kaggle price file" in report
