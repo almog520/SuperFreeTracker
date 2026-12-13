@@ -82,3 +82,29 @@ def test_parse_versions(monkeypatch):
     assert mod.parse_versions("", [740, 741, 742]) == [740, 741, 742]
     assert mod.parse_versions("741-749", [740, 741, 742]) == [741, 742]
     assert mod.parse_versions("740", [740, 741]) == [740]
+
+
+def test_reset_keeps_history_when_kaggle_has_no_file(db_url, monkeypatch, tmp_path):
+    with psycopg.connect(db_url) as c:
+        migrate(c)
+        c.execute("insert into chain values ('victory', 'Victory', 'ויקטורי', null, 'kaggle')")
+        c.execute(
+            "insert into store (chain_key, branch_code, in_area, is_active)"
+            " values ('victory', '5', true, true)"
+        )
+        c.execute("insert into price_load values (1, '2026-12-13', 'today.xml', 1, 1, now())")
+        c.commit()
+
+    class NoFiles:
+        def dataset_download_file(self, *args, **kwargs):
+            raise RuntimeError("404 file not found")
+
+    mod = load_script(monkeypatch)
+    monkeypatch.setattr(mod, "kaggle_api", NoFiles)
+    monkeypatch.setattr(mod, "OUT", tmp_path)
+    monkeypatch.setenv("CHAINS", "victory")
+    monkeypatch.setenv("RESET", "true")
+    assert mod.main() == 0
+    with psycopg.connect(db_url) as c:
+        assert c.execute("select count(*) from price_load").fetchone()[0] == 1
+    assert "404 file not found" in (tmp_path / "report-victory.md").read_text(encoding="utf-8")

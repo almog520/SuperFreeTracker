@@ -6,7 +6,8 @@ merge as the daily load.
 
 The merge refuses a day older than the newest one loaded for a branch. So on a database that
 already has today's prices, set RESET=true: it first deletes the chain's in-area price history
-and load log (products are kept), then replays. The next daily run adds today again.
+and load log (products are kept) as soon as its first Kaggle snapshot has been read, then
+replays; a chain with no Kaggle files keeps its history. The next daily run adds today again.
 
 Env: CHAINS (one or more chain keys, default all), VERSIONS (e.g. "740-749", default all
 served), RESET ("true" to clear first), MAX_DB_MB (stop when the database grows past it).
@@ -42,6 +43,13 @@ def parse_versions(text: str, served: list[int]) -> list[int]:
     return [v for v in served if v in wanted]
 
 
+def clear_history(conn, store_pks: list[int]) -> None:
+    with conn.transaction():
+        conn.execute("delete from price_history where store_pk = any(%s)", (store_pks,))
+        conn.execute("delete from price_load where store_pk = any(%s)", (store_pks,))
+    conn.commit()
+
+
 def db_mb(conn) -> int:
     return conn.execute("select pg_database_size(current_database()) / 1048576").fetchone()[0]
 
@@ -71,13 +79,7 @@ def main() -> int:
             )
             if not stores:
                 continue
-            if reset:
-                pks = list(stores.values())
-                with conn.transaction():
-                    conn.execute("delete from price_history where store_pk = any(%s)", (pks,))
-                    conn.execute("delete from price_load where store_pk = any(%s)", (pks,))
-                conn.commit()
-                notes.append(f"{chain.name_en}: cleared history of {len(pks)} branches")
+            pending_reset = reset
             done = {
                 (pk, d, f)
                 for pk, d, f in conn.execute(
@@ -96,6 +98,13 @@ def main() -> int:
                         if isinstance(snap, Exception):
                             notes.append(f"{chain.name_en} v{version}: {snap}"[:300])
                             continue
+                        if pending_reset:
+                            # Only now: a chain with no Kaggle files keeps its history.
+                            clear_history(conn, list(stores.values()))
+                            done.clear()
+                            pending_reset = False
+                            notes.append(f"{chain.name_en}: cleared history of {len(stores)}"
+                                         " branches before replaying")  # fmt: skip
                         pk = stores[snap.branch_code]
                         st = per_day[snap.price_date]
                         if (pk, snap.price_date, snap.source_file) in done:
