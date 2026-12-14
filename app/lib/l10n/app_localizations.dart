@@ -606,7 +606,7 @@ abstract class L10n {
   /// No description provided for @signInGoogle.
   ///
   /// In en, this message translates to:
-  /// **'Sign in with Google'**
+  /// **'Sign in with Google or email'**
   String get signInGoogle;
 
   /// No description provided for @signInWhy.

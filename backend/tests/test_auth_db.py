@@ -113,3 +113,18 @@ def test_pages_and_app_links(client):
         assert r.headers["cache-control"] == "no-store"
     links = client.get("/.well-known/assetlinks.json").json()
     assert links[0]["target"]["package_name"] == "il.superfreetracker.superfreetracker"
+
+
+def test_login_page_offers_google_and_email(client):
+    html = client.get("/auth/login").text
+    for needle in (
+        'id="google"',
+        'id="email"',
+        'id="password"',
+        "/sign-in/email",
+        "/sign-up/email",
+        "/email-otp/send-verification-otp",
+        "/email-otp/verify-email",
+        "oauth_query: raw",
+    ):
+        assert needle in html

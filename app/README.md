@@ -13,8 +13,9 @@ To build the sample-data version instead, set the repository **variable** `API_U
 
 ## Sign-in
 
-Settings → Account → **Sign in with Google**. The phone's browser opens our login page
-(`/auth/login` on the API), which signs in with Google through Neon Auth and returns to the app.
+Settings → Account → **Sign in with Google or email**. The phone's browser opens our login page
+(`/auth/login` on the API), which signs in with Google, or with email and password (new accounts confirm a code sent
+by email), through Neon Auth and returns to the app.
 Once signed in, the list, clubs, language, theme and radius are saved to the account and come
 back on another phone. The location never leaves the phone. Signing out keeps everything on
 the phone.

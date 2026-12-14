@@ -303,7 +303,7 @@ class L10nEn extends L10n {
   String get account => 'Account';
 
   @override
-  String get signInGoogle => 'Sign in with Google';
+  String get signInGoogle => 'Sign in with Google or email';
 
   @override
   String get signInWhy => 'Keep your list, clubs and settings when you change phones.';
