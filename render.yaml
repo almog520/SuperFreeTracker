@@ -1,0 +1,24 @@
+# Render Blueprint for the price API (free plan).
+# In Render: New + → Blueprint → pick this repository. Render asks for DATABASE_URL
+# (the Neon connection string); it is stored by Render and never in this repository.
+services:
+  - type: web
+    name: superfreetracker-api
+    runtime: docker
+    plan: free
+    region: frankfurt # the closest Render region to Israel
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    autoDeploy: true
+    buildFilter:
+      paths:
+        - backend/src/**
+        - backend/sql/**
+        - backend/seed/**
+        - backend/pyproject.toml
+        - backend/Dockerfile
+    envVars:
+      - key: DATABASE_URL
+        sync: false # entered in Render's dashboard

@@ -10,6 +10,13 @@ Until the price service is hosted, the app runs on **sample data** and shows a b
 When it is hosted, add its address as the repository **variable** `API_URL`
 (Settings → Secrets and variables → Actions → Variables) and run App CI again.
 
+## Release key
+
+APKs are signed with one fixed key, so a new APK installs over the old one and keeps your list.
+The key lives only in two repository secrets: `ANDROID_KEYSTORE_BASE64` and
+`ANDROID_KEYSTORE_PASSWORD`. Without them, CI signs with a throwaway key and says so in a warning.
+Keep a private backup of the key: if it is lost, the app can only be uninstalled and reinstalled.
+
 ## How the code is laid out
 
 | Folder | What is in it |

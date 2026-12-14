@@ -91,3 +91,12 @@ pip install -e ".[api]"
 export DATABASE_URL=...   # from your own .env, never committed
 uvicorn sft.api.app:app --reload
 ```
+
+## Hosting (Render, free plan)
+
+`render.yaml` at the repository root describes the service. In Render: **New + → Blueprint**, pick
+this repository, and paste the Neon connection string when it asks for `DATABASE_URL`. Render then
+builds `backend/Dockerfile` and redeploys on every push that changes the backend.
+
+The free plan sleeps after about 15 minutes without requests; the next request waits 30–50 seconds
+while it wakes. The app waits up to 40 seconds.
