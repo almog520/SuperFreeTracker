@@ -34,8 +34,7 @@ class L10nEn extends L10n {
   String get listEmptyTitle => 'Your list is empty';
 
   @override
-  String get listEmptyBody =>
-      'Search above to add products, or scan a barcode.';
+  String get listEmptyBody => 'Search above to add products, or scan a barcode.';
 
   @override
   String get comparePrices => 'Compare prices';
@@ -85,12 +84,10 @@ class L10nEn extends L10n {
   String get errorTitle => 'Something went wrong';
 
   @override
-  String get errorOffline =>
-      'No connection. Check your internet and try again.';
+  String get errorOffline => 'No connection. Check your internet and try again.';
 
   @override
-  String get errorServer =>
-      'The price service didn\'t answer. Try again in a moment.';
+  String get errorServer => 'The price service didn\'t answer. Try again in a moment.';
 
   @override
   String get retry => 'Try again';
@@ -231,8 +228,7 @@ class L10nEn extends L10n {
   String get dealsEmptyTitle => 'No deals near you today';
 
   @override
-  String get dealsEmptyBody =>
-      'Check again tomorrow, or widen the radius in settings.';
+  String get dealsEmptyBody => 'Check again tomorrow, or widen the radius in settings.';
 
   @override
   String savePercent(String pct) {
@@ -311,8 +307,7 @@ class L10nEn extends L10n {
       'Sign-in with Google comes next. Your list and settings are kept on this phone for now.';
 
   @override
-  String get demoBanner =>
-      'Demo data: the app isn\'t connected to the price service yet.';
+  String get demoBanner => 'Demo data: the app isn\'t connected to the price service yet.';
 
   @override
   String get welcomeTitle => 'Welcome to SuperFreeTracker';

@@ -3,7 +3,9 @@
 An Android app that compares supermarket prices at the branches near you, using the price
 files Israeli chains must publish every day under the price transparency law.
 
-**Status:** milestones 1 to 9 done (setup, backfill check, exploration, stores and area, prices with history, promotions and clubs, daily schedule and checks, backfill, API). Next: milestone 10, sign-in and saved settings.
+**Status:** the data pipeline, the API and the Android app are built (milestones 1–9 and 11–15). The app runs on sample data until the API is hosted. Waiting on two decisions: where to host the API, and how sign-in should work (milestone 10).
+
+**Try the app:** Actions → **App CI** → latest green run → download `superfreetracker-apk` (details in [app/README.md](app/README.md)).
 
 ## What it will do (version 1)
 
@@ -34,6 +36,8 @@ Kaggle daily ──┴─> GitHub Actions job ─> Neon Postgres
 | **Prices**, **Promotions** | by hand, or from Daily | One step of the daily pipeline |
 | **Backfill prices** | by hand | Rebuilds history from the Kaggle versions still served |
 | **Storage report** | by hand | Database size per table; optional VACUUM FULL |
+| **App CI** | on app changes | Analyze, widget and golden tests, then builds the APK |
+| **App E2E** | on app changes | Patrol tests of the real app on an Android emulator |
 
 Run any of them from the repository's **Actions** tab: pick the workflow, then **Run workflow**.
 
@@ -43,9 +47,9 @@ Run any of them from the repository's **Actions** tab: pick the workflow, then *
 | --- | --- |
 | `backend/` | Python: ingestion, data model, and the API (`src/sft/api/`, see [docs/api.md](docs/api.md)) |
 | `backend/scripts/` | Scheduled and one-off jobs: `load_stores.py`, `load_prices.py`, `load_promos.py`, `check_data.py`, `backfill_prices.py`, `storage_report.py`, and the early checks |
-| `app/` | Flutter Android app (from milestone 11) |
+| `app/` | Flutter Android app: design system, screens, widget/golden tests (`test/`), E2E tests (`patrol_test/`) |
 | `docs/` | Setup guide, data notes, data model, backfill findings, backlog; `docs/generated/` holds reports written by CI |
-| `.github/workflows/` | CI, data jobs and (later) the APK build and Patrol tests |
+| `.github/workflows/` | CI, data jobs, the APK build and the Patrol tests |
 
 ## Setup
 

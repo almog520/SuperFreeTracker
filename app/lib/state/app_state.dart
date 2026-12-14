@@ -26,7 +26,7 @@ class GpsLocationService implements LocationService {
       final p = await Geolocator.getCurrentPosition(
         locationSettings: const LocationSettings(
           accuracy: LocationAccuracy.medium,
-          timeLimit: Duration(seconds: 15),
+          timeLimit: Duration(seconds: 8),
         ),
       );
       return (lat: p.latitude, lon: p.longitude);

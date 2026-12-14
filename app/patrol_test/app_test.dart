@@ -45,7 +45,8 @@ void main() {
     await $(en.continueLabel).tap();
     await $(en.allowLocation).tap();
     await allowIfAsked($);
-    await $(en.listEmptyTitle).waitUntilVisible();
+    // Finding the position can take a few seconds (the app gives up after 8).
+    await $(en.listEmptyTitle).waitUntilVisible(timeout: const Duration(seconds: 30));
   });
 
   patrolTest('build a list and compare it across branches', ($) async {
@@ -67,6 +68,13 @@ void main() {
     await $(en.branchDetails).waitUntilVisible();
     await $.tester.pageBack();
     await $.pumpAndSettle();
+    await $(en.cheapest).waitUntilVisible();
+
+    // A Tiv Taam item makes its club worth joining.
+    await openTab($, en.navList);
+    await $(const Key('search')).enterText('קולה');
+    await $(const Key('add-4')).tap();
+    await openTab($, en.navCompare);
     await $(en.clubSavingsTitle).scrollTo();
   });
 

@@ -96,8 +96,7 @@ class L10nHe extends L10n {
   String get compareEmptyTitle => 'אין עדיין מה להשוות';
 
   @override
-  String get compareEmptyBody =>
-      'הוסיפו מוצרים לרשימה, ונמצא את הסניף הזול ביותר לידכם.';
+  String get compareEmptyBody => 'הוסיפו מוצרים לרשימה, ונמצא את הסניף הזול ביותר לידכם.';
 
   @override
   String get goToList => 'לרשימה שלי';
@@ -180,15 +179,13 @@ class L10nHe extends L10n {
   String get check => 'בדיקה';
 
   @override
-  String get cameraDenied =>
-      'הרשאת המצלמה כבויה. אפשר להקליד את הברקוד, או לאשר מצלמה בהגדרות.';
+  String get cameraDenied => 'הרשאת המצלמה כבויה. אפשר להקליד את הברקוד, או לאשר מצלמה בהגדרות.';
 
   @override
   String get unknownBarcodeTitle => 'הברקוד הזה לא מוכר לנו';
 
   @override
-  String get unknownBarcodeBody =>
-      'הוא לא נמכר בסניפים לידכם, או שהוא נמכר במשקל.';
+  String get unknownBarcodeBody => 'הוא לא נמכר בסניפים לידכם, או שהוא נמכר במשקל.';
 
   @override
   String get scanAgain => 'סריקה נוספת';
@@ -290,8 +287,7 @@ class L10nHe extends L10n {
   String get clubs => 'המועדונים שלי';
 
   @override
-  String get clubsHelp =>
-      'סמנו את המועדונים והכרטיסים שיש לכם. מחירי החברים ייכללו בסכומים.';
+  String get clubsHelp => 'סמנו את המועדונים והכרטיסים שיש לכם. מחירי החברים ייכללו בסכומים.';
 
   @override
   String get creditCard => 'כרטיס אשראי';
@@ -303,19 +299,16 @@ class L10nHe extends L10n {
   String get account => 'חשבון';
 
   @override
-  String get signInSoon =>
-      'התחברות עם Google תגיע בקרוב. בינתיים הרשימה וההגדרות נשמרות בטלפון.';
+  String get signInSoon => 'התחברות עם Google תגיע בקרוב. בינתיים הרשימה וההגדרות נשמרות בטלפון.';
 
   @override
-  String get demoBanner =>
-      'נתוני הדגמה: האפליקציה עוד לא מחוברת לשירות המחירים.';
+  String get demoBanner => 'נתוני הדגמה: האפליקציה עוד לא מחוברת לשירות המחירים.';
 
   @override
   String get welcomeTitle => 'ברוכים הבאים ל-SuperFreeTracker';
 
   @override
-  String get welcomeBody =>
-      'השוו מחירי סופרמרקטים בסניפים לידכם, ובדקו אם מבצע אמיתי.';
+  String get welcomeBody => 'השוו מחירי סופרמרקטים בסניפים לידכם, ובדקו אם מבצע אמיתי.';
 
   @override
   String get chooseLanguage => 'בחרו שפה';
