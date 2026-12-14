@@ -69,13 +69,19 @@ def check_chain(conn, chain, today: date) -> list[Finding]:
     ).fetchall()
     if not rows:
         return out
-    fresh = [r for r in rows if r[3] and (today - r[3]).days <= lag]
+    # Branches that have never had a price file (e.g. 20 Fresh Market branches publish none)
+    # are reported, but don't count: only branches that stopped publishing are an error.
+    never = [r for r in rows if r[3] is None]
+    published = [r for r in rows if r[3] is not None]
+    fresh = [r for r in published if (today - r[3]).days <= lag]
     stale = [r for r in rows if r not in fresh]
-    if len(fresh) < MIN_FRESH_SHARE * len(rows):
+    if published and len(fresh) < MIN_FRESH_SHARE * len(published):
         err(
-            f"only {len(fresh)} of {len(rows)} in-area branches have prices from the last {lag}"
-            " days"
+            f"only {len(fresh)} of {len(published)} in-area branches that publish prices have"
+            f" prices from the last {lag} days"
         )
+    if never:
+        warn(f"{len(never)} in-area branches have never published a price file")
     if stale:
         names = ", ".join(f"{r[1]} ({r[3] or 'never'})" for r in stale[:12])
         warn(f"{len(stale)} branches without prices from the last {lag} days: {names}")
