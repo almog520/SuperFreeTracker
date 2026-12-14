@@ -16,7 +16,14 @@ def migrate(conn: psycopg.Connection) -> list[str]:
     """Apply new migrations. A Postgres advisory lock makes concurrent callers run one at a time."""
     conn.execute("select pg_advisory_lock(%s)", (MIGRATION_LOCK,))
     try:
-        return _migrate(conn)
+        applied = _migrate(conn)
+        # Commit before unlocking: otherwise the next caller can take the lock, not yet see
+        # these migrations, and apply them a second time.
+        conn.commit()
+        return applied
+    except BaseException:
+        conn.rollback()
+        raise
     finally:
         conn.execute("select pg_advisory_unlock(%s)", (MIGRATION_LOCK,))
         conn.commit()
