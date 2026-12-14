@@ -1,0 +1,41 @@
+name: Probe services
+
+# Checks by hand that the hosted API and Neon Auth answer, and which sign-in routes Neon Auth
+# offers. Reads only public addresses; sends no secrets.
+on:
+  workflow_dispatch:
+
+env:
+  API: https://superfreetracker-api.onrender.com
+  AUTH: https://ep-red-cake-bg9e3o5e.neonauth.c-9.eu-central-1.aws.neon.tech/neondb/auth
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: API
+        run: |
+          for p in /health /chains "/stores/near?lat=32.0158&lon=34.7874&radius_km=5" "/deals?lat=32.0158&lon=34.7874&radius_km=5&limit=3"; do
+            echo "== GET $p"
+            curl -s -m 90 -o body -w "HTTP %{http_code} in %{time_total}s\n" "$API$p"
+            head -c 600 body; echo
+          done
+      - name: Neon Auth
+        run: |
+          for p in /ok /.well-known/jwks.json /get-session /open-api/generate-schema; do
+            echo "== GET $p"
+            curl -s -m 30 -o body -w "HTTP %{http_code}\n" "$AUTH$p"
+            if [ "$p" = /open-api/generate-schema ]; then
+              jq -r '.paths | keys[]' body 2>/dev/null | head -150 || head -c 400 body
+            else
+              head -c 400 body
+            fi
+            echo
+          done
+          echo "== POST /sign-in/social (google, from the API's origin)"
+          curl -s -m 30 -D headers -o body -w "HTTP %{http_code}\n" -X POST "$AUTH/sign-in/social" \
+            -H 'content-type: application/json' -H "origin: $API" \
+            -d "{\"provider\":\"google\",\"callbackURL\":\"$API/auth/done\",\"disableRedirect\":true}"
+          head -c 400 body | sed -E 's/(state=)[^&"]+/\1…/g'; echo
+          grep -i '^set-cookie' headers | sed -E 's/=([^;]{6})[^;]*/=\1…/' || true
