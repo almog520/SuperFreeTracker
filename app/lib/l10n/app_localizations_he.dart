@@ -263,6 +263,16 @@ class L10nHe extends L10n {
   String get radius => 'רדיוס חיפוש';
 
   @override
+  String get includeDrugstores => 'לכלול פארם';
+
+  @override
+  String get includeDrugstoresHelp =>
+      'סופר-פארם: קוסמטיקה, בריאות ותינוקות. כבו כדי להשוות רק סופרמרקטים.';
+
+  @override
+  String get drugstore => 'פארם';
+
+  @override
   String radiusValue(String km) {
     return '$km ק\"מ';
   }
@@ -299,7 +309,7 @@ class L10nHe extends L10n {
   String get account => 'חשבון';
 
   @override
-  String get signInGoogle => 'התחברות עם Google';
+  String get signInGoogle => 'התחברות עם Google או אימייל';
 
   @override
   String get signInWhy => 'שמירת הרשימה, המועדונים וההגדרות גם כשמחליפים טלפון.';
@@ -365,4 +375,38 @@ class L10nHe extends L10n {
   String pricesFrom(String date) {
     return 'מחירים מ-$date';
   }
+
+  @override
+  String get updateAvailable => 'גרסה חדשה של האפליקציה מוכנה.';
+
+  @override
+  String get updateNow => 'עדכון';
+
+  @override
+  String updateDownloading(String percent) {
+    return 'מוריד את העדכון… $percent%';
+  }
+
+  @override
+  String get updateInstalling => 'כדי לסיים, יש להקיש על \'עדכון\' בחלון של Android.';
+
+  @override
+  String get updateFailed => 'העדכון לא ירד.';
+
+  @override
+  String get about => 'אודות';
+
+  @override
+  String appVersion(String version) {
+    return 'גרסה $version';
+  }
+
+  @override
+  String get appVersionLocal => 'גרסת פיתוח';
+
+  @override
+  String get checkForUpdates => 'בדיקת עדכונים';
+
+  @override
+  String get upToDate => 'הגרסה שלך היא העדכנית ביותר.';
 }

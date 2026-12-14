@@ -201,6 +201,23 @@ void main() {
       expect(h.settings.radiusKm, lessThan(5));
     });
 
+    testWidgets('drugstores can be left out of comparisons', (tester) async {
+      final h = await pumpApp(tester);
+      expect(h.settings.area.sectors, isEmpty);
+      await openTab(tester, en.navSettings);
+      final toggle = find.byKey(const Key('include-drugstores'));
+      await tester.scrollUntilVisible(toggle, 200);
+      await tester.pumpAndSettle();
+      await tester.tap(toggle);
+      await tester.pumpAndSettle();
+      expect(h.settings.includeDrugstores, isFalse);
+      expect(h.settings.area.sectors, ['supermarket']);
+      expect(h.settings.area.toQuery()['sector'], ['supermarket']);
+      expect(h.settings.toSynced()['include_drugstores'], isFalse);
+      h.settings.applySynced({'include_drugstores': true});
+      expect(h.settings.includeDrugstores, isTrue);
+    });
+
     testWidgets('location refused keeps Holon and explains', (tester) async {
       final h = await pumpApp(tester);
       await openTab(tester, en.navSettings);

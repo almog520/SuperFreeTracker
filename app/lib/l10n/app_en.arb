@@ -158,6 +158,9 @@
   "themeLight": "Light",
   "themeDark": "Dark",
   "radius": "Search radius",
+  "includeDrugstores": "Include drugstores",
+  "includeDrugstoresHelp": "Super-Pharm: cosmetics, health and baby products. Turn off to compare supermarkets only.",
+  "drugstore": "Drugstore",
   "radiusValue": "{km} km",
   "@radiusValue": {
     "placeholders": {
@@ -176,7 +179,7 @@
   "creditCard": "Credit card",
   "club": "Club",
   "account": "Account",
-  "signInGoogle": "Sign in with Google",
+  "signInGoogle": "Sign in with Google or email",
   "signInWhy": "Keep your list, clubs and settings when you change phones.",
   "signingIn": "Signing in…",
   "signedInSynced": "Your list and settings are saved to your account.",
@@ -210,5 +213,29 @@
         "type": "String"
       }
     }
-  }
+  },
+  "updateAvailable": "A new version of the app is ready.",
+  "updateNow": "Update",
+  "updateDownloading": "Downloading the update… {percent}%",
+  "@updateDownloading": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "updateInstalling": "Tap Update in Android's window to finish.",
+  "updateFailed": "The update didn't download.",
+  "about": "About",
+  "appVersion": "Version {version}",
+  "@appVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "appVersionLocal": "Developer build",
+  "checkForUpdates": "Check for updates",
+  "upToDate": "You have the latest version."
 }
