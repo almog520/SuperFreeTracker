@@ -89,7 +89,7 @@
   "creditCard": "כרטיס אשראי",
   "club": "מועדון",
   "account": "חשבון",
-  "signInGoogle": "התחברות עם Google",
+  "signInGoogle": "התחברות עם Google או אימייל",
   "signInWhy": "שמירת הרשימה, המועדונים וההגדרות גם כשמחליפים טלפון.",
   "signingIn": "מתחבר…",
   "signedInSynced": "הרשימה וההגדרות נשמרות בחשבון שלך.",
@@ -109,5 +109,15 @@
   "notNow": "לא עכשיו",
   "getStarted": "בואו נתחיל",
   "continueLabel": "המשך",
-  "pricesFrom": "מחירים מ-{date}"
+  "pricesFrom": "מחירים מ-{date}",
+  "updateAvailable": "גרסה חדשה של האפליקציה מוכנה.",
+  "updateNow": "עדכון",
+  "updateDownloading": "מוריד את העדכון… {percent}%",
+  "updateInstalling": "כדי לסיים, יש להקיש על 'עדכון' בחלון של Android.",
+  "updateFailed": "העדכון לא ירד.",
+  "about": "אודות",
+  "appVersion": "גרסה {version}",
+  "appVersionLocal": "גרסת פיתוח",
+  "checkForUpdates": "בדיקת עדכונים",
+  "upToDate": "הגרסה שלך היא העדכנית ביותר."
 }

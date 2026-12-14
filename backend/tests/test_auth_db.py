@@ -115,6 +115,21 @@ def test_pages_and_app_links(client):
     assert links[0]["target"]["package_name"] == "il.superfreetracker.superfreetracker"
 
 
+def test_login_page_offers_google_and_email(client):
+    html = client.get("/auth/login").text
+    for needle in (
+        'id="google"',
+        'id="email"',
+        'id="password"',
+        "/sign-in/email",
+        "/sign-up/email",
+        "/email-otp/send-verification-otp",
+        "/email-otp/verify-email",
+        "oauth_query: raw",
+    ):
+        assert needle in html
+
+
 def test_settings_save_after_reads_on_the_real_pool(db_url):
     """Regression: reads mark the pooled connection read-only; a save on the same
     connection afterwards must still work (it failed on Render with ReadOnlySqlTransaction)."""

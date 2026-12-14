@@ -313,7 +313,7 @@ class L10nEn extends L10n {
   String get account => 'Account';
 
   @override
-  String get signInGoogle => 'Sign in with Google';
+  String get signInGoogle => 'Sign in with Google or email';
 
   @override
   String get signInWhy => 'Keep your list, clubs and settings when you change phones.';
@@ -380,4 +380,38 @@ class L10nEn extends L10n {
   String pricesFrom(String date) {
     return 'Prices from $date';
   }
+
+  @override
+  String get updateAvailable => 'A new version of the app is ready.';
+
+  @override
+  String get updateNow => 'Update';
+
+  @override
+  String updateDownloading(String percent) {
+    return 'Downloading the update… $percent%';
+  }
+
+  @override
+  String get updateInstalling => 'Tap Update in Android\'s window to finish.';
+
+  @override
+  String get updateFailed => 'The update didn\'t download.';
+
+  @override
+  String get about => 'About';
+
+  @override
+  String appVersion(String version) {
+    return 'Version $version';
+  }
+
+  @override
+  String get appVersionLocal => 'Developer build';
+
+  @override
+  String get checkForUpdates => 'Check for updates';
+
+  @override
+  String get upToDate => 'You have the latest version.';
 }

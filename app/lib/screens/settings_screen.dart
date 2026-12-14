@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 
 import '../data/api.dart';
 import '../data/models.dart';
+import '../data/updates.dart';
 import '../design/components.dart';
 import '../l10n/app_localizations.dart';
 import '../state/app_state.dart';
@@ -180,6 +181,53 @@ class _SettingsScreenState extends State<SettingsScreen> {
               ],
             ),
           ),
+          const SizedBox(height: Space.xl),
+          SectionHeader(l.about),
+          const _AboutCard(),
+        ],
+      ),
+    );
+  }
+}
+
+/// The app's version and a manual "Check for updates".
+class _AboutCard extends StatelessWidget {
+  const _AboutCard();
+
+  @override
+  Widget build(BuildContext context) {
+    final l = L10n.of(context);
+    final u = context.watch<Updater>();
+    return AppCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            u.enabled ? l.appVersion('1.0.${u.currentBuild}') : l.appVersionLocal,
+            style: context.text.titleMedium,
+          ),
+          if (u.phase == UpdatePhase.upToDate) ...[
+            const SizedBox(height: Space.xs),
+            Text(
+              l.upToDate,
+              key: const Key('up-to-date'),
+              style: context.text.bodyMedium?.copyWith(color: context.colors.onSurfaceVariant),
+            ),
+          ],
+          if (u.enabled) ...[
+            const SizedBox(height: Space.md),
+            SecondaryButton(
+              key: const Key('check-updates'),
+              label: l.checkForUpdates,
+              icon: Icons.refresh,
+              onPressed: u.phase == UpdatePhase.checking
+                  ? null
+                  : () {
+                      u.dismissed = false;
+                      u.check();
+                    },
+            ),
+          ],
         ],
       ),
     );
