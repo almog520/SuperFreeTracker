@@ -1,6 +1,6 @@
 # Kaggle check: erlichsefi/israeli-supermarkets-2024
 
-Checked 2026-12-14T18:59:26.759661+00:00 by `backend/scripts/check_kaggle.py`.
+Checked 2026-12-14T21:10:44.205024+00:00 by `backend/scripts/check_kaggle.py`.
 
 | Fact | Value |
 | --- | --- |
