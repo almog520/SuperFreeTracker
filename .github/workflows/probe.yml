@@ -23,7 +23,7 @@ jobs:
             curl -s -m 60 -o body -w "try $i: HTTP %{http_code} in %{time_total}s\n" "$API/health"
             grep -q ok body && break
           done
-          for p in /health /chains "/stores/near?lat=32.0158&lon=34.7874&radius_km=5" "/deals?lat=32.0158&lon=34.7874&radius_km=5&limit=3"; do
+          for p in /health /chains "/stores/near?lat=32.0158&lon=34.7874&radius_km=5" "/deals?lat=32.0158&lon=34.7874&radius_km=5&limit=3" /.well-known/assetlinks.json /auth/login /auth/consent /auth/callback /me; do
             echo "== GET $p"
             curl -s -m 90 -o body -w "HTTP %{http_code} in %{time_total}s\n" "$API$p"
             head -c 600 body; echo
