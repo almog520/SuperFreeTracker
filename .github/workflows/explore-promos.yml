@@ -39,4 +39,4 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add docs/generated
           git diff --cached --quiet || git commit -m "Promotions exploration report [skip ci]"
-          git pull --rebase && git push
+          bash .github/scripts/push_report.sh
