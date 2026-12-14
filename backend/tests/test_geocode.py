@@ -6,6 +6,8 @@ class Offline:
 
     def get(self, *a, **k):
         class R:
+            status_code = 200
+
             def raise_for_status(self):
                 pass
 
@@ -113,3 +115,35 @@ def test_store_tries_short_city_and_structured_search():
         "S|יהודה מכבי 81|תל אביב": [32.0905, 34.7795],
     }
     assert g.store("יהודה מכבי 81", "תל אביב - יפו") == ((32.0905, 34.7795), "address")
+
+
+def _client(statuses):
+    """An httpx client that answers with the given statuses in turn (200 finds Holon)."""
+    import httpx
+
+    calls = iter(statuses)
+
+    def handler(request):
+        status = next(calls)
+        if status == "timeout":
+            raise httpx.ReadTimeout("slow", request=request)
+        body = [{"lat": "32.0108", "lon": "34.78"}] if status == 200 else []
+        return httpx.Response(status, json=body)
+
+    return httpx.Client(transport=httpx.MockTransport(handler))
+
+
+def test_busy_nominatim_is_retried():
+    g = Geocoder(client=_client([503, "timeout", 200]), pause_s=0)
+    g.cache = {}
+    g.retry_pause_s = 0
+    assert g.city("חולון") == (32.0108, 34.78)
+    assert g.lookups == 3 and g.failures == 0
+
+
+def test_nominatim_down_gives_no_answer_and_caches_nothing():
+    g = Geocoder(client=_client([503, 503, 503]), pause_s=0)
+    g.cache = {}
+    g.retry_pause_s = 0
+    assert g.city("חולון") is None
+    assert g.failures == 1 and "חולון, ישראל" not in g.cache
