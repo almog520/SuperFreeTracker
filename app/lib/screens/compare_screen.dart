@@ -158,7 +158,7 @@ class _StoreCard extends StatelessWidget {
                 if (best) ...[SavingBadge(label: l.cheapest), const SizedBox(height: Space.sm)],
                 Text(he ? s.chainNameHe : s.chainNameEn, style: context.text.titleMedium),
                 Text(
-                  s.name,
+                  s.isPharmacy ? '${s.name} · ${l.drugstore}' : s.name,
                   style: context.text.bodyMedium?.copyWith(color: context.colors.onSurfaceVariant),
                 ),
                 const SizedBox(height: Space.xs),

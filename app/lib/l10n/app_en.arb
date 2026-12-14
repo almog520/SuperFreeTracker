@@ -158,6 +158,9 @@
   "themeLight": "Light",
   "themeDark": "Dark",
   "radius": "Search radius",
+  "includeDrugstores": "Include drugstores",
+  "includeDrugstoresHelp": "Super-Pharm: cosmetics, health and baby products. Turn off to compare supermarkets only.",
+  "drugstore": "Drugstore",
   "radiusValue": "{km} km",
   "@radiusValue": {
     "placeholders": {

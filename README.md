@@ -17,7 +17,8 @@ files Israeli chains must publish every day under the price transparency law.
 - Hebrew and English, right-to-left layout, Google sign-in so lists and settings are saved.
 
 Area: branches within 10 km of Holon. Chains: Shufersal, Rami Levy, Victory, Yochananof,
-Osher Ad, Yeinot Bitan (now Carrefour), Hatzi Hinam, Tiv Taam, Neto Hischon (under Super Sapir), Universe (under Shufersal).
+Osher Ad, Yeinot Bitan (now Carrefour), Hatzi Hinam, Tiv Taam, Neto Hischon (under Super Sapir), Universe (under Shufersal),
+and the drugstore chain Super-Pharm (its 10 nearest branches; the app can leave drugstores out).
 
 ## How it fits together
 

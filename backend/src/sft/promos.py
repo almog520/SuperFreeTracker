@@ -359,18 +359,26 @@ KAGGLE_PROMO_COLUMNS = [
 def snapshots_kaggle(
     chain: Chain, branch_codes: set[str], api
 ) -> Iterator[PromoSnapshot | Exception]:
-    """The newest PromoFull of each wanted branch, from the newest Kaggle version."""
+    """The newest PromoFull of each wanted branch, from the newest Kaggle version.
+
+    Read in chunks, keeping only the wanted branches: some chains' promo CSVs are several GB
+    (Super-Pharm's is 3.3 GB) and would not fit in a runner's memory whole."""
     from israeli_prices.chains.base import parse_filename
 
     from sft.prices import file_date
-    from sft.sources import fill_file_columns, kaggle_csv, norm_code
+    from sft.sources import kaggle_csv_filtered, norm_code
 
-    df = kaggle_csv(api, chain.kaggle_file("promo_full"), usecols=KAGGLE_PROMO_COLUMNS)
-    df = fill_file_columns(df, extra=("storeid",))
-    from_name = df["file_name"].map(lambda n: norm_code(parse_filename(str(n))[1] or ""))
-    df["branch"] = df["storeid"].map(norm_code).where(df["storeid"].notna(), from_name)
-    df.loc[df["branch"] == "", "branch"] = from_name
-    df = df[df["branch"].isin(branch_codes)]
+    def keep(chunk):
+        from_name = chunk["file_name"].map(lambda n: norm_code(parse_filename(str(n))[1] or ""))
+        branch = chunk["storeid"].map(norm_code).where(chunk["storeid"].notna(), from_name)
+        branch = branch.where(branch != "", from_name)
+        chunk["branch"] = branch
+        return branch.isin(branch_codes)
+
+    df = kaggle_csv_filtered(
+        api, chain.kaggle_file("promo_full"), KAGGLE_PROMO_COLUMNS + ["branch"], keep,
+        extra_file_columns=("storeid",),
+    )  # fmt: skip
     missing = sorted(branch_codes - set(df["branch"]))
     if missing:
         yield LookupError(

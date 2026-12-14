@@ -266,6 +266,16 @@ class L10nEn extends L10n {
   String get radius => 'Search radius';
 
   @override
+  String get includeDrugstores => 'Include drugstores';
+
+  @override
+  String get includeDrugstoresHelp =>
+      'Super-Pharm: cosmetics, health and baby products. Turn off to compare supermarkets only.';
+
+  @override
+  String get drugstore => 'Drugstore';
+
+  @override
   String radiusValue(String km) {
     return '$km km';
   }

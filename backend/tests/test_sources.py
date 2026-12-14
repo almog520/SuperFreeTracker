@@ -77,3 +77,32 @@ def test_kaggle_snapshots_one_per_day():
     newest = list(snapshots_kaggle(chain, {"5", "7"}, FakeKaggle(PRICE_CSV)))
     assert isinstance(newest[0], LookupError) and "7" in str(newest[0])
     assert [str(s.price_date) for s in newest[1:]] == ["2026-12-11"]
+
+
+_DATES = "2026-12-01 00:00:00,2099-01-01 00:00:00,0,0,"
+PROMO_CSV = (
+    "file_name,storeid,promotionid,promotiondescription,promotionstartdatetime,"
+    "promotionenddatetime,clubid,additionaliscoupon,groups\n"
+    f"PromoFull7290172900007-001-005-20261210-020000.gz.xml,5,P1,שמפו 1+1,{_DATES}\n"
+    f",,P2,קרם,{_DATES}\n"
+    f"PromoFull7290172900007-001-009-20261210-020000.gz.xml,9,P9,אחר,{_DATES}\n"
+    f"PromoFull7290172900007-001-005-20261211-020000.gz.xml,5,P3,סבון,{_DATES}\n"
+)
+
+
+def test_kaggle_promos_are_read_in_chunks_per_branch(monkeypatch):
+    import sft.sources
+    from sft.chains import BY_KEY
+    from sft.promos import snapshots_kaggle
+
+    real = sft.sources.kaggle_csv_filtered
+
+    def tiny_chunks(*args, **kwargs):
+        return real(*args, **kwargs, chunk_rows=1)
+
+    monkeypatch.setattr(sft.sources, "kaggle_csv_filtered", tiny_chunks)
+    out = list(snapshots_kaggle(BY_KEY["super-pharm"], {"5", "7"}, FakeKaggle(PROMO_CSV)))
+    assert isinstance(out[0], LookupError) and "7" in str(out[0])
+    (snap,) = out[1:]
+    assert (snap.branch_code, str(snap.day)) == ("5", "2026-12-11")  # newest file only
+    assert [p.promotion_id for p in snap.promos] == ["P3"]

@@ -114,3 +114,35 @@ def test_radius_override_from_environment(db_url, monkeypatch, tmp_path):
     assert run(mod, monkeypatch, tmp_path, {"shufersal": [store("1", "6600")]}) == 0
     with psycopg.connect(db_url) as conn:
         assert conn.execute("select in_area from store").fetchone()[0] is False
+
+
+def test_pharmacy_sector_and_branch_cap(db_url, monkeypatch, tmp_path):
+    mod = load_script()
+    from dataclasses import replace
+
+    pharm_chain = next(c for c in mod.CHAINS if c.key == "super-pharm")
+    monkeypatch.setattr(mod, "CHAINS", (replace(pharm_chain, max_branches=1),))
+    # Branch 1 is at the address (about 0.6 km away), branch 2 at the city centre (0 km).
+    pharm = [store("1", "6600"), store("2", "6600", "רחוב לא קיים 9")]
+    assert run(mod, monkeypatch, tmp_path, {"super-pharm": pharm}) == 0
+    with psycopg.connect(db_url) as conn:
+        assert conn.execute(
+            "select sector from chain where chain_key = 'super-pharm'"
+        ).fetchone() == ("pharmacy",)
+        assert dict(
+            conn.execute("select branch_code, in_area from store where chain_key = 'super-pharm'")
+        ) == {"1": False, "2": True}  # only the nearest one is kept
+    assert "1 more left out" in (tmp_path / "out" / "report.md").read_text(encoding="utf-8")
+
+
+def test_cap_branches_keeps_the_nearest():
+    mod = load_script()
+    stores = [
+        {"in_area": True, "distance_km": 3.0},
+        {"in_area": True, "distance_km": 1.0},
+        {"in_area": False, "distance_km": 0.5},
+        {"in_area": True, "distance_km": 2.0},
+    ]
+    assert mod.cap_branches(stores, None) == 0
+    assert mod.cap_branches(stores, 2) == 1
+    assert [s["in_area"] for s in stores] == [False, True, False, True]

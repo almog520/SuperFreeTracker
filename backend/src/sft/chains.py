@@ -8,6 +8,10 @@ Sources:
 - ``geo_blocked``: the chain's portal refuses requests from outside Israel, so a
   GitHub-hosted runner (in the US) cannot download it directly. Source: the scraper
   project's weekly reachability report (2026-12-07).
+- ``sector``: ``supermarket`` or ``pharmacy`` (a drugstore such as Super-Pharm, mostly
+  cosmetics and health). The app lets shoppers leave pharmacies out of comparisons.
+- ``max_branches``: keep only this many in-area branches, nearest first, to save database
+  space. ``None`` keeps every branch in the area.
 """
 
 from __future__ import annotations
@@ -26,6 +30,8 @@ class Chain:
     geo_blocked: bool = False
     kaggle_folder: str | None = None  # folder in the Kaggle dataset (daily for geo-blocked
     # chains; backfill for all)
+    sector: str = "supermarket"  # supermarket | pharmacy
+    max_branches: int | None = None
 
     @property
     def source(self) -> str:
@@ -124,6 +130,24 @@ CHAINS: tuple[Chain, ...] = (
         "SUPER_SAPIR",
         kaggle_folder="supersapir",
     ),
+    # Drugstore chain: cosmetics, health and some groceries. Geo-blocked (reachability report
+    # of 2026-12-07), so it comes from Kaggle. Its PriceFull CSV there is the biggest of all
+    # (1.2 GB, promotions 3.3 GB), so only the nearest branches are kept (a first guess; see
+    # docs/data-notes.md).
+    Chain(
+        "super-pharm",
+        "Super-Pharm",
+        "סופר-פארם",
+        "7290172900007",
+        "super-pharm",
+        "SUPER_PHARM",
+        geo_blocked=True,
+        kaggle_folder="superpharm",
+        sector="pharmacy",
+        max_branches=10,
+    ),
 )
+
+SECTORS = ("supermarket", "pharmacy")
 
 BY_KEY = {c.key: c for c in CHAINS}
