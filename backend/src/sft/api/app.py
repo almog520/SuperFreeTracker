@@ -16,6 +16,8 @@ from fastapi import Depends, FastAPI, HTTPException, Query, Request
 from pydantic import BaseModel, Field
 
 from sft.api import queries as q
+from sft.api.auth import CurrentUser, SavedSettings
+from sft.api.auth import router as auth_router
 from sft.db import database_url
 from sft.geo import HOLON
 from sft.verdict import verdict
@@ -47,6 +49,7 @@ app = FastAPI(
     description="Supermarket prices near you, from the chains' price transparency files.",
     lifespan=lifespan,
 )
+app.include_router(auth_router)
 
 
 def get_conn(request: Request):
@@ -55,11 +58,17 @@ def get_conn(request: Request):
         yield conn
 
 
+def get_write_conn(request: Request):
+    with request.app.state.pool.connection() as conn:
+        yield conn
+
+
 def get_today() -> date:
     return today()
 
 
 Conn = Annotated[object, Depends(get_conn)]
+WriteConn = Annotated[object, Depends(get_write_conn)]
 Today = Annotated[date, Depends(get_today)]
 Lat = Annotated[float, Query(ge=29.0, le=34.0, description="Latitude (Israel)")]
 Lon = Annotated[float, Query(ge=34.0, le=36.0, description="Longitude (Israel)")]
@@ -290,3 +299,45 @@ def deals(conn: Conn, now: Today, lat: Lat = HOLON[0], lon: Lon = HOLON[1],
     kept = kept[:limit]
     names = q.products_by_ids(conn, [d["product_id"] for d in kept])
     return [d | {"product": names.get(d["product_id"]), "store": near[d["store_id"]]} for d in kept]
+
+
+# --- signed-in user (milestone 10) ----------------------------------------------------------
+
+
+@app.get("/me")
+def me(user: CurrentUser, conn: Conn):
+    """Who is signed in. Name and email come from Neon Auth's user table when readable."""
+    name, email, image = user.name, user.email, None
+    try:
+        row = conn.execute(
+            'select name, email, image from neon_auth."user" where id::text = %s', (user.id,)
+        ).fetchone()
+        if row:
+            name, email, image = row
+    except Exception:  # noqa: BLE001 - neon_auth may be absent (tests) or not readable
+        conn.rollback()
+    return {"user_id": user.id, "name": name, "email": email, "image": image}
+
+
+@app.get("/me/settings")
+def get_settings(user: CurrentUser, conn: Conn):
+    row = conn.execute(
+        "select settings, updated_at from user_settings where user_id = %s", (user.id,)
+    ).fetchone()
+    if not row:
+        return {"settings": None, "updated_at": None}
+    return {"settings": row[0], "updated_at": row[1]}
+
+
+@app.put("/me/settings")
+def put_settings(body: SavedSettings, user: CurrentUser, conn: WriteConn):
+    from psycopg.types.json import Jsonb
+
+    row = conn.execute(
+        "insert into user_settings (user_id, settings) values (%s, %s)"
+        " on conflict (user_id) do update set settings = excluded.settings, updated_at = now()"
+        " returning updated_at",
+        (user.id, Jsonb(body.model_dump())),
+    ).fetchone()
+    conn.commit()
+    return {"settings": body.model_dump(), "updated_at": row[0]}
