@@ -1,6 +1,6 @@
 # Price audit: newest raw PriceFull vs the database
 
-Generated 2026-12-14T19:09+00:00.
+Generated 2026-12-14T19:14+00:00.
 
 | chain | branch | file | db price date | items in file | in db | same price | different | missing in db | samples of differences (item: file / db, agorot) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |

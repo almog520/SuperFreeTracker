@@ -255,37 +255,37 @@
       "items": [
        {
         "code": "7296073756491",
-        "min_qty": "2.00",
-        "unit_price": 1795,
-        "pct": null,
+        "min_qty": "3.00",
+        "unit_price": null,
+        "pct": "33.33",
         "regular": 3590
        },
        {
         "code": "7296073756507",
-        "min_qty": "2.00",
-        "unit_price": 1795,
-        "pct": null,
+        "min_qty": "3.00",
+        "unit_price": null,
+        "pct": "33.33",
         "regular": 3590
        },
        {
         "code": "7296073756514",
-        "min_qty": "2.00",
-        "unit_price": 1795,
-        "pct": null,
+        "min_qty": "3.00",
+        "unit_price": null,
+        "pct": "33.33",
         "regular": 3590
        },
        {
         "code": "7296073756521",
-        "min_qty": "2.00",
-        "unit_price": 1795,
-        "pct": null,
+        "min_qty": "3.00",
+        "unit_price": null,
+        "pct": "33.33",
         "regular": 3590
        },
        {
         "code": "7296073756538",
-        "min_qty": "2.00",
-        "unit_price": 1795,
-        "pct": null,
+        "min_qty": "3.00",
+        "unit_price": null,
+        "pct": "33.33",
         "regular": 3590
        }
       ]
@@ -378,9 +378,9 @@
       "items": [
        {
         "code": "7290108357707",
-        "min_qty": "1.00",
-        "unit_price": 1090,
-        "pct": null,
+        "min_qty": "2.00",
+        "unit_price": null,
+        "pct": "50.00",
         "regular": 1090
        }
       ]
@@ -663,43 +663,43 @@
        {
         "code": "4770577229062",
         "min_qty": "1.00",
-        "unit_price": 1226,
-        "pct": null,
+        "unit_price": null,
+        "pct": "5",
         "regular": 1290
        },
        {
         "code": "6935325410118",
         "min_qty": "1.00",
-        "unit_price": 561,
-        "pct": null,
+        "unit_price": null,
+        "pct": "5",
         "regular": 590
        },
        {
         "code": "7290000000282",
         "min_qty": "1.00",
-        "unit_price": 466,
-        "pct": null,
+        "unit_price": null,
+        "pct": "5",
         "regular": 490
        },
        {
         "code": "7290000000466",
         "min_qty": "1.00",
-        "unit_price": 561,
-        "pct": null,
+        "unit_price": null,
+        "pct": "5",
         "regular": 590
        },
        {
         "code": "7290000000633",
         "min_qty": "1.00",
-        "unit_price": 561,
-        "pct": null,
+        "unit_price": null,
+        "pct": "5",
         "regular": 590
        },
        {
         "code": "7290000000794",
         "min_qty": "1.00",
-        "unit_price": 656,
-        "pct": null,
+        "unit_price": null,
+        "pct": "5",
         "regular": 690
        }
       ]
@@ -800,43 +800,43 @@
        {
         "code": "4770577229062",
         "min_qty": "1.00",
-        "unit_price": 1226,
-        "pct": null,
+        "unit_price": null,
+        "pct": "5",
         "regular": 1290
        },
        {
         "code": "6935325410118",
         "min_qty": "1.00",
-        "unit_price": 561,
-        "pct": null,
+        "unit_price": null,
+        "pct": "5",
         "regular": 590
        },
        {
         "code": "7290000000282",
         "min_qty": "1.00",
-        "unit_price": 466,
-        "pct": null,
+        "unit_price": null,
+        "pct": "5",
         "regular": 490
        },
        {
         "code": "7290000000466",
         "min_qty": "1.00",
-        "unit_price": 561,
-        "pct": null,
+        "unit_price": null,
+        "pct": "5",
         "regular": 590
        },
        {
         "code": "7290000000633",
         "min_qty": "1.00",
-        "unit_price": 561,
-        "pct": null,
+        "unit_price": null,
+        "pct": "5",
         "regular": 590
        },
        {
         "code": "7290000000794",
         "min_qty": "1.00",
-        "unit_price": 656,
-        "pct": null,
+        "unit_price": null,
+        "pct": "5",
         "regular": 690
        }
       ]
@@ -893,15 +893,15 @@
        {
         "code": "3574661351711",
         "min_qty": "1.00",
-        "unit_price": 4225,
-        "pct": null,
+        "unit_price": null,
+        "pct": "50",
         "regular": 8450
        },
        {
         "code": "5012251012645",
         "min_qty": "1.00",
-        "unit_price": 825,
-        "pct": null,
+        "unit_price": null,
+        "pct": "50",
         "regular": 1650
        }
       ]
@@ -1322,22 +1322,22 @@
        {
         "code": "8076809545440",
         "min_qty": "1.00",
-        "unit_price": 1268,
-        "pct": null,
+        "unit_price": null,
+        "pct": "25",
         "regular": 1690
        },
        {
         "code": "8076809545457",
         "min_qty": "1.00",
-        "unit_price": 1268,
-        "pct": null,
+        "unit_price": null,
+        "pct": "25",
         "regular": 1690
        },
        {
         "code": "8076809545464",
         "min_qty": "1.00",
-        "unit_price": 1268,
-        "pct": null,
+        "unit_price": null,
+        "pct": "25",
         "regular": 1690
        }
       ]
@@ -1988,23 +1988,23 @@
       "items": [
        {
         "code": "649870166425",
-        "min_qty": "1",
-        "unit_price": 3030,
-        "pct": null,
+        "min_qty": "2",
+        "unit_price": null,
+        "pct": "25.00",
         "regular": null
        },
        {
         "code": "649870168146",
-        "min_qty": "1",
-        "unit_price": 2020,
-        "pct": null,
+        "min_qty": "2",
+        "unit_price": null,
+        "pct": "25.00",
         "regular": null
        },
        {
         "code": "649870168153",
-        "min_qty": "1",
-        "unit_price": 2020,
-        "pct": null,
+        "min_qty": "2",
+        "unit_price": null,
+        "pct": "25.00",
         "regular": null
        }
       ]
@@ -2094,37 +2094,37 @@
       "items": [
        {
         "code": "8594025088232",
-        "min_qty": "1",
-        "unit_price": 995,
-        "pct": null,
+        "min_qty": "2",
+        "unit_price": null,
+        "pct": "25.00",
         "regular": null
        },
        {
         "code": "8594025089734",
-        "min_qty": "1",
-        "unit_price": 995,
-        "pct": null,
+        "min_qty": "2",
+        "unit_price": null,
+        "pct": "25.00",
         "regular": null
        },
        {
         "code": "8595657308811",
-        "min_qty": "1",
-        "unit_price": 995,
-        "pct": null,
+        "min_qty": "2",
+        "unit_price": null,
+        "pct": "25.00",
         "regular": 1990
        },
        {
         "code": "8595657308828",
-        "min_qty": "1",
-        "unit_price": 995,
-        "pct": null,
+        "min_qty": "2",
+        "unit_price": null,
+        "pct": "25.00",
         "regular": 1990
        },
        {
         "code": "8595657308842",
-        "min_qty": "1",
-        "unit_price": 995,
-        "pct": null,
+        "min_qty": "2",
+        "unit_price": null,
+        "pct": "25.00",
         "regular": 1990
        }
       ]
@@ -2198,16 +2198,16 @@
       "items": [
        {
         "code": "8410376044959",
-        "min_qty": "1",
-        "unit_price": 945,
-        "pct": null,
+        "min_qty": "2",
+        "unit_price": null,
+        "pct": "25.00",
         "regular": 1890
        },
        {
         "code": "8410376064353",
-        "min_qty": "1",
-        "unit_price": 945,
-        "pct": null,
+        "min_qty": "2",
+        "unit_price": null,
+        "pct": "25.00",
         "regular": 1890
        }
       ]
@@ -2295,44 +2295,44 @@
       "items": [
        {
         "code": "7290109640020",
-        "min_qty": "1",
-        "unit_price": 955,
-        "pct": null,
+        "min_qty": "2",
+        "unit_price": null,
+        "pct": "25.00",
         "regular": 1910
        },
        {
         "code": "7290109640198",
-        "min_qty": "1",
-        "unit_price": 955,
-        "pct": null,
+        "min_qty": "2",
+        "unit_price": null,
+        "pct": "25.00",
         "regular": 1910
        },
        {
         "code": "7290109640204",
-        "min_qty": "1",
-        "unit_price": 955,
-        "pct": null,
+        "min_qty": "2",
+        "unit_price": null,
+        "pct": "25.00",
         "regular": 1910
        },
        {
         "code": "7290109640310",
-        "min_qty": "1",
-        "unit_price": 855,
-        "pct": null,
+        "min_qty": "2",
+        "unit_price": null,
+        "pct": "25.00",
         "regular": 1710
        },
        {
         "code": "7290109640372",
-        "min_qty": "1",
-        "unit_price": 745,
-        "pct": null,
+        "min_qty": "2",
+        "unit_price": null,
+        "pct": "25.00",
         "regular": 1490
        },
        {
         "code": "7290109640396",
-        "min_qty": "1",
-        "unit_price": 745,
-        "pct": null,
+        "min_qty": "2",
+        "unit_price": null,
+        "pct": "25.00",
         "regular": 1490
        }
       ]
@@ -2415,13 +2415,49 @@
       "n_items": 10
      },
      "ours": {
-      "is_priced": false,
-      "reason": "no price in file",
+      "is_priced": true,
+      "reason": null,
       "club": [],
       "other_condition": false,
       "min_basket": null,
       "max_qty": null,
-      "items": []
+      "items": [
+       {
+        "code": "7290000295589",
+        "min_qty": "2",
+        "unit_price": null,
+        "pct": "50.00",
+        "regular": 1490
+       },
+       {
+        "code": "7290011877446",
+        "min_qty": "2",
+        "unit_price": null,
+        "pct": "50.00",
+        "regular": 990
+       },
+       {
+        "code": "7290108359824",
+        "min_qty": "2",
+        "unit_price": null,
+        "pct": "50.00",
+        "regular": 1790
+       },
+       {
+        "code": "7290108359879",
+        "min_qty": "2",
+        "unit_price": null,
+        "pct": "50.00",
+        "regular": 1490
+       },
+       {
+        "code": "7290108359893",
+        "min_qty": "2",
+        "unit_price": null,
+        "pct": "50.00",
+        "regular": 1490
+       }
+      ]
      }
     },
     {
@@ -2497,13 +2533,56 @@
       "n_items": 14
      },
      "ours": {
-      "is_priced": false,
-      "reason": "no price in file",
+      "is_priced": true,
+      "reason": null,
       "club": [],
       "other_condition": false,
       "min_basket": null,
       "max_qty": null,
-      "items": []
+      "items": [
+       {
+        "code": "7290116053080",
+        "min_qty": "3",
+        "unit_price": null,
+        "pct": "33.33",
+        "regular": 390
+       },
+       {
+        "code": "7290116053097",
+        "min_qty": "3",
+        "unit_price": null,
+        "pct": "33.33",
+        "regular": 590
+       },
+       {
+        "code": "7290116053103",
+        "min_qty": "3",
+        "unit_price": null,
+        "pct": "33.33",
+        "regular": 390
+       },
+       {
+        "code": "7290116053110",
+        "min_qty": "3",
+        "unit_price": null,
+        "pct": "33.33",
+        "regular": 590
+       },
+       {
+        "code": "7290116053127",
+        "min_qty": "3",
+        "unit_price": null,
+        "pct": "33.33",
+        "regular": 790
+       },
+       {
+        "code": "7777555513028",
+        "min_qty": "3",
+        "unit_price": null,
+        "pct": "33.33",
+        "regular": 690
+       }
+      ]
      }
     },
     {
@@ -2593,13 +2672,21 @@
       "n_items": 2
      },
      "ours": {
-      "is_priced": false,
-      "reason": "no price in file",
+      "is_priced": true,
+      "reason": null,
       "club": [],
       "other_condition": false,
       "min_basket": null,
       "max_qty": null,
-      "items": []
+      "items": [
+       {
+        "code": "7290020012777",
+        "min_qty": "2",
+        "unit_price": null,
+        "pct": "50.00",
+        "regular": null
+       }
+      ]
      }
     }
    ],
@@ -2678,42 +2765,13 @@
       "n_items": 5
      },
      "ours": {
-      "is_priced": true,
-      "reason": null,
+      "is_priced": false,
+      "reason": "reward on other items",
       "club": [],
       "other_condition": false,
       "min_basket": null,
       "max_qty": null,
-      "items": [
-       {
-        "code": "7290019964018",
-        "min_qty": "4",
-        "unit_price": 548,
-        "pct": null,
-        "regular": 2190
-       },
-       {
-        "code": "7290019964063",
-        "min_qty": "4",
-        "unit_price": 548,
-        "pct": null,
-        "regular": 2190
-       },
-       {
-        "code": "7290019964117",
-        "min_qty": "4",
-        "unit_price": 548,
-        "pct": null,
-        "regular": 2190
-       },
-       {
-        "code": "7290019964162",
-        "min_qty": "4",
-        "unit_price": 548,
-        "pct": null,
-        "regular": 2190
-       }
-      ]
+      "items": []
      }
     },
     {
@@ -3849,28 +3907,13 @@
       "n_items": 3
      },
      "ours": {
-      "is_priced": true,
-      "reason": null,
+      "is_priced": false,
+      "reason": "reward on other items",
       "club": [],
       "other_condition": false,
       "min_basket": 7500,
       "max_qty": null,
-      "items": [
-       {
-        "code": "7290017197388",
-        "min_qty": "1",
-        "unit_price": 1490,
-        "pct": null,
-        "regular": 1990
-       },
-       {
-        "code": "7290017197395",
-        "min_qty": "1",
-        "unit_price": 1490,
-        "pct": null,
-        "regular": 1990
-       }
-      ]
+      "items": []
      }
     }
    ]
@@ -4023,16 +4066,16 @@
       "items": [
        {
         "code": "7290020452429",
-        "min_qty": "1",
-        "unit_price": 1190,
-        "pct": null,
+        "min_qty": "2",
+        "unit_price": null,
+        "pct": "50.00",
         "regular": 1190
        },
        {
         "code": "7290020452474",
-        "min_qty": "1",
-        "unit_price": 1190,
-        "pct": null,
+        "min_qty": "2",
+        "unit_price": null,
+        "pct": "50.00",
         "regular": 1190
        }
       ]
@@ -4141,23 +4184,23 @@
       "items": [
        {
         "code": "7290016276831",
-        "min_qty": "1",
-        "unit_price": 630,
-        "pct": null,
+        "min_qty": "2",
+        "unit_price": null,
+        "pct": "50.00",
         "regular": 630
        },
        {
         "code": "7290016276848",
-        "min_qty": "1",
-        "unit_price": 630,
-        "pct": null,
+        "min_qty": "2",
+        "unit_price": null,
+        "pct": "50.00",
         "regular": null
        },
        {
         "code": "7290016276855",
-        "min_qty": "1",
-        "unit_price": 630,
-        "pct": null,
+        "min_qty": "2",
+        "unit_price": null,
+        "pct": "50.00",
         "regular": null
        }
       ]
@@ -4266,23 +4309,23 @@
       "items": [
        {
         "code": "8595657306688",
-        "min_qty": "1",
-        "unit_price": 890,
-        "pct": null,
+        "min_qty": "2",
+        "unit_price": null,
+        "pct": "50.00",
         "regular": 890
        },
        {
         "code": "8595657306695",
-        "min_qty": "1",
-        "unit_price": 890,
-        "pct": null,
+        "min_qty": "2",
+        "unit_price": null,
+        "pct": "50.00",
         "regular": null
        },
        {
         "code": "8595657306718",
-        "min_qty": "1",
-        "unit_price": 890,
-        "pct": null,
+        "min_qty": "2",
+        "unit_price": null,
+        "pct": "50.00",
         "regular": null
        }
       ]
@@ -5467,44 +5510,23 @@
       "items": [
        {
         "code": "8595657308811",
-        "min_qty": "1.00",
-        "unit_price": 1990,
-        "pct": null,
+        "min_qty": "2.00",
+        "unit_price": null,
+        "pct": "25.00",
         "regular": 1990
        },
        {
         "code": "8595657308828",
-        "min_qty": "1.00",
-        "unit_price": 1990,
-        "pct": null,
+        "min_qty": "2.00",
+        "unit_price": null,
+        "pct": "25.00",
         "regular": 1990
        },
        {
         "code": "8595657308842",
-        "min_qty": "1.00",
-        "unit_price": 1990,
-        "pct": null,
-        "regular": 1990
-       },
-       {
-        "code": "8594025088232",
-        "min_qty": "1.00",
-        "unit_price": 995,
-        "pct": null,
-        "regular": null
-       },
-       {
-        "code": "8594025089734",
-        "min_qty": "1.00",
-        "unit_price": 995,
-        "pct": null,
-        "regular": null
-       },
-       {
-        "code": "8595657308811",
-        "min_qty": "1.00",
-        "unit_price": 995,
-        "pct": null,
+        "min_qty": "2.00",
+        "unit_price": null,
+        "pct": "25.00",
         "regular": 1990
        }
       ]
@@ -5579,30 +5601,16 @@
       "items": [
        {
         "code": "7290013366634",
-        "min_qty": "1.00",
-        "unit_price": 1290,
-        "pct": null,
+        "min_qty": "2.00",
+        "unit_price": null,
+        "pct": "25.00",
         "regular": 1290
        },
        {
         "code": "7290013366689",
-        "min_qty": "1.00",
-        "unit_price": 1390,
-        "pct": null,
-        "regular": 1390
-       },
-       {
-        "code": "7290013366634",
-        "min_qty": "1.00",
-        "unit_price": 645,
-        "pct": null,
-        "regular": 1290
-       },
-       {
-        "code": "7290013366689",
-        "min_qty": "1.00",
-        "unit_price": 695,
-        "pct": null,
+        "min_qty": "2.00",
+        "unit_price": null,
+        "pct": "25.00",
         "regular": 1390
        }
       ]
@@ -5685,56 +5693,13 @@
       "n_items": 21
      },
      "ours": {
-      "is_priced": true,
-      "reason": null,
+      "is_priced": false,
+      "reason": "reward on other items",
       "club": [],
       "other_condition": false,
       "min_basket": null,
       "max_qty": null,
-      "items": [
-       {
-        "code": "7290113634770",
-        "min_qty": "2.00",
-        "unit_price": 3995,
-        "pct": null,
-        "regular": 7990
-       },
-       {
-        "code": "7290113634787",
-        "min_qty": "2.00",
-        "unit_price": 3995,
-        "pct": null,
-        "regular": 7990
-       },
-       {
-        "code": "7290113634794",
-        "min_qty": "2.00",
-        "unit_price": 2245,
-        "pct": null,
-        "regular": 4490
-       },
-       {
-        "code": "7290113634800",
-        "min_qty": "2.00",
-        "unit_price": 3995,
-        "pct": null,
-        "regular": 7990
-       },
-       {
-        "code": "7290113634848",
-        "min_qty": "2.00",
-        "unit_price": 3495,
-        "pct": null,
-        "regular": 6990
-       },
-       {
-        "code": "7290013021021",
-        "min_qty": "2.00",
-        "unit_price": 3995,
-        "pct": null,
-        "regular": null
-       }
-      ]
+      "items": []
      }
     },
     {
@@ -5825,23 +5790,23 @@
       "items": [
        {
         "code": "7290000311784",
-        "min_qty": "1.00",
-        "unit_price": 760,
-        "pct": null,
+        "min_qty": "2.00",
+        "unit_price": null,
+        "pct": "50.00",
         "regular": 760
        },
        {
         "code": "7290000311791",
-        "min_qty": "1.00",
-        "unit_price": 760,
-        "pct": null,
+        "min_qty": "2.00",
+        "unit_price": null,
+        "pct": "50.00",
         "regular": 760
        },
        {
         "code": "7290000311807",
-        "min_qty": "1.00",
-        "unit_price": 760,
-        "pct": null,
+        "min_qty": "2.00",
+        "unit_price": null,
+        "pct": "50.00",
         "regular": 760
        }
       ]
@@ -5933,30 +5898,30 @@
       "items": [
        {
         "code": "8595657306688",
-        "min_qty": "1.00",
-        "unit_price": 890,
-        "pct": null,
+        "min_qty": "2.00",
+        "unit_price": null,
+        "pct": "50.00",
         "regular": 890
        },
        {
         "code": "8595657306695",
-        "min_qty": "1.00",
-        "unit_price": 890,
-        "pct": null,
+        "min_qty": "2.00",
+        "unit_price": null,
+        "pct": "50.00",
         "regular": 890
        },
        {
         "code": "8595657306701",
-        "min_qty": "1.00",
-        "unit_price": 890,
-        "pct": null,
+        "min_qty": "2.00",
+        "unit_price": null,
+        "pct": "50.00",
         "regular": 890
        },
        {
         "code": "8595657306718",
-        "min_qty": "1.00",
-        "unit_price": 890,
-        "pct": null,
+        "min_qty": "2.00",
+        "unit_price": null,
+        "pct": "50.00",
         "regular": 890
        }
       ]
@@ -6050,23 +6015,23 @@
       "items": [
        {
         "code": "7290017928159",
-        "min_qty": "1.00",
-        "unit_price": 1190,
-        "pct": null,
+        "min_qty": "2.00",
+        "unit_price": null,
+        "pct": "50.00",
         "regular": 1190
        },
        {
         "code": "7290017928463",
-        "min_qty": "1.00",
-        "unit_price": 1190,
-        "pct": null,
+        "min_qty": "2.00",
+        "unit_price": null,
+        "pct": "50.00",
         "regular": 1190
        },
        {
         "code": "7290017928661",
-        "min_qty": "1.00",
-        "unit_price": 1190,
-        "pct": null,
+        "min_qty": "2.00",
+        "unit_price": null,
+        "pct": "50.00",
         "regular": 1190
        }
       ]
@@ -6352,8 +6317,8 @@
        {
         "code": "7290121392945",
         "min_qty": "1.00",
-        "unit_price": 745,
-        "pct": null,
+        "unit_price": null,
+        "pct": "50",
         "regular": 1490
        }
       ]
@@ -6545,21 +6510,21 @@
        {
         "code": "530024",
         "min_qty": "0.30",
-        "unit_price": 1500,
+        "unit_price": 5000,
         "pct": null,
         "regular": 5500
        },
        {
         "code": "530048",
         "min_qty": "0.30",
-        "unit_price": 1500,
+        "unit_price": 5000,
         "pct": null,
         "regular": 5700
        },
        {
         "code": "7290002198130",
         "min_qty": "0.30",
-        "unit_price": 1500,
+        "unit_price": 5000,
         "pct": null,
         "regular": 5500
        }
@@ -6605,7 +6570,7 @@
        {
         "code": "318417",
         "min_qty": "0.30",
-        "unit_price": 800,
+        "unit_price": 2667,
         "pct": null,
         "regular": 3900
        }
@@ -6701,42 +6666,42 @@
        {
         "code": "318103",
         "min_qty": "0.25",
-        "unit_price": 2000,
+        "unit_price": 8000,
         "pct": null,
         "regular": 9400
        },
        {
         "code": "318141",
         "min_qty": "0.25",
-        "unit_price": 2000,
+        "unit_price": 8000,
         "pct": null,
         "regular": 9300
        },
        {
         "code": "318165",
         "min_qty": "0.25",
-        "unit_price": 2000,
+        "unit_price": 8000,
         "pct": null,
         "regular": 9300
        },
        {
         "code": "318288",
         "min_qty": "0.25",
-        "unit_price": 2000,
+        "unit_price": 8000,
         "pct": null,
         "regular": 9300
        },
        {
         "code": "318363",
         "min_qty": "0.25",
-        "unit_price": 2000,
+        "unit_price": 8000,
         "pct": null,
         "regular": 9300
        },
        {
         "code": "319841",
         "min_qty": "0.25",
-        "unit_price": 2000,
+        "unit_price": 8000,
         "pct": null,
         "regular": 9300
        }
@@ -6782,7 +6747,7 @@
        {
         "code": "319759",
         "min_qty": "0.30",
-        "unit_price": 1600,
+        "unit_price": 5333,
         "pct": null,
         "regular": 5600
        }
@@ -8508,56 +8473,13 @@
       "n_items": 23
      },
      "ours": {
-      "is_priced": true,
-      "reason": null,
+      "is_priced": false,
+      "reason": "reward on other items",
       "club": [],
       "other_condition": false,
       "min_basket": null,
       "max_qty": null,
-      "items": [
-       {
-        "code": "7613036984379",
-        "min_qty": "4",
-        "unit_price": 598,
-        "pct": null,
-        "regular": 2390
-       },
-       {
-        "code": "7613036984393",
-        "min_qty": "4",
-        "unit_price": 598,
-        "pct": null,
-        "regular": null
-       },
-       {
-        "code": "7613036984430",
-        "min_qty": "4",
-        "unit_price": 598,
-        "pct": null,
-        "regular": null
-       },
-       {
-        "code": "7613036984454",
-        "min_qty": "4",
-        "unit_price": 598,
-        "pct": null,
-        "regular": null
-       },
-       {
-        "code": "7613036984478",
-        "min_qty": "4",
-        "unit_price": 598,
-        "pct": null,
-        "regular": null
-       },
-       {
-        "code": "7613036984492",
-        "min_qty": "4",
-        "unit_price": 598,
-        "pct": null,
-        "regular": null
-       }
-      ]
+      "items": []
      }
     }
    ],
@@ -9879,30 +9801,16 @@
       "items": [
        {
         "code": "7290013366634",
-        "min_qty": "1",
-        "unit_price": 695,
-        "pct": null,
+        "min_qty": "2",
+        "unit_price": null,
+        "pct": "25.00",
         "regular": null
        },
        {
         "code": "7290013366689",
-        "min_qty": "1",
-        "unit_price": 695,
-        "pct": null,
-        "regular": null
-       },
-       {
-        "code": "7290013366634",
-        "min_qty": "1",
-        "unit_price": 1390,
-        "pct": null,
-        "regular": null
-       },
-       {
-        "code": "7290013366689",
-        "min_qty": "1",
-        "unit_price": 1390,
-        "pct": null,
+        "min_qty": "2",
+        "unit_price": null,
+        "pct": "25.00",
         "regular": null
        }
       ]
@@ -9973,16 +9881,9 @@
       "items": [
        {
         "code": "7290013366009",
-        "min_qty": "1",
-        "unit_price": 1245,
-        "pct": null,
-        "regular": null
-       },
-       {
-        "code": "7290013366009",
-        "min_qty": "1",
-        "unit_price": 2490,
-        "pct": null,
+        "min_qty": "2",
+        "unit_price": null,
+        "pct": "25.00",
         "regular": null
        }
       ]
@@ -10058,9 +9959,9 @@
       "items": [
        {
         "code": "7290101581598",
-        "min_qty": "1",
-        "unit_price": 11060,
-        "pct": null,
+        "min_qty": "2",
+        "unit_price": null,
+        "pct": "50.00",
         "regular": 11090
        }
       ]
@@ -10214,44 +10115,44 @@
       "items": [
        {
         "code": "7290107979184",
-        "min_qty": "2",
-        "unit_price": 655,
-        "pct": null,
+        "min_qty": "3",
+        "unit_price": null,
+        "pct": "33.33",
         "regular": 1310
        },
        {
         "code": "7290107979191",
-        "min_qty": "2",
-        "unit_price": 655,
-        "pct": null,
+        "min_qty": "3",
+        "unit_price": null,
+        "pct": "33.33",
         "regular": null
        },
        {
         "code": "7290105438539",
-        "min_qty": "2",
-        "unit_price": 655,
-        "pct": null,
+        "min_qty": "3",
+        "unit_price": null,
+        "pct": "33.33",
         "regular": null
        },
        {
         "code": "7290105438546",
-        "min_qty": "2",
-        "unit_price": 655,
-        "pct": null,
+        "min_qty": "3",
+        "unit_price": null,
+        "pct": "33.33",
         "regular": null
        },
        {
         "code": "7290111933998",
-        "min_qty": "2",
-        "unit_price": 655,
-        "pct": null,
+        "min_qty": "3",
+        "unit_price": null,
+        "pct": "33.33",
         "regular": 1310
        },
        {
         "code": "7290111939174",
-        "min_qty": "2",
-        "unit_price": 500,
-        "pct": null,
+        "min_qty": "3",
+        "unit_price": null,
+        "pct": "33.33",
         "regular": 1000
        }
       ]
@@ -10322,9 +10223,9 @@
       "items": [
        {
         "code": "7290109060385",
-        "min_qty": "1",
-        "unit_price": 1510,
-        "pct": null,
+        "min_qty": "2",
+        "unit_price": null,
+        "pct": "50.00",
         "regular": 1510
        }
       ]
@@ -10413,16 +10314,16 @@
       "items": [
        {
         "code": "7290014855809",
-        "min_qty": "1",
-        "unit_price": 1000,
-        "pct": null,
+        "min_qty": "2",
+        "unit_price": null,
+        "pct": "50.00",
         "regular": 1000
        },
        {
         "code": "7290017088006",
-        "min_qty": "1",
-        "unit_price": 1000,
-        "pct": null,
+        "min_qty": "2",
+        "unit_price": null,
+        "pct": "50.00",
         "regular": 1000
        }
       ]
@@ -10495,9 +10396,9 @@
       "items": [
        {
         "code": "7290109060439",
-        "min_qty": "1",
-        "unit_price": 2090,
-        "pct": null,
+        "min_qty": "2",
+        "unit_price": null,
+        "pct": "50.00",
         "regular": 2090
        }
       ]
@@ -10602,23 +10503,23 @@
       "items": [
        {
         "code": "7290109060415",
-        "min_qty": "1",
-        "unit_price": 3090,
-        "pct": null,
+        "min_qty": "2",
+        "unit_price": null,
+        "pct": "50.00",
         "regular": 3090
        },
        {
         "code": "7290109060422",
-        "min_qty": "1",
-        "unit_price": 900,
-        "pct": null,
+        "min_qty": "2",
+        "unit_price": null,
+        "pct": "50.00",
         "regular": 900
        },
        {
         "code": "7290109060446",
-        "min_qty": "1",
-        "unit_price": 1000,
-        "pct": null,
+        "min_qty": "2",
+        "unit_price": null,
+        "pct": "50.00",
         "regular": null
        }
       ]
@@ -10726,43 +10627,43 @@
        {
         "code": "7291061347200",
         "min_qty": "1",
-        "unit_price": 6495,
-        "pct": null,
+        "unit_price": null,
+        "pct": "50",
         "regular": null
        },
        {
         "code": "7291061382003",
         "min_qty": "1",
-        "unit_price": 19995,
-        "pct": null,
+        "unit_price": null,
+        "pct": "50",
         "regular": null
        },
        {
         "code": "7291061400806",
         "min_qty": "1",
-        "unit_price": 12495,
-        "pct": null,
+        "unit_price": null,
+        "pct": "50",
         "regular": null
        },
        {
         "code": "7291061405511",
         "min_qty": "1",
-        "unit_price": 13495,
-        "pct": null,
+        "unit_price": null,
+        "pct": "50",
         "regular": null
        },
        {
         "code": "7291061399216",
         "min_qty": "1",
-        "unit_price": 3495,
-        "pct": null,
+        "unit_price": null,
+        "pct": "50",
         "regular": null
        },
        {
         "code": "7291061399209",
         "min_qty": "1",
-        "unit_price": 3495,
-        "pct": null,
+        "unit_price": null,
+        "pct": "50",
         "regular": null
        }
       ]
@@ -10867,43 +10768,43 @@
        {
         "code": "8904156620360",
         "min_qty": "1",
-        "unit_price": 1245,
-        "pct": null,
+        "unit_price": null,
+        "pct": "50",
         "regular": null
        },
        {
         "code": "8904156620506",
         "min_qty": "1",
-        "unit_price": 995,
-        "pct": null,
+        "unit_price": null,
+        "pct": "50",
         "regular": null
        },
        {
         "code": "8904156620582",
         "min_qty": "1",
-        "unit_price": 1245,
-        "pct": null,
+        "unit_price": null,
+        "pct": "50",
         "regular": null
        },
        {
         "code": "8904156620315",
         "min_qty": "1",
-        "unit_price": 1245,
-        "pct": null,
+        "unit_price": null,
+        "pct": "50",
         "regular": null
        },
        {
         "code": "8904156620537",
         "min_qty": "1",
-        "unit_price": 1245,
-        "pct": null,
+        "unit_price": null,
+        "pct": "50",
         "regular": null
        },
        {
         "code": "8904156620353",
         "min_qty": "1",
-        "unit_price": 1245,
-        "pct": null,
+        "unit_price": null,
+        "pct": "50",
         "regular": null
        }
       ]
@@ -11015,43 +10916,43 @@
        {
         "code": "7297425473967",
         "min_qty": "1",
-        "unit_price": 6894,
-        "pct": null,
+        "unit_price": null,
+        "pct": "40",
         "regular": null
        },
        {
         "code": "7297425474001",
         "min_qty": "1",
-        "unit_price": 6894,
-        "pct": null,
+        "unit_price": null,
+        "pct": "40",
         "regular": null
        },
        {
         "code": "7297425389336",
         "min_qty": "1",
-        "unit_price": 8394,
-        "pct": null,
+        "unit_price": null,
+        "pct": "40",
         "regular": null
        },
        {
         "code": "7297425305985",
         "min_qty": "1",
-        "unit_price": 4794,
-        "pct": null,
+        "unit_price": null,
+        "pct": "40",
         "regular": null
        },
        {
         "code": "7297425305961",
         "min_qty": "1",
-        "unit_price": 4794,
-        "pct": null,
+        "unit_price": null,
+        "pct": "40",
         "regular": null
        },
        {
         "code": "7297425664327",
         "min_qty": "1",
-        "unit_price": 8394,
-        "pct": null,
+        "unit_price": null,
+        "pct": "40",
         "regular": null
        }
       ]
@@ -12002,8 +11903,8 @@
        {
         "code": "8593410049384",
         "min_qty": "1",
-        "unit_price": 8495,
-        "pct": null,
+        "unit_price": null,
+        "pct": "50",
         "regular": null
        }
       ]
@@ -12113,43 +12014,43 @@
        {
         "code": "7297391104834",
         "min_qty": "1",
-        "unit_price": 750,
-        "pct": null,
+        "unit_price": null,
+        "pct": "50",
         "regular": null
        },
        {
         "code": "7297391106067",
         "min_qty": "1",
-        "unit_price": 750,
-        "pct": null,
+        "unit_price": null,
+        "pct": "50",
         "regular": null
        },
        {
         "code": "7297391109013",
         "min_qty": "1",
-        "unit_price": 1000,
-        "pct": null,
+        "unit_price": null,
+        "pct": "50",
         "regular": null
        },
        {
         "code": "7297391109617",
         "min_qty": "1",
-        "unit_price": 1000,
-        "pct": null,
+        "unit_price": null,
+        "pct": "50",
         "regular": null
        },
        {
         "code": "7297391109624",
         "min_qty": "1",
-        "unit_price": 1000,
-        "pct": null,
+        "unit_price": null,
+        "pct": "50",
         "regular": null
        },
        {
         "code": "7297391109693",
         "min_qty": "1",
-        "unit_price": 1000,
-        "pct": null,
+        "unit_price": null,
+        "pct": "50",
         "regular": null
        }
       ]
@@ -12515,44 +12416,44 @@
       "items": [
        {
         "code": "7290013015075",
-        "min_qty": "1.00",
-        "unit_price": 3690,
-        "pct": null,
+        "min_qty": "2.00",
+        "unit_price": null,
+        "pct": "20.00",
         "regular": 3690
        },
        {
         "code": "7290014950764",
-        "min_qty": "1.00",
-        "unit_price": 21790,
-        "pct": null,
+        "min_qty": "2.00",
+        "unit_price": null,
+        "pct": "20.00",
         "regular": 21790
        },
        {
         "code": "7290014950771",
-        "min_qty": "1.00",
-        "unit_price": 20690,
-        "pct": null,
+        "min_qty": "2.00",
+        "unit_price": null,
+        "pct": "20.00",
         "regular": 20690
        },
        {
         "code": "7290014950795",
-        "min_qty": "1.00",
-        "unit_price": 8990,
-        "pct": null,
+        "min_qty": "2.00",
+        "unit_price": null,
+        "pct": "20.00",
         "regular": 8990
        },
        {
         "code": "7290014950801",
-        "min_qty": "1.00",
-        "unit_price": 13490,
-        "pct": null,
+        "min_qty": "2.00",
+        "unit_price": null,
+        "pct": "20.00",
         "regular": 13490
        },
        {
         "code": "7290014950818",
-        "min_qty": "1.00",
-        "unit_price": 6990,
-        "pct": null,
+        "min_qty": "2.00",
+        "unit_price": null,
+        "pct": "20.00",
         "regular": 6990
        }
       ]
@@ -12650,45 +12551,31 @@
       "items": [
        {
         "code": "661176012916",
-        "min_qty": "1.00",
-        "unit_price": 5990,
-        "pct": null,
+        "min_qty": "2.00",
+        "unit_price": null,
+        "pct": "20.00",
         "regular": 5990
        },
        {
         "code": "661176012954",
-        "min_qty": "1.00",
-        "unit_price": 5990,
-        "pct": null,
+        "min_qty": "2.00",
+        "unit_price": null,
+        "pct": "20.00",
         "regular": 5990
        },
        {
         "code": "661176013586",
-        "min_qty": "1.00",
-        "unit_price": 4190,
-        "pct": null,
+        "min_qty": "2.00",
+        "unit_price": null,
+        "pct": "20.00",
         "regular": 4190
        },
        {
         "code": "8429449014973",
-        "min_qty": "1.00",
-        "unit_price": 4190,
-        "pct": null,
+        "min_qty": "2.00",
+        "unit_price": null,
+        "pct": "20.00",
         "regular": 4190
-       },
-       {
-        "code": "661176012916",
-        "min_qty": "1.00",
-        "unit_price": 3594,
-        "pct": null,
-        "regular": 5990
-       },
-       {
-        "code": "661176012923",
-        "min_qty": "1.00",
-        "unit_price": 3594,
-        "pct": null,
-        "regular": null
        }
       ]
      }
@@ -12785,45 +12672,31 @@
       "items": [
        {
         "code": "5000488105773",
-        "min_qty": "1.00",
-        "unit_price": 4490,
-        "pct": null,
+        "min_qty": "2.00",
+        "unit_price": null,
+        "pct": "20.00",
         "regular": 4490
        },
        {
         "code": "5000488107524",
-        "min_qty": "1.00",
-        "unit_price": 4490,
-        "pct": null,
+        "min_qty": "2.00",
+        "unit_price": null,
+        "pct": "20.00",
         "regular": 4490
        },
        {
         "code": "5000488107531",
-        "min_qty": "1.00",
-        "unit_price": 9990,
-        "pct": null,
+        "min_qty": "2.00",
+        "unit_price": null,
+        "pct": "20.00",
         "regular": 9990
        },
        {
         "code": "50614653",
-        "min_qty": "1.00",
-        "unit_price": 9990,
-        "pct": null,
+        "min_qty": "2.00",
+        "unit_price": null,
+        "pct": "20.00",
         "regular": 9990
-       },
-       {
-        "code": "5000488000566",
-        "min_qty": "1.00",
-        "unit_price": 4494,
-        "pct": null,
-        "regular": null
-       },
-       {
-        "code": "5000488003000",
-        "min_qty": "1.00",
-        "unit_price": 5994,
-        "pct": null,
-        "regular": null
        }
       ]
      }
@@ -12916,44 +12789,44 @@
       "items": [
        {
         "code": "3401360192546",
-        "min_qty": "1.00",
-        "unit_price": 7990,
-        "pct": null,
+        "min_qty": "2.00",
+        "unit_price": null,
+        "pct": "25.00",
         "regular": 7990
        },
        {
         "code": "4001638081863",
-        "min_qty": "1.00",
-        "unit_price": 4190,
-        "pct": null,
+        "min_qty": "2.00",
+        "unit_price": null,
+        "pct": "25.00",
         "regular": 4190
        },
        {
         "code": "4001638095235",
-        "min_qty": "1.00",
-        "unit_price": 4890,
-        "pct": null,
+        "min_qty": "2.00",
+        "unit_price": null,
+        "pct": "25.00",
         "regular": 4890
        },
        {
         "code": "4001638095617",
-        "min_qty": "1.00",
-        "unit_price": 7590,
-        "pct": null,
+        "min_qty": "2.00",
+        "unit_price": null,
+        "pct": "25.00",
         "regular": 7590
        },
        {
         "code": "4001638098014",
-        "min_qty": "1.00",
-        "unit_price": 3890,
-        "pct": null,
+        "min_qty": "2.00",
+        "unit_price": null,
+        "pct": "25.00",
         "regular": 3890
        },
        {
         "code": "4001638098083",
-        "min_qty": "1.00",
-        "unit_price": 3890,
-        "pct": null,
+        "min_qty": "2.00",
+        "unit_price": null,
+        "pct": "25.00",
         "regular": 3890
        }
       ]
@@ -13009,9 +12882,9 @@
       "items": [
        {
         "code": "9000101206630",
-        "min_qty": "1.00",
-        "unit_price": 2990,
-        "pct": null,
+        "min_qty": "2.00",
+        "unit_price": null,
+        "pct": "50.00",
         "regular": 2990
        }
       ]
@@ -13068,9 +12941,9 @@
       "items": [
        {
         "code": "10900302814",
-        "min_qty": "1.00",
-        "unit_price": 1690,
-        "pct": null,
+        "min_qty": "2.00",
+        "unit_price": null,
+        "pct": "50.00",
         "regular": 1690
        }
       ]
@@ -13122,9 +12995,9 @@
       "items": [
        {
         "code": "10900302913",
-        "min_qty": "1.00",
-        "unit_price": 3990,
-        "pct": null,
+        "min_qty": "2.00",
+        "unit_price": null,
+        "pct": "50.00",
         "regular": 3990
        }
       ]
@@ -13178,9 +13051,9 @@
       "items": [
        {
         "code": "4770166223068",
-        "min_qty": "1.00",
-        "unit_price": 3190,
-        "pct": null,
+        "min_qty": "2.00",
+        "unit_price": null,
+        "pct": "50.00",
         "regular": 3190
        }
       ]
@@ -13228,8 +13101,8 @@
       "n_items": 2
      },
      "ours": {
-      "is_priced": true,
-      "reason": null,
+      "is_priced": false,
+      "reason": "reward on other items",
       "club": [
        [
         1,
@@ -13239,15 +13112,7 @@
       "other_condition": false,
       "min_basket": null,
       "max_qty": null,
-      "items": [
-       {
-        "code": "7290019398233",
-        "min_qty": "1",
-        "unit_price": 3790,
-        "pct": null,
-        "regular": 3790
-       }
-      ]
+      "items": []
      }
     },
     {
@@ -13423,15 +13288,15 @@
        {
         "code": "7290010824823",
         "min_qty": "1.00",
-        "unit_price": 1431,
-        "pct": null,
+        "unit_price": null,
+        "pct": "10",
         "regular": 1590
        },
        {
         "code": "7290015937399",
         "min_qty": "1.00",
-        "unit_price": 26010,
-        "pct": null,
+        "unit_price": null,
+        "pct": "10",
         "regular": 28900
        }
       ]
@@ -13482,8 +13347,8 @@
        {
         "code": "4000269003756",
         "min_qty": "1.00",
-        "unit_price": 3975,
-        "pct": null,
+        "unit_price": null,
+        "pct": "50",
         "regular": 7890
        }
       ]
@@ -13534,8 +13399,8 @@
        {
         "code": "7290018080078",
         "min_qty": "1.00",
-        "unit_price": 1245,
-        "pct": null,
+        "unit_price": null,
+        "pct": "50",
         "regular": 2490
        }
       ]
@@ -13629,44 +13494,44 @@
       "items": [
        {
         "code": "7290013442062",
-        "min_qty": "1.00",
-        "unit_price": 2390,
-        "pct": null,
+        "min_qty": "2.00",
+        "unit_price": null,
+        "pct": "25.00",
         "regular": 2390
        },
        {
         "code": "7290013442246",
-        "min_qty": "1.00",
-        "unit_price": 1890,
-        "pct": null,
+        "min_qty": "2.00",
+        "unit_price": null,
+        "pct": "25.00",
         "regular": 1890
        },
        {
         "code": "7290013442277",
-        "min_qty": "1.00",
-        "unit_price": 3490,
-        "pct": null,
+        "min_qty": "2.00",
+        "unit_price": null,
+        "pct": "25.00",
         "regular": 3490
        },
        {
         "code": "7290013442284",
-        "min_qty": "1.00",
-        "unit_price": 2990,
-        "pct": null,
+        "min_qty": "2.00",
+        "unit_price": null,
+        "pct": "25.00",
         "regular": 2990
        },
        {
         "code": "7290013442291",
-        "min_qty": "1.00",
-        "unit_price": 2990,
-        "pct": null,
+        "min_qty": "2.00",
+        "unit_price": null,
+        "pct": "25.00",
         "regular": 2990
        },
        {
         "code": "7290013442314",
-        "min_qty": "1.00",
-        "unit_price": 3390,
-        "pct": null,
+        "min_qty": "2.00",
+        "unit_price": null,
+        "pct": "25.00",
         "regular": 3390
        }
       ]
@@ -15796,44 +15661,44 @@
       "items": [
        {
         "code": "7290002333098",
-        "min_qty": "1",
-        "unit_price": 695,
-        "pct": null,
+        "min_qty": "2",
+        "unit_price": null,
+        "pct": "25.00",
         "regular": 1390
        },
        {
         "code": "7290002333500",
-        "min_qty": "1",
-        "unit_price": 695,
-        "pct": null,
+        "min_qty": "2",
+        "unit_price": null,
+        "pct": "25.00",
         "regular": 1390
        },
        {
         "code": "7290002333838",
-        "min_qty": "1",
-        "unit_price": 595,
-        "pct": null,
+        "min_qty": "2",
+        "unit_price": null,
+        "pct": "25.00",
         "regular": 1190
        },
        {
         "code": "7290002333951",
-        "min_qty": "1",
-        "unit_price": 745,
-        "pct": null,
+        "min_qty": "2",
+        "unit_price": null,
+        "pct": "25.00",
         "regular": 1490
        },
        {
         "code": "7290013994318",
-        "min_qty": "1",
-        "unit_price": 1145,
-        "pct": null,
+        "min_qty": "2",
+        "unit_price": null,
+        "pct": "25.00",
         "regular": null
        },
        {
         "code": "7290013994325",
-        "min_qty": "1",
-        "unit_price": 1095,
-        "pct": null,
+        "min_qty": "2",
+        "unit_price": null,
+        "pct": "25.00",
         "regular": 2190
        }
       ]
@@ -15907,16 +15772,16 @@
       "items": [
        {
         "code": "7290008263597",
-        "min_qty": "1",
-        "unit_price": 495,
-        "pct": null,
+        "min_qty": "2",
+        "unit_price": null,
+        "pct": "25.00",
         "regular": null
        },
        {
         "code": "7290008263641",
-        "min_qty": "1",
-        "unit_price": 495,
-        "pct": null,
+        "min_qty": "2",
+        "unit_price": null,
+        "pct": "25.00",
         "regular": null
        }
       ]
@@ -16004,44 +15869,44 @@
       "items": [
        {
         "code": "7290008458788",
-        "min_qty": "1",
-        "unit_price": 1495,
-        "pct": null,
+        "min_qty": "2",
+        "unit_price": null,
+        "pct": "25.00",
         "regular": null
        },
        {
         "code": "7290008458795",
-        "min_qty": "1",
-        "unit_price": 1495,
-        "pct": null,
+        "min_qty": "2",
+        "unit_price": null,
+        "pct": "25.00",
         "regular": null
        },
        {
         "code": "7290008458801",
-        "min_qty": "1",
-        "unit_price": 1495,
-        "pct": null,
+        "min_qty": "2",
+        "unit_price": null,
+        "pct": "25.00",
         "regular": null
        },
        {
         "code": "7290008458818",
-        "min_qty": "1",
-        "unit_price": 1495,
-        "pct": null,
+        "min_qty": "2",
+        "unit_price": null,
+        "pct": "25.00",
         "regular": null
        },
        {
         "code": "7290008458825",
-        "min_qty": "1",
-        "unit_price": 1495,
-        "pct": null,
+        "min_qty": "2",
+        "unit_price": null,
+        "pct": "25.00",
         "regular": null
        },
        {
         "code": "7290008458832",
-        "min_qty": "1",
-        "unit_price": 1495,
-        "pct": null,
+        "min_qty": "2",
+        "unit_price": null,
+        "pct": "25.00",
         "regular": null
        }
       ]
@@ -16129,44 +15994,44 @@
       "items": [
        {
         "code": "7290110323066",
-        "min_qty": "1",
-        "unit_price": 410,
-        "pct": null,
+        "min_qty": "2",
+        "unit_price": null,
+        "pct": "25.00",
         "regular": null
        },
        {
         "code": "7290110324773",
-        "min_qty": "1",
-        "unit_price": 510,
-        "pct": null,
+        "min_qty": "2",
+        "unit_price": null,
+        "pct": "25.00",
         "regular": 1020
        },
        {
         "code": "7290110325893",
-        "min_qty": "1",
-        "unit_price": 510,
-        "pct": null,
+        "min_qty": "2",
+        "unit_price": null,
+        "pct": "25.00",
         "regular": 1020
        },
        {
         "code": "7290110329686",
-        "min_qty": "1",
-        "unit_price": 510,
-        "pct": null,
+        "min_qty": "2",
+        "unit_price": null,
+        "pct": "25.00",
         "regular": 1020
        },
        {
         "code": "7290116933191",
-        "min_qty": "1",
-        "unit_price": 510,
-        "pct": null,
+        "min_qty": "2",
+        "unit_price": null,
+        "pct": "25.00",
         "regular": 1020
        },
        {
         "code": "7290116934228",
-        "min_qty": "1",
-        "unit_price": 710,
-        "pct": null,
+        "min_qty": "2",
+        "unit_price": null,
+        "pct": "25.00",
         "regular": 1420
        }
       ]
@@ -16233,13 +16098,28 @@
       "n_items": 4
      },
      "ours": {
-      "is_priced": false,
-      "reason": "no price in file",
+      "is_priced": true,
+      "reason": null,
       "club": [],
       "other_condition": false,
       "min_basket": null,
       "max_qty": null,
-      "items": []
+      "items": [
+       {
+        "code": "726529635805",
+        "min_qty": "2",
+        "unit_price": null,
+        "pct": "50.00",
+        "regular": 2490
+       },
+       {
+        "code": "726529635812",
+        "min_qty": "2",
+        "unit_price": null,
+        "pct": "50.00",
+        "regular": 1990
+       }
+      ]
      }
     },
     {
@@ -16315,13 +16195,56 @@
       "n_items": 14
      },
      "ours": {
-      "is_priced": false,
-      "reason": "no price in file",
+      "is_priced": true,
+      "reason": null,
       "club": [],
       "other_condition": false,
       "min_basket": null,
       "max_qty": null,
-      "items": []
+      "items": [
+       {
+        "code": "7290003224418",
+        "min_qty": "2",
+        "unit_price": null,
+        "pct": "50.00",
+        "regular": null
+       },
+       {
+        "code": "7290003224425",
+        "min_qty": "2",
+        "unit_price": null,
+        "pct": "50.00",
+        "regular": null
+       },
+       {
+        "code": "7290003224432",
+        "min_qty": "2",
+        "unit_price": null,
+        "pct": "50.00",
+        "regular": null
+       },
+       {
+        "code": "7290006960740",
+        "min_qty": "2",
+        "unit_price": null,
+        "pct": "50.00",
+        "regular": null
+       },
+       {
+        "code": "7290006960757",
+        "min_qty": "2",
+        "unit_price": null,
+        "pct": "50.00",
+        "regular": 3390
+       },
+       {
+        "code": "7290006960771",
+        "min_qty": "2",
+        "unit_price": null,
+        "pct": "50.00",
+        "regular": null
+       }
+      ]
      }
     },
     {
@@ -16403,13 +16326,35 @@
       "n_items": 6
      },
      "ours": {
-      "is_priced": false,
-      "reason": "no price in file",
+      "is_priced": true,
+      "reason": null,
       "club": [],
       "other_condition": false,
       "min_basket": null,
       "max_qty": null,
-      "items": []
+      "items": [
+       {
+        "code": "7290014321403",
+        "min_qty": "3",
+        "unit_price": null,
+        "pct": "33.33",
+        "regular": 1190
+       },
+       {
+        "code": "7290014321977",
+        "min_qty": "3",
+        "unit_price": null,
+        "pct": "33.33",
+        "regular": 2190
+       },
+       {
+        "code": "7290014321984",
+        "min_qty": "3",
+        "unit_price": null,
+        "pct": "33.33",
+        "regular": 1190
+       }
+      ]
      }
     },
     {
@@ -16485,13 +16430,56 @@
       "n_items": 50
      },
      "ours": {
-      "is_priced": false,
-      "reason": "no price in file",
+      "is_priced": true,
+      "reason": null,
       "club": [],
       "other_condition": false,
       "min_basket": null,
       "max_qty": null,
-      "items": []
+      "items": [
+       {
+        "code": "7290003643684",
+        "min_qty": "3",
+        "unit_price": null,
+        "pct": "33.33",
+        "regular": 790
+       },
+       {
+        "code": "7290003643707",
+        "min_qty": "3",
+        "unit_price": null,
+        "pct": "33.33",
+        "regular": 690
+       },
+       {
+        "code": "7290003643714",
+        "min_qty": "3",
+        "unit_price": null,
+        "pct": "33.33",
+        "regular": 990
+       },
+       {
+        "code": "7290003643738",
+        "min_qty": "3",
+        "unit_price": null,
+        "pct": "33.33",
+        "regular": 790
+       },
+       {
+        "code": "7290003643745",
+        "min_qty": "3",
+        "unit_price": null,
+        "pct": "33.33",
+        "regular": 990
+       },
+       {
+        "code": "7290003643752",
+        "min_qty": "3",
+        "unit_price": null,
+        "pct": "33.33",
+        "regular": 990
+       }
+      ]
      }
     }
    ],
@@ -16649,8 +16637,8 @@
       "n_items": 512
      },
      "ours": {
-      "is_priced": true,
-      "reason": null,
+      "is_priced": false,
+      "reason": "reward on other items",
       "club": [
        [
         1,
@@ -16660,15 +16648,7 @@
       "other_condition": false,
       "min_basket": null,
       "max_qty": null,
-      "items": [
-       {
-        "code": "0000000000000",
-        "min_qty": "1",
-        "unit_price": null,
-        "pct": "5.00",
-        "regular": null
-       }
-      ]
+      "items": []
      }
     },
     {
@@ -16813,43 +16793,43 @@
        {
         "code": "3433",
         "min_qty": "0.010",
-        "unit_price": 3850,
-        "pct": null,
+        "unit_price": null,
+        "pct": "30.00",
         "regular": 5500
        },
        {
         "code": "3504",
         "min_qty": "0.010",
-        "unit_price": 3850,
-        "pct": null,
+        "unit_price": null,
+        "pct": "30.00",
         "regular": 5500
        },
        {
         "code": "5560",
         "min_qty": "0.010",
-        "unit_price": 5180,
-        "pct": null,
+        "unit_price": null,
+        "pct": "30.00",
         "regular": null
        },
        {
         "code": "5874",
         "min_qty": "0.010",
-        "unit_price": 4550,
-        "pct": null,
+        "unit_price": null,
+        "pct": "30.00",
         "regular": 6500
        },
        {
         "code": "5898",
         "min_qty": "0.010",
-        "unit_price": 3150,
-        "pct": null,
+        "unit_price": null,
+        "pct": "30.00",
         "regular": null
        },
        {
         "code": "5207767",
         "min_qty": "0.010",
-        "unit_price": 3150,
-        "pct": null,
+        "unit_price": null,
+        "pct": "30.00",
         "regular": null
        }
       ]
@@ -17091,14 +17071,14 @@
        {
         "code": "530048",
         "min_qty": "0.300",
-        "unit_price": 1800,
+        "unit_price": 6000,
         "pct": null,
         "regular": 7600
        },
        {
         "code": "537610",
         "min_qty": "0.300",
-        "unit_price": 1800,
+        "unit_price": 6000,
         "pct": null,
         "regular": 7600
        }
@@ -17543,35 +17523,13 @@
       "n_items": 4
      },
      "ours": {
-      "is_priced": true,
-      "reason": null,
+      "is_priced": false,
+      "reason": "reward on other items",
       "club": [],
       "other_condition": false,
       "min_basket": null,
       "max_qty": null,
-      "items": [
-       {
-        "code": "7290002040019",
-        "min_qty": "2",
-        "unit_price": 400,
-        "pct": null,
-        "regular": 790
-       },
-       {
-        "code": "7290002040064",
-        "min_qty": "2",
-        "unit_price": 400,
-        "pct": null,
-        "regular": 790
-       },
-       {
-        "code": "7290002040071",
-        "min_qty": "2",
-        "unit_price": 400,
-        "pct": null,
-        "regular": 790
-       }
-      ]
+      "items": []
      }
     },
     {
@@ -17705,56 +17663,13 @@
       "n_items": 13
      },
      "ours": {
-      "is_priced": true,
-      "reason": null,
+      "is_priced": false,
+      "reason": "reward on other items",
       "club": [],
       "other_condition": false,
       "min_basket": null,
       "max_qty": null,
-      "items": [
-       {
-        "code": "7290000117720",
-        "min_qty": "2",
-        "unit_price": 500,
-        "pct": null,
-        "regular": 990
-       },
-       {
-        "code": "7290000169538",
-        "min_qty": "2",
-        "unit_price": 500,
-        "pct": null,
-        "regular": 990
-       },
-       {
-        "code": "7290100245231",
-        "min_qty": "2",
-        "unit_price": 500,
-        "pct": null,
-        "regular": 990
-       },
-       {
-        "code": "7290112490032",
-        "min_qty": "2",
-        "unit_price": 500,
-        "pct": null,
-        "regular": 990
-       },
-       {
-        "code": "7290112490209",
-        "min_qty": "2",
-        "unit_price": 500,
-        "pct": null,
-        "regular": null
-       },
-       {
-        "code": "7290112490216",
-        "min_qty": "2",
-        "unit_price": 500,
-        "pct": null,
-        "regular": 990
-       }
-      ]
+      "items": []
      }
     }
    ]
@@ -17848,37 +17763,37 @@
       "items": [
        {
         "code": "7290110324773",
-        "min_qty": "1",
-        "unit_price": 575,
-        "pct": null,
+        "min_qty": "2",
+        "unit_price": null,
+        "pct": "25.00",
         "regular": 1150
        },
        {
         "code": "7290110325893",
-        "min_qty": "1",
-        "unit_price": 575,
-        "pct": null,
+        "min_qty": "2",
+        "unit_price": null,
+        "pct": "25.00",
         "regular": 1150
        },
        {
         "code": "7290110329686",
-        "min_qty": "1",
-        "unit_price": 575,
-        "pct": null,
+        "min_qty": "2",
+        "unit_price": null,
+        "pct": "25.00",
         "regular": 1150
        },
        {
         "code": "7290116933191",
-        "min_qty": "1",
-        "unit_price": 575,
-        "pct": null,
+        "min_qty": "2",
+        "unit_price": null,
+        "pct": "25.00",
         "regular": 1150
        },
        {
         "code": "7290116935607",
-        "min_qty": "1",
-        "unit_price": 575,
-        "pct": null,
+        "min_qty": "2",
+        "unit_price": null,
+        "pct": "25.00",
         "regular": null
        }
       ]
@@ -17966,44 +17881,44 @@
       "items": [
        {
         "code": "7290002333098",
-        "min_qty": "1",
-        "unit_price": 795,
-        "pct": null,
+        "min_qty": "2",
+        "unit_price": null,
+        "pct": "25.00",
         "regular": null
        },
        {
         "code": "7290002333104",
-        "min_qty": "1",
-        "unit_price": 595,
-        "pct": null,
+        "min_qty": "2",
+        "unit_price": null,
+        "pct": "25.00",
         "regular": null
        },
        {
         "code": "7290002333500",
-        "min_qty": "1",
-        "unit_price": 745,
-        "pct": null,
+        "min_qty": "2",
+        "unit_price": null,
+        "pct": "25.00",
         "regular": 1490
        },
        {
         "code": "7290002333838",
-        "min_qty": "1",
-        "unit_price": 795,
-        "pct": null,
+        "min_qty": "2",
+        "unit_price": null,
+        "pct": "25.00",
         "regular": 1590
        },
        {
         "code": "7290002333951",
-        "min_qty": "1",
-        "unit_price": 795,
-        "pct": null,
+        "min_qty": "2",
+        "unit_price": null,
+        "pct": "25.00",
         "regular": null
        },
        {
         "code": "7290013994318",
-        "min_qty": "1",
-        "unit_price": 1195,
-        "pct": null,
+        "min_qty": "2",
+        "unit_price": null,
+        "pct": "25.00",
         "regular": 2390
        }
       ]
@@ -18090,13 +18005,35 @@
       "n_items": 6
      },
      "ours": {
-      "is_priced": false,
-      "reason": "no price in file",
+      "is_priced": true,
+      "reason": null,
       "club": [],
       "other_condition": false,
       "min_basket": null,
       "max_qty": null,
-      "items": []
+      "items": [
+       {
+        "code": "7290014321403",
+        "min_qty": "3",
+        "unit_price": null,
+        "pct": "33.33",
+        "regular": null
+       },
+       {
+        "code": "7290014321977",
+        "min_qty": "3",
+        "unit_price": null,
+        "pct": "33.33",
+        "regular": null
+       },
+       {
+        "code": "7290014321984",
+        "min_qty": "3",
+        "unit_price": null,
+        "pct": "33.33",
+        "regular": 1290
+       }
+      ]
      }
     },
     {
@@ -18172,13 +18109,56 @@
       "n_items": 50
      },
      "ours": {
-      "is_priced": false,
-      "reason": "no price in file",
+      "is_priced": true,
+      "reason": null,
       "club": [],
       "other_condition": false,
       "min_basket": null,
       "max_qty": null,
-      "items": []
+      "items": [
+       {
+        "code": "7290003643684",
+        "min_qty": "3",
+        "unit_price": null,
+        "pct": "33.33",
+        "regular": 990
+       },
+       {
+        "code": "7290003643707",
+        "min_qty": "3",
+        "unit_price": null,
+        "pct": "33.33",
+        "regular": 790
+       },
+       {
+        "code": "7290003643714",
+        "min_qty": "3",
+        "unit_price": null,
+        "pct": "33.33",
+        "regular": 990
+       },
+       {
+        "code": "7290003643738",
+        "min_qty": "3",
+        "unit_price": null,
+        "pct": "33.33",
+        "regular": 990
+       },
+       {
+        "code": "7290003643745",
+        "min_qty": "3",
+        "unit_price": null,
+        "pct": "33.33",
+        "regular": 990
+       },
+       {
+        "code": "7290003643752",
+        "min_qty": "3",
+        "unit_price": null,
+        "pct": "33.33",
+        "regular": 1090
+       }
+      ]
      }
     },
     {
@@ -18254,13 +18234,56 @@
       "n_items": 22
      },
      "ours": {
-      "is_priced": false,
-      "reason": "no price in file",
+      "is_priced": true,
+      "reason": null,
       "club": [],
       "other_condition": false,
       "min_basket": null,
       "max_qty": null,
-      "items": []
+      "items": [
+       {
+        "code": "7290019401018",
+        "min_qty": "2",
+        "unit_price": null,
+        "pct": "50.00",
+        "regular": null
+       },
+       {
+        "code": "7290019401025",
+        "min_qty": "2",
+        "unit_price": null,
+        "pct": "50.00",
+        "regular": null
+       },
+       {
+        "code": "7290019401049",
+        "min_qty": "2",
+        "unit_price": null,
+        "pct": "50.00",
+        "regular": null
+       },
+       {
+        "code": "7290019401353",
+        "min_qty": "2",
+        "unit_price": null,
+        "pct": "50.00",
+        "regular": null
+       },
+       {
+        "code": "7290019401544",
+        "min_qty": "2",
+        "unit_price": null,
+        "pct": "50.00",
+        "regular": null
+       },
+       {
+        "code": "7290020398598",
+        "min_qty": "2",
+        "unit_price": null,
+        "pct": "50.00",
+        "regular": null
+       }
+      ]
      }
     }
    ],
@@ -18331,42 +18354,13 @@
       "n_items": 5
      },
      "ours": {
-      "is_priced": true,
-      "reason": null,
+      "is_priced": false,
+      "reason": "reward on other items",
       "club": [],
       "other_condition": false,
       "min_basket": null,
       "max_qty": null,
-      "items": [
-       {
-        "code": "7290019964018",
-        "min_qty": "3",
-        "unit_price": 797,
-        "pct": null,
-        "regular": null
-       },
-       {
-        "code": "7290019964063",
-        "min_qty": "3",
-        "unit_price": 797,
-        "pct": null,
-        "regular": 2390
-       },
-       {
-        "code": "7290019964117",
-        "min_qty": "3",
-        "unit_price": 797,
-        "pct": null,
-        "regular": 2390
-       },
-       {
-        "code": "7290019964162",
-        "min_qty": "3",
-        "unit_price": 797,
-        "pct": null,
-        "regular": 2390
-       }
-      ]
+      "items": []
      }
     }
    ],
@@ -18412,8 +18406,8 @@
        {
         "code": "7290008458856",
         "min_qty": "1",
-        "unit_price": 1745,
-        "pct": null,
+        "unit_price": null,
+        "pct": "50.00",
         "regular": null
        }
       ]
@@ -19033,28 +19027,13 @@
       "n_items": 1148
      },
      "ours": {
-      "is_priced": true,
-      "reason": null,
+      "is_priced": false,
+      "reason": "reward on other items",
       "club": [],
       "other_condition": false,
       "min_basket": 35000,
       "max_qty": null,
-      "items": [
-       {
-        "code": "7290000001000",
-        "min_qty": "1",
-        "unit_price": 2200,
-        "pct": null,
-        "regular": null
-       },
-       {
-        "code": "7290000010003",
-        "min_qty": "1",
-        "unit_price": 2200,
-        "pct": null,
-        "regular": null
-       }
-      ]
+      "items": []
      }
     },
     {
@@ -19198,7 +19177,7 @@
      },
      "ours": {
       "is_priced": false,
-      "reason": "no price in file",
+      "reason": "reward on other items",
       "club": [],
       "other_condition": false,
       "min_basket": 49900,
@@ -19930,7 +19909,7 @@
        {
         "code": "7290000652542",
         "min_qty": "0.1000",
-        "unit_price": 2790,
+        "unit_price": 27900,
         "pct": null,
         "regular": 4990
        }
@@ -20907,7 +20886,7 @@
        {
         "code": "860147",
         "min_qty": "0.1000",
-        "unit_price": 7000,
+        "unit_price": 70000,
         "pct": null,
         "regular": 4990
        }
@@ -21170,7 +21149,7 @@
        {
         "code": "830063",
         "min_qty": "0.1000",
-        "unit_price": 11000,
+        "unit_price": 110000,
         "pct": null,
         "regular": 7990
        }
@@ -21562,13 +21541,42 @@
       "n_items": 8
      },
      "ours": {
-      "is_priced": false,
-      "reason": "no price in file",
+      "is_priced": true,
+      "reason": null,
       "club": [],
       "other_condition": false,
       "min_basket": null,
       "max_qty": null,
-      "items": []
+      "items": [
+       {
+        "code": "6920230622169",
+        "min_qty": "2",
+        "unit_price": null,
+        "pct": "50.00",
+        "regular": null
+       },
+       {
+        "code": "6920230622176",
+        "min_qty": "2",
+        "unit_price": null,
+        "pct": "50.00",
+        "regular": null
+       },
+       {
+        "code": "6921866152105",
+        "min_qty": "2",
+        "unit_price": null,
+        "pct": "50.00",
+        "regular": null
+       },
+       {
+        "code": "6921866152112",
+        "min_qty": "2",
+        "unit_price": null,
+        "pct": "50.00",
+        "regular": null
+       }
+      ]
      }
     },
     {
@@ -21724,13 +21732,56 @@
       "n_items": 12
      },
      "ours": {
-      "is_priced": false,
-      "reason": "no price in file",
+      "is_priced": true,
+      "reason": null,
       "club": [],
       "other_condition": false,
       "min_basket": null,
       "max_qty": null,
-      "items": []
+      "items": [
+       {
+        "code": "7290000040042",
+        "min_qty": "4",
+        "unit_price": null,
+        "pct": "25.00",
+        "regular": 560
+       },
+       {
+        "code": "7290000040066",
+        "min_qty": "4",
+        "unit_price": null,
+        "pct": "25.00",
+        "regular": 560
+       },
+       {
+        "code": "7290000040080",
+        "min_qty": "4",
+        "unit_price": null,
+        "pct": "25.00",
+        "regular": 560
+       },
+       {
+        "code": "7290004119225",
+        "min_qty": "4",
+        "unit_price": null,
+        "pct": "25.00",
+        "regular": 560
+       },
+       {
+        "code": "7290004121754",
+        "min_qty": "4",
+        "unit_price": null,
+        "pct": "25.00",
+        "regular": 560
+       },
+       {
+        "code": "7290004130916",
+        "min_qty": "4",
+        "unit_price": null,
+        "pct": "25.00",
+        "regular": 560
+       }
+      ]
      }
     }
    ],
@@ -21804,52 +21855,43 @@
      "ours": {
       "is_priced": true,
       "reason": null,
-      "club": [],
+      "club": [
+       [
+        1,
+        "מועדון הקמעונאי"
+       ]
+      ],
       "other_condition": false,
       "min_basket": null,
       "max_qty": null,
       "items": [
        {
-        "code": "10500",
-        "min_qty": "1",
-        "unit_price": 2500,
-        "pct": null,
-        "regular": 2500
-       },
-       {
-        "code": "15856",
-        "min_qty": "1",
-        "unit_price": 7500,
-        "pct": null,
-        "regular": 7500
-       },
-       {
-        "code": "15874",
-        "min_qty": "1",
-        "unit_price": 4900,
-        "pct": null,
+        "code": "16318",
+        "min_qty": "11",
+        "unit_price": null,
+        "pct": "90.73",
         "regular": 4900
        },
        {
-        "code": "15875",
-        "min_qty": "1",
-        "unit_price": 4500,
-        "pct": null,
+        "code": "16447",
+        "min_qty": "11",
+        "unit_price": null,
+        "pct": "90.73",
+        "regular": 4900
+       },
+       {
+        "code": "7290000016670",
+        "min_qty": "11",
+        "unit_price": null,
+        "pct": "90.73",
+        "regular": 4900
+       },
+       {
+        "code": "7290000016671",
+        "min_qty": "11",
+        "unit_price": null,
+        "pct": "90.73",
         "regular": null
-       },
-       {
-        "code": "15877",
-        "min_qty": "1",
-        "unit_price": 7500,
-        "pct": null,
-        "regular": 7500
-       },
-       {
-        "code": "15897",
-        "min_qty": "1",
-        "unit_price": 6900,
-        "pct": null,
-        "regular": 6900
        }
       ]
      }
@@ -21988,56 +22030,13 @@
       "n_items": 7
      },
      "ours": {
-      "is_priced": true,
-      "reason": null,
+      "is_priced": false,
+      "reason": "reward on other items",
       "club": [],
       "other_condition": false,
       "min_basket": null,
       "max_qty": null,
-      "items": [
-       {
-        "code": "16205",
-        "min_qty": "1",
-        "unit_price": 6900,
-        "pct": null,
-        "regular": 6900
-       },
-       {
-        "code": "16318",
-        "min_qty": "1",
-        "unit_price": 4900,
-        "pct": null,
-        "regular": 4900
-       },
-       {
-        "code": "16578",
-        "min_qty": "1",
-        "unit_price": 7900,
-        "pct": null,
-        "regular": 7900
-       },
-       {
-        "code": "16579",
-        "min_qty": "1",
-        "unit_price": 7900,
-        "pct": null,
-        "regular": 7900
-       },
-       {
-        "code": "16659",
-        "min_qty": "1",
-        "unit_price": 7900,
-        "pct": null,
-        "regular": 7900
-       },
-       {
-        "code": "7290000016670",
-        "min_qty": "1",
-        "unit_price": 4900,
-        "pct": null,
-        "regular": 4900
-       }
-      ]
+      "items": []
      }
     },
     {
@@ -22620,35 +22619,13 @@
       "n_items": 3
      },
      "ours": {
-      "is_priced": true,
-      "reason": null,
+      "is_priced": false,
+      "reason": "reward on other items",
       "club": [],
       "other_condition": false,
       "min_basket": null,
       "max_qty": null,
-      "items": [
-       {
-        "code": "9150",
-        "min_qty": "1",
-        "unit_price": 1,
-        "pct": null,
-        "regular": null
-       },
-       {
-        "code": "7290117563946",
-        "min_qty": "1",
-        "unit_price": 1,
-        "pct": null,
-        "regular": 1
-       },
-       {
-        "code": "7290003781065",
-        "min_qty": "1",
-        "unit_price": 301,
-        "pct": null,
-        "regular": 1190
-       }
-      ]
+      "items": []
      }
     },
     {
@@ -22709,42 +22686,13 @@
       "n_items": 4
      },
      "ours": {
-      "is_priced": true,
-      "reason": null,
+      "is_priced": false,
+      "reason": "reward on other items",
       "club": [],
       "other_condition": false,
       "min_basket": null,
       "max_qty": null,
-      "items": [
-       {
-        "code": "9150",
-        "min_qty": "1",
-        "unit_price": 1,
-        "pct": null,
-        "regular": null
-       },
-       {
-        "code": "7290117563939",
-        "min_qty": "1",
-        "unit_price": 1,
-        "pct": null,
-        "regular": 1
-       },
-       {
-        "code": "7290014692565",
-        "min_qty": "1",
-        "unit_price": 201,
-        "pct": null,
-        "regular": 590
-       },
-       {
-        "code": "7290108500707",
-        "min_qty": "1",
-        "unit_price": 201,
-        "pct": null,
-        "regular": 590
-       }
-      ]
+      "items": []
      }
     },
     {
@@ -22827,56 +22775,13 @@
       "n_items": 14
      },
      "ours": {
-      "is_priced": true,
-      "reason": null,
+      "is_priced": false,
+      "reason": "reward on other items",
       "club": [],
       "other_condition": false,
       "min_basket": null,
       "max_qty": null,
-      "items": [
-       {
-        "code": "9150",
-        "min_qty": "1",
-        "unit_price": 1,
-        "pct": null,
-        "regular": null
-       },
-       {
-        "code": "7290117563434",
-        "min_qty": "1",
-        "unit_price": 1,
-        "pct": null,
-        "regular": 1
-       },
-       {
-        "code": "4850001111009",
-        "min_qty": "1",
-        "unit_price": 501,
-        "pct": null,
-        "regular": 1990
-       },
-       {
-        "code": "4850001111016",
-        "min_qty": "1",
-        "unit_price": 501,
-        "pct": null,
-        "regular": 1990
-       },
-       {
-        "code": "4850001111023",
-        "min_qty": "1",
-        "unit_price": 501,
-        "pct": null,
-        "regular": 1990
-       },
-       {
-        "code": "4850001111030",
-        "min_qty": "1",
-        "unit_price": 501,
-        "pct": null,
-        "regular": null
-       }
-      ]
+      "items": []
      }
     },
     {
@@ -22959,56 +22864,13 @@
       "n_items": 18
      },
      "ours": {
-      "is_priced": true,
-      "reason": null,
+      "is_priced": false,
+      "reason": "reward on other items",
       "club": [],
       "other_condition": false,
       "min_basket": null,
       "max_qty": null,
-      "items": [
-       {
-        "code": "9150",
-        "min_qty": "1",
-        "unit_price": 1,
-        "pct": null,
-        "regular": null
-       },
-       {
-        "code": "7290117565179",
-        "min_qty": "1",
-        "unit_price": 1,
-        "pct": null,
-        "regular": 1
-       },
-       {
-        "code": "8693495030243",
-        "min_qty": "1",
-        "unit_price": 1001,
-        "pct": null,
-        "regular": 2190
-       },
-       {
-        "code": "8693495036498",
-        "min_qty": "1",
-        "unit_price": 1001,
-        "pct": null,
-        "regular": 2190
-       },
-       {
-        "code": "8714789733272",
-        "min_qty": "1",
-        "unit_price": 1001,
-        "pct": null,
-        "regular": 2190
-       },
-       {
-        "code": "8714789733289",
-        "min_qty": "1",
-        "unit_price": 1001,
-        "pct": null,
-        "regular": 2190
-       }
-      ]
+      "items": []
      }
     }
    ],
@@ -23149,7 +23011,12 @@
      "ours": {
       "is_priced": true,
       "reason": null,
-      "club": [],
+      "club": [
+       [
+        1,
+        "מועדון הקמעונאי"
+       ]
+      ],
       "other_condition": false,
       "min_basket": null,
       "max_qty": null,
@@ -23680,44 +23547,23 @@
       "items": [
        {
         "code": "8809738316146",
-        "min_qty": "1.0000",
-        "unit_price": 5390,
-        "pct": null,
+        "min_qty": "2.0000",
+        "unit_price": null,
+        "pct": "22.26",
         "regular": 5390
        },
        {
         "code": "8809657114960",
-        "min_qty": "1.0000",
-        "unit_price": 5990,
-        "pct": null,
+        "min_qty": "2.0000",
+        "unit_price": null,
+        "pct": "25.04",
         "regular": 5990
        },
        {
         "code": "8809782555508",
-        "min_qty": "1.0000",
-        "unit_price": 5990,
-        "pct": null,
-        "regular": 5990
-       },
-       {
-        "code": "8809738316146",
-        "min_qty": "1.0000",
-        "unit_price": 2990,
-        "pct": null,
-        "regular": 5390
-       },
-       {
-        "code": "8809657114960",
-        "min_qty": "1.0000",
-        "unit_price": 2990,
-        "pct": null,
-        "regular": 5990
-       },
-       {
-        "code": "8809782555508",
-        "min_qty": "1.0000",
-        "unit_price": 2990,
-        "pct": null,
+        "min_qty": "2.0000",
+        "unit_price": null,
+        "pct": "25.04",
         "regular": 5990
        }
       ]
@@ -23806,45 +23652,31 @@
       "items": [
        {
         "code": "8809913830481",
-        "min_qty": "1.0000",
-        "unit_price": 6590,
-        "pct": null,
+        "min_qty": "2.0000",
+        "unit_price": null,
+        "pct": "27.31",
         "regular": 6590
        },
        {
         "code": "8809913830818",
-        "min_qty": "1.0000",
-        "unit_price": 4990,
-        "pct": null,
+        "min_qty": "2.0000",
+        "unit_price": null,
+        "pct": "20.04",
         "regular": 4990
        },
        {
         "code": "8809913830528",
-        "min_qty": "1.0000",
-        "unit_price": 5290,
-        "pct": null,
+        "min_qty": "2.0000",
+        "unit_price": null,
+        "pct": "21.74",
         "regular": 5290
        },
        {
         "code": "8809913831228",
-        "min_qty": "1.0000",
-        "unit_price": 7490,
-        "pct": null,
+        "min_qty": "2.0000",
+        "unit_price": null,
+        "pct": "30.04",
         "regular": 7490
-       },
-       {
-        "code": "8809913830481",
-        "min_qty": "1.0000",
-        "unit_price": 2990,
-        "pct": null,
-        "regular": 6590
-       },
-       {
-        "code": "8809913830818",
-        "min_qty": "1.0000",
-        "unit_price": 2990,
-        "pct": null,
-        "regular": 4990
        }
       ]
      }
@@ -23914,30 +23746,16 @@
       "items": [
        {
         "code": "8809581538009",
-        "min_qty": "1.0000",
-        "unit_price": 4990,
-        "pct": null,
+        "min_qty": "2.0000",
+        "unit_price": null,
+        "pct": "29.96",
         "regular": 4990
        },
        {
         "code": "8809581538023",
-        "min_qty": "1.0000",
-        "unit_price": 4990,
-        "pct": null,
-        "regular": 4990
-       },
-       {
-        "code": "8809581538009",
-        "min_qty": "1.0000",
-        "unit_price": 2000,
-        "pct": null,
-        "regular": 4990
-       },
-       {
-        "code": "8809581538023",
-        "min_qty": "1.0000",
-        "unit_price": 2000,
-        "pct": null,
+        "min_qty": "2.0000",
+        "unit_price": null,
+        "pct": "29.96",
         "regular": 4990
        }
       ]
@@ -24024,44 +23842,44 @@
       "items": [
        {
         "code": "7290020103703",
-        "min_qty": "1.0000",
-        "unit_price": 2990,
-        "pct": null,
+        "min_qty": "2.0000",
+        "unit_price": null,
+        "pct": "25.00",
         "regular": 2990
        },
        {
         "code": "7290020103710",
-        "min_qty": "1.0000",
-        "unit_price": 4790,
-        "pct": null,
+        "min_qty": "2.0000",
+        "unit_price": null,
+        "pct": "25.00",
         "regular": 4790
        },
        {
         "code": "7290020103727",
-        "min_qty": "1.0000",
-        "unit_price": 3590,
-        "pct": null,
+        "min_qty": "2.0000",
+        "unit_price": null,
+        "pct": "25.00",
         "regular": 3590
        },
        {
         "code": "7290020103734",
-        "min_qty": "1.0000",
-        "unit_price": 4190,
-        "pct": null,
+        "min_qty": "2.0000",
+        "unit_price": null,
+        "pct": "25.00",
         "regular": 4190
        },
        {
         "code": "7290020103741",
-        "min_qty": "1.0000",
-        "unit_price": 2990,
-        "pct": null,
+        "min_qty": "2.0000",
+        "unit_price": null,
+        "pct": "25.00",
         "regular": 2990
        },
        {
         "code": "7290020365637",
-        "min_qty": "1.0000",
-        "unit_price": 4790,
-        "pct": null,
+        "min_qty": "2.0000",
+        "unit_price": null,
+        "pct": "25.00",
         "regular": 4790
        }
       ]
@@ -24156,23 +23974,23 @@
       "items": [
        {
         "code": "309979380282",
-        "min_qty": "1.0000",
-        "unit_price": 4990,
-        "pct": null,
+        "min_qty": "2.0000",
+        "unit_price": null,
+        "pct": "50.00",
         "regular": 4990
        },
        {
         "code": "309977563014",
-        "min_qty": "1.0000",
-        "unit_price": 5990,
-        "pct": null,
+        "min_qty": "2.0000",
+        "unit_price": null,
+        "pct": "50.00",
         "regular": 5990
        },
        {
         "code": "309976297019",
-        "min_qty": "1.0000",
-        "unit_price": 5990,
-        "pct": null,
+        "min_qty": "2.0000",
+        "unit_price": null,
+        "pct": "50.00",
         "regular": 5990
        }
       ]
@@ -24297,44 +24115,44 @@
       "items": [
        {
         "code": "33984004306",
-        "min_qty": "2.0000",
-        "unit_price": 3245,
-        "pct": null,
+        "min_qty": "3.0000",
+        "unit_price": null,
+        "pct": "33.33",
         "regular": 6490
        },
        {
         "code": "33984010741",
-        "min_qty": "2.0000",
-        "unit_price": 8495,
-        "pct": null,
+        "min_qty": "3.0000",
+        "unit_price": null,
+        "pct": "33.33",
         "regular": 16990
        },
        {
         "code": "33984009554",
-        "min_qty": "2.0000",
-        "unit_price": 5145,
-        "pct": null,
+        "min_qty": "3.0000",
+        "unit_price": null,
+        "pct": "33.33",
         "regular": 10290
        },
        {
         "code": "33984012493",
-        "min_qty": "2.0000",
-        "unit_price": 3745,
-        "pct": null,
+        "min_qty": "3.0000",
+        "unit_price": null,
+        "pct": "33.33",
         "regular": 7490
        },
        {
         "code": "33984017207",
-        "min_qty": "2.0000",
-        "unit_price": 2645,
-        "pct": null,
+        "min_qty": "3.0000",
+        "unit_price": null,
+        "pct": "33.33",
         "regular": 5290
        },
        {
         "code": "33984017351",
-        "min_qty": "2.0000",
-        "unit_price": 5495,
-        "pct": null,
+        "min_qty": "3.0000",
+        "unit_price": null,
+        "pct": "33.33",
         "regular": 10990
        }
       ]
@@ -24407,16 +24225,16 @@
       "items": [
        {
         "code": "4005900994509",
-        "min_qty": "1.0000",
-        "unit_price": 1990,
-        "pct": null,
+        "min_qty": "2.0000",
+        "unit_price": null,
+        "pct": "50.00",
         "regular": 1990
        },
        {
         "code": "4005900994523",
-        "min_qty": "1.0000",
-        "unit_price": 1990,
-        "pct": null,
+        "min_qty": "2.0000",
+        "unit_price": null,
+        "pct": "50.00",
         "regular": 1990
        }
       ]
@@ -24496,56 +24314,13 @@
       "n_items": 10
      },
      "ours": {
-      "is_priced": true,
-      "reason": null,
+      "is_priced": false,
+      "reason": "reward on other items",
       "club": [],
       "other_condition": false,
       "min_basket": null,
       "max_qty": null,
-      "items": [
-       {
-        "code": "7290000347752",
-        "min_qty": "3.0000",
-        "unit_price": 763,
-        "pct": null,
-        "regular": 2290
-       },
-       {
-        "code": "7290006251374",
-        "min_qty": "3.0000",
-        "unit_price": 763,
-        "pct": null,
-        "regular": 2290
-       },
-       {
-        "code": "7290000346199",
-        "min_qty": "3.0000",
-        "unit_price": 663,
-        "pct": null,
-        "regular": 1990
-       },
-       {
-        "code": "7290014002944",
-        "min_qty": "3.0000",
-        "unit_price": 663,
-        "pct": null,
-        "regular": 1990
-       },
-       {
-        "code": "7290000347738",
-        "min_qty": "3.0000",
-        "unit_price": 763,
-        "pct": null,
-        "regular": 2290
-       },
-       {
-        "code": "7290000346205",
-        "min_qty": "3.0000",
-        "unit_price": 663,
-        "pct": null,
-        "regular": 1990
-       }
-      ]
+      "items": []
      }
     },
     {
@@ -24620,56 +24395,13 @@
       "n_items": 16
      },
      "ours": {
-      "is_priced": true,
-      "reason": null,
+      "is_priced": false,
+      "reason": "reward on other items",
       "club": [],
       "other_condition": false,
       "min_basket": null,
       "max_qty": null,
-      "items": [
-       {
-        "code": "8445290154552",
-        "min_qty": "4.0000",
-        "unit_price": 598,
-        "pct": null,
-        "regular": 2390
-       },
-       {
-        "code": "7613036984379",
-        "min_qty": "4.0000",
-        "unit_price": 598,
-        "pct": null,
-        "regular": 2390
-       },
-       {
-        "code": "7613036984430",
-        "min_qty": "4.0000",
-        "unit_price": 598,
-        "pct": null,
-        "regular": 2390
-       },
-       {
-        "code": "7613036984478",
-        "min_qty": "4.0000",
-        "unit_price": 598,
-        "pct": null,
-        "regular": 2390
-       },
-       {
-        "code": "7613036984492",
-        "min_qty": "4.0000",
-        "unit_price": 598,
-        "pct": null,
-        "regular": 2390
-       },
-       {
-        "code": "7613287302151",
-        "min_qty": "4.0000",
-        "unit_price": 598,
-        "pct": null,
-        "regular": 2390
-       }
-      ]
+      "items": []
      }
     },
     {
@@ -24759,23 +24491,23 @@
       "items": [
        {
         "code": "8809670683320",
-        "min_qty": "1.0000",
-        "unit_price": 3990,
-        "pct": null,
+        "min_qty": "2.0000",
+        "unit_price": null,
+        "pct": "50.00",
         "regular": 3990
        },
        {
         "code": "8809670683313",
-        "min_qty": "1.0000",
-        "unit_price": 3990,
-        "pct": null,
+        "min_qty": "2.0000",
+        "unit_price": null,
+        "pct": "50.00",
         "regular": 3990
        },
        {
         "code": "8809670683429",
-        "min_qty": "1.0000",
-        "unit_price": 4290,
-        "pct": null,
+        "min_qty": "2.0000",
+        "unit_price": null,
+        "pct": "50.00",
         "regular": 4290
        }
       ]
@@ -24866,36 +24598,36 @@
        {
         "code": "9317129040314",
         "min_qty": "1.0000",
-        "unit_price": 3518,
-        "pct": null,
+        "unit_price": null,
+        "pct": "25.00",
         "regular": 4690
        },
        {
         "code": "9317129040529",
         "min_qty": "1.0000",
-        "unit_price": 2618,
-        "pct": null,
+        "unit_price": null,
+        "pct": "25.00",
         "regular": 3490
        },
        {
         "code": "9317129043155",
         "min_qty": "1.0000",
-        "unit_price": 4118,
-        "pct": null,
+        "unit_price": null,
+        "pct": "25.00",
         "regular": 5490
        },
        {
         "code": "9317129042608",
         "min_qty": "1.0000",
-        "unit_price": 2618,
-        "pct": null,
+        "unit_price": null,
+        "pct": "25.00",
         "regular": 3490
        },
        {
         "code": "9317129043193",
         "min_qty": "1.0000",
-        "unit_price": 2618,
-        "pct": null,
+        "unit_price": null,
+        "pct": "25.00",
         "regular": 3490
        }
       ]
@@ -24995,43 +24727,43 @@
        {
         "code": "5060062992588",
         "min_qty": "1.0000",
-        "unit_price": 3192,
-        "pct": null,
+        "unit_price": null,
+        "pct": "20.00",
         "regular": 3990
        },
        {
         "code": "5060062992557",
         "min_qty": "1.0000",
-        "unit_price": 3832,
-        "pct": null,
+        "unit_price": null,
+        "pct": "20.00",
         "regular": 4790
        },
        {
         "code": "7290013756343",
         "min_qty": "1.0000",
-        "unit_price": 4792,
-        "pct": null,
+        "unit_price": null,
+        "pct": "20.00",
         "regular": 5990
        },
        {
         "code": "5060062992526",
         "min_qty": "1.0000",
-        "unit_price": 1832,
-        "pct": null,
+        "unit_price": null,
+        "pct": "20.00",
         "regular": 2290
        },
        {
         "code": "5060420233469",
         "min_qty": "1.0000",
-        "unit_price": 2232,
-        "pct": null,
+        "unit_price": null,
+        "pct": "20.00",
         "regular": 2790
        },
        {
         "code": "5060062992618",
         "min_qty": "1.0000",
-        "unit_price": 5352,
-        "pct": null,
+        "unit_price": null,
+        "pct": "20.00",
         "regular": 6690
        }
       ]
@@ -25131,43 +24863,43 @@
        {
         "code": "7290013142450",
         "min_qty": "1.0000",
-        "unit_price": 10493,
-        "pct": null,
+        "unit_price": null,
+        "pct": "25.00",
         "regular": 13990
        },
        {
         "code": "7290001471739",
         "min_qty": "1.0000",
-        "unit_price": 8243,
-        "pct": null,
+        "unit_price": null,
+        "pct": "25.00",
         "regular": 10990
        },
        {
         "code": "7290001471845",
         "min_qty": "1.0000",
-        "unit_price": 5243,
-        "pct": null,
+        "unit_price": null,
+        "pct": "25.00",
         "regular": 6990
        },
        {
         "code": "7290001471869",
         "min_qty": "1.0000",
-        "unit_price": 6368,
-        "pct": null,
+        "unit_price": null,
+        "pct": "25.00",
         "regular": 8490
        },
        {
         "code": "7290006437044",
         "min_qty": "1.0000",
-        "unit_price": 9743,
-        "pct": null,
+        "unit_price": null,
+        "pct": "25.00",
         "regular": 12990
        },
        {
         "code": "7290008324021",
         "min_qty": "1.0000",
-        "unit_price": 6368,
-        "pct": null,
+        "unit_price": null,
+        "pct": "25.00",
         "regular": 8490
        }
       ]
@@ -25212,8 +24944,8 @@
        {
         "code": "7290003491391",
         "min_qty": "1.0000",
-        "unit_price": 5733,
-        "pct": null,
+        "unit_price": null,
+        "pct": "30.00",
         "regular": 8190
        }
       ]
@@ -26095,31 +25827,17 @@
       "max_qty": null,
       "items": [
        {
-        "code": "7290016747164",
-        "min_qty": "1.00",
-        "unit_price": 6990,
-        "pct": null,
-        "regular": 6990
-       },
-       {
         "code": "7290012702839",
-        "min_qty": "1.00",
-        "unit_price": 6990,
-        "pct": null,
-        "regular": 6990
-       },
-       {
-        "code": "7290012702839",
-        "min_qty": "1.00",
-        "unit_price": 1000,
-        "pct": null,
+        "min_qty": "2.00",
+        "unit_price": null,
+        "pct": "42.85",
         "regular": 6990
        },
        {
         "code": "7290016747164",
-        "min_qty": "1.00",
-        "unit_price": 1000,
-        "pct": null,
+        "min_qty": "2.00",
+        "unit_price": null,
+        "pct": "42.85",
         "regular": 6990
        }
       ]
@@ -26236,44 +25954,23 @@
       "items": [
        {
         "code": "7290003491193",
-        "min_qty": "1.00",
-        "unit_price": 6090,
-        "pct": null,
-        "regular": 6090
-       },
-       {
-        "code": "7290003491148",
-        "min_qty": "1.00",
-        "unit_price": 6090,
-        "pct": null,
+        "min_qty": "2.00",
+        "unit_price": null,
+        "pct": "30.00",
         "regular": 6090
        },
        {
         "code": "7290006411693",
-        "min_qty": "1.00",
-        "unit_price": 6090,
-        "pct": null,
-        "regular": 6090
-       },
-       {
-        "code": "7290003491193",
-        "min_qty": "1.00",
-        "unit_price": 2440,
-        "pct": null,
-        "regular": 6090
-       },
-       {
-        "code": "7290006411693",
-        "min_qty": "1.00",
-        "unit_price": 2440,
-        "pct": null,
+        "min_qty": "2.00",
+        "unit_price": null,
+        "pct": "30.00",
         "regular": 6090
        },
        {
         "code": "7290003491148",
-        "min_qty": "1.00",
-        "unit_price": 2440,
-        "pct": null,
+        "min_qty": "2.00",
+        "unit_price": null,
+        "pct": "30.00",
         "regular": 6090
        }
       ]
@@ -26401,46 +26098,32 @@
       "max_qty": null,
       "items": [
        {
-        "code": "7290017243221",
-        "min_qty": "1.00",
-        "unit_price": 25200,
-        "pct": null,
-        "regular": 25200
+        "code": "7290012760037",
+        "min_qty": "2.00",
+        "unit_price": null,
+        "pct": "43.19",
+        "regular": 14690
        },
        {
-        "code": "7290012760037",
-        "min_qty": "1.00",
-        "unit_price": 14690,
-        "pct": null,
+        "code": "7290014546530",
+        "min_qty": "2.00",
+        "unit_price": null,
+        "pct": "43.19",
         "regular": 14690
+       },
+       {
+        "code": "7290017243221",
+        "min_qty": "2.00",
+        "unit_price": null,
+        "pct": "46.03",
+        "regular": 25200
        },
        {
         "code": "7290017243214",
-        "min_qty": "1.00",
-        "unit_price": 25200,
-        "pct": null,
+        "min_qty": "2.00",
+        "unit_price": null,
+        "pct": "46.03",
         "regular": 25200
-       },
-       {
-        "code": "7290014546530",
-        "min_qty": "1.00",
-        "unit_price": 14690,
-        "pct": null,
-        "regular": 14690
-       },
-       {
-        "code": "7290012760037",
-        "min_qty": "1.00",
-        "unit_price": 2000,
-        "pct": null,
-        "regular": 14690
-       },
-       {
-        "code": "7290014546530",
-        "min_qty": "1.00",
-        "unit_price": 2000,
-        "pct": null,
-        "regular": 14690
        }
       ]
      }
@@ -26610,46 +26293,46 @@
       "max_qty": null,
       "items": [
        {
-        "code": "0033984041387",
-        "min_qty": "1.00",
-        "unit_price": 24200,
-        "pct": null,
-        "regular": 24200
+        "code": "033984041141",
+        "min_qty": "2.00",
+        "unit_price": null,
+        "pct": "30.00",
+        "regular": 18390
        },
        {
         "code": "0033984001404",
-        "min_qty": "1.00",
-        "unit_price": 10490,
-        "pct": null,
+        "min_qty": "2.00",
+        "unit_price": null,
+        "pct": "30.00",
         "regular": 10490
        },
        {
         "code": "033984023154",
-        "min_qty": "1.00",
-        "unit_price": 16390,
-        "pct": null,
+        "min_qty": "2.00",
+        "unit_price": null,
+        "pct": "30.00",
         "regular": 16390
        },
        {
-        "code": "0033984032293",
-        "min_qty": "1.00",
-        "unit_price": 9590,
-        "pct": null,
-        "regular": 9590
-       },
-       {
         "code": "0033984014176",
-        "min_qty": "1.00",
-        "unit_price": 16190,
-        "pct": null,
+        "min_qty": "2.00",
+        "unit_price": null,
+        "pct": "30.00",
         "regular": 16190
        },
        {
-        "code": "0033984031807",
-        "min_qty": "1.00",
-        "unit_price": 7390,
-        "pct": null,
-        "regular": 7390
+        "code": "0033984035409",
+        "min_qty": "2.00",
+        "unit_price": null,
+        "pct": "30.00",
+        "regular": 11890
+       },
+       {
+        "code": "0033984011007",
+        "min_qty": "2.00",
+        "unit_price": null,
+        "pct": "30.00",
+        "regular": 7590
        }
       ]
      }
@@ -26746,31 +26429,17 @@
       "max_qty": null,
       "items": [
        {
-        "code": "7290016329179",
-        "min_qty": "1.00",
-        "unit_price": 3990,
-        "pct": null,
-        "regular": 3990
-       },
-       {
         "code": "7290015596008",
-        "min_qty": "1.00",
-        "unit_price": 6090,
-        "pct": null,
-        "regular": 6090
-       },
-       {
-        "code": "7290015596008",
-        "min_qty": "1.00",
-        "unit_price": 3050,
-        "pct": null,
+        "min_qty": "2.00",
+        "unit_price": null,
+        "pct": "50.00",
         "regular": 6090
        },
        {
         "code": "7290016329179",
-        "min_qty": "1.00",
-        "unit_price": 2000,
-        "pct": null,
+        "min_qty": "2.00",
+        "unit_price": null,
+        "pct": "50.00",
         "regular": 3990
        }
       ]
@@ -26843,16 +26512,9 @@
       "items": [
        {
         "code": "5410126116168",
-        "min_qty": "1.00",
-        "unit_price": 1590,
-        "pct": null,
-        "regular": 1590
-       },
-       {
-        "code": "5410126116168",
-        "min_qty": "1.00",
-        "unit_price": 800,
-        "pct": null,
+        "min_qty": "2.00",
+        "unit_price": null,
+        "pct": "50.00",
         "regular": 1590
        }
       ]
@@ -27018,31 +26680,17 @@
       "max_qty": null,
       "items": [
        {
-        "code": "8718951265769",
-        "min_qty": "1.00",
-        "unit_price": 2590,
-        "pct": null,
-        "regular": 2590
-       },
-       {
         "code": "8718951265516",
-        "min_qty": "1.00",
-        "unit_price": 2590,
-        "pct": null,
-        "regular": 2590
-       },
-       {
-        "code": "8718951265516",
-        "min_qty": "1.00",
-        "unit_price": 1300,
-        "pct": null,
+        "min_qty": "2.00",
+        "unit_price": null,
+        "pct": "50.00",
         "regular": 2590
        },
        {
         "code": "8718951265769",
-        "min_qty": "1.00",
-        "unit_price": 1300,
-        "pct": null,
+        "min_qty": "2.00",
+        "unit_price": null,
+        "pct": "50.00",
         "regular": 2590
        }
       ]
@@ -27146,49 +26794,13 @@
       "n_items": 6
      },
      "ours": {
-      "is_priced": true,
-      "reason": null,
+      "is_priced": false,
+      "reason": "reward on other items",
       "club": [],
       "other_condition": false,
       "min_basket": null,
       "max_qty": null,
-      "items": [
-       {
-        "code": "7290122852219",
-        "min_qty": "1.00",
-        "unit_price": 9990,
-        "pct": null,
-        "regular": null
-       },
-       {
-        "code": "7290111593840",
-        "min_qty": "1.00",
-        "unit_price": 4990,
-        "pct": null,
-        "regular": null
-       },
-       {
-        "code": "7290109316871",
-        "min_qty": "1.00",
-        "unit_price": 8090,
-        "pct": null,
-        "regular": null
-       },
-       {
-        "code": "7290103443191",
-        "min_qty": "1.00",
-        "unit_price": 6590,
-        "pct": null,
-        "regular": null
-       },
-       {
-        "code": "7290111593574",
-        "min_qty": "1.00",
-        "unit_price": 10090,
-        "pct": null,
-        "regular": null
-       }
-      ]
+      "items": []
      }
     },
     {
@@ -27277,49 +26889,13 @@
       "n_items": 5
      },
      "ours": {
-      "is_priced": true,
-      "reason": null,
+      "is_priced": false,
+      "reason": "reward on other items",
       "club": [],
       "other_condition": false,
       "min_basket": null,
       "max_qty": null,
-      "items": [
-       {
-        "code": "7290111594830",
-        "min_qty": "1.00",
-        "unit_price": 3790,
-        "pct": null,
-        "regular": 3790
-       },
-       {
-        "code": "7290120930766",
-        "min_qty": "1.00",
-        "unit_price": 2990,
-        "pct": null,
-        "regular": 2990
-       },
-       {
-        "code": "7290111594847",
-        "min_qty": "1.00",
-        "unit_price": 2790,
-        "pct": null,
-        "regular": 2790
-       },
-       {
-        "code": "7290111594823",
-        "min_qty": "1.00",
-        "unit_price": 3990,
-        "pct": null,
-        "regular": 3990
-       },
-       {
-        "code": "7290120934375",
-        "min_qty": "1.00",
-        "unit_price": 1490,
-        "pct": null,
-        "regular": 3990
-       }
-      ]
+      "items": []
      }
     },
     {
@@ -27458,56 +27034,13 @@
       "n_items": 10
      },
      "ours": {
-      "is_priced": true,
-      "reason": null,
+      "is_priced": false,
+      "reason": "reward on other items",
       "club": [],
       "other_condition": false,
       "min_basket": null,
       "max_qty": null,
-      "items": [
-       {
-        "code": "7290120939912",
-        "min_qty": "1.00",
-        "unit_price": 3790,
-        "pct": null,
-        "regular": 3790
-       },
-       {
-        "code": "7290120939929",
-        "min_qty": "1.00",
-        "unit_price": 3790,
-        "pct": null,
-        "regular": 3790
-       },
-       {
-        "code": "7290120939936",
-        "min_qty": "1.00",
-        "unit_price": 3790,
-        "pct": null,
-        "regular": 3790
-       },
-       {
-        "code": "7290120939943",
-        "min_qty": "1.00",
-        "unit_price": 3790,
-        "pct": null,
-        "regular": 3790
-       },
-       {
-        "code": "7290120939905",
-        "min_qty": "1.00",
-        "unit_price": 3790,
-        "pct": null,
-        "regular": 3790
-       },
-       {
-        "code": "7290120939950",
-        "min_qty": "1.00",
-        "unit_price": 3790,
-        "pct": null,
-        "regular": 3790
-       }
-      ]
+      "items": []
      }
     },
     {
@@ -27614,56 +27147,13 @@
       "n_items": 3565
      },
      "ours": {
-      "is_priced": true,
-      "reason": null,
+      "is_priced": false,
+      "reason": "reward on other items",
       "club": [],
       "other_condition": false,
       "min_basket": 3900,
       "max_qty": null,
-      "items": [
-       {
-        "code": "7290122843804",
-        "min_qty": "1.00",
-        "unit_price": 2490,
-        "pct": null,
-        "regular": null
-       },
-       {
-        "code": "7290114966221",
-        "min_qty": "1.00",
-        "unit_price": 2590,
-        "pct": null,
-        "regular": null
-       },
-       {
-        "code": "7290119911332",
-        "min_qty": "1.00",
-        "unit_price": 19990,
-        "pct": null,
-        "regular": 19990
-       },
-       {
-        "code": "7290119917662",
-        "min_qty": "1.00",
-        "unit_price": 1990,
-        "pct": null,
-        "regular": null
-       },
-       {
-        "code": "7290113822870",
-        "min_qty": "1.00",
-        "unit_price": 1190,
-        "pct": null,
-        "regular": 1190
-       },
-       {
-        "code": "7297010014254",
-        "min_qty": "1.00",
-        "unit_price": 2790,
-        "pct": null,
-        "regular": null
-       }
-      ]
+      "items": []
      }
     }
    ],
@@ -27763,36 +27253,36 @@
        {
         "code": "7290111593970",
         "min_qty": "1.00",
-        "unit_price": 3210,
-        "pct": null,
+        "unit_price": null,
+        "pct": "30.00",
         "regular": 4590
        },
        {
         "code": "7290109317182",
         "min_qty": "1.00",
-        "unit_price": 9790,
-        "pct": null,
+        "unit_price": null,
+        "pct": "30.00",
         "regular": 13990
        },
        {
         "code": "7290111605543",
         "min_qty": "1.00",
-        "unit_price": 12030,
-        "pct": null,
+        "unit_price": null,
+        "pct": "30.00",
         "regular": 17190
        },
        {
         "code": "7290111600975",
         "min_qty": "1.00",
-        "unit_price": 3280,
-        "pct": null,
+        "unit_price": null,
+        "pct": "30.00",
         "regular": 4690
        },
        {
         "code": "7290103445508",
         "min_qty": "1.00",
-        "unit_price": 8390,
-        "pct": null,
+        "unit_price": null,
+        "pct": "30.00",
         "regular": 11990
        }
       ]
@@ -27901,43 +27391,43 @@
        {
         "code": "7290008198356",
         "min_qty": "1.00",
-        "unit_price": 8990,
-        "pct": null,
+        "unit_price": null,
+        "pct": "25.00",
         "regular": 11990
        },
        {
         "code": "7290012056789",
         "min_qty": "1.00",
-        "unit_price": 11990,
-        "pct": null,
+        "unit_price": null,
+        "pct": "25.00",
         "regular": 15990
        },
        {
         "code": "7290015318372",
         "min_qty": "1.00",
-        "unit_price": 7570,
-        "pct": null,
+        "unit_price": null,
+        "pct": "25.00",
         "regular": 10090
        },
        {
         "code": "7290018365991",
         "min_qty": "1.00",
-        "unit_price": 11990,
-        "pct": null,
+        "unit_price": null,
+        "pct": "25.00",
         "regular": 15990
        },
        {
         "code": "7290018365458",
         "min_qty": "1.00",
-        "unit_price": 12140,
-        "pct": null,
+        "unit_price": null,
+        "pct": "25.00",
         "regular": 16190
        },
        {
         "code": "7290018365243",
         "min_qty": "1.00",
-        "unit_price": 6820,
-        "pct": null,
+        "unit_price": null,
+        "pct": "25.00",
         "regular": 9090
        }
       ]
@@ -28036,36 +27526,36 @@
        {
         "code": "7290001065594",
         "min_qty": "1.00",
-        "unit_price": 9090,
-        "pct": null,
+        "unit_price": null,
+        "pct": "30.00",
         "regular": 12990
        },
        {
         "code": "7290001066973",
         "min_qty": "1.00",
-        "unit_price": 10490,
-        "pct": null,
+        "unit_price": null,
+        "pct": "30.00",
         "regular": 14990
        },
        {
         "code": "7290018439043",
         "min_qty": "1.00",
-        "unit_price": 9650,
-        "pct": null,
+        "unit_price": null,
+        "pct": "30.00",
         "regular": 13790
        },
        {
         "code": "7290018439579",
         "min_qty": "1.00",
-        "unit_price": 11190,
-        "pct": null,
+        "unit_price": null,
+        "pct": "30.00",
         "regular": 15990
        },
        {
         "code": "7290001066782",
         "min_qty": "1.00",
-        "unit_price": 5590,
-        "pct": null,
+        "unit_price": null,
+        "pct": "30.00",
         "regular": 7990
        }
       ]
@@ -28173,43 +27663,43 @@
        {
         "code": "5900717157217",
         "min_qty": "1.00",
-        "unit_price": 5590,
-        "pct": null,
+        "unit_price": null,
+        "pct": "20.00",
         "regular": 6990
        },
        {
         "code": "5900717147133",
         "min_qty": "1.00",
-        "unit_price": 13590,
-        "pct": null,
+        "unit_price": null,
+        "pct": "20.00",
         "regular": null
        },
        {
         "code": "5900717491113",
         "min_qty": "1.00",
-        "unit_price": 9190,
-        "pct": null,
+        "unit_price": null,
+        "pct": "20.00",
         "regular": 11490
        },
        {
         "code": "5900717147140",
         "min_qty": "1.00",
-        "unit_price": 19190,
-        "pct": null,
+        "unit_price": null,
+        "pct": "20.00",
         "regular": 23990
        },
        {
         "code": "5900717163812",
         "min_qty": "1.00",
-        "unit_price": 6470,
-        "pct": null,
+        "unit_price": null,
+        "pct": "20.00",
         "regular": 8090
        },
        {
         "code": "5900717158214",
         "min_qty": "1.00",
-        "unit_price": 7990,
-        "pct": null,
+        "unit_price": null,
+        "pct": "20.00",
         "regular": 9990
        }
       ]
