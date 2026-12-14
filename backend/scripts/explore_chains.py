@@ -53,6 +53,17 @@ def candidates() -> list:
     return out
 
 
+def city_point(geo, city_he: str, tries: int = 4):
+    """geo.city with retries: OpenStreetMap's free server answers 503 now and then."""
+    for attempt in range(tries):
+        try:
+            return geo.city(city_he)
+        except Exception:  # noqa: BLE001
+            if attempt == tries - 1:
+                return None  # counted as unplaced rather than failing the chain
+            time.sleep(5 * (attempt + 1))
+
+
 def explore(info, localities, geo) -> dict:
     res: dict = {"slug": info.slug, "name": info.name, "name_he": info.name_he,
                  "sector": getattr(info, "sector", None)}  # fmt: skip
@@ -65,7 +76,7 @@ def explore(info, localities, geo) -> dict:
             if is_online(s.name, s.address, s.sub_chain_name):
                 continue
             _, city_he = resolve_city(s.city, localities, s.address, s.name)
-            point = geo.city(city_he) if city_he else None
+            point = city_point(geo, city_he) if city_he else None
             dist = round(haversine_km(point, HOLON), 1) if point else None
             placed.append({"store_id": s.store_id, "name": s.name, "city": city_he, "km": dist})
         res["branches"] = len(sf.stores)

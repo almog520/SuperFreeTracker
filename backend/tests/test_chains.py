@@ -1,9 +1,10 @@
 from sft.chains import BY_KEY, CHAINS
 
 
-def test_nine_chains_from_the_plan():
-    assert len(CHAINS) == 9
-    assert len(BY_KEY) == 9
+def test_nine_chains_from_the_plan_plus_six_added_for_20_km():
+    assert len(CHAINS) == 15
+    assert len(BY_KEY) == 15
+    assert BY_KEY["keshet-teamim"].kaggle_file("price_full") == "keshet/price_full_file_keshet.csv"
 
 
 def test_keys_are_unique_and_slug_like():

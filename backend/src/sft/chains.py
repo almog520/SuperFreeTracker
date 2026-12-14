@@ -124,6 +124,63 @@ CHAINS: tuple[Chain, ...] = (
         "SUPER_SAPIR",
         kaggle_folder="supersapir",
     ),
+    # Added 2026-12-14 when the area grew to 20 km; branch counts and size estimates in
+    # docs/generated/explore-chains.md. All answer GitHub's US runners directly.
+    Chain(
+        "fresh-market",
+        "Fresh Market / Super Dosh",
+        "פרש מרקט / סופר דוש",
+        "7290876100000",
+        "fresh-market",
+        "FRESH_MARKET_AND_SUPER_DOSH",
+        kaggle_folder="freshmarketandsuperdosh",
+    ),
+    Chain(
+        "super-yuda",
+        "Super Yuda",
+        "סופר יודה",
+        "7290058177776",
+        "super-yuda",
+        "SUPER_YUDA",
+        kaggle_folder="superyuda",
+    ),  # fmt: skip
+    Chain(
+        "city-market",
+        "City Market",
+        "סיטי מרקט",
+        "7290058266241",
+        "city-market",
+        "CITY_MARKET_KIRYATGAT",
+        kaggle_folder="citymarketkiryatgat",
+    ),
+    Chain(
+        "super-bareket",
+        "Super Bareket",
+        "סופר ברקת",
+        "7290875100001",
+        "super-bareket",
+        "BAREKET",
+        kaggle_folder="bareket",
+    ),  # fmt: skip
+    Chain(
+        "keshet-teamim",
+        "Keshet Teamim",
+        "קשת טעמים",
+        "7290785400000",
+        "keshet-teamim",
+        "KESHET",
+        kaggle_folder="keshet",
+    ),  # fmt: skip
+    # A pharmacy chain: mostly cosmetics and toiletries, few groceries.
+    Chain(
+        "good-pharm",
+        "Good Pharm",
+        "גוד פארם",
+        "7290058197699",
+        "good-pharm",
+        "GOOD_PHARM",
+        kaggle_folder="goodpharm",
+    ),  # fmt: skip
 )
 
 BY_KEY = {c.key: c for c in CHAINS}
