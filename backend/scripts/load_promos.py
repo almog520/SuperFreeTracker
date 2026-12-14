@@ -16,7 +16,7 @@ from datetime import UTC, date, datetime
 from pathlib import Path
 
 from sft.chains import CHAINS
-from sft.db import connect
+from sft.db import alive, connect
 from sft.migrate import migrate
 from sft.promo_db import StalePromos, cleanup, save_store_promos
 from sft.promos import snapshots_direct, snapshots_kaggle
@@ -58,6 +58,7 @@ def main() -> int:
                     if isinstance(snap, Exception):
                         st["errors"].append(str(snap))
                         continue
+                    conn = alive(conn)  # a big Kaggle download leaves it idle for minutes
                     try:
                         r = save_store_promos(
                             conn, chain, codes[snap.branch_code], snap.day, snap.promos,

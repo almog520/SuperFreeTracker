@@ -21,3 +21,30 @@ def database_url() -> str:
 
 def connect() -> psycopg.Connection:
     return psycopg.connect(database_url(), connect_timeout=20)
+
+
+def alive(conn: psycopg.Connection) -> psycopg.Connection:
+    """``conn`` if it still works, else a new connection.
+
+    Jobs hold one connection while they download or geocode for many minutes; Neon closes an
+    idle connection (its compute suspends after 5 minutes without queries), and the next
+    statement then fails. Call this only between units of work, when nothing is uncommitted."""
+    if conn.closed:
+        return _reconnect(conn)
+    if conn.info.transaction_status != psycopg.pq.TransactionStatus.IDLE:
+        return conn  # mid-transaction: the caller still owns that work
+    try:
+        conn.execute("select 1")
+        conn.rollback()
+        return conn
+    except psycopg.Error:
+        return _reconnect(conn)
+
+
+def _reconnect(conn: psycopg.Connection) -> psycopg.Connection:
+    try:
+        conn.close()
+    except psycopg.Error:
+        pass
+    print("database connection was closed while idle; reconnecting", flush=True)
+    return connect()

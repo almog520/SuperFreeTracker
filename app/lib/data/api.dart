@@ -48,6 +48,9 @@ abstract interface class PriceApi {
   Future<List<StoreTotal>> compare(List<ListEntry> items, Area area);
   Future<List<ClubSaving>> clubSavings(List<ListEntry> items, Area area);
   Future<List<Deal>> deals(Area area);
+
+  /// Items on the list whose best price nearby fell since [since] (default: a week ago).
+  Future<List<PriceAlert>> alerts(List<ListEntry> items, Area area, {DateTime? since});
 }
 
 class HttpPriceApi implements PriceApi {
@@ -133,4 +136,13 @@ class HttpPriceApi implements PriceApi {
   Future<List<Deal>> deals(Area area) async => [
     for (final d in await _get('/deals', area.toQuery()) as List) Deal.fromJson(d),
   ];
+
+  @override
+  Future<List<PriceAlert>> alerts(List<ListEntry> items, Area area, {DateTime? since}) async {
+    if (items.isEmpty) return [];
+    final body = _basket(items, area);
+    if (since != null) body['since'] = since.toIso8601String().substring(0, 10);
+    final r = await _post('/alerts', body) as Map<String, dynamic>;
+    return [for (final a in r['alerts'] as List) PriceAlert.fromJson(a)];
+  }
 }

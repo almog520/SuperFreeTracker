@@ -119,5 +119,17 @@
   "appVersion": "גרסה {version}",
   "appVersionLocal": "גרסת פיתוח",
   "checkForUpdates": "בדיקת עדכונים",
-  "upToDate": "הגרסה שלך היא העדכנית ביותר."
+  "upToDate": "הגרסה שלך היא העדכנית ביותר.",
+  "alertsTitle": "ירידות מחיר",
+  "alertsTooltip": "ירידות מחיר ברשימה",
+  "alertsEmptyTitle": "אין ירידות מחיר השבוע",
+  "alertsEmptyBody": "אנחנו בודקים את הפריטים ברשימה בסניפים הקרובים, ומציגים כאן כשמשהו מוזל.",
+  "alertWas": "הכי זול בסביבה לפני שבוע: {price}",
+  "alertNew": "חדש",
+  "alertNotifyOne": "{name} עכשיו ב-{price}",
+  "alertNotifyAt": "זול ב-{pct}% מלפני שבוע, בסניף {store}",
+  "alertNotifyMany": "{count} פריטים ברשימה הוזלו",
+  "alertsNotify": "התראה על ירידות מחיר",
+  "alertsNotifyBody": "בדיקת הרשימה כמה פעמים ביום, גם כשהאפליקציה סגורה.",
+  "alertsNotifyDenied": "ההתראות חסומות. אפשר לאשר אותן בהגדרות הטלפון."
 }

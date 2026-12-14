@@ -4,30 +4,44 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:patrol/patrol.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:workmanager/workmanager.dart';
 import 'package:superfreetracker/app.dart';
+import 'package:superfreetracker/background/alert_worker.dart';
 import 'package:superfreetracker/data/demo_api.dart';
 import 'package:superfreetracker/l10n/app_localizations.dart';
 import 'package:superfreetracker/state/account.dart';
+import 'package:superfreetracker/state/alerts.dart';
 import 'package:superfreetracker/state/app_state.dart';
 
 final en = lookupL10n(const Locale('en'));
 final he = lookupL10n(const Locale('he'));
 
-Future<void> startApp(PatrolIntegrationTester $) async {
+/// The notifier the app was started with (initialized, so a tap opens the alerts).
+late AlertNotifier startedNotifier;
+
+Future<SharedPreferences> startApp(PatrolIntegrationTester $) async {
   final prefs = await SharedPreferences.getInstance();
   await prefs.clear();
   final settings = Settings(prefs);
   final list = ShoppingList(prefs);
+  // Price-drop notifications as in main.dart: the real scheduler and notifier.
+  final alerts = PriceAlerts(prefs);
+  final notifier = startedNotifier = AlertNotifier();
+  await Workmanager().initialize(alertCallbackDispatcher);
+  await notifier.init(onTap: alerts.requestOpen);
   await $.pumpWidgetAndSettle(
     SftApp(
       api: DemoPriceApi(delay: const Duration(milliseconds: 200)),
       settings: settings,
       list: list,
       account: Account(prefs: prefs, settings: settings, list: list),
+      alerts: alerts,
+      alertScheduler: WorkmanagerAlertScheduler(notifier),
       location: GpsLocationService(),
       demo: true,
     ),
   );
+  return prefs;
 }
 
 /// Grants the system permission dialog. A freshly booted emulator can take a while to show
@@ -38,6 +52,17 @@ Future<void> allowIfAsked(PatrolIntegrationTester $) async {
       await $.platform.mobile.grantPermissionWhenInUse();
       await $.pumpAndSettle();
       return;
+    }
+  }
+  // Some emulator images draw the dialog with other view ids than Patrol knows: tap the
+  // button by its text instead (location: "While using the app"; notifications: "Allow").
+  for (final text in ['While using the app', 'Allow']) {
+    try {
+      await $.platform.mobile.tap(Selector(text: text), timeout: const Duration(seconds: 3));
+      await $.pumpAndSettle();
+      return;
+    } catch (_) {
+      // not on screen
     }
   }
 }
@@ -142,5 +167,42 @@ void main() {
     await $('עברית').tap();
     await $(he.settingsTitle).waitUntilVisible();
     expect(Directionality.of($.tester.element(find.byType(NavigationBar))), TextDirection.rtl);
+  });
+
+  patrolTest('price drops: notification permission, a notification, tap opens the alerts', (
+    $,
+  ) async {
+    final prefs = await startApp($);
+    await $('English').tap();
+    await $(en.continueLabel).tap();
+    await $(en.notNow).tap();
+
+    // Milk is cheaper at Rami Levy than a week ago (sample data).
+    await $(const Key('search')).enterText('חלב');
+    await $(const Key('add-1')).tap();
+    await $(Icons.close).tap();
+
+    await openTab($, en.navSettings);
+    await $(const Key('alerts-notify')).scrollTo().tap();
+    await allowIfAsked($); // Android 13+: the notification permission (the test install may
+    await $.pumpAndSettle(); // have granted it already, then no dialog shows)
+    expect(prefs.getBool(PriceAlerts.notifyKey), isTrue, reason: 'the switch did not turn on');
+
+    // What the background check does every few hours, run now.
+    final ok = await checkAndNotify(
+      api: DemoPriceApi(),
+      prefs: prefs,
+      show: startedNotifier.show,
+      deviceLocale: const Locale('en'),
+    );
+    expect(ok, isTrue);
+    await $.platform.mobile.openNotifications();
+    final shown = await $.platform.mobile.getNotifications();
+    debugPrint(
+      'notifications: ${[for (final n in shown) '${n.appName} | ${n.title} | ${n.content}']}',
+    );
+    expect(shown.any((n) => '${n.title} ${n.content}'.contains('חלב')), isTrue);
+    await $.platform.mobile.tapOnNotificationByIndex(0);
+    await $(const Key('alert-1')).waitUntilVisible(timeout: const Duration(seconds: 15));
   });
 }

@@ -414,4 +414,50 @@ class L10nEn extends L10n {
 
   @override
   String get upToDate => 'You have the latest version.';
+
+  @override
+  String get alertsTitle => 'Price drops';
+
+  @override
+  String get alertsTooltip => 'Price drops on your list';
+
+  @override
+  String get alertsEmptyTitle => 'No price drops this week';
+
+  @override
+  String get alertsEmptyBody =>
+      'We check the items on your list at the branches near you, and show here when one gets cheaper.';
+
+  @override
+  String alertWas(String price) {
+    return 'Best nearby a week ago: $price';
+  }
+
+  @override
+  String get alertNew => 'New';
+
+  @override
+  String alertNotifyOne(String name, String price) {
+    return '$name is now $price';
+  }
+
+  @override
+  String alertNotifyAt(String pct, String store) {
+    return '$pct% cheaper than a week ago, at $store';
+  }
+
+  @override
+  String alertNotifyMany(String count) {
+    return '$count items on your list got cheaper';
+  }
+
+  @override
+  String get alertsNotify => 'Notify me about price drops';
+
+  @override
+  String get alertsNotifyBody => 'Checks your list a few times a day, even when the app is closed.';
+
+  @override
+  String get alertsNotifyDenied =>
+      'Notifications are blocked. Allow them in the phone\'s settings.';
 }

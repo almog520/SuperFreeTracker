@@ -27,6 +27,7 @@ Interactive docs: once running, open `/docs` on the API's address.
 | `POST /compare` | The list's total at each nearby branch: complete baskets first, then cheapest |
 | `POST /clubs/savings` | For each public club you don't have: how much cheaper your list gets by joining |
 | `GET /deals?lat&lon&radius_km&clubs&limit` | Deals of the day: biggest savings near you, one per product |
+| `POST /alerts` | Price drops on the list's items near you since a given day (default: a week ago) |
 
 ## Examples
 
@@ -86,6 +87,31 @@ comparing today's price there with that branch's regular price over the last 30 
 | `unknown` | under 7 days of history | a product first seen this week |
 
 Deals of the day leave out `fake` deals.
+
+## Price-drop alerts
+
+`POST /alerts` takes the same body as `/compare`, plus `since` (a date, default a week ago, at
+most 60 days back) and `min_drop_pct` (default 5). For each list item it compares:
+
+- **now**: the cheapest price per unit near you today, with deals open to your clubs and for the
+  quantity on your list (the same rules as `/compare`);
+- **then**: the cheapest regular price near you on `since`.
+
+It is an alert when *now* is at least `min_drop_pct` below *then*. Rules in
+`backend/src/sft/alerts.py`: fake deals and deals already running on `since` fall back to the
+regular price, and only branches that sold the item on `since` count, so a branch new in the data
+is not a drop.
+
+Example (since Dec 7): milk was ₪7.90 at best nearby, now ₪6.90 at Shufersal Holon:
+
+```
+→ {"since": "2026-12-07", "alerts": [{"product": {...}, "store": {...}, "kind": "price_drop",
+   "price": 690, "was_price": 790, "saving": 100, "drop_pct": 12.7, "deal_text": null, ...}]}
+```
+
+The service keeps nothing about the shopper. The app sends its list and place, shows the drops
+behind a bell on the list (with a count of new ones), and, when the shopper turns it on in
+settings, checks in the background every 6 hours and shows a phone notification once per drop.
 
 ## Run it locally
 

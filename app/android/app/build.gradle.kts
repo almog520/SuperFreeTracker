@@ -6,13 +6,14 @@ plugins {
 
 android {
     namespace = "il.superfreetracker.superfreetracker"
-    compileSdk = flutter.compileSdkVersion
+    // flutter_local_notifications (price-drop notifications) needs Android 37's SDK to build.
+    compileSdk = maxOf(flutter.compileSdkVersion, 37)
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
-        // The update plugin (ota_update) uses newer Java APIs.
+        // flutter_local_notifications and ota_update use newer Java APIs on old Android.
         isCoreLibraryDesugaringEnabled = true
     }
 
