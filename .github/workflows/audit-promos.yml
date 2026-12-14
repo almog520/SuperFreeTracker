@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     branches: ["claude/**"]
-    paths: ["backend/scripts/audit_prices.py"]
+    paths: ["backend/scripts/audit_*.py", "backend/src/sft/promos.py"]
 
 permissions:
   contents: write

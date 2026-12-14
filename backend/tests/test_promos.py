@@ -35,6 +35,8 @@ def test_club_expressions():
     )
     assert parse_club("2=מועדון קרפור אשראי") == ClubRule(((2, "מועדון קרפור אשראי"),))
     assert parse_club("(0=מועדון קרפור אשראי|0=מועדון אפליקציה)") == EVERYONE
+    # Keshet Teamim writes a club with no name: still club-only, not for everyone
+    assert parse_club("1=") == ClubRule(((1, "מועדון הקמעונאי"),))
     rule = parse_club(
         "((1=מועדון שיווק   השקמה|1=מועדון לקוחות אשראי))&(3=ישראכרט מגנטי|3=עיגול אגורות)"
     )
@@ -54,6 +56,12 @@ def test_deal_rules():
     assert deal_for_item(10, D(4), D("12.50"), None) == (D(4), 313, None)
     # percent off with no deal price
     assert deal_for_item(2, D(1), None, D(30)) == (D(1), None, D(30))
+    # percent off: the rate wins over a deal price (Yochananof put 3.90 on a 13.00 item
+    # in "30% הנחה", which read as 70% off)
+    assert deal_for_item(2, D(1), D("3.90"), D(30)) == (D(1), None, D(30))
+    # weighed pack: "סלמי 300 גרם ב15" is 15 for 0.3 kg = 50 per kg (Yochananof 329388)
+    assert deal_for_item(10, D("0.30"), D("15.00"), D(9)) == (D("0.30"), 5000, None)
+    assert deal_for_item(10, D("0.25"), D("20.00"), None) == (D("0.25"), 8000, None)
     # free gift / nothing usable
     assert deal_for_item(2, D(1), D(0), D(100)) is None
     assert deal_for_item(12, D(1), None, None) is None
@@ -144,3 +152,51 @@ def test_kaggle_groups_with_text_parts():
     rows, mpa = kaggle_group_rows(raw)
     assert [r["item_code"] for r in rows] == ["7290000000015"] and mpa is None
     assert kaggle_group_rows('"NO_BODY"') == ([], None)
+
+
+def buy(code, mq="1", dp=None):
+    return {"item_code": code, "reward_type": 0, "min_qty": mq, "discounted_price": dp}
+
+
+def get(code, rt=10, mq="1", dp=None, rate=None):
+    return {"item_code": code, "reward_type": rt, "min_qty": mq, "discounted_price": dp,
+            "discount_rate": rate}  # fmt: skip
+
+
+def test_second_one_at_half_price_is_25_percent_on_two():
+    # Yochananof 377158 "חסה השני ב50% הנחה": buy 1 at 12.90, the second at 6.45 (50%)
+    p = build_promo("9", "חסה השני ב50% הנחה", None, None, "0", False,
+                    [buy("A", dp="12.90"), get("A", dp="6.45", rate="50")])  # fmt: skip
+    assert p.is_priced
+    assert [(i.item_code, i.min_qty, i.unit_price_agorot, i.discount_pct) for i in p.items] == [
+        ("A", Decimal(2), None, Decimal("25.00"))
+    ]
+
+
+def test_second_one_at_a_price_without_rate():
+    # Super-Pharm "השני ב-10 ₪" on a 69.90 item: (69.90 + 10) / 2 = 39.95 each, 42.85% off
+    p = build_promo("10", "השני ב-10 ₪", None, None, None, "0",
+                    [buy("A", dp="69.90"), get("A", dp="10.00")])  # fmt: skip
+    assert p.items[0].min_qty == 2 and p.items[0].discount_pct == Decimal("42.85")
+
+
+def test_one_plus_one_and_three_plus_one():
+    # Victory 268212 "1+1": reward 100% off -> 50% off each of 2 (was: no deal at all)
+    p = build_promo("11", "1+1 ניוקי", None, None, None, "0",
+                    [buy("A", dp="11.9"), get("A", dp="0", rate="100")])  # fmt: skip
+    assert (p.items[0].min_qty, p.items[0].discount_pct) == (2, Decimal("50.00"))
+    p = build_promo("12", "יופלה 3+1", None, None, "0", False,
+                    [buy("A", mq="3"), get("A", rate="100")])  # fmt: skip
+    assert (p.items[0].min_qty, p.items[0].discount_pct) == (4, Decimal("25.00"))
+
+
+def test_gift_on_another_item_is_not_a_price_cut():
+    # Rami Levy 0001427170 "קנה 4 מארזי ארומה - קבל כוסות מתנה": was 21.90 / 4 = 5.48 each
+    p = build_promo("13", "קנה 4 מארזי ארומה - קבל כוסות מתנה", None, None, "0", False,
+                    [buy("A", mq="4", dp="21.90"),
+                     get("CUP", rt=1, mq="4", dp="0", rate="100")])  # fmt: skip
+    assert not p.is_priced and p.reason_unpriced == "reward on other items"
+    # Keshet Teamim "ציפר 3 שח": the reward needs a voucher item bought with it
+    p = build_promo("14", "קורנישון ציפר 3 שח", None, None, "0", False,
+                    [buy("VOUCHER", dp="0.01"), get("B", dp="3.01", rate="74.71")])  # fmt: skip
+    assert not p.is_priced
