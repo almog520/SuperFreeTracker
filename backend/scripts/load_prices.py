@@ -17,7 +17,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 from sft.chains import CHAINS
-from sft.db import connect
+from sft.db import alive, connect
 from sft.merge import StaleSnapshot
 from sft.migrate import migrate
 from sft.prices import load_snapshot, snapshots_direct, snapshots_kaggle
@@ -64,6 +64,7 @@ def main() -> int:
                     if isinstance(item, Exception):
                         st["errors"].append(str(item))
                         continue
+                    conn = alive(conn)  # a big Kaggle download leaves it idle for minutes
                     try:
                         r = load_snapshot(conn, codes[item.branch_code], item)
                     except StaleSnapshot as exc:
