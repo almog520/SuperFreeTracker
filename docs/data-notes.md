@@ -107,6 +107,21 @@ report in [generated/promotions.md](generated/promotions.md). First full load, D
 5. **Promotion types** (`reward_type`): 10 and 3 dominate (fixed price, e.g. "2 ב 20", and
    discount), then 1 (price per unit). Most promotions need more than one unit (`min_qty` > 1),
    e.g. "4ב10". Version 1 prices "N for ₪X" deals per unit and shows the rest as text.
+   **Audit of 2026-12-14** ([generated/promo-audit.md](generated/promo-audit.md), raw fields of
+   one branch per chain) corrected four readings:
+   - **Buy-and-get** ("1+1", "השני ב-50%", "השני ב-10 ₪", "3+1") has two groups: items to buy
+     (reward type 0, price = regular) and the reward. It is now a percent off each unit of the
+     whole set: "1+1" = 50% off each of 2, "the second at 50%" = 25% off each of 2. Before, the
+     reward price was shown as the price of one unit (a 25% deal showed as 50%), and "1+1"
+     deals were dropped as "not cheaper".
+   - **A reward on other items** (a cup with 4 coffee sleeves, Keshet Teamim's "ציפר" items that
+     need a voucher item, Fresh Market's "בקניה מעל") is not priced. Before, "buy 4 get a cup"
+     showed the coffee at a quarter of its price.
+   - **Weighed packs** ("300 גרם ב15", min qty 0.30): the price is for 0.3 kg, so 50 per kg.
+     Before it read as 15 per kg (73% off instead of 9%). Min qty 0.01 still means "per kg".
+   - **Percent off** (reward type 2) uses the rate, not the deal price, which some chains copy
+     from one item to the whole range.
+   Also: a club written as `1=` (no name, Keshet Teamim) is club-only, not for everyone.
 6. **Club deals are labelled very differently per chain:**
    - Tiv Taam: `1 - המועדון החדש` on 1,388 of 2,260 promotions (club matters a lot here).
    - Rami Levy: compound rules such as `(1=מועדון שיווק השקמה|1=מועדון חברתי)`.

@@ -2,10 +2,19 @@
 docs/generated/explore-promos.md and docs/data-notes.md):
 
 - reward type 3: a fixed price per unit ("ב23.90"); weighed items have min qty 0.01 (per kg)
-- reward types 1 and 10: N units for a total ("2ב24": min qty 2, price 24 -> 12 per unit)
-- reward type 2: percent off (discount rate), when no deal price is given
+- reward types 1 and 10: N units for a total ("2ב24": min qty 2, price 24 -> 12 per unit).
+  A weighed pack works the same way: "300 גרם ב15" is min qty 0.30 kg for 15 -> 50 per kg.
+- reward type 2: percent off. The rate is used, not the deal price: some chains put one
+  item's deal price on every item of a "30% off the range" promotion.
 - coupons, gifts (100% off), and deals without a price or rate: not priced, shown as text
-- a deal price that is not below the regular price is not a deal (e.g. "השני ב60%")
+- a deal price that is not below the regular price is not a deal
+
+Buy-and-get promotions ("1+1", "השני ב-50%", "השני ב-10 ₪", "3+1") come in two groups: the
+items to buy (reward type 0, min qty B, price = the regular price) and the reward (min qty R
+at a deal price or rate). For an item in both groups the deal is an average over B+R units:
+"1+1" is 50% off each of 2, "the second at 50%" is 25% off each of 2. A reward on other items
+than the ones bought (a gift cup with 4 coffee sleeves, a product for a "ציפר" voucher) is not a
+price cut on what is bought, so it is not priced.
 
 Club labels follow the law's codes: 0 everyone, 1 the chain's club, 2 the chain's credit card,
 3 other conditions (vouchers, payment means). Some chains write expressions such as
@@ -65,7 +74,10 @@ def parse_club(raw) -> ClubRule:
     other = False
     club_groups = 0
     for g in groups:
-        pairs = re.findall(r"(\d)\s*=\s*([^|()&]+)", g)
+        pairs = [
+            (c, n.strip() or _GENERIC.get(int(c), c))
+            for c, n in re.findall(r"(\d)\s*=\s*([^|()&]*)", g)
+        ]
         if not pairs:
             continue
         codes = {int(c) for c, _ in pairs}
@@ -139,6 +151,8 @@ def conditions_from_text(description: str | None) -> tuple[int | None, Decimal |
 
 # No real per-item deal asks for more units than this.
 MAX_DEAL_QTY = Decimal(50)
+# Weighed items' "any amount" min qty: the deal price is per kg.
+WEIGHT_STEP = Decimal("0.01")
 
 
 def deal_for_item(
@@ -151,8 +165,12 @@ def deal_for_item(
     mq = min_qty if min_qty is not None and min_qty > 0 else Decimal(1)
     if mq > MAX_DEAL_QTY:
         return None  # a spend threshold filed as a quantity ("spend 59.90, get a gift")
+    if reward_type == 2 and discount_rate is not None and 0 < discount_rate < 100:
+        return mq, None, discount_rate
     if discounted_price is not None and discounted_price > 0:
-        unit = discounted_price if mq <= 1 else discounted_price / mq
+        # The price is for the whole min qty: "2ב24" (2 units) or "300 גרם ב15" (0.3 kg).
+        # 0.01 kg is the "any amount" marker of a price per kg, not a pack size.
+        unit = discounted_price if mq <= WEIGHT_STEP or mq == 1 else discounted_price / mq
         agorot = to_agorot(unit)
         return (mq, agorot, None) if agorot and agorot > 0 else None
     if discount_rate is not None and 0 < discount_rate < 100:
@@ -191,6 +209,13 @@ def build_promo(
     if str(is_coupon).strip().lower() in ("1", "true") or (desc and "קופון" in desc):
         promo.reason_unpriced = "coupon"
         return promo
+    buy = [r for r in rows if _reward_type(r) == 0]
+    if buy:
+        promo.items = buy_and_get_items(buy, [r for r in rows if _reward_type(r) != 0])
+        promo.is_priced = bool(promo.items)
+        if not promo.is_priced:
+            promo.reason_unpriced = "reward on other items"
+        return promo
     for r in rows:
         if str(r.get("is_gift_item")).strip().lower() in ("1", "true"):
             continue
@@ -207,6 +232,40 @@ def build_promo(
     if not promo.is_priced:
         promo.reason_unpriced = "no price in file"
     return promo
+
+
+def _reward_type(r: dict) -> int | None:
+    v = dec(r.get("reward_type"))
+    return int(v) if v is not None else None
+
+
+def buy_and_get_items(buy: list[dict], rewards: list[dict]) -> list[DealItem]:
+    """Deals of a buy-and-get promotion, as percent off each unit of the whole set (B+R)."""
+    bought: dict[str, tuple[Decimal, Decimal | None]] = {}
+    for r in buy:
+        code = str(r.get("item_code") or "").strip()
+        mq = dec(r.get("min_qty"))
+        if code:
+            bought[code] = (mq if mq and mq >= 1 else Decimal(1), dec(r.get("discounted_price")))
+    out: dict[str, DealItem] = {}
+    for r in rewards:
+        code = str(r.get("item_code") or "").strip()
+        if code not in bought or code in out:
+            continue  # a reward on something else than what is bought: a gift
+        b, regular = bought[code]
+        rq = dec(r.get("min_qty"))
+        rq = rq if rq and rq >= 1 else Decimal(1)
+        rate, price = dec(r.get("discount_rate")), dec(r.get("discounted_price"))
+        if rate is not None and 0 < rate <= 100:
+            off = rate
+        elif price is not None and regular and 0 <= price < regular:
+            off = (1 - price / regular) * 100
+        else:
+            continue
+        pct = (off * rq / (b + rq)).quantize(Decimal("0.01"))
+        if pct > 0 and b + rq <= MAX_DEAL_QTY:
+            out[code] = DealItem(code, b + rq, None, pct)
+    return list(out.values())
 
 
 # --- readers --------------------------------------------------------------------------
