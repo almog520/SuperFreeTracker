@@ -176,7 +176,23 @@
   "creditCard": "Credit card",
   "club": "Club",
   "account": "Account",
-  "signInSoon": "Sign-in with Google comes next. Your list and settings are kept on this phone for now.",
+  "signInGoogle": "Sign in with Google",
+  "signInWhy": "Keep your list, clubs and settings when you change phones.",
+  "signingIn": "Signing in…",
+  "signedInSynced": "Your list and settings are saved to your account.",
+  "signOut": "Sign out",
+  "signedOutKept": "Signed out. Your list stays on this phone.",
+  "signInFailed": "Sign-in didn't work. Try again.",
+  "signInExpired": "You were signed out. Sign in again to keep saving.",
+  "signInDemo": "Sign-in works in the online version of the app.",
+  "signInDetail": "Details: {detail}",
+  "@signInDetail": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
   "demoBanner": "Demo data: the app isn't connected to the price service yet.",
   "welcomeTitle": "Welcome to SuperFreeTracker",
   "welcomeBody": "Compare supermarket prices at the branches near you, and check if a deal is real.",

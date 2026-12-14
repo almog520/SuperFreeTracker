@@ -299,7 +299,36 @@ class L10nHe extends L10n {
   String get account => 'חשבון';
 
   @override
-  String get signInSoon => 'התחברות עם Google תגיע בקרוב. בינתיים הרשימה וההגדרות נשמרות בטלפון.';
+  String get signInGoogle => 'התחברות עם Google';
+
+  @override
+  String get signInWhy => 'שמירת הרשימה, המועדונים וההגדרות גם כשמחליפים טלפון.';
+
+  @override
+  String get signingIn => 'מתחבר…';
+
+  @override
+  String get signedInSynced => 'הרשימה וההגדרות נשמרות בחשבון שלך.';
+
+  @override
+  String get signOut => 'התנתקות';
+
+  @override
+  String get signedOutKept => 'התנתקת. הרשימה נשארת בטלפון.';
+
+  @override
+  String get signInFailed => 'ההתחברות לא הצליחה. אפשר לנסות שוב.';
+
+  @override
+  String get signInExpired => 'נותקת מהחשבון. צריך להתחבר שוב כדי להמשיך לשמור.';
+
+  @override
+  String get signInDemo => 'התחברות זמינה בגרסה המחוברת של האפליקציה.';
+
+  @override
+  String signInDetail(String detail) {
+    return 'פרטים: $detail';
+  }
 
   @override
   String get demoBanner => 'נתוני הדגמה: האפליקציה עוד לא מחוברת לשירות המחירים.';

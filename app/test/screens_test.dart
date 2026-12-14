@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:superfreetracker/data/api.dart';
 import 'package:superfreetracker/data/demo_api.dart';
+import 'package:superfreetracker/data/sign_in.dart';
 import 'package:superfreetracker/design/components.dart';
 import 'package:superfreetracker/state/app_state.dart';
 
@@ -208,6 +209,124 @@ void main() {
       expect(h.settings.usingGps, isFalse);
       expect(h.settings.area.lat, holon.lat);
       expect(find.text(en.locationDenied), findsOneWidget);
+    });
+  });
+
+  group('account', () {
+    Future<void> openAccount(WidgetTester tester) => openTab(tester, en.navSettings);
+
+    testWidgets('the demo explains sign-in is in the online app', (tester) async {
+      await pumpApp(tester);
+      await openAccount(tester);
+      expect(find.text(en.signInDemo), findsOneWidget);
+      expect(find.byKey(const Key('sign-in')), findsNothing);
+    });
+
+    testWidgets('first sign-in saves the phone\'s list and settings to the account', (
+      tester,
+    ) async {
+      final server = FakeAccountApi();
+      final h = await pumpApp(tester, listIds: [1], auth: FakeAuth(), accountApi: server);
+      await openAccount(tester);
+      expect(find.text(en.signInWhy), findsOneWidget);
+      await tester.tap(find.byKey(const Key('sign-in')));
+      await tester.pumpAndSettle();
+      expect(h.account.signedIn, isTrue);
+      expect(find.text('Almog Cohen'), findsOneWidget);
+      expect(find.text('almog@example.com'), findsOneWidget);
+      expect(find.text(en.signedInSynced), findsOneWidget);
+      expect(server.stored!['language'], 'en');
+      expect(server.stored!['items'], [
+        {'product_id': 1, 'name_he': h.list.items.single.nameHe, 'qty': 1},
+      ]);
+    });
+
+    testWidgets('signing in on a new phone brings the saved list and settings', (tester) async {
+      final server = FakeAccountApi(
+        stored: {
+          'language': 'he',
+          'theme': 'dark',
+          'radius_km': 10,
+          'clubs': [2],
+          'items': [
+            {'product_id': 3, 'name_he': 'חלב', 'qty': 2},
+          ],
+        },
+      );
+      final h = await pumpApp(tester, auth: FakeAuth(), accountApi: server);
+      await openAccount(tester);
+      await tester.tap(find.byKey(const Key('sign-in')));
+      await tester.pumpAndSettle();
+      expect(h.settings.language, 'he');
+      expect(h.settings.theme, ThemeMode.dark);
+      expect(h.settings.radiusKm, 10);
+      expect(h.settings.clubs, {2});
+      expect(h.list.items.single.productId, 3);
+      expect(h.list.items.single.qty, 2);
+      expect(server.saves, 0, reason: 'taking the account\'s copy must not save it back');
+    });
+
+    testWidgets('changes while signed in are saved to the account', (tester) async {
+      final server = FakeAccountApi(stored: {'language': 'en'});
+      final h = await pumpApp(tester, auth: FakeAuth(saved: true), accountApi: server);
+      expect(h.account.signedIn, isTrue);
+      h.list.add(4, 'ביצים');
+      h.settings.setRadius(7);
+      await tester.pumpAndSettle();
+      expect(server.stored!['radius_km'], 7);
+      expect((server.stored!['items'] as List).single['product_id'], 4);
+    });
+
+    testWidgets('closing the sign-in page changes nothing and shows no error', (tester) async {
+      final h = await pumpApp(tester, auth: FakeAuth(result: false));
+      await openAccount(tester);
+      await tester.tap(find.byKey(const Key('sign-in')));
+      await tester.pumpAndSettle();
+      expect(h.account.signedIn, isFalse);
+      expect(find.byKey(const Key('account-problem')), findsNothing);
+    });
+
+    testWidgets('a failed sign-in says so, with details to report', (tester) async {
+      await pumpApp(tester, auth: FakeAuth(failure: const SignInFailure('invalid_client')));
+      await openAccount(tester);
+      await tester.tap(find.byKey(const Key('sign-in')));
+      await tester.pumpAndSettle();
+      expect(find.text(en.signInFailed), findsOneWidget);
+      expect(find.text(en.signInDetail('invalid_client')), findsOneWidget);
+      // Trying again works.
+      expect(tester.widget<FilledButton>(find.byType(FilledButton)).onPressed, isNotNull);
+    });
+
+    testWidgets('an expired session signs out and asks to sign in again', (tester) async {
+      final server = FakeAccountApi()..error = const ApiException(ApiErrorKind.signedOut);
+      final h = await pumpApp(tester, auth: FakeAuth(saved: true), accountApi: server);
+      await openAccount(tester);
+      expect(h.account.signedIn, isFalse);
+      expect(find.text(en.signInExpired), findsOneWidget);
+    });
+
+    testWidgets('offline at start stays signed in and saves later', (tester) async {
+      final server = FakeAccountApi()..error = const ApiException(ApiErrorKind.offline);
+      final h = await pumpApp(tester, auth: FakeAuth(saved: true), accountApi: server);
+      expect(h.account.signedIn, isTrue);
+      h.list.add(1, 'x');
+      await tester.pumpAndSettle();
+      server.error = null;
+      h.settings.setRadius(3);
+      await tester.pumpAndSettle();
+      expect(server.stored!['radius_km'], 3);
+      expect((server.stored!['items'] as List).length, 1);
+    });
+
+    testWidgets('signing out keeps the list on the phone', (tester) async {
+      final h = await pumpApp(tester, listIds: [1], auth: FakeAuth(saved: true));
+      await openAccount(tester);
+      await tester.tap(find.byKey(const Key('sign-out')));
+      await tester.pumpAndSettle();
+      expect(h.account.signedIn, isFalse);
+      expect(h.list.items, hasLength(1));
+      expect(find.text(en.signedOutKept), findsOneWidget);
+      expect(find.byKey(const Key('sign-in')), findsOneWidget);
     });
   });
 }

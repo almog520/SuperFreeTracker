@@ -123,6 +123,33 @@ class Settings extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// What follows the account to another phone (not the location).
+  Map<String, dynamic> toSynced() => {
+    'language': _language,
+    'theme': _theme.name,
+    'radius_km': _radiusKm,
+    'clubs': [..._clubs]..sort(),
+  };
+
+  /// Takes the account's saved settings; unknown or broken values keep what the phone has.
+  void applySynced(Map<String, dynamic> j) {
+    final lang = j['language'];
+    if (lang is String && const ['', 'he', 'en'].contains(lang)) setLanguage(lang);
+    final theme = ThemeMode.values.asNameMap()[j['theme']];
+    if (theme != null) setTheme(theme);
+    final r = j['radius_km'];
+    if (r is num) setRadius(r.toDouble().clamp(1, 25));
+    final clubs = j['clubs'];
+    if (clubs is List) {
+      _clubs = {
+        for (final c in clubs)
+          if (c is int) c,
+      };
+      _prefs.setStringList('clubs', [for (final c in _clubs) '$c']);
+      notifyListeners();
+    }
+  }
+
   void _save() {
     _prefs
       ..setDouble('lat', _lat)
@@ -175,6 +202,26 @@ class ShoppingList extends ChangeNotifier {
 
   void restore(int index, ListEntry entry) {
     _items.insert(index.clamp(0, _items.length), entry);
+    _save();
+  }
+
+  /// The list as the account saves it.
+  List<Map<String, dynamic>> toSynced() => [
+    for (final i in _items.take(200))
+      {'product_id': i.productId, 'name_he': i.nameHe, 'qty': i.qty.clamp(1, 99)},
+  ];
+
+  /// Replaces the list with the account's saved one.
+  void applySynced(List<dynamic> items) {
+    _items = [
+      for (final j in items)
+        if (j is Map && j['product_id'] is int)
+          ListEntry(
+            productId: j['product_id'] as int,
+            nameHe: '${j['name_he'] ?? ''}',
+            qty: ((j['qty'] as num?)?.toInt() ?? 1).clamp(1, 99),
+          ),
+    ];
     _save();
   }
 

@@ -87,4 +87,20 @@ void main() {
       await expectLater(find.byType(SftApp), matchesGoldenFile('images/${name}_he_large.png'));
     });
   }
+
+  for (final (lang, signedIn) in [('he', true), ('en', true), ('he', false)]) {
+    final state = signedIn ? 'signed_in' : 'signed_out';
+    testWidgets('account $lang $state', (tester) async {
+      await pumpApp(
+        tester,
+        language: lang,
+        auth: FakeAuth(saved: signedIn),
+      );
+      await openTab(tester, (lang == 'he' ? he : en).navSettings);
+      await expectLater(
+        find.byType(SftApp),
+        matchesGoldenFile('images/account_${lang}_$state.png'),
+      );
+    });
+  }
 }

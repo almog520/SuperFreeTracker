@@ -603,11 +603,65 @@ abstract class L10n {
   /// **'Account'**
   String get account;
 
-  /// No description provided for @signInSoon.
+  /// No description provided for @signInGoogle.
   ///
   /// In en, this message translates to:
-  /// **'Sign-in with Google comes next. Your list and settings are kept on this phone for now.'**
-  String get signInSoon;
+  /// **'Sign in with Google'**
+  String get signInGoogle;
+
+  /// No description provided for @signInWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep your list, clubs and settings when you change phones.'**
+  String get signInWhy;
+
+  /// No description provided for @signingIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Signing in…'**
+  String get signingIn;
+
+  /// No description provided for @signedInSynced.
+  ///
+  /// In en, this message translates to:
+  /// **'Your list and settings are saved to your account.'**
+  String get signedInSynced;
+
+  /// No description provided for @signOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out'**
+  String get signOut;
+
+  /// No description provided for @signedOutKept.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed out. Your list stays on this phone.'**
+  String get signedOutKept;
+
+  /// No description provided for @signInFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign-in didn\'t work. Try again.'**
+  String get signInFailed;
+
+  /// No description provided for @signInExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'You were signed out. Sign in again to keep saving.'**
+  String get signInExpired;
+
+  /// No description provided for @signInDemo.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign-in works in the online version of the app.'**
+  String get signInDemo;
+
+  /// No description provided for @signInDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Details: {detail}'**
+  String signInDetail(String detail);
 
   /// No description provided for @demoBanner.
   ///

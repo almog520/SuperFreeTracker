@@ -6,9 +6,23 @@
 2. Under **Artifacts**, download `superfreetracker-apk` and unzip it on the phone.
 3. Open `app-release.apk`. Android asks to allow installs from this source once; allow it.
 
-Until the price service is hosted, the app runs on **sample data** and shows a banner saying so.
-When it is hosted, add its address as the repository **variable** `API_URL`
+The APK uses the live price service on Render (https://superfreetracker-api.onrender.com).
+The free host sleeps when idle, so the first screen after a quiet hour can take up to a minute.
+To build the sample-data version instead, set the repository **variable** `API_URL` to `demo`
 (Settings → Secrets and variables → Actions → Variables) and run App CI again.
+
+## Sign-in
+
+Settings → Account → **Sign in with Google**. The phone's browser opens our login page
+(`/auth/login` on the API), which signs in with Google through Neon Auth and returns to the app.
+Once signed in, the list, clubs, language, theme and radius are saved to the account and come
+back on another phone. The location never leaves the phone. Signing out keeps everything on
+the phone.
+
+How it works: OAuth 2 with PKCE (`flutter_appauth`). Tokens are issued for the API (the
+`resource` parameter), last an hour, and are renewed with a refresh token kept in the phone's
+encrypted storage. Code: `lib/data/sign_in.dart`, `lib/data/account_api.dart`,
+`lib/state/account.dart`.
 
 ## Release key
 
@@ -23,8 +37,8 @@ Keep a private backup of the key: if it is lost, the app can only be uninstalled
 |---|---|
 | `lib/design/` | The design system: colours, spacing, theme (light/dark), buttons, cards, price and verdict widgets. Screens use only these. |
 | `lib/l10n/` | Every text in Hebrew (`app_he.arb`) and English (`app_en.arb`). |
-| `lib/data/` | Models, the API client, and `DemoPriceApi` (sample data for demo mode and tests). |
-| `lib/state/` | Settings and the shopping list, saved on the phone. |
+| `lib/data/` | Models, the API client, sign-in, and `DemoPriceApi` (sample data for demo mode and tests). |
+| `lib/state/` | Settings and the shopping list (saved on the phone), and the account that syncs them. |
 | `lib/screens/` | Onboarding, list, compare, scan, product, deals, settings. |
 | `test/` | Widget tests that drive whole screens on sample data. |
 

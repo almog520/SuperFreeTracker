@@ -7,6 +7,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:superfreetracker/app.dart';
 import 'package:superfreetracker/data/demo_api.dart';
 import 'package:superfreetracker/l10n/app_localizations.dart';
+import 'package:superfreetracker/state/account.dart';
 import 'package:superfreetracker/state/app_state.dart';
 
 final en = lookupL10n(const Locale('en'));
@@ -15,11 +16,14 @@ final he = lookupL10n(const Locale('he'));
 Future<void> startApp(PatrolIntegrationTester $) async {
   final prefs = await SharedPreferences.getInstance();
   await prefs.clear();
+  final settings = Settings(prefs);
+  final list = ShoppingList(prefs);
   await $.pumpWidgetAndSettle(
     SftApp(
       api: DemoPriceApi(delay: const Duration(milliseconds: 200)),
-      settings: Settings(prefs),
-      list: ShoppingList(prefs),
+      settings: settings,
+      list: list,
+      account: Account(prefs: prefs, settings: settings, list: list),
       location: GpsLocationService(),
       demo: true,
     ),

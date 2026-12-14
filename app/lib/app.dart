@@ -9,6 +9,7 @@ import 'l10n/app_localizations.dart';
 import 'screens/home_shell.dart';
 import 'screens/onboarding_screen.dart';
 import 'screens/scan_screen.dart';
+import 'state/account.dart';
 import 'state/app_state.dart';
 import 'widgets/demo_banner.dart';
 
@@ -20,6 +21,7 @@ class SftApp extends StatelessWidget {
     required this.settings,
     required this.list,
     required this.location,
+    required this.account,
     this.demo = false,
     this.scanner,
   });
@@ -28,6 +30,7 @@ class SftApp extends StatelessWidget {
   final Settings settings;
   final ShoppingList list;
   final LocationService location;
+  final Account account;
   final bool demo;
 
   /// The camera view; tests pass a fake one.
@@ -43,6 +46,7 @@ class SftApp extends StatelessWidget {
         Provider<ScannerBuilder>.value(value: scanner ?? cameraScanner),
         ChangeNotifierProvider.value(value: settings),
         ChangeNotifierProvider.value(value: list),
+        ChangeNotifierProvider.value(value: account),
       ],
       child: Consumer<Settings>(
         builder: (context, s, _) => MaterialApp(

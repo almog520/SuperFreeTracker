@@ -27,6 +27,8 @@ android {
         // flag during build.
         versionCode = flutter.versionCode
         versionName = flutter.versionName
+        // flutter_appauth needs a value here; sign-in returns over https (see the manifest).
+        manifestPlaceholders["appAuthRedirectScheme"] = "il.superfreetracker.superfreetracker"
         testInstrumentationRunner = "pl.leancode.patrol.PatrolJUnitRunner"
         testInstrumentationRunnerArguments["clearPackageData"] = "true"
     }

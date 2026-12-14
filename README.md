@@ -3,7 +3,7 @@
 An Android app that compares supermarket prices at the branches near you, using the price
 files Israeli chains must publish every day under the price transparency law.
 
-**Status:** the data pipeline, the API and the Android app are built (milestones 1–9 and 11–15). The app runs on sample data until the API is hosted. Waiting on two decisions: where to host the API, and how sign-in should work (milestone 10).
+**Status:** all milestones are built. The API runs on Render (https://superfreetracker-api.onrender.com) and the APK uses it. Google sign-in (Neon Auth) saves the list and settings to the account; it still needs a first real test on a phone.
 
 **Try the app:** Actions → **App CI** → latest green run → download `superfreetracker-apk` (details in [app/README.md](app/README.md)).
 

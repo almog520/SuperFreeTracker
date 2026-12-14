@@ -303,8 +303,36 @@ class L10nEn extends L10n {
   String get account => 'Account';
 
   @override
-  String get signInSoon =>
-      'Sign-in with Google comes next. Your list and settings are kept on this phone for now.';
+  String get signInGoogle => 'Sign in with Google';
+
+  @override
+  String get signInWhy => 'Keep your list, clubs and settings when you change phones.';
+
+  @override
+  String get signingIn => 'Signing in…';
+
+  @override
+  String get signedInSynced => 'Your list and settings are saved to your account.';
+
+  @override
+  String get signOut => 'Sign out';
+
+  @override
+  String get signedOutKept => 'Signed out. Your list stays on this phone.';
+
+  @override
+  String get signInFailed => 'Sign-in didn\'t work. Try again.';
+
+  @override
+  String get signInExpired => 'You were signed out. Sign in again to keep saving.';
+
+  @override
+  String get signInDemo => 'Sign-in works in the online version of the app.';
+
+  @override
+  String signInDetail(String detail) {
+    return 'Details: $detail';
+  }
 
   @override
   String get demoBanner => 'Demo data: the app isn\'t connected to the price service yet.';

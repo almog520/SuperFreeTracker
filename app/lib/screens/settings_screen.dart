@@ -7,6 +7,7 @@ import '../design/components.dart';
 import '../l10n/app_localizations.dart';
 import '../state/app_state.dart';
 import '../widgets/async_view.dart';
+import 'account_section.dart';
 
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});
@@ -39,6 +40,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
       body: ListView(
         padding: const EdgeInsets.all(Space.lg),
         children: [
+          SectionHeader(l.account),
+          const AccountSection(),
+          const SizedBox(height: Space.xl),
           SectionHeader(l.language),
           SegmentedButton<String>(
             key: const Key('language'),
@@ -167,13 +171,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     ),
               ],
             ),
-          ),
-          const SizedBox(height: Space.xl),
-          SectionHeader(l.account),
-          ListTile(
-            contentPadding: EdgeInsets.zero,
-            leading: const Icon(Icons.account_circle_outlined),
-            title: Text(l.signInSoon),
           ),
         ],
       ),

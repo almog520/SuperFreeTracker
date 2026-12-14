@@ -1,8 +1,9 @@
 name: App CI
 
 # Checks the Flutter app and builds an installable APK.
-# The APK talks to the price service at the repository variable API_URL
-# (Settings > Secrets and variables > Actions > Variables). Without it, the app runs on sample data.
+# The APK talks to the price service on Render. To point it elsewhere, set the repository
+# variable API_URL (Settings > Secrets and variables > Actions > Variables); "demo" builds the
+# sample-data version.
 on:
   push:
     branches: [main]
@@ -65,9 +66,11 @@ jobs:
           fi
       - name: Build APK
         env:
-          API_URL: ${{ vars.API_URL }}
+          API_URL: ${{ vars.API_URL || 'https://superfreetracker-api.onrender.com' }}
           ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
-        run: flutter build apk --release --dart-define=API_URL="$API_URL"
+        run: |
+          if [ "$API_URL" = demo ]; then API_URL=; fi
+          flutter build apk --release --dart-define=API_URL="$API_URL"
       - uses: actions/upload-artifact@v5
         with:
           name: superfreetracker-apk

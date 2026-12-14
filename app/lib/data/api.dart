@@ -7,7 +7,7 @@ import 'package:http/http.dart' as http;
 import 'models.dart';
 
 /// Why a request failed, so screens can say it in plain words.
-enum ApiErrorKind { offline, server, notFound }
+enum ApiErrorKind { offline, server, notFound, signedOut }
 
 class ApiException implements Exception {
   const ApiException(this.kind, [this.detail]);
@@ -16,6 +16,24 @@ class ApiException implements Exception {
 
   @override
   String toString() => 'ApiException($kind, $detail)';
+}
+
+/// Sends one request and decodes the JSON answer; failures become [ApiException]s.
+Future<dynamic> sendRequest(Future<http.Response> Function() call, Duration timeout) async {
+  http.Response r;
+  try {
+    r = await call().timeout(timeout);
+  } on SocketException catch (e) {
+    throw ApiException(ApiErrorKind.offline, e.message);
+  } on TimeoutException {
+    throw const ApiException(ApiErrorKind.offline, 'timeout');
+  } on http.ClientException catch (e) {
+    throw ApiException(ApiErrorKind.offline, e.message);
+  }
+  if (r.statusCode == 401) throw const ApiException(ApiErrorKind.signedOut);
+  if (r.statusCode == 404) throw const ApiException(ApiErrorKind.notFound);
+  if (r.statusCode >= 400) throw ApiException(ApiErrorKind.server, 'HTTP ${r.statusCode}');
+  return jsonDecode(utf8.decode(r.bodyBytes));
 }
 
 /// Everything the app asks the price service. Screens depend on this, not on HTTP, so tests
@@ -42,21 +60,7 @@ class HttpPriceApi implements PriceApi {
   Uri _uri(String path, [Map<String, dynamic>? query]) =>
       Uri.parse('$baseUrl$path').replace(queryParameters: query);
 
-  Future<dynamic> _send(Future<http.Response> Function() call) async {
-    http.Response r;
-    try {
-      r = await call().timeout(_timeout);
-    } on SocketException catch (e) {
-      throw ApiException(ApiErrorKind.offline, e.message);
-    } on TimeoutException {
-      throw const ApiException(ApiErrorKind.offline, 'timeout');
-    } on http.ClientException catch (e) {
-      throw ApiException(ApiErrorKind.offline, e.message);
-    }
-    if (r.statusCode == 404) throw const ApiException(ApiErrorKind.notFound);
-    if (r.statusCode >= 400) throw ApiException(ApiErrorKind.server, 'HTTP ${r.statusCode}');
-    return jsonDecode(utf8.decode(r.bodyBytes));
-  }
+  Future<dynamic> _send(Future<http.Response> Function() call) => sendRequest(call, _timeout);
 
   Future<dynamic> _get(String path, [Map<String, dynamic>? query]) =>
       _send(() => _client.get(_uri(path, query)));

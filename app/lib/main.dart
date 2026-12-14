@@ -1,9 +1,14 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'app.dart';
+import 'data/account_api.dart';
 import 'data/api.dart';
 import 'data/demo_api.dart';
+import 'data/sign_in.dart';
+import 'state/account.dart';
 import 'state/app_state.dart';
 
 /// The API's address is built into the APK: flutter build apk --dart-define=API_URL=https://...
@@ -16,11 +21,24 @@ Future<void> main() async {
   final PriceApi api = apiUrl.isEmpty
       ? DemoPriceApi(delay: const Duration(milliseconds: 300))
       : HttpPriceApi(apiUrl);
+  final settings = Settings(prefs);
+  final list = ShoppingList(prefs);
+  // Sign-in works only against the real service; the demo has no accounts.
+  final auth = apiUrl.isEmpty ? null : OAuthService(config: AuthConfig(api: apiUrl));
+  final account = Account(
+    prefs: prefs,
+    settings: settings,
+    list: list,
+    auth: auth,
+    api: auth == null ? null : HttpAccountApi(apiUrl, auth.accessToken),
+  );
+  unawaited(account.init());
   runApp(
     SftApp(
       api: api,
-      settings: Settings(prefs),
-      list: ShoppingList(prefs),
+      settings: settings,
+      list: list,
+      account: account,
       location: GpsLocationService(),
       demo: apiUrl.isEmpty,
     ),
