@@ -54,6 +54,17 @@ Future<void> allowIfAsked(PatrolIntegrationTester $) async {
       return;
     }
   }
+  // Some emulator images draw the dialog with other view ids than Patrol knows: tap the
+  // button by its text instead (location: "While using the app"; notifications: "Allow").
+  for (final text in ['While using the app', 'Allow']) {
+    try {
+      await $.platform.mobile.tap(Selector(text: text), timeout: const Duration(seconds: 3));
+      await $.pumpAndSettle();
+      return;
+    } catch (_) {
+      // not on screen
+    }
+  }
 }
 
 Future<void> openTab(PatrolIntegrationTester $, String label) async {
