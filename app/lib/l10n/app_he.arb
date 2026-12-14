@@ -106,5 +106,15 @@
   "notNow": "לא עכשיו",
   "getStarted": "בואו נתחיל",
   "continueLabel": "המשך",
-  "pricesFrom": "מחירים מ-{date}"
+  "pricesFrom": "מחירים מ-{date}",
+  "updateAvailable": "גרסה חדשה של האפליקציה מוכנה.",
+  "updateNow": "עדכון",
+  "updateDownloading": "מוריד את העדכון… {percent}%",
+  "updateInstalling": "כדי לסיים, יש להקיש על 'עדכון' בחלון של Android.",
+  "updateFailed": "העדכון לא ירד.",
+  "about": "אודות",
+  "appVersion": "גרסה {version}",
+  "appVersionLocal": "גרסת פיתוח",
+  "checkForUpdates": "בדיקת עדכונים",
+  "upToDate": "הגרסה שלך היא העדכנית ביותר."
 }

@@ -1,6 +1,9 @@
 name: App CI
 
 # Checks the Flutter app and builds an installable APK.
+# Every build of main that is signed with the release key is published as a GitHub Release
+# (tag build-<run number>, asset superfreetracker.apk). The app checks the latest release at
+# launch and offers a one-tap "Update" (app/lib/data/updates.dart).
 # The APK talks to the price service on Render. To point it elsewhere, set the repository
 # variable API_URL (Settings > Secrets and variables > Actions > Variables); "demo" builds the
 # sample-data version.
@@ -41,6 +44,8 @@ jobs:
     needs: test
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    permissions:
+      contents: write # publish the release
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-java@v5
@@ -61,6 +66,10 @@ jobs:
             echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.p12"
             echo "ANDROID_KEYSTORE_PATH=$RUNNER_TEMP/release.p12" >> "$GITHUB_ENV"
             echo "Signing with the release key."
+            # Only release-signed builds of main are published, so only they look for updates.
+            if [ "$GITHUB_REF" = refs/heads/main ] && [ "$GITHUB_EVENT_NAME" != pull_request ]; then
+              echo "PUBLISH=1" >> "$GITHUB_ENV"
+            fi
           else
             echo "::warning::No ANDROID_KEYSTORE_BASE64 secret: signing with a throwaway debug key, so this APK cannot update an installed one."
           fi
@@ -70,9 +79,33 @@ jobs:
           ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
         run: |
           if [ "$API_URL" = demo ]; then API_URL=; fi
-          flutter build apk --release --dart-define=API_URL="$API_URL"
+          # The run number is the build number: Android's versionCode, and what the app
+          # compares with the latest release. 0 (not published) turns update checks off.
+          BUILD=${{ github.run_number }}
+          flutter build apk --release --dart-define=API_URL="$API_URL" \
+            --build-name="1.0.$BUILD" --build-number="$BUILD" \
+            --dart-define=APP_BUILD="${PUBLISH:+$BUILD}"
       - uses: actions/upload-artifact@v5
         with:
           name: superfreetracker-apk
           path: app/build/app/outputs/flutter-apk/app-release.apk
           retention-days: 30
+      - name: Publish the release
+        if: env.PUBLISH == '1'
+        working-directory: .
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BUILD: ${{ github.run_number }}
+        run: |
+          TAG="build-$BUILD"
+          cp app/build/app/outputs/flutter-apk/app-release.apk superfreetracker.apk
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" superfreetracker.apk --clobber
+          else
+            git log -1 --format='%s' > notes.txt
+            gh release create "$TAG" superfreetracker.apk --target "$GITHUB_SHA" \
+              --title "Build $BUILD" --notes-file notes.txt --latest
+          fi
+          # Keep the 10 newest builds.
+          gh release list --limit 100 --json tagName --jq '.[].tagName' | grep '^build-' \
+            | tail -n +11 | xargs -r -n1 gh release delete --yes --cleanup-tag
