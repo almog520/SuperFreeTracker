@@ -32,7 +32,7 @@ jobs:
         if: always()
         run: |
           set +e
-          for p in /ok /.well-known/jwks.json /get-session /open-api/generate-schema; do
+          for p in /ok /.well-known/oauth-authorization-server /.well-known/jwks.json /get-session /open-api/generate-schema; do
             echo "== GET $p"
             curl -s -m 30 -o body -w "HTTP %{http_code}\n" "$AUTH$p"
             if [ "$p" = /open-api/generate-schema ]; then
