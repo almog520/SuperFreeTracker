@@ -81,6 +81,7 @@ class HttpPriceApi implements PriceApi {
     'lon': area.lon,
     'radius_km': area.radiusKm,
     'clubs': area.clubs.toList(),
+    if (area.sectors.isNotEmpty) 'sectors': area.sectors,
   };
 
   @override

@@ -145,6 +145,14 @@ class _SettingsScreenState extends State<SettingsScreen> {
               ),
             ],
           ),
+          SwitchListTile(
+            key: const Key('include-drugstores'),
+            contentPadding: EdgeInsets.zero,
+            value: s.includeDrugstores,
+            onChanged: s.setIncludeDrugstores,
+            title: Text(l.includeDrugstores),
+            subtitle: Text(l.includeDrugstoresHelp),
+          ),
           const SizedBox(height: Space.xl),
           SectionHeader(l.clubs),
           Text(

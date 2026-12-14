@@ -9,7 +9,7 @@ from __future__ import annotations
 from contextlib import asynccontextmanager
 from datetime import date, datetime
 from decimal import Decimal
-from typing import Annotated
+from typing import Annotated, Literal
 from zoneinfo import ZoneInfo
 
 from fastapi import Depends, FastAPI, HTTPException, Query, Request
@@ -37,10 +37,27 @@ async def lifespan(app: FastAPI):
         database_url(), min_size=1, max_size=5, open=True, check=ConnectionPool.check_connection
     )  # noqa: E501
     app.state.pool = pool
+    _migrate(pool)
     try:
         yield
     finally:
         pool.close()
+
+
+def _migrate(pool) -> None:
+    """Apply new SQL migrations on start, so a deploy never queries a column a data job has not
+    added yet. Best effort: the API still starts if this fails."""
+    import logging
+
+    from sft.migrate import migrate
+
+    try:
+        with pool.connection() as conn:
+            applied = migrate(conn)
+        if applied:
+            logging.getLogger(__name__).warning("applied migrations: %s", applied)
+    except Exception:  # noqa: BLE001
+        logging.getLogger(__name__).exception("migrations failed on start")
 
 
 app = FastAPI(
@@ -77,6 +94,10 @@ Lat = Annotated[float, Query(ge=29.0, le=34.0, description="Latitude (Israel)")]
 Lon = Annotated[float, Query(ge=34.0, le=36.0, description="Longitude (Israel)")]
 Radius = Annotated[float, Query(gt=0, le=q.MAX_RADIUS_KM, description="Radius in km")]
 Clubs = Annotated[list[int], Query(description="Club ids the shopper has")]
+Sectors = Annotated[
+    list[Literal["supermarket", "pharmacy"]],
+    Query(alias="sector", description="Kinds of chain to include (repeat it); none means all"),
+]
 
 
 # --- request bodies -------------------------------------------------------------------------
@@ -93,6 +114,8 @@ class Basket(BaseModel):
     lon: float = Field(default=HOLON[1], ge=34.0, le=36.0)
     radius_km: float = Field(default=5.0, gt=0, le=q.MAX_RADIUS_KM)
     clubs: list[int] = Field(default_factory=list)
+    # Kinds of chain to include, e.g. ["supermarket"] to leave out drugstores. Empty: all.
+    sectors: list[Literal["supermarket", "pharmacy"]] = Field(default_factory=list)
 
 
 # --- endpoints ------------------------------------------------------------------------------
@@ -111,9 +134,15 @@ def chains(conn: Conn):
 
 
 @app.get("/stores/near")
-def stores_near(conn: Conn, lat: Lat, lon: Lon, radius_km: Radius = 5.0):
+def stores_near(
+    conn: Conn,
+    lat: Lat,
+    lon: Lon,
+    radius_km: Radius = 5.0,
+    sectors: Sectors = [],  # noqa: B006
+):
     """Branches with prices within radius_km of the point, nearest first."""
-    return q.stores_near(conn, lat, lon, radius_km)
+    return q.stores_near(conn, lat, lon, radius_km, sectors)
 
 
 @app.get("/products/search")
@@ -200,7 +229,10 @@ def history(product_id: int, conn: Conn, now: Today,
 def compare(basket: Basket, conn: Conn):
     """The list's total at each nearby branch: complete baskets first, then cheapest."""
     items = _items(basket)
-    near = {s["store_id"]: s for s in q.stores_near(conn, basket.lat, basket.lon, basket.radius_km)}
+    near = {
+        s["store_id"]: s
+        for s in q.stores_near(conn, basket.lat, basket.lon, basket.radius_km, basket.sectors)
+    }
     found = q.baskets(conn, list(near), items, basket.clubs)
     names = q.products_by_ids(conn, list(items))
     rows = []
@@ -236,7 +268,7 @@ def club_savings(basket: Basket, conn: Conn):
     """For each public club the shopper does not have: how much cheaper the list gets at that
     chain's best nearby branch by joining. Only branches with every item count."""
     items = _items(basket)
-    near = q.stores_near(conn, basket.lat, basket.lon, basket.radius_km)
+    near = q.stores_near(conn, basket.lat, basket.lon, basket.radius_km, basket.sectors)
     by_chain: dict[str, list[int]] = {}
     for s in near:
         by_chain.setdefault(s["chain"], []).append(s["store_id"])
@@ -287,10 +319,11 @@ def _items(basket: Basket) -> dict[int, Decimal]:
 @app.get("/deals")
 def deals(conn: Conn, now: Today, lat: Lat = HOLON[0], lon: Lon = HOLON[1],
           radius_km: Radius = 5.0, clubs: Clubs = [],  # noqa: B006
-          limit: Annotated[int, Query(ge=1, le=100)] = 30):  # fmt: skip
+          limit: Annotated[int, Query(ge=1, le=100)] = 30,
+          sectors: Sectors = []):  # noqa: B006  # fmt: skip
     """Deals of the day: the biggest savings near you, one per product, at its best branch.
     Fake deals (not below the last 30 days' usual price) are left out."""
-    near = {s["store_id"]: s for s in q.stores_near(conn, lat, lon, radius_km)}
+    near = {s["store_id"]: s for s in q.stores_near(conn, lat, lon, radius_km, sectors)}
     # Ask for more than needed: fake deals are dropped below.
     found = q.deals(conn, list(near), clubs, now, limit * 3)
     stats = q.stats_for(conn, [(d["store_id"], d["product_id"]) for d in found], now)

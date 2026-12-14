@@ -102,6 +102,7 @@ class SavedSettings(BaseModel):
     theme: Literal["system", "light", "dark"] = "system"
     radius_km: float = Field(default=5, ge=1, le=25)
     clubs: list[int] = Field(default_factory=list, max_length=50)
+    include_drugstores: bool = True  # Super-Pharm in comparisons and deals
     items: list[ListEntry] = Field(default_factory=list, max_length=200)
 
 
