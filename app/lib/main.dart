@@ -11,6 +11,7 @@ import 'data/account_api.dart';
 import 'data/api.dart';
 import 'data/demo_api.dart';
 import 'data/sign_in.dart';
+import 'data/updates.dart';
 import 'state/account.dart';
 import 'state/alerts.dart';
 import 'state/app_state.dart';
@@ -39,6 +40,9 @@ Future<void> main() async {
   await Workmanager().initialize(alertCallbackDispatcher);
   await notifier.init(onTap: alerts.requestOpen);
   if (await notifier.launchedFromNotification()) alerts.requestOpen();
+  // CI numbers release builds; a newer one on GitHub Releases shows "Update" in the app.
+  final updater = Updater(source: GitHubReleases(), installer: OtaInstaller());
+  unawaited(updater.check());
   runApp(
     SftApp(
       api: api,
@@ -49,6 +53,7 @@ Future<void> main() async {
       alertScheduler: WorkmanagerAlertScheduler(notifier),
       location: GpsLocationService(),
       demo: apiUrl.isEmpty,
+      updater: updater,
     ),
   );
 }

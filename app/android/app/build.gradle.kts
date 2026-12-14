@@ -13,7 +13,7 @@ android {
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
-        // flutter_local_notifications uses java.time on old Android versions.
+        // flutter_local_notifications and ota_update use newer Java APIs on old Android.
         isCoreLibraryDesugaringEnabled = true
     }
 

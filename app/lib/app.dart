@@ -5,6 +5,7 @@ import 'package:provider/provider.dart';
 
 import 'background/alert_worker.dart';
 import 'data/api.dart';
+import 'data/updates.dart';
 import 'design/components.dart';
 import 'l10n/app_localizations.dart';
 import 'screens/home_shell.dart';
@@ -28,6 +29,7 @@ class SftApp extends StatelessWidget {
     this.alertScheduler = const NoAlertScheduler(),
     this.demo = false,
     this.scanner,
+    this.updater,
   });
 
   final PriceApi api;
@@ -42,6 +44,9 @@ class SftApp extends StatelessWidget {
   /// The camera view; tests pass a fake one.
   final ScannerBuilder? scanner;
 
+  /// Checks for and installs new APKs; null (tests, local builds) turns it off.
+  final Updater? updater;
+
   @override
   Widget build(BuildContext context) {
     return MultiProvider(
@@ -55,6 +60,7 @@ class SftApp extends StatelessWidget {
         ChangeNotifierProvider.value(value: list),
         ChangeNotifierProvider.value(value: account),
         ChangeNotifierProvider.value(value: alerts),
+        ChangeNotifierProvider.value(value: updater ?? Updater.off),
       ],
       child: Consumer<Settings>(
         builder: (context, s, _) => MaterialApp(

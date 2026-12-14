@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import '../l10n/app_localizations.dart';
 import '../state/alerts.dart';
 import 'alerts_screen.dart';
+import '../widgets/update_banner.dart';
 import 'compare_screen.dart';
 import 'deals_screen.dart';
 import 'list_screen.dart';
@@ -64,30 +65,36 @@ class _HomeShellState extends State<HomeShell> {
             TabIndex.settings => const SettingsScreen(),
             _ => const ListScreen(),
           },
-          bottomNavigationBar: NavigationBar(
-            selectedIndex: i,
-            onDestinationSelected: (v) => _tab.value = v,
-            destinations: [
-              NavigationDestination(
-                icon: const Icon(Icons.checklist_outlined),
-                selectedIcon: const Icon(Icons.checklist),
-                label: l.navList,
-              ),
-              NavigationDestination(
-                icon: const Icon(Icons.storefront_outlined),
-                selectedIcon: const Icon(Icons.storefront),
-                label: l.navCompare,
-              ),
-              NavigationDestination(icon: const Icon(Icons.qr_code_scanner), label: l.navScan),
-              NavigationDestination(
-                icon: const Icon(Icons.local_offer_outlined),
-                selectedIcon: const Icon(Icons.local_offer),
-                label: l.navDeals,
-              ),
-              NavigationDestination(
-                icon: const Icon(Icons.settings_outlined),
-                selectedIcon: const Icon(Icons.settings),
-                label: l.navSettings,
+          bottomNavigationBar: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const UpdateBanner(),
+              NavigationBar(
+                selectedIndex: i,
+                onDestinationSelected: (v) => _tab.value = v,
+                destinations: [
+                  NavigationDestination(
+                    icon: const Icon(Icons.checklist_outlined),
+                    selectedIcon: const Icon(Icons.checklist),
+                    label: l.navList,
+                  ),
+                  NavigationDestination(
+                    icon: const Icon(Icons.storefront_outlined),
+                    selectedIcon: const Icon(Icons.storefront),
+                    label: l.navCompare,
+                  ),
+                  NavigationDestination(icon: const Icon(Icons.qr_code_scanner), label: l.navScan),
+                  NavigationDestination(
+                    icon: const Icon(Icons.local_offer_outlined),
+                    selectedIcon: const Icon(Icons.local_offer),
+                    label: l.navDeals,
+                  ),
+                  NavigationDestination(
+                    icon: const Icon(Icons.settings_outlined),
+                    selectedIcon: const Icon(Icons.settings),
+                    label: l.navSettings,
+                  ),
+                ],
               ),
             ],
           ),

@@ -124,6 +124,14 @@ ul{padding-inline-start:20px;line-height:1.7}
 #err{display:none;margin-top:16px;padding:12px;border-radius:12px;background:#b3261e22;
 white-space:pre-wrap;font-size:.85rem}
 .spin{opacity:.7}
+form{margin:0}label{display:block;margin-top:12px;font-size:.9rem}
+input{display:block;width:100%;min-height:48px;margin-top:4px;padding:0 12px;font-size:1rem;
+border-radius:12px;border:1px solid #8888;background:transparent;color:inherit;
+box-sizing:border-box}
+.or{display:flex;align-items:center;gap:12px;margin:20px 0 4px;opacity:.7}
+.or::before,.or::after{content:"";flex:1;border-top:1px solid #8888}
+.link{background:none;border:0;color:var(--brand);min-height:44px;margin-top:4px;font-size:1rem}
+#note{display:none;margin-top:16px;padding:12px;border-radius:12px;background:#0E7C5A22}
 """
 
 _TEXT = {
@@ -142,6 +150,29 @@ _TEXT = {
         "back_body": "If the app did not open by itself, tap below.",
         "open": "Open SuperFreeTracker",
         "failed": "Sign-in did not work. Details for support:",
+        "or": "or",
+        "email": "Email",
+        "password": "Password",
+        "name": "Your name",
+        "sign_in": "Sign in with email",
+        "sign_up": "Create account",
+        "to_sign_up": "New here? Create an account with email",
+        "to_sign_in": "Already have an account? Sign in",
+        "code_title": "Check your email",
+        "code_body": "We sent a code to {email}. Enter it here to finish.",
+        "code": "Code",
+        "verify": "Continue",
+        "resend": "Send a new code",
+        "resent": "A new code is on its way.",
+        "back": "Back",
+        "e_wrong": "Wrong email or password.",
+        "e_exists": "This email already has an account. Sign in instead.",
+        "e_short": "The password needs at least 8 characters.",
+        "e_long": "The password is too long.",
+        "e_code": "That code is wrong. Check the email and try again.",
+        "e_expired": "That code has expired. Send a new one.",
+        "e_email": "Enter a valid email address.",
+        "e_many": "Too many tries. Wait a minute and try again.",
     },
     "he": {
         "title": "כניסה ל-SuperFreeTracker",
@@ -158,6 +189,29 @@ _TEXT = {
         "back_body": "אם האפליקציה לא נפתחה מעצמה, הקישו כאן.",
         "open": "פתיחת SuperFreeTracker",
         "failed": "הכניסה לא הצליחה. פרטים לתמיכה:",
+        "or": "או",
+        "email": "אימייל",
+        "password": "סיסמה",
+        "name": "השם שלכם",
+        "sign_in": "כניסה עם אימייל",
+        "sign_up": "יצירת חשבון",
+        "to_sign_up": "חדשים כאן? יצירת חשבון עם אימייל",
+        "to_sign_in": "כבר יש לכם חשבון? כניסה",
+        "code_title": "בדקו את האימייל",
+        "code_body": "שלחנו קוד אל {email}. הזינו אותו כאן כדי לסיים.",
+        "code": "קוד",
+        "verify": "המשך",
+        "resend": "שליחת קוד חדש",
+        "resent": "קוד חדש בדרך אליכם.",
+        "back": "חזרה",
+        "e_wrong": "האימייל או הסיסמה שגויים.",
+        "e_exists": "לאימייל הזה כבר יש חשבון. היכנסו במקום זאת.",
+        "e_short": "הסיסמה צריכה לפחות 8 תווים.",
+        "e_long": "הסיסמה ארוכה מדי.",
+        "e_code": "הקוד שגוי. בדקו את האימייל ונסו שוב.",
+        "e_expired": "תוקף הקוד פג. שלחו קוד חדש.",
+        "e_email": "הזינו כתובת אימייל תקינה.",
+        "e_many": "יותר מדי ניסיונות. חכו דקה ונסו שוב.",
     },
 }
 
@@ -187,7 +241,12 @@ async function call(path, body) {
   });
   const text = await res.text();
   let data = null; try { data = JSON.parse(text); } catch (e) {}
-  if (!res.ok) throw new Error(path + ' → HTTP ' + res.status + ' ' + text.slice(0, 300));
+  if (!res.ok) {
+    const err = new Error(path + ' → HTTP ' + res.status + ' ' + text.slice(0, 300));
+    err.status = res.status;
+    err.code = (data && data.code) || '';
+    throw err;
+  }
   return data;
 }
 function go(data, path) {
@@ -200,12 +259,59 @@ function go(data, path) {
 _LOGIN = """<!doctype html><html><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>SuperFreeTracker</title>
 <style>%(style)s</style></head><body><main>
+<section id="start">
 <h1 data-t="title"></h1><p data-t="why"></p>
-<button id="google" class="primary" hidden><span aria-hidden="true">G</span>
-<span data-t="google"></span></button>
 <p id="wait" class="spin" data-t="wait"></p>
+<div id="choices" hidden>
+<button id="google" type="button" class="primary"><span aria-hidden="true">G</span>
+<span data-t="google"></span></button>
+<div class="or" data-t="or"></div>
+<form id="form" novalidate>
+<div id="name-row" hidden><label for="name" data-t="name"></label>
+<input id="name" name="name" autocomplete="name" maxlength="100"></div>
+<label for="email" data-t="email"></label>
+<input id="email" name="email" type="email" autocomplete="email" required>
+<label for="password" data-t="password"></label>
+<input id="password" name="password" type="password" autocomplete="current-password"
+minlength="8" maxlength="128" required>
+<button id="submit" type="submit" class="primary" data-t="sign_in"></button>
+</form>
+<button id="switch" type="button" class="link" data-t="to_sign_up"></button>
+</div>
+</section>
+<section id="verify" hidden>
+<h1 data-t="code_title"></h1><p id="code-body"></p>
+<form id="code-form" novalidate>
+<label for="code" data-t="code"></label>
+<input id="code" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="10"
+required>
+<button id="code-submit" type="submit" class="primary" data-t="verify"></button>
+</form>
+<button id="resend" type="button" class="link" data-t="resend"></button>
+<button id="back" type="button" class="link" data-t="back"></button>
+</section>
+<div id="note" role="status"></div>
 <div id="err" role="alert"></div>
 </main><script>%(common)s
+const $ = (id) => document.getElementById(id);
+let signUp = false;
+const FRIENDLY = {
+  INVALID_EMAIL_OR_PASSWORD: 'e_wrong', INVALID_PASSWORD: 'e_wrong', USER_NOT_FOUND: 'e_wrong',
+  USER_ALREADY_EXISTS: 'e_exists', USER_ALREADY_EXISTS_USE_ANOTHER_EMAIL: 'e_exists',
+  PASSWORD_TOO_SHORT: 'e_short', PASSWORD_TOO_LONG: 'e_long', INVALID_EMAIL: 'e_email',
+  INVALID_OTP: 'e_code', OTP_EXPIRED: 'e_expired', TOO_MANY_ATTEMPTS: 'e_expired',
+};
+function clear() { $('err').style.display = 'none'; $('note').style.display = 'none'; }
+function note(text) { const n = $('note'); n.textContent = text; n.style.display = 'block'; }
+// A known problem gets a plain sentence; anything else the details for support.
+function problem(what, e) {
+  const key = FRIENDLY[e.code] || (e.status === 429 ? 'e_many' : null);
+  if (key) {
+    const box = $('err'); box.textContent = t[key]; box.style.display = 'block';
+    for (const b of document.querySelectorAll('button')) b.disabled = false;
+  } else fail(what, e.message);
+}
+function busy(on) { for (const b of document.querySelectorAll('button')) b.disabled = on; }
 async function session() {
   const q = verifier ? '?neon_auth_session_verifier=' + encodeURIComponent(verifier) : '';
   try { const s = await call('/get-session' + q); return s && s.user ? s : null; }
@@ -214,8 +320,28 @@ async function session() {
 async function resume() {
   go(await call('/oauth2/continue', {selected: true, oauth_query: raw}), '/oauth2/continue');
 }
-document.getElementById('google').onclick = async (ev) => {
-  ev.currentTarget.disabled = true;
+// Signed in: follow the address the service gave, or ask it to carry on with the request.
+async function signedIn(data) {
+  if (data && (data.url || data.redirect_uri || data.redirectTo)) go(data, 'sign-in');
+  else await resume();
+}
+function setMode(up) {
+  signUp = up;
+  $('name-row').hidden = !up;
+  $('submit').textContent = up ? t.sign_up : t.sign_in;
+  $('switch').textContent = up ? t.to_sign_in : t.to_sign_up;
+  $('password').autocomplete = up ? 'new-password' : 'current-password';
+  clear();
+}
+async function askForCode(email) {
+  await call('/email-otp/send-verification-otp', {email, type: 'email-verification'});
+  $('start').hidden = true; $('verify').hidden = false;
+  $('code-body').textContent = t.code_body.replace('{email}', email);
+  $('code').value = ''; $('code').focus();
+}
+$('switch').onclick = () => setMode(!signUp);
+$('google').onclick = async () => {
+  clear(); busy(true);
   try {
     const back = location.origin + location.pathname + '?' + raw;
     const data = await call('/sign-in/social', {
@@ -223,12 +349,59 @@ document.getElementById('google').onclick = async (ev) => {
     go(data, '/sign-in/social');
   } catch (e) { fail('Google', e.message); }
 };
+$('form').onsubmit = async (ev) => {
+  ev.preventDefault(); clear();
+  const email = $('email').value.trim();
+  const password = $('password').value;
+  if (!$('email').checkValidity() || !email) { problem('', {code: 'INVALID_EMAIL'}); return; }
+  if (password.length < 8) { problem('', {code: 'PASSWORD_TOO_SHORT'}); return; }
+  busy(true);
+  try {
+    if (signUp) {
+      const name = $('name').value.trim() || email.split('@')[0];
+      const data = await call('/sign-up/email', {name, email, password, oauth_query: raw});
+      if (data && data.user && !data.user.emailVerified) await askForCode(email);
+      else await signedIn(data);
+    } else {
+      await signedIn(await call('/sign-in/email', {email, password, oauth_query: raw}));
+    }
+  } catch (e) {
+    if (e.code === 'EMAIL_NOT_VERIFIED') {
+      try { await askForCode(email); busy(false); } catch (e2) { problem('email code', e2); }
+    } else problem(signUp ? 'sign-up' : 'sign-in', e);
+    return;
+  }
+  busy(false);
+};
+$('code-form').onsubmit = async (ev) => {
+  ev.preventDefault(); clear();
+  const otp = $('code').value.trim();
+  if (!otp) { problem('', {code: 'INVALID_OTP'}); return; }
+  busy(true);
+  try {
+    const email = $('email').value.trim();
+    await call('/email-otp/verify-email', {email, otp, oauth_query: raw});
+    // Verified: sign in with the password just typed if the service did not do it already.
+    if (!(await session())) {
+      await signedIn(await call('/sign-in/email', {
+        email, password: $('password').value, oauth_query: raw}));
+    } else await resume();
+  } catch (e) { problem('verify', e); }
+};
+$('resend').onclick = async () => {
+  clear(); busy(true);
+  try {
+    await call('/email-otp/send-verification-otp', {
+      email: $('email').value.trim(), type: 'email-verification'});
+    note(t.resent);
+  } catch (e) { problem('resend', e); }
+  busy(false);
+};
+$('back').onclick = () => { $('verify').hidden = true; $('start').hidden = false; clear(); };
 (async () => {
-  if (!raw) { fail('Open sign-in from the app.'); document.getElementById('wait').hidden = true;
-    return; }
+  if (!raw) { fail('Open sign-in from the app.'); $('wait').hidden = true; return; }
   if (await session()) { try { await resume(); } catch (e) { fail('continue', e.message); } }
-  else { document.getElementById('wait').hidden = true;
-    document.getElementById('google').hidden = false; }
+  else { $('wait').hidden = true; $('choices').hidden = false; }
 })();
 </script></body></html>"""
 
