@@ -1,31 +1,25 @@
 {
   "dataset": "erlichsefi/israeli-supermarkets-2024",
-  "checked_at": "2026-12-13T19:21:27.772607+00:00",
+  "checked_at": "2026-12-14T18:59:26.759661+00:00",
   "title": "israeli-supermarkets-data",
   "license": "Attribution-NonCommercial-ShareAlike 3.0 IGO (CC BY-NC-SA 3.0 IGO)",
-  "total_bytes": 33853143260,
-  "last_updated": "2026-12-11T13:03:14.860000",
-  "current_version": 749,
+  "total_bytes": 32341408584,
+  "last_updated": "2026-12-14T07:17:37.793000",
+  "current_version": 750,
   "version_count": 10,
   "first_version": {
-    "number": 740,
-    "created": "2026-12-02T06:08:39.853000",
-    "notes": "Update-Time: 2026-12-02 07:53:30.326107+02:00, Scrapers:BAREKET,YAYNO_BITAN_AND_CARREFOUR,CITY_MARKET_KIRYATGAT,CITY_MARKET_SHOPS,DOR_ALON,GOOD_PHARM,HAZI_HINAM,HET_COHEN_NEW_SOURCE,KESHET,KING_STORE,",
+    "number": 741,
+    "created": "2026-12-02T18:42:46.593000",
+    "notes": "Update-Time: 2026-12-02 20:15:39.037248+02:00, Scrapers:BAREKET,YAYNO_BITAN_AND_CARREFOUR,CITY_MARKET_KIRYATGAT,CITY_MARKET_SHOPS,DOR_ALON,GOOD_PHARM,HAZI_HINAM,HET_COHEN_NEW_SOURCE,KESHET,KING_STORE,",
     "status": "Ready"
   },
   "last_version": {
-    "number": 749,
-    "created": "2026-12-11T13:03:14.860000",
-    "notes": "Update-Time: 2026-12-11 14:07:34.279076+02:00, Scrapers:BAREKET,YAYNO_BITAN_AND_CARREFOUR,CITY_MARKET_KIRYATGAT,CITY_MARKET_SHOPS,DOR_ALON,GOOD_PHARM,HAZI_HINAM,HET_COHEN_NEW_SOURCE,KESHET,KING_STORE,",
+    "number": 750,
+    "created": "2026-12-14T07:17:37.793000",
+    "notes": "Update-Time: 2026-12-14 08:16:45.994613+02:00, Scrapers:BAREKET,YAYNO_BITAN_AND_CARREFOUR,CITY_MARKET_KIRYATGAT,CITY_MARKET_SHOPS,DOR_ALON,GOOD_PHARM,HAZI_HINAM,HET_COHEN_NEW_SOURCE,KESHET,KING_STORE,",
     "status": "Ready"
   },
   "versions": [
-    {
-      "number": 740,
-      "created": "2026-12-02T06:08:39.853000",
-      "notes": "Update-Time: 2026-12-02 07:53:30.326107+02:00, Scrapers:BAREKET,YAYNO_BITAN_AND_CARREFOUR,CITY_MARKET_KIRYATGAT,CITY_MARKET_SHOPS,DOR_ALON,GOOD_PHARM,HAZI_HINAM,HET_COHEN_NEW_SOURCE,KESHET,KING_STORE,",
-      "status": "Ready"
-    },
     {
       "number": 741,
       "created": "2026-12-02T18:42:46.593000",
@@ -79,48 +73,54 @@
       "created": "2026-12-11T13:03:14.860000",
       "notes": "Update-Time: 2026-12-11 14:07:34.279076+02:00, Scrapers:BAREKET,YAYNO_BITAN_AND_CARREFOUR,CITY_MARKET_KIRYATGAT,CITY_MARKET_SHOPS,DOR_ALON,GOOD_PHARM,HAZI_HINAM,HET_COHEN_NEW_SOURCE,KESHET,KING_STORE,",
       "status": "Ready"
+    },
+    {
+      "number": 750,
+      "created": "2026-12-14T07:17:37.793000",
+      "notes": "Update-Time: 2026-12-14 08:16:45.994613+02:00, Scrapers:BAREKET,YAYNO_BITAN_AND_CARREFOUR,CITY_MARKET_KIRYATGAT,CITY_MARKET_SHOPS,DOR_ALON,GOOD_PHARM,HAZI_HINAM,HET_COHEN_NEW_SOURCE,KESHET,KING_STORE,",
+      "status": "Ready"
     }
   ],
   "latest_files": [
     {
       "name": "bareket/bareket.json",
-      "bytes": 457240
+      "bytes": 1857465
     },
     {
       "name": "bareket/bareket_price_file.json",
-      "bytes": 44632
+      "bytes": 216020
     },
     {
       "name": "bareket/bareket_price_full_file.json",
-      "bytes": 45896
+      "bytes": 101860
     },
     {
       "name": "bareket/bareket_promo_file.json",
-      "bytes": 178416
+      "bytes": 390735
     },
     {
       "name": "bareket/bareket_promo_full_file.json",
-      "bytes": 48964
+      "bytes": 107444
     },
     {
       "name": "bareket/bareket_store_file.json",
-      "bytes": 4936
+      "bytes": 27516
     },
     {
       "name": "bareket/price_file_bareket.csv",
-      "bytes": 2081182
+      "bytes": 839471
     },
     {
       "name": "bareket/price_full_file_bareket.csv",
-      "bytes": 25963325
+      "bytes": 26063579
     },
     {
       "name": "bareket/promo_file_bareket.csv",
-      "bytes": 169397
+      "bytes": 1284813
     },
     {
       "name": "bareket/promo_full_file_bareket.csv",
-      "bytes": 22273843
+      "bytes": 20973752
     },
     {
       "name": "bareket/store_file_bareket.csv",
@@ -128,43 +128,43 @@
     },
     {
       "name": "citymarketkiryatgat/city_market_kiryatgat_price_file.json",
-      "bytes": 235801
+      "bytes": 184509
     },
     {
       "name": "citymarketkiryatgat/city_market_kiryatgat_price_full_file.json",
-      "bytes": 90272
+      "bytes": 182229
     },
     {
       "name": "citymarketkiryatgat/city_market_kiryatgat_promo_file.json",
-      "bytes": 98631
+      "bytes": 61764
     },
     {
       "name": "citymarketkiryatgat/city_market_kiryatgat_promo_full_file.json",
-      "bytes": 112549
+      "bytes": 222815
     },
     {
       "name": "citymarketkiryatgat/city_market_kiryatgat_store_file.json",
-      "bytes": 5176
+      "bytes": 29116
     },
     {
       "name": "citymarketkiryatgat/citymarketkiryatgat.json",
-      "bytes": 752361
+      "bytes": 1300678
     },
     {
       "name": "citymarketkiryatgat/price_file_city_market_kiryatgat.csv",
-      "bytes": 5564007
+      "bytes": 1658081
     },
     {
       "name": "citymarketkiryatgat/price_full_file_city_market_kiryatgat.csv",
-      "bytes": 32877623
+      "bytes": 33062311
     },
     {
       "name": "citymarketkiryatgat/promo_file_city_market_kiryatgat.csv",
-      "bytes": 22947
+      "bytes": 8343
     },
     {
       "name": "citymarketkiryatgat/promo_full_file_city_market_kiryatgat.csv",
-      "bytes": 5735972
+      "bytes": 5842410
     },
     {
       "name": "citymarketkiryatgat/store_file_city_market_kiryatgat.csv",
@@ -172,87 +172,83 @@
     },
     {
       "name": "citymarketshops/city_market_shops_price_file.json",
-      "bytes": 250455
+      "bytes": 341987
     },
     {
       "name": "citymarketshops/city_market_shops_price_full_file.json",
-      "bytes": 110182
+      "bytes": 211908
     },
     {
       "name": "citymarketshops/city_market_shops_promo_file.json",
-      "bytes": 56762
+      "bytes": 59450
     },
     {
       "name": "citymarketshops/city_market_shops_promo_full_file.json",
-      "bytes": 111801
+      "bytes": 210674
     },
     {
       "name": "citymarketshops/city_market_shops_store_file.json",
-      "bytes": 3551
+      "bytes": 22892
     },
     {
       "name": "citymarketshops/citymarketshops.json",
-      "bytes": 723954
+      "bytes": 668237
     },
     {
       "name": "citymarketshops/price_file_city_market_shops.csv",
-      "bytes": 40393
+      "bytes": 36058
     },
     {
       "name": "citymarketshops/price_full_file_city_market_shops.csv",
-      "bytes": 137649873
+      "bytes": 128697022
     },
     {
       "name": "citymarketshops/promo_file_city_market_shops.csv",
-      "bytes": 61329
+      "bytes": 24054
     },
     {
       "name": "citymarketshops/promo_full_file_city_market_shops.csv",
-      "bytes": 29903685
-    },
-    {
-      "name": "citymarketshops/store_file_city_market_shops.csv",
-      "bytes": 6877
+      "bytes": 29784111
     },
     {
       "name": "doralon/dor_alon_price_file.json",
-      "bytes": 276525
+      "bytes": 484129
     },
     {
       "name": "doralon/dor_alon_price_full_file.json",
-      "bytes": 495909
+      "bytes": 910774
     },
     {
       "name": "doralon/dor_alon_promo_file.json",
-      "bytes": 4962
+      "bytes": 222814
     },
     {
       "name": "doralon/dor_alon_promo_full_file.json",
-      "bytes": 495437
+      "bytes": 910302
     },
     {
       "name": "doralon/dor_alon_store_file.json",
-      "bytes": 4957
+      "bytes": 27652
     },
     {
       "name": "doralon/doralon.json",
-      "bytes": 1660642
+      "bytes": 4658130
     },
     {
       "name": "doralon/price_file_dor_alon.csv",
-      "bytes": 365271
+      "bytes": 620197
     },
     {
       "name": "doralon/price_full_file_dor_alon.csv",
-      "bytes": 217647767
+      "bytes": 216073508
     },
     {
       "name": "doralon/promo_file_dor_alon.csv",
-      "bytes": 3584
+      "bytes": 557331
     },
     {
       "name": "doralon/promo_full_file_dor_alon.csv",
-      "bytes": 533416693
+      "bytes": 531106860
     },
     {
       "name": "doralon/store_file_dor_alon.csv",
@@ -260,43 +256,43 @@
     },
     {
       "name": "freshmarketandsuperdosh/fresh_market_and_super_dosh_price_file.json",
-      "bytes": 167133
+      "bytes": 617857
     },
     {
       "name": "freshmarketandsuperdosh/fresh_market_and_super_dosh_price_full_file.json",
-      "bytes": 176336
+      "bytes": 258347
     },
     {
       "name": "freshmarketandsuperdosh/fresh_market_and_super_dosh_promo_file.json",
-      "bytes": 8500
+      "bytes": 32778
     },
     {
       "name": "freshmarketandsuperdosh/fresh_market_and_super_dosh_promo_full_file.json",
-      "bytes": 179583
+      "bytes": 262908
     },
     {
       "name": "freshmarketandsuperdosh/fresh_market_and_super_dosh_store_file.json",
-      "bytes": 5274
+      "bytes": 24702
     },
     {
       "name": "freshmarketandsuperdosh/freshmarketandsuperdosh.json",
-      "bytes": 660163
+      "bytes": 2478510
     },
     {
       "name": "freshmarketandsuperdosh/price_file_fresh_market_and_super_dosh.csv",
-      "bytes": 11850752
+      "bytes": 27518355
     },
     {
       "name": "freshmarketandsuperdosh/price_full_file_fresh_market_and_super_dosh.csv",
-      "bytes": 157205891
+      "bytes": 153161973
     },
     {
       "name": "freshmarketandsuperdosh/promo_file_fresh_market_and_super_dosh.csv",
-      "bytes": 9957
+      "bytes": 35826
     },
     {
       "name": "freshmarketandsuperdosh/promo_full_file_fresh_market_and_super_dosh.csv",
-      "bytes": 230425295
+      "bytes": 224821629
     },
     {
       "name": "freshmarketandsuperdosh/store_file_fresh_market_and_super_dosh.csv",
@@ -304,43 +300,43 @@
     },
     {
       "name": "goodpharm/good_pharm_price_file.json",
-      "bytes": 1758738
+      "bytes": 2388610
     },
     {
       "name": "goodpharm/good_pharm_price_full_file.json",
-      "bytes": 312190
+      "bytes": 580823
     },
     {
       "name": "goodpharm/good_pharm_promo_file.json",
-      "bytes": 744580
+      "bytes": 217703
     },
     {
       "name": "goodpharm/good_pharm_promo_full_file.json",
-      "bytes": 459646
+      "bytes": 847682
     },
     {
       "name": "goodpharm/good_pharm_store_file.json",
-      "bytes": 4986
+      "bytes": 27856
     },
     {
       "name": "goodpharm/goodpharm.json",
-      "bytes": 4699803
+      "bytes": 9550836
     },
     {
       "name": "goodpharm/price_file_good_pharm.csv",
-      "bytes": 124788796
+      "bytes": 131421315
     },
     {
       "name": "goodpharm/price_full_file_good_pharm.csv",
-      "bytes": 158285950
+      "bytes": 158143121
     },
     {
       "name": "goodpharm/promo_file_good_pharm.csv",
-      "bytes": 6344472
+      "bytes": 4225
     },
     {
       "name": "goodpharm/promo_full_file_good_pharm.csv",
-      "bytes": 75561341
+      "bytes": 76137216
     },
     {
       "name": "goodpharm/store_file_good_pharm.csv",
@@ -348,43 +344,43 @@
     },
     {
       "name": "hazihinam/hazi_hinam_price_file.json",
-      "bytes": 299861
+      "bytes": 239900
     },
     {
       "name": "hazihinam/hazi_hinam_price_full_file.json",
-      "bytes": 99007
+      "bytes": 173030
     },
     {
       "name": "hazihinam/hazi_hinam_promo_file.json",
-      "bytes": 125822
+      "bytes": 434989
     },
     {
       "name": "hazihinam/hazi_hinam_promo_full_file.json",
-      "bytes": 98929
+      "bytes": 172961
     },
     {
       "name": "hazihinam/hazi_hinam_store_file.json",
-      "bytes": 5026
+      "bytes": 27936
     },
     {
       "name": "hazihinam/hazihinam.json",
-      "bytes": 894741
+      "bytes": 919969
     },
     {
       "name": "hazihinam/price_file_hazi_hinam.csv",
-      "bytes": 415312
+      "bytes": 225188
     },
     {
       "name": "hazihinam/price_full_file_hazi_hinam.csv",
-      "bytes": 74190954
+      "bytes": 72274131
     },
     {
       "name": "hazihinam/promo_file_hazi_hinam.csv",
-      "bytes": 444515
+      "bytes": 1735281
     },
     {
       "name": "hazihinam/promo_full_file_hazi_hinam.csv",
-      "bytes": 126396127
+      "bytes": 127753368
     },
     {
       "name": "hazihinam/store_file_hazi_hinam.csv",
@@ -392,43 +388,43 @@
     },
     {
       "name": "hetcohennewsource/het_cohen_new_source_price_file.json",
-      "bytes": 153118
+      "bytes": 228865
     },
     {
       "name": "hetcohennewsource/het_cohen_new_source_price_full_file.json",
-      "bytes": 18317
+      "bytes": 48351
     },
     {
       "name": "hetcohennewsource/het_cohen_new_source_promo_file.json",
-      "bytes": 153022
+      "bytes": 226783
     },
     {
       "name": "hetcohennewsource/het_cohen_new_source_promo_full_file.json",
-      "bytes": 18307
+      "bytes": 48341
     },
     {
       "name": "hetcohennewsource/het_cohen_new_source_store_file.json",
-      "bytes": 5179
+      "bytes": 27679
     },
     {
       "name": "hetcohennewsource/hetcohennewsource.json",
-      "bytes": 471502
+      "bytes": 1079651
     },
     {
       "name": "hetcohennewsource/price_file_het_cohen_new_source.csv",
-      "bytes": 163713218
+      "bytes": 161767355
     },
     {
       "name": "hetcohennewsource/price_full_file_het_cohen_new_source.csv",
-      "bytes": 17189885
+      "bytes": 15675831
     },
     {
       "name": "hetcohennewsource/promo_file_het_cohen_new_source.csv",
-      "bytes": 142084358
+      "bytes": 99915662
     },
     {
       "name": "hetcohennewsource/promo_full_file_het_cohen_new_source.csv",
-      "bytes": 14943513
+      "bytes": 13252939
     },
     {
       "name": "hetcohennewsource/store_file_het_cohen_new_source.csv",
@@ -436,47 +432,47 @@
     },
     {
       "name": "index.json",
-      "bytes": 22364
+      "bytes": 22394
     },
     {
       "name": "keshet/keshet.json",
-      "bytes": 528735
+      "bytes": 1055648
     },
     {
       "name": "keshet/keshet_price_file.json",
-      "bytes": 141590
+      "bytes": 99763
     },
     {
       "name": "keshet/keshet_price_full_file.json",
-      "bytes": 84997
+      "bytes": 169642
     },
     {
       "name": "keshet/keshet_promo_file.json",
-      "bytes": 88631
+      "bytes": 128020
     },
     {
       "name": "keshet/keshet_promo_full_file.json",
-      "bytes": 88007
+      "bytes": 174765
     },
     {
       "name": "keshet/keshet_store_file.json",
-      "bytes": 4918
+      "bytes": 26123
     },
     {
       "name": "keshet/price_file_keshet.csv",
-      "bytes": 397059
+      "bytes": 4144004
     },
     {
       "name": "keshet/price_full_file_keshet.csv",
-      "bytes": 138514935
+      "bytes": 152186113
     },
     {
       "name": "keshet/promo_file_keshet.csv",
-      "bytes": 2406316
+      "bytes": 5037087
     },
     {
       "name": "keshet/promo_full_file_keshet.csv",
-      "bytes": 191308383
+      "bytes": 218198701
     },
     {
       "name": "keshet/store_file_keshet.csv",
@@ -484,43 +480,43 @@
     },
     {
       "name": "kingstore/king_store_price_file.json",
-      "bytes": 599144
+      "bytes": 955535
     },
     {
       "name": "kingstore/king_store_price_full_file.json",
-      "bytes": 153914
+      "bytes": 275344
     },
     {
       "name": "kingstore/king_store_promo_file.json",
-      "bytes": 180003
+      "bytes": 351261
     },
     {
       "name": "kingstore/king_store_promo_full_file.json",
-      "bytes": 93566
+      "bytes": 174806
     },
     {
       "name": "kingstore/king_store_store_file.json",
-      "bytes": 4984
+      "bytes": 26556
     },
     {
       "name": "kingstore/kingstore.json",
-      "bytes": 1469603
+      "bytes": 4165177
     },
     {
       "name": "kingstore/price_file_king_store.csv",
-      "bytes": 102542416
+      "bytes": 115907914
     },
     {
       "name": "kingstore/price_full_file_king_store.csv",
-      "bytes": 75733086
+      "bytes": 75380803
     },
     {
       "name": "kingstore/promo_file_king_store.csv",
-      "bytes": 1357306
+      "bytes": 696851
     },
     {
       "name": "kingstore/promo_full_file_king_store.csv",
-      "bytes": 21216219
+      "bytes": 21511313
     },
     {
       "name": "kingstore/store_file_king_store.csv",
@@ -528,43 +524,43 @@
     },
     {
       "name": "maayan2000/maayan2000.json",
-      "bytes": 2660446
+      "bytes": 6254792
     },
     {
       "name": "maayan2000/maayan_2000_price_file.json",
-      "bytes": 1312483
+      "bytes": 1444373
     },
     {
       "name": "maayan2000/maayan_2000_price_full_file.json",
-      "bytes": 122562
+      "bytes": 206082
     },
     {
       "name": "maayan2000/maayan_2000_promo_file.json",
-      "bytes": 300370
+      "bytes": 462104
     },
     {
       "name": "maayan2000/maayan_2000_promo_full_file.json",
-      "bytes": 122394
+      "bytes": 205908
     },
     {
       "name": "maayan2000/maayan_2000_store_file.json",
-      "bytes": 5002
+      "bytes": 26667
     },
     {
       "name": "maayan2000/price_file_maayan_2000.csv",
-      "bytes": 138086290
+      "bytes": 123505882
     },
     {
       "name": "maayan2000/price_full_file_maayan_2000.csv",
-      "bytes": 39325209
+      "bytes": 39973745
     },
     {
       "name": "maayan2000/promo_file_maayan_2000.csv",
-      "bytes": 232552
+      "bytes": 387557
     },
     {
       "name": "maayan2000/promo_full_file_maayan_2000.csv",
-      "bytes": 27995735
+      "bytes": 26331863
     },
     {
       "name": "maayan2000/store_file_maayan_2000.csv",
@@ -572,111 +568,123 @@
     },
     {
       "name": "mahsaniashuknewsource/mahsani_ashuk_new_source_price_file.json",
-      "bytes": 2638071
+      "bytes": 2965017
     },
     {
       "name": "mahsaniashuknewsource/mahsani_ashuk_new_source_price_full_file.json",
-      "bytes": 244363
+      "bytes": 393166
     },
     {
       "name": "mahsaniashuknewsource/mahsani_ashuk_new_source_promo_file.json",
-      "bytes": 50100
+      "bytes": 111714
     },
     {
       "name": "mahsaniashuknewsource/mahsani_ashuk_new_source_promo_full_file.json",
-      "bytes": 244249
+      "bytes": 393048
     },
     {
       "name": "mahsaniashuknewsource/mahsani_ashuk_new_source_store_file.json",
-      "bytes": 5262
+      "bytes": 31736
     },
     {
       "name": "mahsaniashuknewsource/mahsaniashuknewsource.json",
-      "bytes": 4353552
+      "bytes": 9131979
     },
     {
       "name": "mahsaniashuknewsource/price_file_mahsani_ashuk_new_source.csv",
-      "bytes": 3076044961
+      "bytes": 2634732114
     },
     {
       "name": "mahsaniashuknewsource/price_full_file_mahsani_ashuk_new_source.csv",
-      "bytes": 274019304
+      "bytes": 274002936
     },
     {
       "name": "mahsaniashuknewsource/promo_file_mahsani_ashuk_new_source.csv",
-      "bytes": 1049442
+      "bytes": 5994007
     },
     {
       "name": "mahsaniashuknewsource/promo_full_file_mahsani_ashuk_new_source.csv",
-      "bytes": 310924247
+      "bytes": 300052847
     },
     {
       "name": "mahsaniashuknewsource/store_file_mahsani_ashuk_new_source.csv",
-      "bytes": 12034
+      "bytes": 23914
     },
     {
       "name": "meshnatyosef1/meshmat_yosef_1_price_file.json",
-      "bytes": 1923
+      "bytes": 32123
     },
     {
       "name": "meshnatyosef1/meshmat_yosef_1_price_full_file.json",
-      "bytes": 1963
+      "bytes": 26410
     },
     {
       "name": "meshnatyosef1/meshmat_yosef_1_promo_file.json",
-      "bytes": 1923
+      "bytes": 20886
     },
     {
       "name": "meshnatyosef1/meshmat_yosef_1_promo_full_file.json",
-      "bytes": 1963
+      "bytes": 21346
     },
     {
       "name": "meshnatyosef1/meshmat_yosef_1_store_file.json",
-      "bytes": 1923
+      "bytes": 25750
     },
     {
       "name": "meshnatyosef1/meshnatyosef1.json",
-      "bytes": 1859
+      "bytes": 304259
+    },
+    {
+      "name": "meshnatyosef1/price_file_meshmat_yosef_1.csv",
+      "bytes": 1885
+    },
+    {
+      "name": "meshnatyosef1/price_full_file_meshmat_yosef_1.csv",
+      "bytes": 85401
+    },
+    {
+      "name": "meshnatyosef1/store_file_meshmat_yosef_1.csv",
+      "bytes": 628
     },
     {
       "name": "meshnatyosef2/meshmat_yosef_2_price_file.json",
-      "bytes": 81716
+      "bytes": 114776
     },
     {
       "name": "meshnatyosef2/meshmat_yosef_2_price_full_file.json",
-      "bytes": 14833
+      "bytes": 41190
     },
     {
       "name": "meshnatyosef2/meshmat_yosef_2_promo_file.json",
-      "bytes": 25285
+      "bytes": 35109
     },
     {
       "name": "meshnatyosef2/meshmat_yosef_2_promo_full_file.json",
-      "bytes": 14810
+      "bytes": 41148
     },
     {
       "name": "meshnatyosef2/meshmat_yosef_2_store_file.json",
-      "bytes": 5059
+      "bytes": 25750
     },
     {
       "name": "meshnatyosef2/meshnatyosef2.json",
-      "bytes": 189029
+      "bytes": 420897
     },
     {
       "name": "meshnatyosef2/price_file_meshmat_yosef_2.csv",
-      "bytes": 10872635
+      "bytes": 6029919
     },
     {
       "name": "meshnatyosef2/price_full_file_meshmat_yosef_2.csv",
-      "bytes": 6658946
+      "bytes": 6682162
     },
     {
       "name": "meshnatyosef2/promo_file_meshmat_yosef_2.csv",
-      "bytes": 20378
+      "bytes": 5142
     },
     {
       "name": "meshnatyosef2/promo_full_file_meshmat_yosef_2.csv",
-      "bytes": 1997533
+      "bytes": 1776096
     },
     {
       "name": "meshnatyosef2/store_file_meshmat_yosef_2.csv",
@@ -684,139 +692,139 @@
     },
     {
       "name": "netivhased/netiv_hased_price_file.json",
-      "bytes": 14228
+      "bytes": 367821
     },
     {
       "name": "netivhased/netiv_hased_price_full_file.json",
-      "bytes": 290976
+      "bytes": 319582
     },
     {
       "name": "netivhased/netiv_hased_promo_file.json",
-      "bytes": 701187
+      "bytes": 1046320
     },
     {
       "name": "netivhased/netiv_hased_promo_full_file.json",
-      "bytes": 290490
+      "bytes": 319388
     },
     {
       "name": "netivhased/netiv_hased_store_file.json",
-      "bytes": 5004
+      "bytes": 23837
     },
     {
       "name": "netivhased/netivhased.json",
-      "bytes": 1846139
+      "bytes": 5991903
     },
     {
       "name": "netivhased/price_file_netiv_hased.csv",
-      "bytes": 4199
+      "bytes": 100593
     },
     {
       "name": "netivhased/price_full_file_netiv_hased.csv",
-      "bytes": 185845114
+      "bytes": 92728709
     },
     {
       "name": "netivhased/promo_file_netiv_hased.csv",
-      "bytes": 1744470
+      "bytes": 938158
     },
     {
       "name": "netivhased/promo_full_file_netiv_hased.csv",
-      "bytes": 119711818
+      "bytes": 54125006
     },
     {
       "name": "netivhased/store_file_netiv_hased.csv",
-      "bytes": 16246
+      "bytes": 8200
     },
     {
       "name": "osherad/osher_ad_price_file.json",
-      "bytes": 269014
+      "bytes": 410768
     },
     {
       "name": "osherad/osher_ad_price_full_file.json",
-      "bytes": 187498
+      "bytes": 216316
     },
     {
       "name": "osherad/osher_ad_promo_file.json",
-      "bytes": 158943
+      "bytes": 381031
     },
     {
       "name": "osherad/osher_ad_promo_full_file.json",
-      "bytes": 187262
+      "bytes": 216164
     },
     {
       "name": "osherad/osher_ad_store_file.json",
-      "bytes": 4948
+      "bytes": 23534
     },
     {
       "name": "osherad/osherad.json",
-      "bytes": 1052428
+      "bytes": 2913872
     },
     {
       "name": "osherad/price_file_osher_ad.csv",
-      "bytes": 1232594
+      "bytes": 1371419
     },
     {
       "name": "osherad/price_full_file_osher_ad.csv",
-      "bytes": 128948476
+      "bytes": 79665892
     },
     {
       "name": "osherad/promo_file_osher_ad.csv",
-      "bytes": 841788
+      "bytes": 4864137
     },
     {
       "name": "osherad/promo_full_file_osher_ad.csv",
-      "bytes": 129248502
+      "bytes": 67543677
     },
     {
       "name": "osherad/store_file_osher_ad.csv",
-      "bytes": 3730
+      "bytes": 1942
     },
     {
       "name": "parser_quality.json",
-      "bytes": 242177
+      "bytes": 2048187
     },
     {
       "name": "pipeline_health.json",
-      "bytes": 36677
+      "bytes": 36654
     },
     {
       "name": "polizer/polizer.json",
-      "bytes": 239770
+      "bytes": 588252
     },
     {
       "name": "polizer/polizer_price_file.json",
-      "bytes": 127299
+      "bytes": 184281
     },
     {
       "name": "polizer/polizer_price_full_file.json",
-      "bytes": 27100
+      "bytes": 59428
     },
     {
       "name": "polizer/polizer_promo_file.json",
-      "bytes": 3436
+      "bytes": 22216
     },
     {
       "name": "polizer/polizer_promo_full_file.json",
-      "bytes": 27064
+      "bytes": 57822
     },
     {
       "name": "polizer/polizer_store_file.json",
-      "bytes": 4929
+      "bytes": 24926
     },
     {
       "name": "polizer/price_file_polizer.csv",
-      "bytes": 8170562
+      "bytes": 4266085
     },
     {
       "name": "polizer/price_full_file_polizer.csv",
-      "bytes": 37306812
+      "bytes": 37354896
     },
     {
       "name": "polizer/promo_file_polizer.csv",
-      "bytes": 32287
+      "bytes": 30518
     },
     {
       "name": "polizer/promo_full_file_polizer.csv",
-      "bytes": 26279557
+      "bytes": 23602297
     },
     {
       "name": "polizer/store_file_polizer.csv",
@@ -824,43 +832,43 @@
     },
     {
       "name": "ramilevy/price_file_rami_levy.csv",
-      "bytes": 497762700
+      "bytes": 559595204
     },
     {
       "name": "ramilevy/price_full_file_rami_levy.csv",
-      "bytes": 934815305
+      "bytes": 946658421
     },
     {
       "name": "ramilevy/promo_file_rami_levy.csv",
-      "bytes": 19452606
+      "bytes": 131240181
     },
     {
       "name": "ramilevy/promo_full_file_rami_levy.csv",
-      "bytes": 1370695835
+      "bytes": 1273840198
     },
     {
       "name": "ramilevy/rami_levy_price_file.json",
-      "bytes": 2402788
+      "bytes": 2583381
     },
     {
       "name": "ramilevy/rami_levy_price_full_file.json",
-      "bytes": 782889
+      "bytes": 1108379
     },
     {
       "name": "ramilevy/rami_levy_promo_file.json",
-      "bytes": 1127164
+      "bytes": 1700461
     },
     {
       "name": "ramilevy/rami_levy_promo_full_file.json",
-      "bytes": 807736
+      "bytes": 1119531
     },
     {
       "name": "ramilevy/rami_levy_store_file.json",
-      "bytes": 4968
+      "bytes": 25158
     },
     {
       "name": "ramilevy/ramilevy.json",
-      "bytes": 6711583
+      "bytes": 15096487
     },
     {
       "name": "ramilevy/store_file_rami_levy.csv",
@@ -868,179 +876,187 @@
     },
     {
       "name": "salachdabach/price_file_salach_dabach.csv",
-      "bytes": 2336406
+      "bytes": 1072781
     },
     {
       "name": "salachdabach/price_full_file_salach_dabach.csv",
-      "bytes": 31661206
+      "bytes": 31672100
     },
     {
       "name": "salachdabach/promo_file_salach_dabach.csv",
-      "bytes": 4633135
+      "bytes": 377318
     },
     {
       "name": "salachdabach/promo_full_file_salach_dabach.csv",
-      "bytes": 135137209
+      "bytes": 135080669
     },
     {
       "name": "salachdabach/salach_dabach_price_file.json",
-      "bytes": 45434
+      "bytes": 78577
     },
     {
       "name": "salachdabach/salach_dabach_price_full_file.json",
-      "bytes": 21186
+      "bytes": 50778
     },
     {
       "name": "salachdabach/salach_dabach_promo_file.json",
-      "bytes": 64077
+      "bytes": 110529
     },
     {
       "name": "salachdabach/salach_dabach_promo_full_file.json",
-      "bytes": 21176
+      "bytes": 50771
     },
     {
       "name": "salachdabach/salach_dabach_store_file.json",
-      "bytes": 5035
+      "bytes": 24015
     },
     {
       "name": "salachdabach/salachdabach.json",
-      "bytes": 193416
+      "bytes": 502844
     },
     {
       "name": "salachdabach/store_file_salach_dabach.csv",
-      "bytes": 1412
+      "bytes": 783
     },
     {
       "name": "scraper_quality.json",
-      "bytes": 293828
+      "bytes": 562856
     },
     {
       "name": "shefabarcartashem/price_file_shefa_barcart_ashem.csv",
-      "bytes": 29586771
+      "bytes": 22132567
     },
     {
       "name": "shefabarcartashem/price_full_file_shefa_barcart_ashem.csv",
-      "bytes": 20156052
+      "bytes": 20707056
     },
     {
       "name": "shefabarcartashem/promo_file_shefa_barcart_ashem.csv",
-      "bytes": 279077
+      "bytes": 280725
     },
     {
       "name": "shefabarcartashem/promo_full_file_shefa_barcart_ashem.csv",
-      "bytes": 16020593
+      "bytes": 15444135
     },
     {
       "name": "shefabarcartashem/shefa_barcart_ashem_price_file.json",
-      "bytes": 290379
+      "bytes": 357614
     },
     {
       "name": "shefabarcartashem/shefa_barcart_ashem_price_full_file.json",
-      "bytes": 73461
+      "bytes": 131202
     },
     {
       "name": "shefabarcartashem/shefa_barcart_ashem_promo_file.json",
-      "bytes": 105987
+      "bytes": 232681
     },
     {
       "name": "shefabarcartashem/shefa_barcart_ashem_promo_full_file.json",
-      "bytes": 73359
+      "bytes": 131073
     },
     {
       "name": "shefabarcartashem/shefa_barcart_ashem_store_file.json",
-      "bytes": 5140
+      "bytes": 26204
     },
     {
       "name": "shefabarcartashem/shefabarcartashem.json",
-      "bytes": 762879
+      "bytes": 2022275
     },
     {
       "name": "shefabarcartashem/store_file_shefa_barcart_ashem.csv",
       "bytes": 3444
     },
     {
+      "name": "shufersal/.shufersal_promo_file.json.s6svo193.tmp",
+      "bytes": 335327
+    },
+    {
+      "name": "shufersal/.shufersal_promo_full_file.json.ohjqve98.tmp",
+      "bytes": 65475
+    },
+    {
       "name": "shufersal/price_file_shufersal.csv",
-      "bytes": 1570775
+      "bytes": 5681137
     },
     {
       "name": "shufersal/price_full_file_shufersal.csv",
-      "bytes": 773830086
+      "bytes": 773554501
     },
     {
       "name": "shufersal/promo_file_shufersal.csv",
-      "bytes": 20701817
+      "bytes": 64854200
     },
     {
       "name": "shufersal/promo_full_file_shufersal.csv",
-      "bytes": 1530878114
+      "bytes": 1508379704
     },
     {
       "name": "shufersal/shufersal.json",
-      "bytes": 8123185
+      "bytes": 24620577
     },
     {
       "name": "shufersal/shufersal_price_file.json",
-      "bytes": 1246457
+      "bytes": 6541897
     },
     {
       "name": "shufersal/shufersal_price_full_file.json",
-      "bytes": 1317977
+      "bytes": 1903754
     },
     {
       "name": "shufersal/shufersal_promo_file.json",
-      "bytes": 1274874
+      "bytes": 7631183
     },
     {
       "name": "shufersal/shufersal_promo_full_file.json",
-      "bytes": 1327271
+      "bytes": 1937536
     },
     {
       "name": "shufersal/shufersal_store_file.json",
-      "bytes": 4963
+      "bytes": 25164
     },
     {
       "name": "shufersal/store_file_shufersal.csv",
-      "bytes": 66837
+      "bytes": 66631
     },
     {
       "name": "shukahir/price_file_shuk_ahir.csv",
-      "bytes": 103742484
+      "bytes": 70623857
     },
     {
       "name": "shukahir/price_full_file_shuk_ahir.csv",
-      "bytes": 38319827
+      "bytes": 38766077
     },
     {
       "name": "shukahir/promo_file_shuk_ahir.csv",
-      "bytes": 507817
+      "bytes": 359325
     },
     {
       "name": "shukahir/promo_full_file_shuk_ahir.csv",
-      "bytes": 33550642
+      "bytes": 32484759
     },
     {
       "name": "shukahir/shuk_ahir_price_file.json",
-      "bytes": 552704
+      "bytes": 501220
     },
     {
       "name": "shukahir/shuk_ahir_price_full_file.json",
-      "bytes": 80796
+      "bytes": 130517
     },
     {
       "name": "shukahir/shuk_ahir_promo_file.json",
-      "bytes": 248183
+      "bytes": 188497
     },
     {
       "name": "shukahir/shuk_ahir_promo_full_file.json",
-      "bytes": 83878
+      "bytes": 134846
     },
     {
       "name": "shukahir/shuk_ahir_store_file.json",
-      "bytes": 4966
+      "bytes": 23863
     },
     {
       "name": "shukahir/shukahir.json",
-      "bytes": 1388464
+      "bytes": 2484396
     },
     {
       "name": "shukahir/store_file_shuk_ahir.csv",
@@ -1048,43 +1064,43 @@
     },
     {
       "name": "stopmarket/price_file_stop_market.csv",
-      "bytes": 1774592
+      "bytes": 1596461
     },
     {
       "name": "stopmarket/price_full_file_stop_market.csv",
-      "bytes": 66405542
+      "bytes": 73453960
     },
     {
       "name": "stopmarket/promo_file_stop_market.csv",
-      "bytes": 672110012
+      "bytes": 102212814
     },
     {
       "name": "stopmarket/promo_full_file_stop_market.csv",
-      "bytes": 6405423993
+      "bytes": 6253450554
     },
     {
       "name": "stopmarket/stop_market_price_file.json",
-      "bytes": 128529
+      "bytes": 145082
     },
     {
       "name": "stopmarket/stop_market_price_full_file.json",
-      "bytes": 36942
+      "bytes": 72388
     },
     {
       "name": "stopmarket/stop_market_promo_file.json",
-      "bytes": 54537
+      "bytes": 87776
     },
     {
       "name": "stopmarket/stop_market_promo_full_file.json",
-      "bytes": 33808
+      "bytes": 62210
     },
     {
       "name": "stopmarket/stop_market_store_file.json",
-      "bytes": 4999
+      "bytes": 24043
     },
     {
       "name": "stopmarket/stopmarket.json",
-      "bytes": 327659
+      "bytes": 769854
     },
     {
       "name": "stopmarket/store_file_stop_market.csv",
@@ -1092,103 +1108,103 @@
     },
     {
       "name": "superpharm/price_file_super_pharm.csv",
-      "bytes": 75626
+      "bytes": 79763
     },
     {
       "name": "superpharm/price_full_file_super_pharm.csv",
-      "bytes": 1199361203
+      "bytes": 676599963
     },
     {
       "name": "superpharm/promo_file_super_pharm.csv",
-      "bytes": 289007
+      "bytes": 90972
     },
     {
       "name": "superpharm/promo_full_file_super_pharm.csv",
-      "bytes": 3312655553
+      "bytes": 1809422362
     },
     {
       "name": "superpharm/store_file_super_pharm.csv",
-      "bytes": 61054
+      "bytes": 61046
     },
     {
       "name": "superpharm/super_pharm_price_file.json",
-      "bytes": 168031
+      "bytes": 252170
     },
     {
       "name": "superpharm/super_pharm_price_full_file.json",
-      "bytes": 974589
+      "bytes": 956753
     },
     {
       "name": "superpharm/super_pharm_promo_file.json",
-      "bytes": 66587
+      "bytes": 53984
     },
     {
       "name": "superpharm/super_pharm_promo_full_file.json",
-      "bytes": 974046
+      "bytes": 953276
     },
     {
       "name": "superpharm/super_pharm_store_file.json",
-      "bytes": 5011
+      "bytes": 24094
     },
     {
       "name": "superpharm/superpharm.json",
-      "bytes": 3177607
+      "bytes": 1988043
     },
     {
       "name": "supersapir/price_file_super_sapir.csv",
-      "bytes": 338079151
+      "bytes": 295716652
     },
     {
       "name": "supersapir/price_full_file_super_sapir.csv",
-      "bytes": 128490495
+      "bytes": 194285802
     },
     {
       "name": "supersapir/promo_file_super_sapir.csv",
-      "bytes": 229274
+      "bytes": 36016167
     },
     {
       "name": "supersapir/promo_full_file_super_sapir.csv",
-      "bytes": 82835369
+      "bytes": 110330714
     },
     {
       "name": "supersapir/store_file_super_sapir.csv",
-      "bytes": 20606
+      "bytes": 30832
     },
     {
       "name": "supersapir/super_sapir_price_file.json",
-      "bytes": 1341303
+      "bytes": 1431949
     },
     {
       "name": "supersapir/super_sapir_price_full_file.json",
-      "bytes": 297176
+      "bytes": 581262
     },
     {
       "name": "supersapir/super_sapir_promo_file.json",
-      "bytes": 95811
+      "bytes": 418123
     },
     {
       "name": "supersapir/super_sapir_promo_full_file.json",
-      "bytes": 249124
+      "bytes": 489996
     },
     {
       "name": "supersapir/super_sapir_store_file.json",
-      "bytes": 5011
+      "bytes": 25627
     },
     {
       "name": "supersapir/supersapir.json",
-      "bytes": 2832491
+      "bytes": 8028367
     },
     {
       "name": "superyuda/price_file_super_yuda.csv",
-      "bytes": 2950579
+      "bytes": 3379294
     },
     {
       "name": "superyuda/price_full_file_super_yuda.csv",
-      "bytes": 54006859
+      "bytes": 55106800
     },
     {
       "name": "superyuda/promo_full_file_super_yuda.csv",
-      "bytes": 45204736
+      "bytes": 46997443
     },
     {
       "name": "superyuda/store_file_super_yuda.csv",
@@ -1196,43 +1212,43 @@
     },
     {
       "name": "superyuda/super_yuda_price_file.json",
-      "bytes": 110771
+      "bytes": 175386
     },
     {
       "name": "superyuda/super_yuda_price_full_file.json",
-      "bytes": 89408
+      "bytes": 144624
     },
     {
       "name": "superyuda/super_yuda_promo_file.json",
-      "bytes": 51567
+      "bytes": 78978
     },
     {
       "name": "superyuda/super_yuda_promo_full_file.json",
-      "bytes": 93370
+      "bytes": 152656
     },
     {
       "name": "superyuda/super_yuda_store_file.json",
-      "bytes": 4984
+      "bytes": 23964
     },
     {
       "name": "superyuda/superyuda.json",
-      "bytes": 446170
+      "bytes": 1117410
     },
     {
       "name": "tivtaam/price_file_tiv_taam.csv",
-      "bytes": 1879417
+      "bytes": 1776759
     },
     {
       "name": "tivtaam/price_full_file_tiv_taam.csv",
-      "bytes": 199515663
+      "bytes": 501516578
     },
     {
       "name": "tivtaam/promo_file_tiv_taam.csv",
-      "bytes": 5253266
+      "bytes": 588377
     },
     {
       "name": "tivtaam/promo_full_file_tiv_taam.csv",
-      "bytes": 777182713
+      "bytes": 1951726102
     },
     {
       "name": "tivtaam/store_file_tiv_taam.csv",
@@ -1240,43 +1256,43 @@
     },
     {
       "name": "tivtaam/tiv_taam_price_file.json",
-      "bytes": 751711
+      "bytes": 910193
     },
     {
       "name": "tivtaam/tiv_taam_price_full_file.json",
-      "bytes": 171942
+      "bytes": 581929
     },
     {
       "name": "tivtaam/tiv_taam_promo_file.json",
-      "bytes": 662632
+      "bytes": 723943
     },
     {
       "name": "tivtaam/tiv_taam_promo_full_file.json",
-      "bytes": 170261
+      "bytes": 576129
     },
     {
       "name": "tivtaam/tiv_taam_store_file.json",
-      "bytes": 4948
+      "bytes": 22884
     },
     {
       "name": "tivtaam/tivtaam.json",
-      "bytes": 2316132
+      "bytes": 6559207
     },
     {
       "name": "victorynewsource/price_file_victory_new_source.csv",
-      "bytes": 2229244471
+      "bytes": 2082387840
     },
     {
       "name": "victorynewsource/price_full_file_victory_new_source.csv",
-      "bytes": 224652181
+      "bytes": 222545529
     },
     {
       "name": "victorynewsource/promo_file_victory_new_source.csv",
-      "bytes": 622179009
+      "bytes": 883118813
     },
     {
       "name": "victorynewsource/promo_full_file_victory_new_source.csv",
-      "bytes": 218683206
+      "bytes": 226420577
     },
     {
       "name": "victorynewsource/store_file_victory_new_source.csv",
@@ -1284,35 +1300,35 @@
     },
     {
       "name": "victorynewsource/victory_new_source_price_file.json",
-      "bytes": 2197441
+      "bytes": 2418980
     },
     {
       "name": "victorynewsource/victory_new_source_price_full_file.json",
-      "bytes": 228871
+      "bytes": 304313
     },
     {
       "name": "victorynewsource/victory_new_source_promo_file.json",
-      "bytes": 2179419
+      "bytes": 2547820
     },
     {
       "name": "victorynewsource/victory_new_source_promo_full_file.json",
-      "bytes": 228847
+      "bytes": 324059
     },
     {
       "name": "victorynewsource/victory_new_source_store_file.json",
-      "bytes": 5160
+      "bytes": 23901
     },
     {
       "name": "victorynewsource/victorynewsource.json",
-      "bytes": 6736404
+      "bytes": 14762575
     },
     {
       "name": "wolt/price_full_file_wolt.csv",
-      "bytes": 73435916
+      "bytes": 73179873
     },
     {
       "name": "wolt/promo_full_file_wolt.csv",
-      "bytes": 6839098
+      "bytes": 6581276
     },
     {
       "name": "wolt/store_file_wolt.csv",
@@ -1320,43 +1336,43 @@
     },
     {
       "name": "wolt/wolt.json",
-      "bytes": 1075280
+      "bytes": 7562329
     },
     {
       "name": "wolt/wolt_price_file.json",
-      "bytes": 1835
+      "bytes": 17297
     },
     {
       "name": "wolt/wolt_price_full_file.json",
-      "bytes": 116908
+      "bytes": 163740
     },
     {
       "name": "wolt/wolt_promo_file.json",
-      "bytes": 1835
+      "bytes": 17297
     },
     {
       "name": "wolt/wolt_promo_full_file.json",
-      "bytes": 116631
+      "bytes": 163453
     },
     {
       "name": "wolt/wolt_store_file.json",
-      "bytes": 4882
+      "bytes": 21238
     },
     {
       "name": "yaynotbitanandcarrefour/price_file_yayno_bitan_and_carrefour.csv",
-      "bytes": 10554530
+      "bytes": 4596355
     },
     {
       "name": "yaynotbitanandcarrefour/price_full_file_yayno_bitan_and_carrefour.csv",
-      "bytes": 520105571
+      "bytes": 523409959
     },
     {
       "name": "yaynotbitanandcarrefour/promo_file_yayno_bitan_and_carrefour.csv",
-      "bytes": 7575809
+      "bytes": 93823577
     },
     {
       "name": "yaynotbitanandcarrefour/promo_full_file_yayno_bitan_and_carrefour.csv",
-      "bytes": 856694373
+      "bytes": 849101923
     },
     {
       "name": "yaynotbitanandcarrefour/store_file_yayno_bitan_and_carrefour.csv",
@@ -1364,43 +1380,39 @@
     },
     {
       "name": "yaynotbitanandcarrefour/yayno_bitan_and_carrefour_price_file.json",
-      "bytes": 1029387
+      "bytes": 1127257
     },
     {
       "name": "yaynotbitanandcarrefour/yayno_bitan_and_carrefour_price_full_file.json",
-      "bytes": 543649
+      "bytes": 989026
     },
     {
       "name": "yaynotbitanandcarrefour/yayno_bitan_and_carrefour_promo_file.json",
-      "bytes": 1099945
+      "bytes": 2223523
     },
     {
       "name": "yaynotbitanandcarrefour/yayno_bitan_and_carrefour_promo_full_file.json",
-      "bytes": 543535
+      "bytes": 999270
     },
     {
       "name": "yaynotbitanandcarrefour/yayno_bitan_and_carrefour_store_file.json",
-      "bytes": 5257
+      "bytes": 29612
     },
     {
       "name": "yaynotbitanandcarrefour/yaynotbitanandcarrefour.json",
-      "bytes": 4384308
+      "bytes": 11700598
     },
     {
       "name": "yellow/price_file_yellow.csv",
-      "bytes": 130758
+      "bytes": 232039
     },
     {
       "name": "yellow/price_full_file_yellow.csv",
-      "bytes": 136379439
-    },
-    {
-      "name": "yellow/promo_file_yellow.csv",
-      "bytes": 161590
+      "bytes": 138435737
     },
     {
       "name": "yellow/promo_full_file_yellow.csv",
-      "bytes": 2091628554
+      "bytes": 2101490958
     },
     {
       "name": "yellow/store_file_yellow.csv",
@@ -1408,43 +1420,43 @@
     },
     {
       "name": "yellow/yellow.json",
-      "bytes": 2440298
+      "bytes": 6350322
     },
     {
       "name": "yellow/yellow_price_file.json",
-      "bytes": 327920
+      "bytes": 566711
     },
     {
       "name": "yellow/yellow_price_full_file.json",
-      "bytes": 746884
+      "bytes": 971225
     },
     {
       "name": "yellow/yellow_promo_file.json",
-      "bytes": 39825
+      "bytes": 17457
     },
     {
       "name": "yellow/yellow_promo_full_file.json",
-      "bytes": 747330
+      "bytes": 918873
     },
     {
       "name": "yellow/yellow_store_file.json",
-      "bytes": 4927
+      "bytes": 21449
     },
     {
       "name": "yohananof/price_file_yohananof.csv",
-      "bytes": 6425747
+      "bytes": 4628787
     },
     {
       "name": "yohananof/price_full_file_yohananof.csv",
-      "bytes": 151875034
+      "bytes": 151707974
     },
     {
       "name": "yohananof/promo_file_yohananof.csv",
-      "bytes": 9506846
+      "bytes": 36743694
     },
     {
       "name": "yohananof/promo_full_file_yohananof.csv",
-      "bytes": 130093899
+      "bytes": 122676951
     },
     {
       "name": "yohananof/store_file_yohananof.csv",
@@ -1452,43 +1464,43 @@
     },
     {
       "name": "yohananof/yohananof.json",
-      "bytes": 3003237
+      "bytes": 7423124
     },
     {
       "name": "yohananof/yohananof_price_file.json",
-      "bytes": 994500
+      "bytes": 1171761
     },
     {
       "name": "yohananof/yohananof_price_full_file.json",
-      "bytes": 150674
+      "bytes": 206685
     },
     {
       "name": "yohananof/yohananof_promo_file.json",
-      "bytes": 987772
+      "bytes": 1288273
     },
     {
       "name": "yohananof/yohananof_promo_full_file.json",
-      "bytes": 150512
+      "bytes": 206505
     },
     {
       "name": "yohananof/yohananof_store_file.json",
-      "bytes": 4972
+      "bytes": 21698
     },
     {
       "name": "zolvebegadol/price_file_zol_vebegadol.csv",
-      "bytes": 110193628
+      "bytes": 92978893
     },
     {
       "name": "zolvebegadol/price_full_file_zol_vebegadol.csv",
-      "bytes": 53980962
+      "bytes": 53872645
     },
     {
       "name": "zolvebegadol/promo_file_zol_vebegadol.csv",
-      "bytes": 18018
+      "bytes": 162342
     },
     {
       "name": "zolvebegadol/promo_full_file_zol_vebegadol.csv",
-      "bytes": 37176492
+      "bytes": 35498197
     },
     {
       "name": "zolvebegadol/store_file_zol_vebegadol.csv",
@@ -1496,117 +1508,119 @@
     },
     {
       "name": "zolvebegadol/zol_vebegadol_price_file.json",
-      "bytes": 1136086
+      "bytes": 1011483
     },
     {
       "name": "zolvebegadol/zol_vebegadol_price_full_file.json",
-      "bytes": 110578
+      "bytes": 156100
     },
     {
       "name": "zolvebegadol/zol_vebegadol_promo_file.json",
-      "bytes": 113345
+      "bytes": 236738
     },
     {
       "name": "zolvebegadol/zol_vebegadol_promo_full_file.json",
-      "bytes": 113612
+      "bytes": 159970
     },
     {
       "name": "zolvebegadol/zol_vebegadol_store_file.json",
-      "bytes": 5038
+      "bytes": 22058
     },
     {
       "name": "zolvebegadol/zolvebegadol.json",
-      "bytes": 2101055
+      "bytes": 4595341
     }
   ],
-  "latest_file_count": 359,
-  "latest_bytes": 33853143260,
+  "latest_file_count": 362,
+  "latest_bytes": 32341408584,
   "latest_bytes_by_kind": {
-    "other": 67807578,
-    "price": 7003574289,
-    "pricefull": 6322574736,
-    "promo": 1530776514,
-    "promofull": 18926368359,
-    "store": 2041784
+    "other": 167428918,
+    "price": 6391191516,
+    "pricefull": 6049312265,
+    "promo": 1493485764,
+    "promofull": 18234573758,
+    "store": 5416363
   },
   "latest_bytes_by_chain": {
-    "stopmarket_stop_market": 7145974756,
-    "superpharm_super_pharm": 4514630707,
-    "mahsaniashuknewsource_mahsani_ashuk_new_source": 3665232033,
-    "victorynewsource_victory_new_source": 3299608791,
-    "ramilevy_rami_levy": 2827865697,
-    "shufersal_shufersal": 2340342356,
-    "yellow_yellow": 2232654137,
-    "yaynotbitanandcarrefour_yayno_bitan_and_carrefour": 1398179756,
-    "tivtaam_tiv_taam": 985600461,
-    "doralon_dor_alon": 752736729,
-    "supersapir_super_sapir": 551643320,
-    "freshmarketandsuperdosh_fresh_market_and_super_dosh": 400040393,
-    "goodpharm_good_pharm": 368274119,
-    "hetcohennewsource_het_cohen_new_source": 338279803,
-    "keshet_keshet": 333567433,
-    "netivhased_netiv_hased": 308623732,
-    "yohananof_yohananof": 303198921,
-    "osherad_osher_ad": 261082755,
-    "maayan2000_maayan_2000": 207507929,
-    "zolvebegadol_zol_vebegadol": 202852491,
-    "hazihinam_hazi_hinam": 202078985,
-    "kingstore_king": 201887674,
-    "shukahir_shuk_ahir": 177095247,
-    "salachdabach_salach_dabach": 173926276,
-    "citymarketshops_city_market_shops": 168194908,
-    "superyuda_super_yuda": 102516610,
-    "wolt_wolt": 81600589,
-    "polizer_polizer": 72220162,
-    "shefabarcartashem_shefa_barcart_ashem": 66594263,
-    "bareket_bareket": 51270075,
-    "citymarketkiryatgat_city_market_kiryatgat": 44750836,
-    "meshnatyosef2_meshmat_yosef_2": 19692185,
-    "victorynewsource_victorynewsource": 6736404,
-    "ramilevy_ramilevy": 6711583,
-    "goodpharm_goodpharm": 4699803,
-    "yaynotbitanandcarrefour_yaynotbitanandcarrefour": 4384308,
-    "mahsaniashuknewsource_mahsaniashuknewsource": 4353552,
-    "superpharm_superpharm": 3177607,
-    "supersapir_supersapir": 2832491,
-    "maayan2000_maayan2000": 2660446,
-    "tivtaam_tivtaam": 2316132,
-    "zolvebegadol_zolvebegadol": 2101055,
-    "netivhased_netivhased": 1846139,
-    "doralon_doralon": 1660642,
-    "kingstore_kingstore": 1469603,
-    "shukahir_shukahir": 1388464,
-    "osherad_osherad": 1052428,
-    "hazihinam_hazihinam": 894741,
-    "shefabarcartashem_shefabarcartashem": 762879,
-    "citymarketkiryatgat_citymarketkiryatgat": 752361,
-    "citymarketshops_citymarketshops": 723954,
-    "freshmarketandsuperdosh_freshmarketandsuperdosh": 660163,
-    "hetcohennewsource_hetcohennewsource": 471502,
-    "superyuda_superyuda": 446170,
-    "stopmarket_stopmarket": 327659,
-    "scraper_quality": 293828,
-    "parser_quality": 242177,
-    "salachdabach_salachdabach": 193416,
-    "meshnatyosef2_meshnatyosef2": 189029,
-    "pipeline_health": 36677,
-    "index": 22364,
-    "meshnatyosef1_meshmat_yosef_1": 9695,
-    "meshnatyosef1_meshnatyosef1": 1859
+    "stopmarket_stop_market": 6431107090,
+    "victorynewsource_victory_new_source": 3420102018,
+    "mahsaniashuknewsource_mahsani_ashuk_new_source": 3218700499,
+    "ramilevy_rami_levy": 2917884620,
+    "superpharm_super_pharm": 2488494383,
+    "tivtaam_tiv_taam": 2458430802,
+    "shufersal_shufersal": 2395196284,
+    "yellow_yellow": 2249051383,
+    "yaynotbitanandcarrefour_yayno_bitan_and_carrefour": 1476328202,
+    "doralon_dor_alon": 750939191,
+    "supersapir_super_sapir": 639327124,
+    "freshmarketandsuperdosh_fresh_market_and_super_dosh": 406746047,
+    "keshet_keshet": 381223728,
+    "goodpharm_good_pharm": 369781971,
+    "yohananof_yohananof": 326081180,
+    "hetcohennewsource_het_cohen_new_source": 291192692,
+    "kingstore_king": 215287419,
+    "hazihinam_hazi_hinam": 203040216,
+    "maayan2000_maayan_2000": 192549513,
+    "zolvebegadol_zol_vebegadol": 184103158,
+    "salachdabach_salach_dabach": 168518321,
+    "citymarketshops_city_market_shops": 159388156,
+    "osherad_osher_ad": 154694880,
+    "netivhased_netiv_hased": 149977614,
+    "shukahir_shuk_ahir": 143216911,
+    "superyuda_super_yuda": 106063481,
+    "wolt_wolt": 87714707,
+    "polizer_polizer": 66192067,
+    "shefabarcartashem_shefa_barcart_ashem": 59446701,
+    "bareket_bareket": 51864899,
+    "citymarketkiryatgat_city_market_kiryatgat": 41259436,
+    "ramilevy_ramilevy": 15096487,
+    "victorynewsource_victorynewsource": 14762575,
+    "meshnatyosef2_meshmat_yosef_2": 14752282,
+    "yaynotbitanandcarrefour_yaynotbitanandcarrefour": 11700598,
+    "goodpharm_goodpharm": 9550836,
+    "mahsaniashuknewsource_mahsaniashuknewsource": 9131979,
+    "supersapir_supersapir": 8028367,
+    "tivtaam_tivtaam": 6559207,
+    "maayan2000_maayan2000": 6254792,
+    "netivhased_netivhased": 5991903,
+    "doralon_doralon": 4658130,
+    "zolvebegadol_zolvebegadol": 4595341,
+    "kingstore_kingstore": 4165177,
+    "osherad_osherad": 2913872,
+    "shukahir_shukahir": 2484396,
+    "freshmarketandsuperdosh_freshmarketandsuperdosh": 2478510,
+    "parser_quality": 2048187,
+    "shefabarcartashem_shefabarcartashem": 2022275,
+    "superpharm_superpharm": 1988043,
+    "citymarketkiryatgat_citymarketkiryatgat": 1300678,
+    "superyuda_superyuda": 1117410,
+    "hetcohennewsource_hetcohennewsource": 1079651,
+    "hazihinam_hazihinam": 919969,
+    "stopmarket_stopmarket": 769854,
+    "citymarketshops_citymarketshops": 668237,
+    "scraper_quality": 562856,
+    "salachdabach_salachdabach": 502844,
+    "meshnatyosef2_meshnatyosef2": 420897,
+    "shufersal_shufersal_s6svo193_tmp": 335327,
+    "meshnatyosef1_meshnatyosef1": 304259,
+    "meshnatyosef1_meshmat_yosef_1": 214429,
+    "shufersal_shufersal_ohjqve98_tmp": 65475,
+    "pipeline_health": 36654,
+    "index": 22394
   },
   "old_version_checks": [
     {
-      "version": 740,
-      "listed_files": 279,
-      "bytes": 5245174882,
+      "version": 741,
+      "listed_files": 360,
+      "bytes": 14995513018,
       "downloaded_file": "meshnatyosef1/store_file_meshmat_yosef_1.csv",
       "downloaded_bytes": 391,
       "download_ok": true
     },
     {
-      "version": 745,
+      "version": 746,
       "listed_files": 358,
-      "bytes": 20866861878,
+      "bytes": 16993057227,
       "downloaded_file": "hetcohennewsource/store_file_het_cohen_new_source.csv",
       "downloaded_bytes": 520,
       "download_ok": true
@@ -1615,7 +1629,7 @@
   "csv_samples": [
     {
       "file": "hazihinam/price_file_hazi_hinam.csv",
-      "rows": 2034,
+      "rows": 986,
       "columns": [
         "found_folder",
         "file_name",
@@ -1644,102 +1658,102 @@
       "head": [
         {
           "found_folder": "app_data/dumps/HaziHinam",
-          "file_name": "Price7290700100008-000-202-20261210-014616.gz.xml",
+          "file_name": "Price7290700100008-000-217-20261213-020514.gz.xml",
           "chainid": "7290700100008.0",
           "subchainid": "0.0",
-          "storeid": "202.0",
+          "storeid": "217.0",
           "bikoretno": "4.0",
-          "priceupdatetime": "2025-01-14T15:35:21.000",
-          "itemcode": "7290013310637",
-          "lastsaledatetime": "2026-11-05T16:25:00.000",
+          "priceupdatetime": "2026-05-14T14:52:27.000",
+          "itemcode": "7290003457991",
+          "lastsaledatetime": "2026-12-11T07:00:00.000",
           "itemtype": "1.0",
-          "itemname": "מברשת לבקבוקים לניקוי נובי",
-          "manufacturename": "שטראוס גרופ בע\"מ",
+          "itemname": "מאגדת טילון קורנטו קלאסי וניל 6 יח שטראוס",
+          "manufacturename": "גלידת שטראוס בע\"מ, רחוב החרושת 1, עכו, ישראל",
           "manufacturecountry": "IL",
-          "manufactureitemdescription": "מברשת לבקבוקים לניקוי נובי",
-          "unitqty": "''",
-          "quantity": "0",
-          "unitofmeasure": "''",
+          "manufactureitemdescription": "מאגדת טילון קורנטו קלאסי וניל 6 יח שטראוס",
+          "unitqty": "גרם",
+          "quantity": "378",
+          "unitofmeasure": "100גרם",
           "bisweighted": "0",
           "qtyinpackage": "''",
-          "itemprice": "40.30",
-          "unitofmeasureprice": "''",
+          "itemprice": "39.90",
+          "unitofmeasureprice": "10.56",
           "allowdiscount": "1",
-          "itemstatus": "1.0"
+          "itemstatus": "2.0"
         },
         {
-          "found_folder": "app_data/dumps/HaziHinam",
-          "file_name": "Price7290700100008-000-208-20261210-014706.gz.xml",
-          "chainid": "7290700100008.0",
-          "subchainid": "0.0",
-          "storeid": "208.0",
-          "bikoretno": "4.0",
-          "priceupdatetime": "2025-01-14T15:35:21.000",
-          "itemcode": "7290013310637",
-          "lastsaledatetime": "2026-12-02T20:13:00.000",
-          "itemtype": "1.0",
-          "itemname": "מברשת לבקבוקים לניקוי נובי",
-          "manufacturename": "שטראוס גרופ בע\"מ",
-          "manufacturecountry": "IL",
-          "manufactureitemdescription": "מברשת לבקבוקים לניקוי נובי",
-          "unitqty": "''",
-          "quantity": "0",
-          "unitofmeasure": "''",
-          "bisweighted": "0",
+          "found_folder": NaN,
+          "file_name": NaN,
+          "chainid": NaN,
+          "subchainid": NaN,
+          "storeid": NaN,
+          "bikoretno": NaN,
+          "priceupdatetime": "2026-01-08T16:47:13.000",
+          "itemcode": "7290001274583",
+          "lastsaledatetime": "2026-12-11T12:24:00.000",
+          "itemtype": NaN,
+          "itemname": "גלידל שוקו פקאן",
+          "manufacturename": "''",
+          "manufacturecountry": "''",
+          "manufactureitemdescription": "גלידל שוקו פקאן",
+          "unitqty": NaN,
+          "quantity": "450",
+          "unitofmeasure": NaN,
+          "bisweighted": NaN,
           "qtyinpackage": "''",
-          "itemprice": "40.30",
-          "unitofmeasureprice": "''",
-          "allowdiscount": "1",
-          "itemstatus": "1.0"
+          "itemprice": "24.90",
+          "unitofmeasureprice": "5.53",
+          "allowdiscount": NaN,
+          "itemstatus": NaN
         },
         {
-          "found_folder": "app_data/dumps/HaziHinam",
-          "file_name": "Price7290700100008-000-205-20261210-014709.gz.xml",
-          "chainid": "7290700100008.0",
-          "subchainid": "0.0",
-          "storeid": "205.0",
-          "bikoretno": "4.0",
-          "priceupdatetime": "2025-01-14T15:35:21.000",
-          "itemcode": "7290013310637",
-          "lastsaledatetime": "2026-09-10T21:32:00.000",
-          "itemtype": "1.0",
-          "itemname": "מברשת לבקבוקים לניקוי נובי",
-          "manufacturename": "שטראוס גרופ בע\"מ",
+          "found_folder": NaN,
+          "file_name": NaN,
+          "chainid": NaN,
+          "subchainid": NaN,
+          "storeid": NaN,
+          "bikoretno": NaN,
+          "priceupdatetime": "2026-02-10T16:02:32.000",
+          "itemcode": "7290000490601",
+          "lastsaledatetime": "2026-12-11T14:50:00.000",
+          "itemtype": NaN,
+          "itemname": "שלגוני גלידל שמינייה וניל.",
+          "manufacturename": "פלקו בעמ",
           "manufacturecountry": "IL",
-          "manufactureitemdescription": "מברשת לבקבוקים לניקוי נובי",
-          "unitqty": "''",
-          "quantity": "0",
-          "unitofmeasure": "''",
-          "bisweighted": "0",
+          "manufactureitemdescription": "שלגוני גלידל שמינייה וניל.",
+          "unitqty": NaN,
+          "quantity": "400",
+          "unitofmeasure": NaN,
+          "bisweighted": NaN,
           "qtyinpackage": "''",
-          "itemprice": "40.30",
-          "unitofmeasureprice": "''",
-          "allowdiscount": "1",
-          "itemstatus": "1.0"
+          "itemprice": "34.90",
+          "unitofmeasureprice": "8.72",
+          "allowdiscount": NaN,
+          "itemstatus": NaN
         }
       ],
       "ranges": {
         "file_name": [
-          "Price7290700100008-000-201-20261210-023955.gz.xml",
-          "Price7290700100008-000-217-20261211-105917.gz.xml",
-          193
+          "Price7290700100008-000-201-20261213-082315.gz.xml",
+          "Price7290700100008-000-217-20261213-123622.gz.xml",
+          107
         ],
         "priceupdatetime": [
           "''",
-          "2026-12-11T10:35:56.000",
-          388
+          "2026-12-13T21:58:00.000",
+          328
         ],
         "lastsaledatetime": [
           "''",
-          "2026-12-11T10:57:00.000",
-          1249
+          "2026-12-13T22:08:00.000",
+          612
         ]
       },
       "distinct_stores": 11
     },
     {
       "file": "hazihinam/price_full_file_hazi_hinam.csv",
-      "rows": 366980,
+      "rows": 357644,
       "columns": [
         "found_folder",
         "file_name",
@@ -1768,26 +1782,26 @@
       "head": [
         {
           "found_folder": "app_data/dumps/HaziHinam",
-          "file_name": "PriceFull7290700100008-000-209-20261210-000515.gz.xml",
+          "file_name": "PriceFull7290700100008-000-204-20261213-000230.gz.xml",
           "chainid": "7290700100008.0",
           "subchainid": "0.0",
-          "storeid": "209.0",
+          "storeid": "204.0",
           "bikoretno": "4.0",
-          "priceupdatetime": "2025-01-16T10:27:41.000",
-          "itemcode": "7290004549350",
-          "lastsaledatetime": "2026-10-06T15:12:00.000",
+          "priceupdatetime": "2025-01-01T03:23:27.000",
+          "itemcode": "7290010883370",
+          "lastsaledatetime": "2026-12-11T14:30:00.000",
           "itemtype": "1.0",
-          "itemname": "גרעין שחור קלוי 400 גרם",
-          "manufacturename": "''",
-          "manufacturecountry": "''",
-          "manufactureitemdescription": "גרעין שחור קלוי 400 גרם",
-          "unitqty": "גרם",
-          "quantity": "400",
-          "unitofmeasure": "100גרם",
+          "itemname": "זוג כפפות אלוורה מרופדות M רב שימושיות סנו סושי",
+          "manufacturename": "מפעלי ברונוס בע\"מ",
+          "manufacturecountry": "RC",
+          "manufactureitemdescription": "זוג כפפות אלוורה מרופדות M רב שימושיות סנו סושי",
+          "unitqty": "יחידות",
+          "quantity": "1",
+          "unitofmeasure": "1יחידות",
           "bisweighted": "0.0",
           "qtyinpackage": "''",
-          "itemprice": "12.1",
-          "unitofmeasureprice": "3.02",
+          "itemprice": "10.0",
+          "unitofmeasureprice": "10.00",
           "allowdiscount": "1.0",
           "itemstatus": "1.0"
         },
@@ -1798,21 +1812,21 @@
           "subchainid": NaN,
           "storeid": NaN,
           "bikoretno": NaN,
-          "priceupdatetime": "2025-01-14T16:17:19.000",
-          "itemcode": "7290003078516",
-          "lastsaledatetime": "2026-12-09T17:00:00.000",
+          "priceupdatetime": "2025-01-15T13:30:31.000",
+          "itemcode": "7290000988733",
+          "lastsaledatetime": "2026-11-27T11:57:00.000",
           "itemtype": NaN,
-          "itemname": "פלפל צ'ומה",
+          "itemname": "עמבה הודית",
           "manufacturename": "''",
           "manufacturecountry": "''",
-          "manufactureitemdescription": "פלפל צ'ומה",
-          "unitqty": NaN,
-          "quantity": "250",
-          "unitofmeasure": NaN,
-          "bisweighted": NaN,
+          "manufactureitemdescription": "עמבה הודית",
+          "unitqty": "קילוגרם",
+          "quantity": "''",
+          "unitofmeasure": "1קילוגרם",
+          "bisweighted": "1.0",
           "qtyinpackage": "''",
-          "itemprice": "17.1",
-          "unitofmeasureprice": "6.84",
+          "itemprice": "40.0",
+          "unitofmeasureprice": "40.00",
           "allowdiscount": NaN,
           "itemstatus": NaN
         },
@@ -1823,47 +1837,47 @@
           "subchainid": NaN,
           "storeid": NaN,
           "bikoretno": NaN,
-          "priceupdatetime": "2025-01-08T09:35:27.000",
-          "itemcode": "7290011126209",
-          "lastsaledatetime": "2026-12-09T21:06:00.000",
+          "priceupdatetime": "2025-01-01T03:23:27.000",
+          "itemcode": "7290003401369",
+          "lastsaledatetime": "2026-12-10T17:23:00.000",
           "itemtype": NaN,
-          "itemname": "תה חליטת צמחים תפוח קינמון סיידר הגן הקסום",
-          "manufacturename": "ויסוצקי",
+          "itemname": "קרם לחות לשיער חוחבה סגול נטורל פורמולה 400 מ\"ל",
+          "manufacturename": "קוסמופארם בעמ .",
           "manufacturecountry": "IL",
-          "manufactureitemdescription": "תה חליטת צמחים תפוח קינמון סיידר הגן הקסום",
-          "unitqty": NaN,
-          "quantity": "68",
-          "unitofmeasure": NaN,
-          "bisweighted": NaN,
+          "manufactureitemdescription": "קרם לחות לשיער חוחבה סגול נטורל פורמולה 400 מ\"ל",
+          "unitqty": "מיליליטר",
+          "quantity": "400",
+          "unitofmeasure": "100מיליליטר",
+          "bisweighted": "0.0",
           "qtyinpackage": "''",
-          "itemprice": "20.1",
-          "unitofmeasureprice": "29.78",
+          "itemprice": "25.2",
+          "unitofmeasureprice": "6.30",
           "allowdiscount": NaN,
           "itemstatus": NaN
         }
       ],
       "ranges": {
         "file_name": [
-          "PriceFull7290700100008-000-103-20261210-001612.gz.xml",
-          "PriceFull7290700100008-000-219-20261211-095706.gz.xml",
+          "PriceFull7290700100008-000-103-20261213-010201.gz.xml",
+          "PriceFull7290700100008-000-219-20261214-064714.gz.xml",
           61
         ],
         "priceupdatetime": [
           "2020-08-17T08:53:20.000",
-          "2026-12-10T17:21:13.000",
-          8006
+          "2026-12-13T21:58:00.000",
+          8034
         ],
         "lastsaledatetime": [
-          "2026-09-10T07:22:00.000",
-          "2026-12-11T09:53:00.000",
-          28433
+          "2026-09-14T07:24:00.000",
+          "2026-12-14T06:44:00.000",
+          27787
         ]
       },
       "distinct_stores": 13
     },
     {
       "file": "hazihinam/promo_file_hazi_hinam.csv",
-      "rows": 316,
+      "rows": 830,
       "columns": [
         "found_folder",
         "file_name",
@@ -1892,17 +1906,17 @@
       "head": [
         {
           "found_folder": "app_data/dumps/HaziHinam",
-          "file_name": "Promo7290700100008-000-201-20261210-070319.gz.xml",
+          "file_name": "Promo7290700100008-000-217-20261213-020515.gz.xml",
           "chainid": "7290700100008.0",
           "subchainid": "0.0",
-          "storeid": "201.0",
+          "storeid": "217.0",
           "bikoretno": "4.0",
-          "promotionupdatetime": "2026-11-23T07:02:13.000",
+          "promotionupdatetime": "2026-11-23T10:22:37.000",
           "allowmultiplediscounts": "1.0",
-          "promotionid": "210460",
-          "promotiondescription": "בולגרית צוריאל 250 גרם ב 19.90",
+          "promotionid": "210649",
+          "promotiondescription": "טבורוג 5% פרזידנט 300 ג 2 ב 35",
           "promotionstartdatetime": "2026-11-23T00:00:00.000",
-          "promotionenddatetime": "2026-12-13T23:59:59.000",
+          "promotionenddatetime": "2026-12-14T23:59:59.000",
           "promotionstarthour": "''",
           "promotionendhour": "''",
           "promotiondays": "''",
@@ -1912,32 +1926,7 @@
           "additionaliscoupon": "0.0",
           "additionalrestrictions": "''",
           "remarks": "''",
-          "groups": "{\"group\": {\"groupid\": \"1\", \"minpurchaseamount\": \"NO_BODY\", \"discounttype\": \"NO_BODY\", \"promotionitems\": {\"promotionitem\": [{\"itemcode\": \"7290002107798\", \"itemtype\": \"1\", \"rewardtype\": \"3\", \"minqty\": \"1\", \"maxqty\": \"NO_BODY\", \"discountrate\": \"23.17\", \"discountedprice\": \"19.90\", \"discountedpricepermida\": \"7.96\", \"bisweighted\": \"0\"}, {\"itemcode\": \"7290102397334\", \"itemtype\": \"1\", \"rewardtype\": \"3\", \"minqty\": \"1\", \"maxqty\": \"NO_BODY\", \"discountrate\": \"23.17\", \"discountedprice\": \"19.90\", \"discountedpricepermida\": \"7.96\", \"bisweighted\": \"0\"}, {\"itemcode\": \"7290114312707\", \"itemtype\": \"1\", \"rewardtype\": \"3\", \"minqty\": \"1\", \"maxqty\": \"NO_BODY\", \"discountrate\": \"23.17\", \"discountedprice\": \"19.90\", \"discountedpricepermida\": \"7.96\", \"bisweighted\": \"0\"}, {\"itemcode\": \"7290114314015\", \"itemtype\": \"1\", \"rewardtype\": \"3\", \"minqty\": \"1\", \"maxqty\": \"NO_BODY\", \"discountrate\": \"23.17\", \"discountedprice\": \"19.90\", \"discountedpricepermida\": \"7.96\", \"bisweighted\": \"0\"}, {\"itemcode\": \"7290114312479\", \"itemtype\": \"1\", \"rewardtype\": \"3\", \"minqty\": \"1\", \"maxqty\": \"NO_BODY\", \"discountrate\": \"23.17\", \"discountedprice\": \"19.90\", \"discountedpricepermida\": \"7.96\", \"bisweighted\": \"0\"}, {\"itemcode\": \"7290114312486\", \"itemtype\": \"1\", \"rewardtype\": \"3\", \"minqty\": \"1\", \"maxqty\": \"NO_BODY\", \"discountrate\": \"23.17\", \"discountedprice\": \"19.90\", \"discountedpricepermida\": \"7.96\", \"bisweighted\": \"0\"}]}}}",
-          "isgiftitem": "''"
-        },
-        {
-          "found_folder": NaN,
-          "file_name": NaN,
-          "chainid": NaN,
-          "subchainid": NaN,
-          "storeid": NaN,
-          "bikoretno": NaN,
-          "promotionupdatetime": "2026-12-10T06:45:57.000",
-          "allowmultiplediscounts": NaN,
-          "promotionid": "210687",
-          "promotiondescription": "רד בול בטעמים 250 מ\"ל 3 ב 15.90",
-          "promotionstartdatetime": "2026-11-30T00:00:00.000",
-          "promotionenddatetime": "2027-01-03T23:59:59.000",
-          "promotionstarthour": "''",
-          "promotionendhour": "''",
-          "promotiondays": "''",
-          "redemptionlimit": "''",
-          "minnoofitemoffered": NaN,
-          "clubid": NaN,
-          "additionaliscoupon": NaN,
-          "additionalrestrictions": "''",
-          "remarks": "''",
-          "groups": "{\"group\": {\"groupid\": \"1\", \"minpurchaseamount\": \"NO_BODY\", \"discounttype\": \"NO_BODY\", \"promotionitems\": {\"promotionitem\": [{\"itemcode\": \"90162602\", \"itemtype\": \"1\", \"rewardtype\": \"10\", \"minqty\": \"3\", \"maxqty\": \"NO_BODY\", \"discountrate\": \"NO_BODY\", \"discountedprice\": \"15.90\", \"bisweighted\": \"0\"}, {\"itemcode\": \"90446269\", \"itemtype\": \"1\", \"rewardtype\": \"10\", \"minqty\": \"3\", \"maxqty\": \"NO_BODY\", \"discountrate\": \"NO_BODY\", \"discountedprice\": \"15.90\", \"bisweighted\": \"0\"}, {\"itemcode\": \"90456961\", \"itemtype\": \"1\", \"rewardtype\": \"10\", \"minqty\": \"3\", \"maxqty\": \"NO_BODY\", \"discountrate\": \"NO_BODY\", \"discountedprice\": \"15.90\", \"bisweighted\": \"0\"}, {\"itemcode\": \"90474798\", \"itemtype\": \"1\", \"rewardtype\": \"10\", \"minqty\": \"3\", \"maxqty\": \"NO_BODY\", \"discountrate\": \"NO_BODY\", \"discountedprice\": \"15.90\", \"bisweighted\": \"0\"}, {\"itemcode\": \"90486715\", \"itemtype\": \"1\", \"rewardtype\": \"10\", \"minqty\": \"3\", \"maxqty\": \"NO_BODY\", \"discountrate\": \"NO_BODY\", \"discountedprice\": \"15.90\", \"bisweighted\": \"0\"}, {\"itemcode\": \"90486869\", \"itemtype\": \"1\", \"rewardtype\": \"10\", \"minqty\": \"3\", \"maxqty\": \"NO_BODY\", \"discountrate\": \"NO_BODY\", \"discountedprice\": \"15.90\", \"bisweighted\": \"0\"}, {\"itemcode\": \"90496356\", \"itemtype\": \"1\", \"rewardtype\": \"10\", \"minqty\": \"3\", \"maxqty\": \"NO_BODY\", \"discountrate\": \"NO_BODY\", \"discountedprice\": \"15.90\", \"bisweighted\": \"0\"}]}}}",
+          "groups": "{\"group\": {\"groupid\": \"1\", \"minpurchaseamount\": \"NO_BODY\", \"discounttype\": \"NO_BODY\", \"promotionitems\": {\"promotionitem\": {\"itemcode\": \"4823065731681\", \"itemtype\": \"1\", \"rewardtype\": \"1\", \"minqty\": \"2\", \"maxqty\": \"NO_BODY\", \"discountrate\": \"7.41\", \"discountedprice\": \"35.00\", \"discountedpricepermida\": \"5.83\", \"bisweighted\": \"0\"}}}}",
           "isgiftitem": "''"
         },
         {
@@ -1949,10 +1938,10 @@
           "bikoretno": NaN,
           "promotionupdatetime": NaN,
           "allowmultiplediscounts": NaN,
-          "promotionid": "212273",
-          "promotiondescription": "שלישיית חולצות ניו באלאנס 2 יח' ב 100 שח",
-          "promotionstartdatetime": "2026-12-09T00:00:00.000",
-          "promotionenddatetime": "2027-01-12T23:59:59.000",
+          "promotionid": "210651",
+          "promotiondescription": "גבינת שמנת 24.5% פרזידנט 180 ג 2 ב 35",
+          "promotionstartdatetime": NaN,
+          "promotionenddatetime": NaN,
           "promotionstarthour": "''",
           "promotionendhour": "''",
           "promotiondays": "''",
@@ -1962,37 +1951,62 @@
           "additionaliscoupon": NaN,
           "additionalrestrictions": "''",
           "remarks": "''",
-          "groups": "{\"group\": {\"groupid\": \"1\", \"minpurchaseamount\": \"NO_BODY\", \"discounttype\": \"NO_BODY\", \"promotionitems\": {\"promotionitem\": [{\"itemcode\": \"721357514742\", \"itemtype\": \"1\", \"rewardtype\": \"10\", \"minqty\": \"2\", \"maxqty\": \"NO_BODY\", \"discountrate\": \"NO_BODY\", \"discountedprice\": \"100.00\", \"bisweighted\": \"0\"}, {\"itemcode\": \"721357514735\", \"itemtype\": \"1\", \"rewardtype\": \"10\", \"minqty\": \"2\", \"maxqty\": \"NO_BODY\", \"discountrate\": \"NO_BODY\", \"discountedprice\": \"100.00\", \"bisweighted\": \"0\"}, {\"itemcode\": \"721357514766\", \"itemtype\": \"1\", \"rewardtype\": \"10\", \"minqty\": \"2\", \"maxqty\": \"NO_BODY\", \"discountrate\": \"NO_BODY\", \"discountedprice\": \"100.00\", \"bisweighted\": \"0\"}, {\"itemcode\": \"721357514759\", \"itemtype\": \"1\", \"rewardtype\": \"10\", \"minqty\": \"2\", \"maxqty\": \"NO_BODY\", \"discountrate\": \"NO_BODY\", \"discountedprice\": \"100.00\", \"bisweighted\": \"0\"}, {\"itemcode\": \"721357514803\", \"itemtype\": \"1\", \"rewardtype\": \"10\", \"minqty\": \"2\", \"maxqty\": \"NO_BODY\", \"discountrate\": \"NO_BODY\", \"discountedprice\": \"100.00\", \"bisweighted\": \"0\"}, {\"itemcode\": \"721357509939\", \"itemtype\": \"1\", \"rewardtype\": \"10\", \"minqty\": \"2\", \"maxqty\": \"NO_BODY\", \"discountrate\": \"NO_BODY\", \"discountedprice\": \"100.00\", \"bisweighted\": \"0\"}, {\"itemcode\": \"721357509991\", \"itemtype\": \"1\", \"rewardtype\": \"10\", \"minqty\": \"2\", \"maxqty\": \"NO_BODY\", \"discountrate\": \"NO_BODY\", \"discountedprice\": \"100.00\", \"bisweighted\": \"0\"}]}}}",
+          "groups": "{\"group\": {\"groupid\": \"1\", \"minpurchaseamount\": \"NO_BODY\", \"discounttype\": \"NO_BODY\", \"promotionitems\": {\"promotionitem\": {\"itemcode\": \"4823065718361\", \"itemtype\": \"1\", \"rewardtype\": \"1\", \"minqty\": \"2\", \"maxqty\": \"NO_BODY\", \"discountrate\": \"7.41\", \"discountedprice\": \"35.00\", \"discountedpricepermida\": \"9.72\", \"bisweighted\": \"0\"}}}}",
+          "isgiftitem": "''"
+        },
+        {
+          "found_folder": NaN,
+          "file_name": NaN,
+          "chainid": NaN,
+          "subchainid": NaN,
+          "storeid": NaN,
+          "bikoretno": NaN,
+          "promotionupdatetime": "2026-11-23T11:17:41.000",
+          "allowmultiplediscounts": NaN,
+          "promotionid": "210653",
+          "promotiondescription": "גבינה מותכת פרזידנט 70 ג 3 ב 18",
+          "promotionstartdatetime": NaN,
+          "promotionenddatetime": NaN,
+          "promotionstarthour": "''",
+          "promotionendhour": "''",
+          "promotiondays": "''",
+          "redemptionlimit": "''",
+          "minnoofitemoffered": NaN,
+          "clubid": NaN,
+          "additionaliscoupon": NaN,
+          "additionalrestrictions": "''",
+          "remarks": "''",
+          "groups": "{\"group\": {\"groupid\": \"1\", \"minpurchaseamount\": \"NO_BODY\", \"discounttype\": \"NO_BODY\", \"promotionitems\": {\"promotionitem\": [{\"itemcode\": \"4823065730332\", \"itemtype\": \"1\", \"rewardtype\": \"10\", \"minqty\": \"3\", \"maxqty\": \"NO_BODY\", \"discountrate\": \"NO_BODY\", \"discountedprice\": \"18.00\", \"bisweighted\": \"0\"}, {\"itemcode\": \"4823065731940\", \"itemtype\": \"1\", \"rewardtype\": \"10\", \"minqty\": \"3\", \"maxqty\": \"NO_BODY\", \"discountrate\": \"NO_BODY\", \"discountedprice\": \"18.00\", \"bisweighted\": \"0\"}, {\"itemcode\": \"4823065734811\", \"itemtype\": \"1\", \"rewardtype\": \"10\", \"minqty\": \"3\", \"maxqty\": \"NO_BODY\", \"discountrate\": \"NO_BODY\", \"discountedprice\": \"18.00\", \"bisweighted\": \"0\"}]}}}",
           "isgiftitem": "''"
         }
       ],
       "ranges": {
         "file_name": [
-          "Promo7290700100008-000-201-20261210-070319.gz.xml",
-          "Promo7290700100008-000-217-20261210-154105.gz.xml",
-          80
+          "Promo7290700100008-000-201-20261213-093118.gz.xml",
+          "Promo7290700100008-000-217-20261213-230911.gz.xml",
+          161
         ],
         "promotionupdatetime": [
           "2026-01-01T11:24:11.000",
-          "2026-12-11T08:43:13.000",
-          103
+          "2026-12-14T05:48:16.000",
+          154
         ],
         "promotionstartdatetime": [
-          "2026-01-01T00:00:00.000",
-          "2026-12-11T00:00:00.000",
-          7
+          "2020-01-03T00:00:00.000",
+          "2026-12-09T00:00:00.000",
+          19
         ],
         "promotionenddatetime": [
-          "2026-12-10T04:00:00.000",
+          "2026-12-12T23:59:59.000",
           "2027-01-31T23:59:59.000",
-          9
+          15
         ]
       },
       "distinct_stores": 11
     },
     {
       "file": "hazihinam/promo_full_file_hazi_hinam.csv",
-      "rows": 56623,
+      "rows": 57735,
       "columns": [
         "found_folder",
         "file_name",
@@ -2021,12 +2035,12 @@
       "head": [
         {
           "found_folder": "app_data/dumps/HaziHinam",
-          "file_name": "PromoFull7290700100008-000-209-20261210-000520.gz.xml",
+          "file_name": "PromoFull7290700100008-000-204-20261213-000254.gz.xml",
           "chainid": "7290700100008.0",
           "subchainid": "0.0",
-          "storeid": "209.0",
+          "storeid": "204.0",
           "bikoretno": "4.0",
-          "promotionupdatetime": "2026-11-23T12:15:56.000",
+          "promotionupdatetime": "2026-11-23T11:50:52.000",
           "allowmultiplediscounts": "1.0",
           "promotionid": "197118",
           "promotiondescription": "לחמי מחמצת  בטעמים 2 ב 32 ש\"ח",
@@ -2051,7 +2065,7 @@
           "subchainid": NaN,
           "storeid": NaN,
           "bikoretno": NaN,
-          "promotionupdatetime": "2026-01-01T11:44:01.000",
+          "promotionupdatetime": "2026-01-01T11:24:11.000",
           "allowmultiplediscounts": NaN,
           "promotionid": "203234",
           "promotiondescription": "מגוון פריטי נוי פלדינוקס 50% הנחה",
@@ -2066,7 +2080,7 @@
           "additionaliscoupon": NaN,
           "additionalrestrictions": "''",
           "remarks": "''",
-          "groups": "{\"group\": {\"groupid\": \"1\", \"minpurchaseamount\": \"NO_BODY\", \"discounttype\": \"0\", \"promotionitems\": {\"promotionitem\": {\"itemcode\": \"7291061400806\", \"itemtype\": \"1\", \"rewardtype\": \"2\", \"minqty\": \"1\", \"maxqty\": \"NO_BODY\", \"discountrate\": \"50\", \"discountedprice\": \"124.95\", \"discountedpricepermida\": \"124.95\", \"bisweighted\": \"0\"}}}}",
+          "groups": "{\"group\": {\"groupid\": \"1\", \"minpurchaseamount\": \"NO_BODY\", \"discounttype\": \"0\", \"promotionitems\": {\"promotionitem\": [{\"itemcode\": \"7291061400806\", \"itemtype\": \"1\", \"rewardtype\": \"2\", \"minqty\": \"1\", \"maxqty\": \"NO_BODY\", \"discountrate\": \"50\", \"discountedprice\": \"124.95\", \"discountedpricepermida\": \"124.95\", \"bisweighted\": \"0\"}, {\"itemcode\": \"7291061399216\", \"itemtype\": \"1\", \"rewardtype\": \"2\", \"minqty\": \"1\", \"maxqty\": \"NO_BODY\", \"discountrate\": \"50\", \"discountedprice\": \"34.95\", \"discountedpricepermida\": \"NO_BODY\", \"bisweighted\": \"0\"}, {\"itemcode\": \"7291061399209\", \"itemtype\": \"1\", \"rewardtype\": \"2\", \"minqty\": \"1\", \"maxqty\": \"NO_BODY\", \"discountrate\": \"50\", \"discountedprice\": \"34.95\", \"discountedpricepermida\": \"NO_BODY\", \"bisweighted\": \"0\"}, {\"itemcode\": \"7291061450207\", \"itemtype\": \"1\", \"rewardtype\": \"2\", \"minqty\": \"1\", \"maxqty\": \"NO_BODY\", \"discountrate\": \"50\", \"discountedprice\": \"104.95\", \"discountedpricepermida\": \"NO_BODY\", \"bisweighted\": \"0\"}, {\"itemcode\": \"7291061430810\", \"itemtype\": \"1\", \"rewardtype\": \"2\", \"minqty\": \"1\", \"maxqty\": \"NO_BODY\", \"discountrate\": \"50\", \"discountedprice\": \"89.95\", \"discountedpricepermida\": \"NO_BODY\", \"bisweighted\": \"0\"}, {\"itemcode\": \"7291061450931\", \"itemtype\": \"1\", \"rewardtype\": \"2\", \"minqty\": \"1\", \"maxqty\": \"NO_BODY\", \"discountrate\": \"50\", \"discountedprice\": \"89.95\", \"discountedpricepermida\": \"NO_BODY\", \"bisweighted\": \"0\"}]}}}",
           "isgiftitem": "''"
         },
         {
@@ -2076,10 +2090,10 @@
           "subchainid": NaN,
           "storeid": NaN,
           "bikoretno": NaN,
-          "promotionupdatetime": NaN,
+          "promotionupdatetime": "2026-08-26T17:30:05.000",
           "allowmultiplediscounts": NaN,
-          "promotionid": "203238",
-          "promotiondescription": "מגוון תחתונים JADEA 3 ב- 100 ש\"ח",
+          "promotionid": "203235",
+          "promotiondescription": "מגוון מוצרי גוליאן ב-  50 הנחה%",
           "promotionstartdatetime": NaN,
           "promotionenddatetime": NaN,
           "promotionstarthour": "''",
@@ -2091,30 +2105,30 @@
           "additionaliscoupon": NaN,
           "additionalrestrictions": "''",
           "remarks": "''",
-          "groups": "{\"group\": {\"groupid\": \"1\", \"minpurchaseamount\": \"NO_BODY\", \"discounttype\": \"NO_BODY\", \"promotionitems\": {\"promotionitem\": [{\"itemcode\": \"8031842005344\", \"itemtype\": \"1\", \"rewardtype\": \"10\", \"minqty\": \"3\", \"maxqty\": \"NO_BODY\", \"discountrate\": \"NO_BODY\", \"discountedprice\": \"100.00\", \"bisweighted\": \"0\"}, {\"itemcode\": \"8031842300074\", \"itemtype\": \"1\", \"rewardtype\": \"10\", \"minqty\": \"3\", \"maxqty\": \"NO_BODY\", \"discountrate\": \"NO_BODY\", \"discountedprice\": \"100.00\", \"bisweighted\": \"0\"}, {\"itemcode\": \"8031842305291\", \"itemtype\": \"1\", \"rewardtype\": \"10\", \"minqty\": \"3\", \"maxqty\": \"NO_BODY\", \"discountrate\": \"NO_BODY\", \"discountedprice\": \"100.00\", \"bisweighted\": \"0\"}, {\"itemcode\": \"8031842014421\", \"itemtype\": \"1\", \"rewardtype\": \"10\", \"minqty\": \"3\", \"maxqty\": \"NO_BODY\", \"discountrate\": \"NO_BODY\", \"discountedprice\": \"100.00\", \"bisweighted\": \"0\"}, {\"itemcode\": \"8031842015190\", \"itemtype\": \"1\", \"rewardtype\": \"10\", \"minqty\": \"3\", \"maxqty\": \"NO_BODY\", \"discountrate\": \"NO_BODY\", \"discountedprice\": \"100.00\", \"bisweighted\": \"0\"}, {\"itemcode\": \"8031842016128\", \"itemtype\": \"1\", \"rewardtype\": \"10\", \"minqty\": \"3\", \"maxqty\": \"NO_BODY\", \"discountrate\": \"NO_BODY\", \"discountedprice\": \"100.00\", \"bisweighted\": \"0\"}, {\"itemcode\": \"8031842014889\", \"itemtype\": \"1\", \"rewardtype\": \"10\", \"minqty\": \"3\", \"maxqty\": \"NO_BODY\", \"discountrate\": \"NO_BODY\", \"discountedprice\": \"100.00\", \"bisweighted\": \"0\"}, {\"itemcode\": \"8031842015244\", \"itemtype\": \"1\", \"rewardtype\": \"10\", \"minqty\": \"3\", \"maxqty\": \"NO_BODY\", \"discountrate\": \"NO_BODY\", \"discountedprice\": \"100.00\", \"bisweighted\": \"0\"}, {\"itemcode\": \"8031842015251\", \"itemtype\": \"1\", \"rewardtype\": \"10\", \"minqty\": \"3\", \"maxqty\": \"NO_BODY\", \"discountrate\": \"NO_BODY\", \"discountedprice\": \"100.00\", \"bisweighted\": \"0\"}, {\"itemcode\": \"8031842507916\", \"itemtype\": \"1\", \"rewardtype\": \"10\", \"minqty\": \"3\", \"maxqty\": \"NO_BODY\", \"discountrate\": \"NO_BODY\", \"discountedprice\": \"100.00\", \"bisweighted\": \"0\"}, {\"itemcode\": \"8031842507428\", \"itemtype\": \"1\", \"rewardtype\": \"10\", \"minqty\": \"3\", \"maxqty\": \"NO_BODY\", \"discountrate\": \"NO_BODY\", \"discountedprice\": \"100.00\", \"bisweighted\": \"0\"}, {\"itemcode\": \"8031842006129\", \"itemtype\": \"1\", \"rewardtype\": \"10\", \"minqty\": \"3\", \"maxqty\": \"NO_BODY\", \"discountrate\": \"NO_BODY\", \"discountedprice\": \"100.00\", \"bisweighted\": \"0\"}, {\"itemcode\": \"8031842505202\", \"itemtype\": \"1\", \"rewardtype\": \"10\", \"minqty\": \"3\", \"maxqty\": \"NO_BODY\", \"discountrate\": \"NO_BODY\", \"discountedprice\": \"100.00\", \"bisweighted\": \"0\"}]}}}",
+          "groups": "{\"group\": {\"groupid\": \"1\", \"minpurchaseamount\": \"NO_BODY\", \"discounttype\": \"0\", \"promotionitems\": {\"promotionitem\": {\"itemcode\": \"8593410049384\", \"itemtype\": \"1\", \"rewardtype\": \"2\", \"minqty\": \"1\", \"maxqty\": \"NO_BODY\", \"discountrate\": \"50\", \"discountedprice\": \"84.95\", \"discountedpricepermida\": \"NO_BODY\", \"bisweighted\": \"0\"}}}}",
           "isgiftitem": "''"
         }
       ],
       "ranges": {
         "file_name": [
-          "PromoFull7290700100008-000-103-20261210-001625.gz.xml",
-          "PromoFull7290700100008-000-219-20261211-095707.gz.xml",
+          "PromoFull7290700100008-000-103-20261213-010542.gz.xml",
+          "PromoFull7290700100008-000-219-20261214-064716.gz.xml",
           61
         ],
         "promotionupdatetime": [
           "2025-10-09T20:43:13.000",
-          "2026-12-11T08:13:57.000",
-          2622
+          "2026-12-13T22:00:58.000",
+          2761
         ],
         "promotionstartdatetime": [
           "2020-01-03T00:00:00.000",
-          "2026-12-11T00:00:00.000",
-          42
+          "2026-12-14T00:00:00.000",
+          45
         ],
         "promotionenddatetime": [
           "2026-12-12T23:59:59.000",
           "2027-01-31T23:59:59.000",
-          15
+          16
         ]
       },
       "distinct_stores": 13
@@ -2142,7 +2156,7 @@
       "head": [
         {
           "found_folder": "app_data/dumps/HaziHinam",
-          "file_name": "StoresFull7290700100008-000-20261210-011126.gz.xml",
+          "file_name": "StoresFull7290700100008-000-20261213-001616.gz.xml",
           "chainid": "7290700100008.0",
           "chainname": "''",
           "lastupdatedate": "2025-06-26",
@@ -2194,8 +2208,8 @@
       ],
       "ranges": {
         "file_name": [
-          "StoresFull7290700100008-000-20261210-011126.gz.xml",
-          "StoresFull7290700100008-000-20261211-003120.gz.xml",
+          "StoresFull7290700100008-000-20261213-001616.gz.xml",
+          "StoresFull7290700100008-000-20261214-010330.gz.xml",
           2
         ],
         "lastupdatedate": [

@@ -1,24 +1,33 @@
 # One day of chain files: raw profile
 
-Generated 2026-12-13T19:21:32.808539+00:00 on runner `GitHub Actions 1000000016` by `backend/scripts/explore_day.py`.
+Generated 2026-12-14T18:59:22.708090+00:00 on runner `GitHub Actions 1000000278` by `backend/scripts/explore_day.py`.
 
 | Chain | Status | Branches | In area (by city) | Sample branch | Items | Barcoded | Weighted | Promos | Club-only |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Shufersal | ok | 416 | 77 | שלי גבעתיים-שביט 6300 | 5313 | 5256 | 348 | 1200 | 1 |
-| Rami Levy | ok | 99 | 14 | רמת גן  איילון 6100 | 13561 | 13246 | 659 | 2540 | 19 |
+| Shufersal | ok | 416 | 77 | שלי גבעתיים-שביט 6300 | 5321 | 5264 | 349 | 1216 | 1 |
+| Rami Levy | ok | 99 | 14 | רמת גן  איילון 6100 | 13564 | 13249 | 660 | 2544 | 19 |
 | Victory | error |  |  |   |  |  |  |  |  |
-| Yochananof | ok | 51 | 10 | יוחננוף מפוח 0 | 10678 | 10143 | 664 | 1367 | 13 |
-| Osher Ad | ok | 24 | 6 | בני ברק 6100 | 5987 | 5841 | 557 | 728 | 0 |
+| Yochananof | ok | 51 | 10 | יוחננוף מפוח 0 | 10677 | 10143 | 664 | 1372 | 13 |
+| Osher Ad | ok | 24 | 6 | בני ברק 6100 | 5982 | 5836 | 559 | 781 | 0 |
 | Yeinot Bitan / Carrefour | error |  |  |   |  |  |  |  |  |
 | Hatzi Hinam | error |  |  |   |  |  |  |  |  |
-| Tiv Taam | ok | 54 | 10 | בת ים 6200 | 16003 | 14982 | 892 | 2260 | 1388 |
-| Neto Hischon (Super Sapir) | ok | 131 | 21 | סופר ספיר חולון 6600 | 5437 | 5091 | 214 | 615 | 0 |
+| Tiv Taam | ok | 54 | 10 | בת ים 6200 | 15952 | 14939 | 888 | 2259 | 1387 |
+| Super Sapir (incl. Neto Hischon) | ok | 131 | 21 | סופר ספיר חולון 6600 | 5430 | 5087 | 216 | 613 | 0 |
+| Fresh Market / Super Dosh | ok | 73 | 9 | פרשמרקט אזורי חו 5000 | 8295 | 7850 | 276 | 848 | 2 |
+| Super Yuda | ok | 26 | 5 | סופר יודה יהודה מכבי 5000 | 6252 | 5926 | 128 | 422 | 0 |
+| City Market | ok | 73 | 35 | רש"י 33 רמת גן 8600 | 3691 | 3560 | 56 | 0 | 0 |
+| Super Bareket | ok | 15 | 9 | יהוד 9400 | 6568 | 6281 | 233 | 924 | 0 |
+| Keshet Teamim | ok | 28 | 5 | קרית אליעזר 0 | 15270 | 13801 | 1237 | 2862 | 634 |
+| Good Pharm | ok | 85 | 34 | נס ציונה - הבנים 7200 | 2924 | 2885 | 0 | 327 | 0 |
+| Super-Pharm | error |  |  |   |  |  |  |  |  |
 
 ## Errors
 
 - **Victory**: PortalError: GET https://laibcatalog.co.il/webapi/api/getfiles failed after 3 attempts: timed out  
 - **Yeinot Bitan / Carrefour**: PortalError: GET https://prices.carrefour.co.il/ failed after 3 attempts: timed out  
 - **Hatzi Hinam**: PortalError: GET https://shop.hazi-hinam.co.il/Prices -> HTTP 403  
+- **City Market**:   006: city-market: no PriceFull file for store 006; 006: city-market: no PriceFull file for store 006
+- **Super-Pharm**: PortalError: GET https://prices.super-pharm.co.il -> HTTP 247: not a file listing (522 bytes)  
 
 ## Government roster (israeli-prices)
 
