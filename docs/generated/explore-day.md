@@ -1,6 +1,6 @@
 # One day of chain files: raw profile
 
-Generated 2026-12-14T18:59:22.708090+00:00 on runner `GitHub Actions 1000000278` by `backend/scripts/explore_day.py`.
+Generated 2026-12-14T21:10:36.545338+00:00 on runner `GitHub Actions 1000000293` by `backend/scripts/explore_day.py`.
 
 | Chain | Status | Branches | In area (by city) | Sample branch | Items | Barcoded | Weighted | Promos | Club-only |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -27,7 +27,7 @@ Generated 2026-12-14T18:59:22.708090+00:00 on runner `GitHub Actions 1000000278`
 - **Yeinot Bitan / Carrefour**: PortalError: GET https://prices.carrefour.co.il/ failed after 3 attempts: timed out  
 - **Hatzi Hinam**: PortalError: GET https://shop.hazi-hinam.co.il/Prices -> HTTP 403  
 - **City Market**:   006: city-market: no PriceFull file for store 006; 006: city-market: no PriceFull file for store 006
-- **Super-Pharm**: PortalError: GET https://prices.super-pharm.co.il -> HTTP 247: not a file listing (522 bytes)  
+- **Super-Pharm**: PortalError: GET https://prices.super-pharm.co.il -> HTTP 247: not a file listing (518 bytes)  
 
 ## Government roster (israeli-prices)
 

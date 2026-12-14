@@ -1,6 +1,6 @@
 {
-  "checked_at": "2026-12-14T18:59:22.708090+00:00",
-  "runner": "GitHub Actions 1000000278",
+  "checked_at": "2026-12-14T21:10:36.545338+00:00",
+  "runner": "GitHub Actions 1000000293",
   "gov_roster": [
     {
       "slug": "shufersal",
@@ -240,7 +240,7 @@
         "Stores": 1
       },
       "newest_file_names": {
-        "Price": "Price7290027600007-001-001-20261214-200000.gz",
+        "Price": "Price7290027600007-001-001-20261214-220000.gz",
         "PriceFull": "PriceFull7290027600007-001-001-20261214-030000.gz",
         "Promo": "Promo7290027600007-000-878-20261207-010000.gz",
         "PromoFull": "PromoFull7290027600007-000-878-20261214-030000.gz",
@@ -505,24 +505,24 @@
         ]
       },
       "status": "ok",
-      "seconds": 9.1
+      "seconds": 11.1
     },
     {
       "key": "rami-levy",
       "name": "Rami Levy",
       "ip_slug": "rami-levy",
       "files_listed_by_type": {
-        "Price": 1622,
-        "PromoFull": 400,
-        "PriceFull": 400,
-        "Promo": 785,
+        "PromoFull": 403,
+        "PriceFull": 403,
+        "Price": 1714,
+        "Promo": 819,
         "Stores": 3
       },
       "newest_file_names": {
-        "Price": "Price7290058140886-001-717-20261214-210019.gz",
-        "PromoFull": "PromoFull7290058140886-001-732-20261214-201152.gz",
-        "PriceFull": "PriceFull7290058140886-001-732-20261214-201130.gz",
-        "Promo": "Promo7290058140886-001-022-20261214-190056.gz",
+        "PromoFull": "PromoFull7290058140886-001-732-20261214-231151.gz",
+        "PriceFull": "PriceFull7290058140886-001-732-20261214-231130.gz",
+        "Price": "Price7290058140886-001-005-20261214-230008.gz",
+        "Promo": "Promo7290058140886-001-001-20261214-220034.gz",
         "Stores": "Stores7290058140886-000-20261214-050500.xml"
       },
       "stores": {
@@ -800,7 +800,7 @@
         ]
       },
       "status": "ok",
-      "seconds": 6.3
+      "seconds": 7.4
     },
     {
       "key": "victory",
@@ -809,22 +809,22 @@
       "status": "error",
       "error": "PortalError: GET https://laibcatalog.co.il/webapi/api/getfiles failed after 3 attempts: timed out",
       "trace": "Traceback (most recent call last):\n  File \"/home/runner/work/SuperFreeTracker/SuperFreeTracker/backend/scripts/explore_day.py\", line 135, in explore_chain\n    for ref in adapter.iter_files():\n               ^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/israeli_prices/chains/laib.py\", line 34, in iter_files\n    resp = self.client.get(\n           ^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/israeli_prices/core/http.py\", line 38, in get\n    return self._request(\"GET\", url, params=params)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/israeli_prices/core/http.py\", line 62, in _request\n    raise PortalError(\nisraeli_prices.exceptions.PortalError: GET https://laibcatalog.co.il/webapi/api/getfiles failed after 3 attempts: timed out\n",
-      "seconds": 94.0
+      "seconds": 94.3
     },
     {
       "key": "yochananof",
       "name": "Yochananof",
       "ip_slug": "yochananof",
       "files_listed_by_type": {
-        "Promo": 515,
-        "Price": 654,
+        "Promo": 609,
+        "Price": 748,
         "Stores": 3,
         "PromoFull": 47,
         "PriceFull": 66
       },
       "newest_file_names": {
-        "Promo": "Promo7290803800003-000-073-20261214-203959.gz",
-        "Price": "Price7290803800003-000-073-20261214-203959.gz",
+        "Promo": "Promo7290803800003-000-073-20261214-223959.gz",
+        "Price": "Price7290803800003-000-073-20261214-223959.gz",
         "Stores": "Stores7290803800003-000-20261214-010000.xml",
         "PromoFull": "PromoFull7290803800003-000-073-20261214-004032.gz",
         "PriceFull": "PriceFull7290803800003-000-073-20261214-004032.gz"
@@ -1086,21 +1086,21 @@
         ]
       },
       "status": "ok",
-      "seconds": 5.0
+      "seconds": 5.6
     },
     {
       "key": "osher-ad",
       "name": "Osher Ad",
       "ip_slug": "osher-ad",
       "files_listed_by_type": {
-        "Price": 187,
+        "Price": 189,
         "Promo": 161,
         "PromoFull": 72,
         "PriceFull": 72,
         "Stores": 3
       },
       "newest_file_names": {
-        "Price": "Price7290103152017-001-032-20261214-210012.gz",
+        "Price": "Price7290103152017-001-011-20261214-220019.gz",
         "Promo": "Promo7290103152017-001-001-20261214-200046.gz",
         "PromoFull": "PromoFull7290103152017-001-013-20261214-141526.gz",
         "PriceFull": "PriceFull7290103152017-001-013-20261214-141501.gz",
@@ -1362,7 +1362,7 @@
         ]
       },
       "status": "ok",
-      "seconds": 3.5
+      "seconds": 4.1
     },
     {
       "key": "yeinot-bitan",
@@ -1371,7 +1371,7 @@
       "status": "error",
       "error": "PortalError: GET https://prices.carrefour.co.il/ failed after 3 attempts: timed out",
       "trace": "Traceback (most recent call last):\n  File \"/home/runner/work/SuperFreeTracker/SuperFreeTracker/backend/scripts/explore_day.py\", line 135, in explore_chain\n    for ref in adapter.iter_files():\n               ^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/israeli_prices/chains/carrefour.py\", line 43, in iter_files\n    page = self.client.get(f\"{BASE_URL}/\").text\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/israeli_prices/core/http.py\", line 38, in get\n    return self._request(\"GET\", url, params=params)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/israeli_prices/core/http.py\", line 62, in _request\n    raise PortalError(\nisraeli_prices.exceptions.PortalError: GET https://prices.carrefour.co.il/ failed after 3 attempts: timed out\n",
-      "seconds": 93.2
+      "seconds": 93.4
     },
     {
       "key": "hatzi-hinam",
@@ -1387,15 +1387,15 @@
       "name": "Tiv Taam",
       "ip_slug": "tiv-taam",
       "files_listed_by_type": {
-        "Promo": 583,
-        "Price": 281,
+        "Promo": 689,
+        "Price": 335,
         "Stores": 3,
         "PromoFull": 108,
         "PriceFull": 108
       },
       "newest_file_names": {
-        "Promo": "Promo7290873255550-000-519-20261214-204004.gz",
-        "Price": "Price7290873255550-000-519-20261214-204004.gz",
+        "Promo": "Promo7290873255550-000-519-20261214-224004.gz",
+        "Price": "Price7290873255550-000-519-20261214-224004.gz",
         "Stores": "Stores7290873255550-000-20261214-050503.xml",
         "PromoFull": "PromoFull7290873255550-000-523-20261214-031705.gz",
         "PriceFull": "PriceFull7290873255550-000-523-20261214-031705.gz"
@@ -1662,25 +1662,23 @@
         ]
       },
       "status": "ok",
-      "seconds": 6.5
+      "seconds": 7.4
     },
     {
       "key": "neto-hischon",
       "name": "Super Sapir (incl. Neto Hischon)",
       "ip_slug": "super-sapir",
       "files_listed_by_type": {
-        "Price": 630,
-        "Promo": 197,
+        "Price": 653,
+        "Promo": 196,
         "PromoFull": 79,
-        "PriceFull": 93,
-        "Stores": 1
+        "PriceFull": 72
       },
       "newest_file_names": {
-        "Price": "Price7290058156016-010-275-20261214-195215.GZ",
+        "Price": "Price7290058156016-010-275-20261214-230506.GZ",
         "Promo": "Promo7290058156016-001-077-20261214-181150.GZ",
         "PromoFull": "PromoFull7290058156016-012-119-20261214-054309.GZ",
-        "PriceFull": "PriceFull7290058156016-012-149-20261214-054309.GZ",
-        "Stores": "Stores7290058156016-000-20261214-053531.GZ"
+        "PriceFull": "PriceFull7290058156016-012-149-20261214-054309.GZ"
       },
       "stores": {
         "file": "Stores7290058156016-000-20261214-053531.GZ",
@@ -1934,22 +1932,22 @@
         ]
       },
       "status": "ok",
-      "seconds": 3.7
+      "seconds": 4.3
     },
     {
       "key": "fresh-market",
       "name": "Fresh Market / Super Dosh",
       "ip_slug": "fresh-market",
       "files_listed_by_type": {
+        "Promo": 6,
         "Price": 53,
-        "Promo": 4,
         "Stores": 3,
         "PromoFull": 53,
         "PriceFull": 52
       },
       "newest_file_names": {
+        "Promo": "Promo7290876100000-001-022-20261214-220034.gz",
         "Price": "Price7290876100000-001-004-20261214-163807.gz",
-        "Promo": "Promo7290876100000-001-022-20261214-130030.gz",
         "Stores": "Stores7290876100000-000-20261214-060000.xml",
         "PromoFull": "PromoFull7290876100000-001-050-20261214-050202.gz",
         "PriceFull": "PriceFull7290876100000-001-050-20261214-050003.gz"
@@ -2222,22 +2220,22 @@
         ]
       },
       "status": "ok",
-      "seconds": 3.8
+      "seconds": 4.2
     },
     {
       "key": "super-yuda",
       "name": "Super Yuda",
       "ip_slug": "super-yuda",
       "files_listed_by_type": {
-        "Promo": 4094,
-        "Price": 4078,
+        "Promo": 4097,
+        "Price": 4080,
         "Stores": 3,
         "PromoFull": 503,
         "PriceFull": 504
       },
       "newest_file_names": {
-        "Promo": "Promo7290058177776-999-202612142100.gz",
-        "Price": "Price7290058177776-999-202612142100.gz",
+        "Promo": "Promo7290058177776-999-202612142300.gz",
+        "Price": "Price7290058177776-999-202612142300.gz",
         "Stores": "Stores7290058177776-000-20261214-060000.xml",
         "PromoFull": "PromoFull7290058177776-001-216-20261214-011153.gz",
         "PriceFull": "PriceFull7290058177776-001-216-20261214-011004.gz"
@@ -2502,7 +2500,7 @@
         ]
       },
       "status": "ok",
-      "seconds": 8.5
+      "seconds": 8.2
     },
     {
       "key": "city-market",
@@ -2516,7 +2514,7 @@
         "Stores": 5
       },
       "newest_file_names": {
-        "Price": "Price7290058266241-000-078-20261214-200506.GZ",
+        "Price": "Price7290058266241-000-078-20261214-220448.GZ",
         "Promo": "Promo7290058266241-000-080-20261214-150453.GZ",
         "PromoFull": "PromoFull7290058288090-000-079-20261214-030436.GZ",
         "PriceFull": "PriceFull7290058288090-000-079-20261214-030436.GZ",
@@ -2747,21 +2745,21 @@
         "sample_descriptions": []
       },
       "status": "ok",
-      "seconds": 3.8
+      "seconds": 4.5
     },
     {
       "key": "super-bareket",
       "name": "Super Bareket",
       "ip_slug": "super-bareket",
       "files_listed_by_type": {
-        "Price": 258,
-        "Promo": 562,
+        "Price": 259,
+        "Promo": 561,
         "PromoFull": 90,
         "PriceFull": 84,
         "Stores": 6
       },
       "newest_file_names": {
-        "Price": "Price7290875100001-002-065-20261214-180809.GZ",
+        "Price": "Price7290875100001-001-066-20261214-220749.GZ",
         "Promo": "Promo7290875100001-002-068-20261214-160856.GZ",
         "PromoFull": "PromoFull7290875100001-002-068-20261214-041005.GZ",
         "PriceFull": "PriceFull7290875100001-002-068-20261214-041005.GZ",
@@ -3025,22 +3023,22 @@
         ]
       },
       "status": "ok",
-      "seconds": 3.5
+      "seconds": 3.9
     },
     {
       "key": "keshet-teamim",
       "name": "Keshet Teamim",
       "ip_slug": "keshet-teamim",
       "files_listed_by_type": {
-        "Promo": 68,
-        "Price": 50,
+        "Promo": 87,
+        "Price": 52,
         "PromoFull": 30,
         "PriceFull": 29,
         "Stores": 3
       },
       "newest_file_names": {
-        "Promo": "Promo7290785400000-001-017-20261214-210130.gz",
-        "Price": "Price7290785400000-001-017-20261214-160017.gz",
+        "Promo": "Promo7290785400000-001-017-20261214-230140.gz",
+        "Price": "Price7290785400000-001-017-20261214-230016.gz",
         "PromoFull": "PromoFull7290785400000-001-104-20261214-063118.gz",
         "PriceFull": "PriceFull7290785400000-001-103-20261214-063020.gz",
         "Stores": "Stores7290785400000-000-20261214-051000.xml"
@@ -3312,23 +3310,19 @@
         ]
       },
       "status": "ok",
-      "seconds": 6.9
+      "seconds": 6.2
     },
     {
       "key": "good-pharm",
       "name": "Good Pharm",
       "ip_slug": "good-pharm",
       "files_listed_by_type": {
-        "Price": 795,
-        "Promo": 87,
-        "PromoFull": 84,
-        "PriceFull": 34
+        "Price": 913,
+        "Promo": 87
       },
       "newest_file_names": {
-        "Price": "Price7290058197699-000-970-20261214-200435.GZ",
-        "Promo": "Promo7290058197699-000-55562-20261214-160440.GZ",
-        "PromoFull": "PromoFull7290058197699-000-970-20261214-040432.GZ",
-        "PriceFull": "PriceFull7290058197699-000-970-20261214-040432.GZ"
+        "Price": "Price7290058197699-000-970-20261214-230432.GZ",
+        "Promo": "Promo7290058197699-000-55562-20261214-160440.GZ"
       },
       "stores": {
         "file": "Stores7290058197699-000-20261214-040432.GZ",
@@ -3584,16 +3578,16 @@
         ]
       },
       "status": "ok",
-      "seconds": 3.5
+      "seconds": 3.4
     },
     {
       "key": "super-pharm",
       "name": "Super-Pharm",
       "ip_slug": "super-pharm",
       "status": "error",
-      "error": "PortalError: GET https://prices.super-pharm.co.il -> HTTP 247: not a file listing (522 bytes)",
-      "trace": "Traceback (most recent call last):\n  File \"/home/runner/work/SuperFreeTracker/SuperFreeTracker/backend/scripts/explore_day.py\", line 135, in explore_chain\n    for ref in adapter.iter_files():\n               ^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/israeli_prices/chains/superpharm.py\", line 69, in iter_files\n    raise PortalError(\nisraeli_prices.exceptions.PortalError: GET https://prices.super-pharm.co.il -> HTTP 247: not a file listing (522 bytes)\n",
-      "seconds": 0.4
+      "error": "PortalError: GET https://prices.super-pharm.co.il -> HTTP 247: not a file listing (518 bytes)",
+      "trace": "Traceback (most recent call last):\n  File \"/home/runner/work/SuperFreeTracker/SuperFreeTracker/backend/scripts/explore_day.py\", line 135, in explore_chain\n    for ref in adapter.iter_files():\n               ^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/israeli_prices/chains/superpharm.py\", line 69, in iter_files\n    raise PortalError(\nisraeli_prices.exceptions.PortalError: GET https://prices.super-pharm.co.il -> HTTP 247: not a file listing (518 bytes)\n",
+      "seconds": 0.6
     }
   ]
 }
