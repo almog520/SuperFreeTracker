@@ -3,7 +3,7 @@
 An Android app that compares supermarket prices at the branches near you, using the price
 files Israeli chains must publish every day under the price transparency law.
 
-**Status:** milestones 1 to 6 done (setup, backfill check, exploration, stores and area, prices with history, promotions and clubs). Next: milestone 7, daily schedule and data checks.
+**Status:** milestones 1 to 9 done (setup, backfill check, exploration, stores and area, prices with history, promotions and clubs, daily schedule and checks, backfill, API). Next: milestone 10, sign-in and saved settings.
 
 ## What it will do (version 1)
 
@@ -41,7 +41,7 @@ Run any of them from the repository's **Actions** tab: pick the workflow, then *
 
 | Path | What it holds |
 | --- | --- |
-| `backend/` | Python: ingestion, data model, API (from milestone 9) |
+| `backend/` | Python: ingestion, data model, and the API (`src/sft/api/`, see [docs/api.md](docs/api.md)) |
 | `backend/scripts/` | Scheduled and one-off jobs: `load_stores.py`, `load_prices.py`, `load_promos.py`, `check_data.py`, `backfill_prices.py`, `storage_report.py`, and the early checks |
 | `app/` | Flutter Android app (from milestone 11) |
 | `docs/` | Setup guide, data notes, data model, backfill findings, backlog; `docs/generated/` holds reports written by CI |
