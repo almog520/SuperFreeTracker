@@ -1,0 +1,67 @@
+import 'package:cupertino_ui/cupertino_ui.dart' show GlobalCupertinoLocalizations;
+import 'package:flutter_localizations/flutter_localizations.dart' show GlobalWidgetsLocalizations;
+import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
+
+import 'data/api.dart';
+import 'design/components.dart';
+import 'l10n/app_localizations.dart';
+import 'screens/home_shell.dart';
+import 'screens/onboarding_screen.dart';
+import 'screens/scan_screen.dart';
+import 'state/app_state.dart';
+import 'widgets/demo_banner.dart';
+
+/// The whole app, with its dependencies passed in so tests can use fakes.
+class SftApp extends StatelessWidget {
+  const SftApp({
+    super.key,
+    required this.api,
+    required this.settings,
+    required this.list,
+    required this.location,
+    this.demo = false,
+    this.scanner,
+  });
+
+  final PriceApi api;
+  final Settings settings;
+  final ShoppingList list;
+  final LocationService location;
+  final bool demo;
+
+  /// The camera view; tests pass a fake one.
+  final ScannerBuilder? scanner;
+
+  @override
+  Widget build(BuildContext context) {
+    return MultiProvider(
+      providers: [
+        Provider<PriceApi>.value(value: api),
+        Provider<LocationService>.value(value: location),
+        Provider<DemoMode>.value(value: DemoMode(demo)),
+        Provider<ScannerBuilder>.value(value: scanner ?? cameraScanner),
+        ChangeNotifierProvider.value(value: settings),
+        ChangeNotifierProvider.value(value: list),
+      ],
+      child: Consumer<Settings>(
+        builder: (context, s, _) => MaterialApp(
+          debugShowCheckedModeBanner: false,
+          onGenerateTitle: (c) => L10n.of(c).appTitle,
+          theme: buildTheme(Brightness.light),
+          darkTheme: buildTheme(Brightness.dark),
+          themeMode: s.theme,
+          locale: s.locale,
+          supportedLocales: L10n.supportedLocales,
+          localizationsDelegates: const [
+            L10n.delegate,
+            GlobalMaterialLocalizations.delegate,
+            GlobalWidgetsLocalizations.delegate,
+            GlobalCupertinoLocalizations.delegate,
+          ],
+          home: s.onboarded ? const HomeShell() : const OnboardingScreen(),
+        ),
+      ),
+    );
+  }
+}

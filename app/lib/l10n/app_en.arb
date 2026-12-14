@@ -1,0 +1,197 @@
+{
+  "@@locale": "en",
+  "appTitle": "SuperFreeTracker",
+  "navList": "My list",
+  "navCompare": "Compare",
+  "navScan": "Scan",
+  "navDeals": "Deals",
+  "navSettings": "Settings",
+  "searchHint": "Search a product or barcode",
+  "listEmptyTitle": "Your list is empty",
+  "listEmptyBody": "Search above to add products, or scan a barcode.",
+  "comparePrices": "Compare prices",
+  "add": "Add",
+  "added": "Added to your list",
+  "addToList": "Add to list",
+  "remove": "Remove",
+  "undo": "Undo",
+  "removedItem": "{name} removed",
+  "@removedItem": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "quantity": "Quantity",
+  "increase": "More",
+  "decrease": "Less",
+  "noResults": "No products found",
+  "noResultsBody": "Try other words, or the barcode digits.",
+  "loading": "Loading…",
+  "errorTitle": "Something went wrong",
+  "errorOffline": "No connection. Check your internet and try again.",
+  "errorServer": "The price service didn't answer. Try again in a moment.",
+  "retry": "Try again",
+  "compareEmptyTitle": "Nothing to compare yet",
+  "compareEmptyBody": "Add products to your list, and we'll find the cheapest branch near you.",
+  "goToList": "Go to my list",
+  "noStoresTitle": "No branches in range",
+  "noStoresBody": "Widen the search radius in settings.",
+  "openSettings": "Open settings",
+  "cheapest": "Cheapest",
+  "itemsFound": "{found} of {total} items",
+  "@itemsFound": {
+    "placeholders": {
+      "found": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "missingItems": "{count, plural, =1{1 item missing} other{{count} items missing}}",
+  "@missingItems": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "youSave": "You save {amount}",
+  "@youSave": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "kmAway": "{km} km",
+  "@kmAway": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "clubSavingsTitle": "Clubs that would save you money",
+  "clubSaving": "Join to save {amount} on this list",
+  "@clubSaving": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "joinInfoUnknown": "How to join: ask at the branch.",
+  "branchDetails": "Branch details",
+  "regularPrice": "Regular {price}",
+  "@regularPrice": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "dealMinQty": "Deal from {qty} units",
+  "@dealMinQty": {
+    "placeholders": {
+      "qty": {
+        "type": "String"
+      }
+    }
+  },
+  "scanTitle": "Scan a barcode",
+  "scanHint": "Point the camera at the barcode",
+  "typeBarcode": "Type the barcode",
+  "barcodeHint": "Barcode digits",
+  "check": "Check",
+  "cameraDenied": "Camera permission is off. You can type the barcode instead, or allow the camera in settings.",
+  "unknownBarcodeTitle": "We don't know this barcode",
+  "unknownBarcodeBody": "It isn't sold at the branches near you, or it's sold by weight.",
+  "scanAgain": "Scan again",
+  "pricesNearby": "Prices near you",
+  "priceHistory": "Price at {store}",
+  "@priceHistory": {
+    "placeholders": {
+      "store": {
+        "type": "String"
+      }
+    }
+  },
+  "last30Days": "Last 30 days: {min} – {max}",
+  "@last30Days": {
+    "placeholders": {
+      "min": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "verdictGreat": "Great deal: lowest in 30 days",
+  "verdictReal": "Real deal: below the usual price",
+  "verdictFake": "Fake discount: not below the usual price",
+  "verdictNormal": "Normal price",
+  "verdictUnknown": "Not enough history yet",
+  "dealsTitle": "Deals of the day",
+  "dealsEmptyTitle": "No deals near you today",
+  "dealsEmptyBody": "Check again tomorrow, or widen the radius in settings.",
+  "savePercent": "−{pct}%",
+  "@savePercent": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "priceDrop": "Price drop",
+  "promotion": "Promotion",
+  "settingsTitle": "Settings",
+  "language": "Language",
+  "languageSystem": "Phone default",
+  "theme": "Theme",
+  "themeSystem": "Phone default",
+  "themeLight": "Light",
+  "themeDark": "Dark",
+  "radius": "Search radius",
+  "radiusValue": "{km} km",
+  "@radiusValue": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "location": "Location",
+  "locationHolon": "Holon centre (default)",
+  "locationGps": "My location",
+  "useMyLocation": "Use my location",
+  "locationDenied": "Location is off, so we use Holon's centre. You can allow it in the phone's settings.",
+  "clubs": "My clubs",
+  "clubsHelp": "Tick the clubs and cards you have. Their member prices then count in your totals.",
+  "creditCard": "Credit card",
+  "club": "Club",
+  "account": "Account",
+  "signInSoon": "Sign-in with Google comes next. Your list and settings are kept on this phone for now.",
+  "demoBanner": "Demo data: the app isn't connected to the price service yet.",
+  "welcomeTitle": "Welcome to SuperFreeTracker",
+  "welcomeBody": "Compare supermarket prices at the branches near you, and check if a deal is real.",
+  "chooseLanguage": "Choose a language",
+  "allowLocationTitle": "Find branches near you",
+  "allowLocationBody": "Allow location so we can show the closest branches. Without it we use Holon's centre.",
+  "allowLocation": "Allow location",
+  "notNow": "Not now",
+  "getStarted": "Get started",
+  "continueLabel": "Continue",
+  "pricesFrom": "Prices from {date}",
+  "@pricesFrom": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  }
+}
