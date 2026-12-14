@@ -6,6 +6,7 @@ Money is in agorot (integers): 790 means ₪7.90.
 
 from __future__ import annotations
 
+import threading
 from contextlib import asynccontextmanager
 from datetime import date, datetime
 from decimal import Decimal
@@ -37,7 +38,9 @@ async def lifespan(app: FastAPI):
         database_url(), min_size=1, max_size=5, open=True, check=ConnectionPool.check_connection
     )  # noqa: E501
     app.state.pool = pool
-    _migrate(pool)
+    # In the background: start-up must not wait on the database (Render's cold start, and the
+    # CI smoke test that runs the image with no database).
+    threading.Thread(target=_migrate, args=(pool,), daemon=True).start()
     try:
         yield
     finally:
@@ -45,14 +48,14 @@ async def lifespan(app: FastAPI):
 
 
 def _migrate(pool) -> None:
-    """Apply new SQL migrations on start, so a deploy never queries a column a data job has not
-    added yet. Best effort: the API still starts if this fails."""
+    """Apply new SQL migrations on start, so a deploy does not keep querying a column a data job
+    has not added yet. Best effort: the API runs even if this fails."""
     import logging
 
     from sft.migrate import migrate
 
     try:
-        with pool.connection() as conn:
+        with pool.connection(timeout=60) as conn:
             applied = migrate(conn)
         if applied:
             logging.getLogger(__name__).warning("applied migrations: %s", applied)
