@@ -27,7 +27,7 @@ Future<void> startApp(PatrolIntegrationTester $) async {
 }
 
 Future<void> allowIfAsked(PatrolIntegrationTester $) async {
-  if (await $.platform.mobile.isPermissionDialogVisible(timeout: const Duration(seconds: 5))) {
+  if (await $.platform.mobile.isPermissionDialogVisible(timeout: const Duration(seconds: 15))) {
     await $.platform.mobile.grantPermissionWhenInUse();
     await $.pumpAndSettle();
   }
