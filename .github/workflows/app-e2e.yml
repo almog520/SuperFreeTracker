@@ -48,7 +48,8 @@ jobs:
           profile: pixel_6
           disable-animations: true
           working-directory: app
-          script: $HOME/.pub-cache/bin/patrol test -t patrol_test/app_test.dart --verbose
+          # On failure, print the app's crash log into the job log (artifacts are not always reachable).
+          script: $HOME/.pub-cache/bin/patrol test -t patrol_test/app_test.dart --verbose || (adb logcat -d -b crash -b main -v brief AndroidRuntime:E DEBUG:* flutter:* CameraX:* *:F *:S | tail -300; exit 1)
       - name: Keep the test report
         if: always()
         uses: actions/upload-artifact@v5
