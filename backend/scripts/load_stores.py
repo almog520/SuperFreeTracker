@@ -23,7 +23,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 from sft.chains import CHAINS, Chain
-from sft.db import alive, connect
+from sft.db import connect
 from sft.geo import haversine_km
 from sft.geocode import Geocoder, is_online, load_localities, resolve_city
 from sft.migrate import migrate
@@ -83,6 +83,37 @@ def upsert_store(conn, chain_key: str, s: dict) -> None:
     )
 
 
+def write_chain(chain: Chain, stores: dict) -> int:
+    """Upsert one chain and its branches in one committed transaction; return how many
+    branches were marked inactive."""
+    with connect() as conn:
+        conn.execute(
+            """
+            insert into chain (chain_key, name_en, name_he, gs1_chain_id, source, sector)
+            values (%s, %s, %s, %s, %s, %s)
+            on conflict (chain_key) do update set name_en = excluded.name_en,
+                name_he = excluded.name_he, gs1_chain_id = excluded.gs1_chain_id,
+                source = excluded.source, sector = excluded.sector
+            """,
+            (
+                chain.key,
+                chain.name_en,
+                chain.name_he,
+                chain.chain_id,
+                chain.source,
+                chain.sector,
+            ),
+        )
+        for s in stores.values():
+            upsert_store(conn, chain.key, s)
+        gone = conn.execute(
+            "update store set is_active = false where chain_key = %s and is_active"
+            " and not (branch_code = any(%s))",
+            (chain.key, list(stores)),
+        ).rowcount
+    return gone
+
+
 def main() -> int:
     OUT.mkdir(parents=True, exist_ok=True)
     localities = load_localities()
@@ -93,87 +124,69 @@ def main() -> int:
     with connect() as conn:
         applied = migrate(conn)
         centre, radius, centre_name = read_area(conn)
-        print(f"migrations: {applied or 'none'}; area: {centre_name} {centre} r={radius} km")
+    print(f"migrations: {applied or 'none'}; area: {centre_name} {centre} r={radius} km")
 
-        for chain in CHAINS:
-            res: dict = {"chain": chain, "status": "ok"}
-            results.append(res)
-            print(f"== {chain.name_en} ({chain.source})", flush=True)
-            try:
-                raw = fetch(chain, api_holder)
-            except Exception as exc:  # noqa: BLE001 - one chain failing must not stop the rest
-                res.update(status="error", error=f"{type(exc).__name__}: {exc}"[:300])
-                print(traceback.format_exc()[-800:], flush=True)
+    # Each chain is written on its own short connection and committed on its own: a download
+    # can take minutes (Super-Pharm's Kaggle file), and a connection left idle that long can
+    # be dropped by the server, which used to roll back every chain written before it.
+    for chain in CHAINS:
+        res: dict = {"chain": chain, "status": "ok"}
+        results.append(res)
+        print(f"== {chain.name_en} ({chain.source})", flush=True)
+        try:
+            raw = fetch(chain, api_holder)
+        except Exception as exc:  # noqa: BLE001 - one chain failing must not stop the rest
+            res.update(status="error", error=f"{type(exc).__name__}: {exc}"[:300])
+            print(traceback.format_exc()[-800:], flush=True)
+            continue
+
+        stores = {}
+        for s in raw:
+            if not s["branch_code"]:
                 continue
+            code, name_he = resolve_city(s.pop("city_raw"), localities, s["address"], s["name"])
+            s["city_code"], s["city_name"] = code, name_he
+            stores[s["branch_code"]] = s  # last row wins on duplicates
 
-            stores = {}
-            for s in raw:
-                if not s["branch_code"]:
-                    continue
-                code, name_he = resolve_city(s.pop("city_raw"), localities, s["address"], s["name"])
-                s["city_code"], s["city_name"] = code, name_he
-                stores[s["branch_code"]] = s  # last row wins on duplicates
+        for s in stores.values():
+            point, precision = None, None
+            if s["city_name"] and not is_online(s["name"], s["address"], s["sub_chain_name"]):
+                city_point = geo.city(s["city_name"])
+                near = city_point and haversine_km(city_point, centre) <= radius + CITY_MARGIN_KM
+                if near:
+                    point, precision = geo.store(s["address"], s["city_name"])
+                elif city_point:
+                    point, precision = city_point, "city"
+            s["lat"], s["lon"] = point if point else (None, None)
+            s["geo_precision"] = precision
+            s["distance_km"] = round(haversine_km(point, centre), 2) if point else None
+            s["is_online"] = is_online(s["name"], s["address"], s["sub_chain_name"])
+            s["in_area"] = bool(point and s["distance_km"] <= radius and not s["is_online"])
 
-            for s in stores.values():
-                point, precision = None, None
-                if s["city_name"] and not is_online(s["name"], s["address"], s["sub_chain_name"]):
-                    city_point = geo.city(s["city_name"])
-                    near = (
-                        city_point and haversine_km(city_point, centre) <= radius + CITY_MARGIN_KM
-                    )
-                    if near:
-                        point, precision = geo.store(s["address"], s["city_name"])
-                    elif city_point:
-                        point, precision = city_point, "city"
-                s["lat"], s["lon"] = point if point else (None, None)
-                s["geo_precision"] = precision
-                s["distance_km"] = round(haversine_km(point, centre), 2) if point else None
-                s["is_online"] = is_online(s["name"], s["address"], s["sub_chain_name"])
-                s["in_area"] = bool(point and s["distance_km"] <= radius and not s["is_online"])
+        capped = cap_branches(stores.values(), chain.max_branches)
 
-            capped = cap_branches(stores.values(), chain.max_branches)
+        try:
+            gone = write_chain(chain, stores)
+        except Exception as exc:  # noqa: BLE001 - one chain failing must not stop the rest
+            res.update(status="error", error=f"{type(exc).__name__}: {exc}"[:300])
+            print(traceback.format_exc()[-800:], flush=True)
+            continue
+        geo.save()
 
-            conn = alive(conn)  # geocoding can leave the connection idle for many minutes
-            with conn.transaction():
-                conn.execute(
-                    """
-                    insert into chain (chain_key, name_en, name_he, gs1_chain_id, source, sector)
-                    values (%s, %s, %s, %s, %s, %s)
-                    on conflict (chain_key) do update set name_en = excluded.name_en,
-                        name_he = excluded.name_he, gs1_chain_id = excluded.gs1_chain_id,
-                        source = excluded.source, sector = excluded.sector
-                    """,
-                    (
-                        chain.key,
-                        chain.name_en,
-                        chain.name_he,
-                        chain.chain_id,
-                        chain.source,
-                        chain.sector,
-                    ),
-                )
-                for s in stores.values():
-                    upsert_store(conn, chain.key, s)
-                gone = conn.execute(
-                    "update store set is_active = false where chain_key = %s and is_active"
-                    " and not (branch_code = any(%s))",
-                    (chain.key, list(stores)),
-                ).rowcount
-            geo.save()
+        vals = list(stores.values())
+        res.update(
+            total=len(vals),
+            in_area=sorted((s for s in vals if s["in_area"]), key=lambda s: s["distance_km"]),
+            precision=Counter(s["geo_precision"] for s in vals),
+            no_city=sum(1 for s in vals if not s["city_name"]),
+            online=sum(1 for s in vals if s["is_online"]),
+            sub_chains=Counter((s["sub_chain_id"], s["sub_chain_name"]) for s in vals),
+            deactivated=gone,
+            capped=capped,
+        )
+        print(f"   {len(vals)} branches, {len(res['in_area'])} in area", flush=True)
 
-            vals = list(stores.values())
-            res.update(
-                total=len(vals),
-                in_area=sorted((s for s in vals if s["in_area"]), key=lambda s: s["distance_km"]),
-                precision=Counter(s["geo_precision"] for s in vals),
-                no_city=sum(1 for s in vals if not s["city_name"]),
-                online=sum(1 for s in vals if s["is_online"]),
-                sub_chains=Counter((s["sub_chain_id"], s["sub_chain_name"]) for s in vals),
-                deactivated=gone,
-                capped=capped,
-            )
-            print(f"   {len(vals)} branches, {len(res['in_area'])} in area", flush=True)
-
+    with connect() as conn:
         totals = conn.execute(
             "select count(*) filter (where is_active), count(*) filter (where in_area and is_active)"
             " from store"

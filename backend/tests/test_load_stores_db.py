@@ -146,3 +146,24 @@ def test_cap_branches_keeps_the_nearest():
     assert mod.cap_branches(stores, None) == 0
     assert mod.cap_branches(stores, 2) == 1
     assert [s["in_area"] for s in stores] == [False, True, False, True]
+
+
+def test_a_chain_whose_write_fails_does_not_undo_the_chains_before_it(
+    db_url, monkeypatch, tmp_path
+):
+    """The database dropping the connection during a later chain (as after Super-Pharm's long
+    download) used to roll back every chain written before it in the same run."""
+    mod = load_script()
+    real_write = mod.write_chain
+
+    def flaky_write(chain, stores):
+        if chain.key == "victory":
+            raise psycopg.OperationalError("server closed the connection unexpectedly")
+        return real_write(chain, stores)
+
+    monkeypatch.setattr(mod, "write_chain", flaky_write)
+    stores = {"shufersal": [store("1", "6600")], "victory": [store("7", "6600")]}
+    assert run(mod, monkeypatch, tmp_path, stores) == 1  # one chain failed
+    with psycopg.connect(db_url) as conn:
+        kept = conn.execute("select chain_key from store order by 1").fetchall()
+    assert kept == [("shufersal",)]
