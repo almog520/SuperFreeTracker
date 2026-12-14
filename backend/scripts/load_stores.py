@@ -23,7 +23,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 from sft.chains import CHAINS, Chain
-from sft.db import connect
+from sft.db import alive, connect
 from sft.geo import haversine_km
 from sft.geocode import Geocoder, is_online, load_localities, resolve_city
 from sft.migrate import migrate
@@ -133,6 +133,7 @@ def main() -> int:
 
             capped = cap_branches(stores.values(), chain.max_branches)
 
+            conn = alive(conn)  # geocoding can leave the connection idle for many minutes
             with conn.transaction():
                 conn.execute(
                     """
