@@ -57,6 +57,10 @@ def test_deal_rules():
     # free gift / nothing usable
     assert deal_for_item(2, D(1), D(0), D(100)) is None
     assert deal_for_item(12, D(1), None, None) is None
+    # "spend 59.90, get a gift" filed as 5990 units for 0.10: not a per-item price
+    assert deal_for_item(10, D(5990), D("0.10"), None) is None
+    # a price that rounds to nothing
+    assert deal_for_item(10, D(40), D("0.001"), None) is None
 
 
 def test_conditions_from_text():

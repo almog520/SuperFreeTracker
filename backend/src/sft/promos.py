@@ -137,6 +137,10 @@ def conditions_from_text(description: str | None) -> tuple[int | None, Decimal |
     )
 
 
+# No real per-item deal asks for more units than this.
+MAX_DEAL_QTY = Decimal(50)
+
+
 def deal_for_item(
     reward_type: int | None,
     min_qty: Decimal | None,
@@ -145,9 +149,12 @@ def deal_for_item(
 ) -> tuple[Decimal, int | None, Decimal | None] | None:
     """(min qty, unit price in agorot, percent off) or None when the row carries no price."""
     mq = min_qty if min_qty is not None and min_qty > 0 else Decimal(1)
+    if mq > MAX_DEAL_QTY:
+        return None  # a spend threshold filed as a quantity ("spend 59.90, get a gift")
     if discounted_price is not None and discounted_price > 0:
         unit = discounted_price if mq <= 1 else discounted_price / mq
-        return mq, to_agorot(unit), None
+        agorot = to_agorot(unit)
+        return (mq, agorot, None) if agorot and agorot > 0 else None
     if discount_rate is not None and 0 < discount_rate < 100:
         return mq, None, discount_rate
     return None
