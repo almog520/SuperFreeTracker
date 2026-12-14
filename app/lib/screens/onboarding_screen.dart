@@ -43,14 +43,19 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     const Spacer(),
                     Icon(Icons.shopping_basket_outlined, size: 72, color: context.colors.primary),
                     const SizedBox(height: Space.xl),
-                    Text(l.welcomeTitle,
-                        style: context.text.headlineMedium, textAlign: TextAlign.center),
+                    Text(
+                      l.welcomeTitle,
+                      style: context.text.headlineMedium,
+                      textAlign: TextAlign.center,
+                    ),
                     const SizedBox(height: Space.md),
-                    Text(l.welcomeBody,
-                        style: context.text.bodyLarge, textAlign: TextAlign.center),
+                    Text(l.welcomeBody, style: context.text.bodyLarge, textAlign: TextAlign.center),
                     const SizedBox(height: Space.xxl),
-                    Text(l.chooseLanguage,
-                        style: context.text.titleMedium, textAlign: TextAlign.center),
+                    Text(
+                      l.chooseLanguage,
+                      style: context.text.titleMedium,
+                      textAlign: TextAlign.center,
+                    ),
                     const SizedBox(height: Space.md),
                     SegmentedButton<String>(
                       segments: const [
@@ -61,7 +66,10 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                       onSelectionChanged: (v) => s.setLanguage(v.first),
                     ),
                     const Spacer(),
-                    PrimaryButton(label: l.continueLabel, onPressed: () => setState(() => _step = 1)),
+                    PrimaryButton(
+                      label: l.continueLabel,
+                      onPressed: () => setState(() => _step = 1),
+                    ),
                   ],
                 )
               : Column(
@@ -70,11 +78,17 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     const Spacer(),
                     Icon(Icons.near_me_outlined, size: 72, color: context.colors.primary),
                     const SizedBox(height: Space.xl),
-                    Text(l.allowLocationTitle,
-                        style: context.text.headlineMedium, textAlign: TextAlign.center),
+                    Text(
+                      l.allowLocationTitle,
+                      style: context.text.headlineMedium,
+                      textAlign: TextAlign.center,
+                    ),
                     const SizedBox(height: Space.md),
-                    Text(l.allowLocationBody,
-                        style: context.text.bodyLarge, textAlign: TextAlign.center),
+                    Text(
+                      l.allowLocationBody,
+                      style: context.text.bodyLarge,
+                      textAlign: TextAlign.center,
+                    ),
                     const Spacer(),
                     PrimaryButton(
                       label: l.allowLocation,

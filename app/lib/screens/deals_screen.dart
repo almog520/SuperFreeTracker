@@ -68,9 +68,9 @@ class _DealCard extends StatelessWidget {
     final inList = list.contains(d.product.id);
     return AppCard(
       key: Key('deal-${d.product.id}-${d.store.id}'),
-      onTap: () => Navigator.of(context).push(MaterialPageRoute(
-        builder: (_) => ProductScreen(productId: d.product.id),
-      )),
+      onTap: () =>
+          Navigator.of(context)
+              .push(MaterialPageRoute(builder: (_) => ProductScreen(productId: d.product.id))),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -78,28 +78,37 @@ class _DealCard extends StatelessWidget {
             children: [
               SavingBadge(label: l.savePercent(d.savingPct.round().toString())),
               const SizedBox(width: Space.sm),
-              Text(d.kind == 'price_drop' ? l.priceDrop : l.promotion,
-                  style: context.text.labelMedium
-                      ?.copyWith(color: context.colors.onSurfaceVariant)),
+              Text(
+                d.kind == 'price_drop' ? l.priceDrop : l.promotion,
+                style: context.text.labelMedium?.copyWith(color: context.colors.onSurfaceVariant),
+              ),
             ],
           ),
           const SizedBox(height: Space.sm),
           Text(d.product.nameHe, style: context.text.titleMedium),
-          Text('${he ? d.store.chainNameHe : d.store.chainNameEn} · ${d.store.name} · '
-              '${l.kmAway(formatKm(context, d.store.distanceKm))}',
-              style: context.text.bodySmall?.copyWith(color: context.colors.onSurfaceVariant)),
+          Text(
+            '${isolate(he ? d.store.chainNameHe : d.store.chainNameEn)} · ${isolate(d.store.name)} · '
+            '${isolate(l.kmAway(formatKm(context, d.store.distanceKm)))}',
+            style: context.text.bodySmall?.copyWith(color: context.colors.onSurfaceVariant),
+          ),
           if (d.text != null || d.minQty > 1) ...[
             const SizedBox(height: Space.xs),
-            Text([
-              if (d.text != null) d.text!,
-              if (d.minQty > 1) l.dealMinQty(d.minQty.round().toString()),
-            ].join('  ·  '), style: context.text.bodySmall),
+            Text(
+              [
+                if (d.text != null) isolate(d.text!),
+                if (d.minQty > 1) l.dealMinQty(d.minQty.round().toString()),
+              ].join('  ·  '),
+              style: context.text.bodySmall,
+            ),
           ],
           const SizedBox(height: Space.md),
           Row(
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
-              Expanded(child: PriceText(price: d.dealPrice, regular: d.regularPrice)),
+              Expanded(
+                child: PriceText(price: d.dealPrice, regular: d.regularPrice),
+              ),
+              const SizedBox(width: Space.md),
               FilledButton.tonalIcon(
                 key: Key('deal-add-${d.product.id}'),
                 onPressed: () {
@@ -109,7 +118,7 @@ class _DealCard extends StatelessWidget {
                     ..showSnackBar(SnackBar(content: Text(l.added)));
                 },
                 icon: Icon(inList ? Icons.check : Icons.add),
-                label: Text(inList ? l.added : l.add),
+                label: Text(inList ? l.inList : l.add),
               ),
             ],
           ),

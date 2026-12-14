@@ -62,9 +62,17 @@ extension SftThemeX on BuildContext {
   TextTheme get text => Theme.of(this).textTheme;
 }
 
+/// Heebo reads well in Hebrew and English (SIL Open Font License, assets/fonts/OFL.txt).
+const appFont = 'Heebo';
+
 ThemeData buildTheme(Brightness brightness) {
   final scheme = ColorScheme.fromSeed(seedColor: brandSeed, brightness: brightness);
-  final base = ThemeData(colorScheme: scheme, useMaterial3: true, brightness: brightness);
+  final base = ThemeData(
+    colorScheme: scheme,
+    useMaterial3: true,
+    brightness: brightness,
+    fontFamily: appFont,
+  );
   final shape = RoundedRectangleBorder(borderRadius: BorderRadius.circular(Corner.md));
   const buttonSize = Size(minTapTarget, minTapTarget);
   return base.copyWith(
@@ -92,9 +100,7 @@ ThemeData buildTheme(Brightness brightness) {
     textButtonTheme: TextButtonThemeData(
       style: TextButton.styleFrom(minimumSize: buttonSize, shape: shape),
     ),
-    iconButtonTheme: IconButtonThemeData(
-      style: IconButton.styleFrom(minimumSize: buttonSize),
-    ),
+    iconButtonTheme: IconButtonThemeData(style: IconButton.styleFrom(minimumSize: buttonSize)),
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
       fillColor: scheme.surfaceContainerHighest,

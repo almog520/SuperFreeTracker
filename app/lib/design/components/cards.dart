@@ -19,9 +19,7 @@ class AppCard extends StatelessWidget {
     return Card(
       shape: RoundedRectangleBorder(
         borderRadius: radius,
-        side: highlight
-            ? BorderSide(color: context.colors.primary, width: 2)
-            : BorderSide.none,
+        side: highlight ? BorderSide(color: context.colors.primary, width: 2) : BorderSide.none,
       ),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
@@ -43,10 +41,7 @@ class SectionHeader extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(Space.lg, Space.xl, Space.lg, Space.sm),
       child: Semantics(
         header: true,
-        child: Text(
-          title,
-          style: context.text.titleSmall?.copyWith(color: context.colors.primary),
-        ),
+        child: Text(title, style: context.text.titleSmall?.copyWith(color: context.colors.primary)),
       ),
     );
   }
@@ -87,6 +82,63 @@ class QtyStepper extends StatelessWidget {
           icon: const Icon(Icons.add),
         ),
       ],
+    );
+  }
+}
+
+/// A tappable row: title and subtitle at the start, a price (any height) at the end. Used
+/// instead of ListTile where the end holds a two-line price, which ListTile would clip at
+/// large text sizes.
+class PriceRow extends StatelessWidget {
+  const PriceRow({
+    super.key,
+    required this.title,
+    this.subtitle,
+    required this.price,
+    this.onTap,
+    this.selected = false,
+  });
+
+  final String title;
+  final String? subtitle;
+  final Widget price;
+  final VoidCallback? onTap;
+  final bool selected;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = Theme.of(context).colorScheme;
+    final t = Theme.of(context).textTheme;
+    return Material(
+      color: selected ? c.secondaryContainer : Colors.transparent,
+      borderRadius: BorderRadius.circular(Corner.md),
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(Corner.md),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 64),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: Space.md, vertical: Space.sm),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(title, style: t.titleSmall),
+                      if (subtitle != null && subtitle!.isNotEmpty)
+                        Text(subtitle!, style: t.bodySmall?.copyWith(color: c.onSurfaceVariant)),
+                    ],
+                  ),
+                ),
+                const SizedBox(width: Space.md),
+                price,
+              ],
+            ),
+          ),
+        ),
+      ),
     );
   }
 }

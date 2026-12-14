@@ -13,7 +13,7 @@ class L10nHe extends L10n {
   String get appTitle => 'SuperFreeTracker';
 
   @override
-  String get navList => 'הרשימה שלי';
+  String get navList => 'הרשימה';
 
   @override
   String get navCompare => 'השוואה';
@@ -47,6 +47,9 @@ class L10nHe extends L10n {
 
   @override
   String get addToList => 'הוספה לרשימה';
+
+  @override
+  String get inList => 'ברשימה';
 
   @override
   String get remove => 'הסרה';
@@ -245,13 +248,13 @@ class L10nHe extends L10n {
   String get language => 'שפה';
 
   @override
-  String get languageSystem => 'ברירת המחדל של הטלפון';
+  String get languageSystem => 'כמו בטלפון';
 
   @override
   String get theme => 'ערכת צבעים';
 
   @override
-  String get themeSystem => 'ברירת המחדל של הטלפון';
+  String get themeSystem => 'כמו בטלפון';
 
   @override
   String get themeLight => 'בהירה';

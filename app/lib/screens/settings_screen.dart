@@ -58,9 +58,15 @@ class _SettingsScreenState extends State<SettingsScreen> {
             segments: [
               ButtonSegment(value: ThemeMode.system, label: Text(l.themeSystem)),
               ButtonSegment(
-                  value: ThemeMode.light, icon: const Icon(Icons.light_mode), label: Text(l.themeLight)),
+                value: ThemeMode.light,
+                icon: const Icon(Icons.light_mode),
+                label: Text(l.themeLight),
+              ),
               ButtonSegment(
-                  value: ThemeMode.dark, icon: const Icon(Icons.dark_mode), label: Text(l.themeDark)),
+                value: ThemeMode.dark,
+                icon: const Icon(Icons.dark_mode),
+                label: Text(l.themeDark),
+              ),
             ],
             selected: {s.theme},
             onSelectionChanged: (v) => s.setTheme(v.first),
@@ -73,12 +79,16 @@ class _SettingsScreenState extends State<SettingsScreen> {
               children: [
                 Row(
                   children: [
-                    Icon(s.usingGps ? Icons.my_location : Icons.location_city,
-                        color: context.colors.primary),
+                    Icon(
+                      s.usingGps ? Icons.my_location : Icons.location_city,
+                      color: context.colors.primary,
+                    ),
                     const SizedBox(width: Space.md),
                     Expanded(
-                      child: Text(s.usingGps ? l.locationGps : l.locationHolon,
-                          style: context.text.titleMedium),
+                      child: Text(
+                        s.usingGps ? l.locationGps : l.locationHolon,
+                        style: context.text.titleMedium,
+                      ),
                     ),
                   ],
                 ),
@@ -123,15 +133,20 @@ class _SettingsScreenState extends State<SettingsScreen> {
               ),
               SizedBox(
                 width: 64,
-                child: Text(l.radiusValue(s.radiusKm.round().toString()),
-                    textAlign: TextAlign.end, style: context.text.titleMedium),
+                child: Text(
+                  l.radiusValue(s.radiusKm.round().toString()),
+                  textAlign: TextAlign.end,
+                  style: context.text.titleMedium,
+                ),
               ),
             ],
           ),
           const SizedBox(height: Space.xl),
           SectionHeader(l.clubs),
-          Text(l.clubsHelp,
-              style: context.text.bodyMedium?.copyWith(color: context.colors.onSurfaceVariant)),
+          Text(
+            l.clubsHelp,
+            style: context.text.bodyMedium?.copyWith(color: context.colors.onSurfaceVariant),
+          ),
           const SizedBox(height: Space.sm),
           AsyncView<List<Chain>>(
             load: api.chains,
@@ -146,8 +161,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       onChanged: (v) => s.toggleClub(c.id, v ?? false),
                       title: Text(he ? c.nameHe : c.nameEn),
                       subtitle: Text(
-                          '${he ? ch.nameHe : ch.nameEn} · '
-                          '${c.kind == 'credit_card' ? l.creditCard : l.club}'),
+                        '${he ? ch.nameHe : ch.nameEn} · '
+                        '${c.kind == 'credit_card' ? l.creditCard : l.club}',
+                      ),
                     ),
               ],
             ),

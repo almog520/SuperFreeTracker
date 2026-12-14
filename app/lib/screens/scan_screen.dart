@@ -23,7 +23,12 @@ class _CameraScanner extends StatefulWidget {
 
 class _CameraScannerState extends State<_CameraScanner> {
   final _controller = MobileScannerController(
-    formats: const [BarcodeFormat.ean13, BarcodeFormat.ean8, BarcodeFormat.upcA, BarcodeFormat.upcE],
+    formats: const [
+      BarcodeFormat.ean13,
+      BarcodeFormat.ean8,
+      BarcodeFormat.upcA,
+      BarcodeFormat.upcE,
+    ],
     detectionSpeed: DetectionSpeed.noDuplicates,
   );
 
@@ -86,9 +91,7 @@ class _ScanScreenState extends State<ScanScreen> {
     if (c.isEmpty || _open) return;
     _open = true;
     FocusScope.of(context).unfocus();
-    await Navigator.of(context).push(MaterialPageRoute(
-      builder: (_) => ProductScreen(barcode: c),
-    ));
+    await Navigator.of(context).push(MaterialPageRoute(builder: (_) => ProductScreen(barcode: c)));
     _open = false;
   }
 

@@ -11,10 +11,7 @@ class LoadingView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Center(
-      child: Semantics(
-        label: L10n.of(context).loading,
-        child: const CircularProgressIndicator(),
-      ),
+      child: Semantics(label: L10n.of(context).loading, child: const CircularProgressIndicator()),
     );
   }
 }

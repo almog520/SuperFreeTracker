@@ -16,11 +16,13 @@ Future<void> main() async {
   final PriceApi api = apiUrl.isEmpty
       ? DemoPriceApi(delay: const Duration(milliseconds: 300))
       : HttpPriceApi(apiUrl);
-  runApp(SftApp(
-    api: api,
-    settings: Settings(prefs),
-    list: ShoppingList(prefs),
-    location: GpsLocationService(),
-    demo: apiUrl.isEmpty,
-  ));
+  runApp(
+    SftApp(
+      api: api,
+      settings: Settings(prefs),
+      list: ShoppingList(prefs),
+      location: GpsLocationService(),
+      demo: apiUrl.isEmpty,
+    ),
+  );
 }

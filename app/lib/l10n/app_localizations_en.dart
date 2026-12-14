@@ -50,6 +50,9 @@ class L10nEn extends L10n {
   String get addToList => 'Add to list';
 
   @override
+  String get inList => 'In list';
+
+  @override
   String get remove => 'Remove';
 
   @override
@@ -249,13 +252,13 @@ class L10nEn extends L10n {
   String get language => 'Language';
 
   @override
-  String get languageSystem => 'Phone default';
+  String get languageSystem => 'Phone';
 
   @override
   String get theme => 'Theme';
 
   @override
-  String get themeSystem => 'Phone default';
+  String get themeSystem => 'Phone';
 
   @override
   String get themeLight => 'Light';

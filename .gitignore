@@ -16,7 +16,8 @@ build/
 dist/
 
 # Downloaded data (kept as GitHub Actions artifacts, not in git)
-data/
+/data/
+backend/data/
 out/
 status_logs/
 

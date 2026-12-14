@@ -100,8 +100,7 @@ class _ListScreenState extends State<ListScreen> {
       load: () => api.search(_query),
       builder: (context, products, _) {
         if (products.isEmpty) {
-          return EmptyView(
-              icon: Icons.search_off, title: l.noResults, message: l.noResultsBody);
+          return EmptyView(icon: Icons.search_off, title: l.noResults, message: l.noResultsBody);
         }
         return ListView.separated(
           itemCount: products.length,
@@ -112,9 +111,9 @@ class _ListScreenState extends State<ListScreen> {
               minTileHeight: 64,
               title: Text(p.nameHe),
               subtitle: p.manufacturer == null ? null : Text(p.manufacturer!),
-              onTap: () => Navigator.of(context).push(MaterialPageRoute(
-                builder: (_) => ProductScreen(productId: p.id),
-              )),
+              onTap: () =>
+                  Navigator.of(context)
+                      .push(MaterialPageRoute(builder: (_) => ProductScreen(productId: p.id))),
               trailing: FilledButton.tonalIcon(
                 key: Key('add-${p.id}'),
                 onPressed: () {
@@ -172,13 +171,15 @@ class _ListScreenState extends State<ListScreen> {
                   if (removed == null) return;
                   ScaffoldMessenger.of(context)
                     ..hideCurrentSnackBar()
-                    ..showSnackBar(SnackBar(
-                      content: Text(l.removedItem(e.nameHe)),
-                      action: SnackBarAction(
-                        label: l.undo,
-                        onPressed: () => list.restore(removed.$1, removed.$2),
+                    ..showSnackBar(
+                      SnackBar(
+                        content: Text(l.removedItem(e.nameHe)),
+                        action: SnackBarAction(
+                          label: l.undo,
+                          onPressed: () => list.restore(removed.$1, removed.$2),
+                        ),
                       ),
-                    ));
+                    );
                 },
               ),
             ],

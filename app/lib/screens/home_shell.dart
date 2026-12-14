@@ -59,10 +59,7 @@ class _HomeShellState extends State<HomeShell> {
                 selectedIcon: const Icon(Icons.storefront),
                 label: l.navCompare,
               ),
-              NavigationDestination(
-                icon: const Icon(Icons.qr_code_scanner),
-                label: l.navScan,
-              ),
+              NavigationDestination(icon: const Icon(Icons.qr_code_scanner), label: l.navScan),
               NavigationDestination(
                 icon: const Icon(Icons.local_offer_outlined),
                 selectedIcon: const Icon(Icons.local_offer),

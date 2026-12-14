@@ -172,6 +172,12 @@ abstract class L10n {
   /// **'Add to list'**
   String get addToList;
 
+  /// No description provided for @inList.
+  ///
+  /// In en, this message translates to:
+  /// **'In list'**
+  String get inList;
+
   /// No description provided for @remove.
   ///
   /// In en, this message translates to:
@@ -505,7 +511,7 @@ abstract class L10n {
   /// No description provided for @languageSystem.
   ///
   /// In en, this message translates to:
-  /// **'Phone default'**
+  /// **'Phone'**
   String get languageSystem;
 
   /// No description provided for @theme.
@@ -517,7 +523,7 @@ abstract class L10n {
   /// No description provided for @themeSystem.
   ///
   /// In en, this message translates to:
-  /// **'Phone default'**
+  /// **'Phone'**
   String get themeSystem;
 
   /// No description provided for @themeLight.

@@ -7,13 +7,7 @@ import '../l10n/app_localizations.dart';
 /// Loads with [load] and shows loading, error (with retry) or [builder]. Loads again when
 /// [deps] changes (e.g. the radius or the clubs).
 class AsyncView<T> extends StatefulWidget {
-  const AsyncView({
-    super.key,
-    required this.load,
-    required this.builder,
-    this.deps,
-    this.notFound,
-  });
+  const AsyncView({super.key, required this.load, required this.builder, this.deps, this.notFound});
 
   final Future<T> Function() load;
   final Widget Function(BuildContext context, T data, VoidCallback reload) builder;

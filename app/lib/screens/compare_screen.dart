@@ -40,18 +40,20 @@ class CompareScreen extends StatelessWidget {
                 : AsyncView<(List<StoreTotal>, List<ClubSaving>)>(
                     deps: (
                       Object.hashAll([for (final i in items) Object.hash(i.productId, i.qty)]),
-                      area.radiusKm, area.lat, area.lon, Object.hashAllUnordered(area.clubs),
+                      area.radiusKm,
+                      area.lat,
+                      area.lon,
+                      Object.hashAllUnordered(area.clubs),
                     ),
                     load: () async {
-                      final r = await Future.wait(
-                          [api.compare(items, area), api.clubSavings(items, area)]);
+                      final r = await Future.wait([
+                        api.compare(items, area),
+                        api.clubSavings(items, area),
+                      ]);
                       return (r[0] as List<StoreTotal>, r[1] as List<ClubSaving>);
                     },
-                    builder: (context, data, _) => _Results(
-                      stores: data.$1,
-                      clubs: data.$2,
-                      itemCount: items.length,
-                    ),
+                    builder: (context, data, _) =>
+                        _Results(stores: data.$1, clubs: data.$2, itemCount: items.length),
                   ),
           ),
         ],
@@ -93,8 +95,10 @@ class _Results extends StatelessWidget {
             AppCard(
               child: Row(
                 children: [
-                  Icon(c.kind == 'credit_card' ? Icons.credit_card : Icons.card_membership,
-                      color: context.colors.primary),
+                  Icon(
+                    c.kind == 'credit_card' ? Icons.credit_card : Icons.card_membership,
+                    color: context.colors.primary,
+                  ),
                   const SizedBox(width: Space.md),
                   Expanded(
                     child: Column(
@@ -102,12 +106,16 @@ class _Results extends StatelessWidget {
                       children: [
                         Text(he ? c.nameHe : c.nameEn, style: context.text.titleMedium),
                         const SizedBox(height: Space.xs),
-                        Text(l.clubSaving(formatPrice(context, c.saving)),
-                            style: context.text.bodyMedium
-                                ?.copyWith(color: context.sft.saving)),
-                        Text((he ? c.joinInfoHe : c.joinInfoEn) ?? l.joinInfoUnknown,
-                            style: context.text.bodySmall
-                                ?.copyWith(color: context.colors.onSurfaceVariant)),
+                        Text(
+                          l.clubSaving(formatPrice(context, c.saving)),
+                          style: context.text.bodyMedium?.copyWith(color: context.sft.saving),
+                        ),
+                        Text(
+                          (he ? c.joinInfoHe : c.joinInfoEn) ?? l.joinInfoUnknown,
+                          style: context.text.bodySmall?.copyWith(
+                            color: context.colors.onSurfaceVariant,
+                          ),
+                        ),
                       ],
                     ),
                   ),
@@ -137,9 +145,9 @@ class _StoreCard extends StatelessWidget {
     return AppCard(
       key: Key('store-${s.id}'),
       highlight: best,
-      onTap: () => Navigator.of(context).push(MaterialPageRoute(
-        builder: (_) => StoreDetailScreen(total: total),
-      )),
+      onTap: () =>
+          Navigator.of(context)
+              .push(MaterialPageRoute(builder: (_) => StoreDetailScreen(total: total))),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -147,20 +155,20 @@ class _StoreCard extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                if (best) ...[
-                  SavingBadge(label: l.cheapest),
-                  const SizedBox(height: Space.sm),
-                ],
+                if (best) ...[SavingBadge(label: l.cheapest), const SizedBox(height: Space.sm)],
                 Text(he ? s.chainNameHe : s.chainNameEn, style: context.text.titleMedium),
-                Text(s.name,
-                    style: context.text.bodyMedium
-                        ?.copyWith(color: context.colors.onSurfaceVariant)),
+                Text(
+                  s.name,
+                  style: context.text.bodyMedium?.copyWith(color: context.colors.onSurfaceVariant),
+                ),
                 const SizedBox(height: Space.xs),
                 Text(l.kmAway(formatKm(context, s.distanceKm)), style: context.text.bodySmall),
                 if (total.missing.isNotEmpty) ...[
                   const SizedBox(height: Space.xs),
-                  Text(l.missingItems(total.missing.length),
-                      style: context.text.bodySmall?.copyWith(color: context.sft.warning)),
+                  Text(
+                    l.missingItems(total.missing.length),
+                    style: context.text.bodySmall?.copyWith(color: context.sft.warning),
+                  ),
                 ],
               ],
             ),
@@ -172,8 +180,10 @@ class _StoreCard extends StatelessWidget {
               PriceText(price: total.total, regular: total.regularTotal, large: true),
               if (total.saving > 0) ...[
                 const SizedBox(height: Space.xs),
-                Text(l.youSave(formatPrice(context, total.saving)),
-                    style: context.text.bodySmall?.copyWith(color: context.sft.saving)),
+                Text(
+                  l.youSave(formatPrice(context, total.saving)),
+                  style: context.text.bodySmall?.copyWith(color: context.sft.saving),
+                ),
               ],
             ],
           ),
@@ -210,8 +220,10 @@ class StoreDetailScreen extends StatelessWidget {
                         Text([s.address, s.city].whereType<String>().join(', ')),
                       Text(l.kmAway(formatKm(context, s.distanceKm))),
                       if (s.pricesDate != null)
-                        Text(l.pricesFrom(formatDate(context, s.pricesDate!)),
-                            style: context.text.bodySmall),
+                        Text(
+                          l.pricesFrom(formatDate(context, s.pricesDate!)),
+                          style: context.text.bodySmall,
+                        ),
                     ],
                   ),
                 ),
@@ -221,18 +233,13 @@ class StoreDetailScreen extends StatelessWidget {
           ),
           const SizedBox(height: Space.md),
           for (final line in total.lines)
-            ListTile(
-              contentPadding: EdgeInsets.zero,
-              minTileHeight: 64,
-              title: Text(line.nameHe),
-              subtitle: Text([
+            PriceRow(
+              title: line.nameHe,
+              subtitle: [
                 '× ${line.qty.toStringAsFixed(line.qty % 1 == 0 ? 0 : 2)}',
-                if (line.dealText != null) line.dealText!,
-              ].join('  ·  ')),
-              trailing: PriceText(
-                price: line.total,
-                regular: (line.regular * line.qty).round(),
-              ),
+                if (line.dealText != null) isolate(line.dealText!),
+              ].join('  ·  '),
+              price: PriceText(price: line.total, regular: (line.regular * line.qty).round()),
             ),
         ],
       ),

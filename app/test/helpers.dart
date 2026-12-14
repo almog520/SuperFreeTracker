@@ -21,14 +21,17 @@ class FakeLocation implements LocationService {
 }
 
 /// Stands in for the camera: a button that "reads" [code].
-Widget fakeScanner(BuildContext context, ValueChanged<String> onCode, [String code = coffeeBarcode]) =>
-    Center(
-      child: TextButton(
-        key: const Key('fake-scan'),
-        onPressed: () => onCode(code),
-        child: const Text('scan'),
-      ),
-    );
+Widget fakeScanner(
+  BuildContext context,
+  ValueChanged<String> onCode, [
+  String code = coffeeBarcode,
+]) => Center(
+  child: TextButton(
+    key: const Key('fake-scan'),
+    onPressed: () => onCode(code),
+    child: const Text('scan'),
+  ),
+);
 
 class Harness {
   Harness(this.api, this.settings, this.list);
@@ -63,14 +66,16 @@ Future<Harness> pumpApp(
     final p = DemoPriceApi.productsData.firstWhere((p) => p.id == id);
     list.add(p.id, p.nameHe);
   }
-  await tester.pumpWidget(SftApp(
-    api: demo,
-    settings: settings,
-    list: list,
-    location: location ?? FakeLocation(),
-    demo: true,
-    scanner: fakeScanner,
-  ));
+  await tester.pumpWidget(
+    SftApp(
+      api: demo,
+      settings: settings,
+      list: list,
+      location: location ?? FakeLocation(),
+      demo: true,
+      scanner: fakeScanner,
+    ),
+  );
   await tester.pumpAndSettle();
   return Harness(demo, settings, list);
 }

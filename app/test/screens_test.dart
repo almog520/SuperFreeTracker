@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:superfreetracker/data/api.dart';
 import 'package:superfreetracker/data/demo_api.dart';
+import 'package:superfreetracker/design/components.dart';
 import 'package:superfreetracker/state/app_state.dart';
 
 import 'helpers.dart';
@@ -23,8 +24,11 @@ void main() {
     });
 
     testWidgets('allowing location uses the phone position', (tester) async {
-      final h = await pumpApp(tester,
-          onboarded: false, location: FakeLocation((lat: 32.0, lon: 34.8)));
+      final h = await pumpApp(
+        tester,
+        onboarded: false,
+        location: FakeLocation((lat: 32.0, lon: 34.8)),
+      );
       await tester.tap(find.text(en.continueLabel));
       await tester.pumpAndSettle();
       await tester.tap(find.text(en.allowLocation));
@@ -45,8 +49,12 @@ void main() {
       await tester.pumpAndSettle();
       expect(h.list.items.single.productId, 1);
 
-      await tester.tap(find.byTooltip(MaterialLocalizations.of(
-          tester.element(find.byKey(const Key('search')))).deleteButtonTooltip));
+      await tester.tap(
+        find.byTooltip(
+          MaterialLocalizations.of(tester.element(find.byKey(const Key('search'))))
+              .deleteButtonTooltip,
+        ),
+      );
       await tester.pumpAndSettle();
       expect(find.byKey(const Key('item-1')), findsOneWidget);
 
@@ -145,7 +153,7 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(other);
       await tester.pumpAndSettle();
-      final name = DemoPriceApi.storesData.firstWhere((s) => s.id == 12).name;
+      final name = isolate(DemoPriceApi.storesData.firstWhere((s) => s.id == 12).name);
       expect(find.text(en.priceHistory(name)), findsOneWidget);
     });
   });
