@@ -22,10 +22,19 @@ class GpsLocationService implements LocationService {
     var perm = await Geolocator.checkPermission();
     if (perm == LocationPermission.denied) perm = await Geolocator.requestPermission();
     if (perm == LocationPermission.denied || perm == LocationPermission.deniedForever) return null;
-    final p = await Geolocator.getCurrentPosition(
-      locationSettings: const LocationSettings(accuracy: LocationAccuracy.medium),
-    );
-    return (lat: p.latitude, lon: p.longitude);
+    try {
+      final p = await Geolocator.getCurrentPosition(
+        locationSettings: const LocationSettings(
+          accuracy: LocationAccuracy.medium,
+          timeLimit: Duration(seconds: 15),
+        ),
+      );
+      return (lat: p.latitude, lon: p.longitude);
+    } catch (_) {
+      // No fix in time (indoors, emulator): the last known point is good enough for 5 km.
+      final last = await Geolocator.getLastKnownPosition();
+      return last == null ? null : (lat: last.latitude, lon: last.longitude);
+    }
   }
 }
 
