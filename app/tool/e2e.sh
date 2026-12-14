@@ -11,7 +11,8 @@ dump() {
 }
 for run in 1 2; do
   adb logcat -c || true
-  if "$HOME/.pub-cache/bin/patrol" test -t patrol_test/app_test.dart --verbose; then
+  # A hung emulator must not eat the whole job: each try gets 20 minutes.
+  if timeout 20m "$HOME/.pub-cache/bin/patrol" test -t patrol_test/app_test.dart --verbose; then
     [ "$run" = 2 ] && echo "::warning::E2E passed on the second try; the first run failed (see the log above)."
     exit 0
   fi
