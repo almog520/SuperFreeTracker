@@ -1,9 +1,11 @@
 from sft.chains import BY_KEY, CHAINS, SECTORS
 
 
-def test_nine_chains_from_the_plan_plus_super_pharm():
-    assert len(CHAINS) == 10
-    assert len(BY_KEY) == 10
+def test_nine_chains_from_the_plan_plus_super_pharm_and_six_added_dec_2026():
+    assert len(CHAINS) == 16
+    assert len(BY_KEY) == 16
+    assert BY_KEY["keshet-teamim"].kaggle_file("price_full") == "keshet/price_full_file_keshet.csv"
+    assert BY_KEY["good-pharm"].sector == "pharmacy"
 
 
 def test_keys_are_unique_and_slug_like():
