@@ -1,6 +1,6 @@
 # Promotion audit: raw files vs our deal prices
 
-Generated 2026-12-14T19:03+00:00.
+Generated 2026-12-14T19:06+00:00.
 ## shufersal
 
 Branch 241 (יוניברס בני ברק איילון), 1777 promotions.
