@@ -30,10 +30,15 @@ Future<void> startApp(PatrolIntegrationTester $) async {
   );
 }
 
+/// Grants the system permission dialog. A freshly booted emulator can take a while to show
+/// it, so this looks for up to 45 seconds.
 Future<void> allowIfAsked(PatrolIntegrationTester $) async {
-  if (await $.platform.mobile.isPermissionDialogVisible(timeout: const Duration(seconds: 15))) {
-    await $.platform.mobile.grantPermissionWhenInUse();
-    await $.pumpAndSettle();
+  for (var i = 0; i < 3; i++) {
+    if (await $.platform.mobile.isPermissionDialogVisible(timeout: const Duration(seconds: 15))) {
+      await $.platform.mobile.grantPermissionWhenInUse();
+      await $.pumpAndSettle();
+      return;
+    }
   }
 }
 
