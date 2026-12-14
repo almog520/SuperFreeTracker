@@ -53,6 +53,8 @@ app.include_router(auth_router)
 
 
 def get_conn(request: Request):
+    """A read-only connection. The flag stays on the pooled connection, so the write
+    dependency below turns it off again."""
     with request.app.state.pool.connection() as conn:
         conn.read_only = True
         yield conn
@@ -60,6 +62,7 @@ def get_conn(request: Request):
 
 def get_write_conn(request: Request):
     with request.app.state.pool.connection() as conn:
+        conn.read_only = False
         yield conn
 
 

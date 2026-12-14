@@ -113,3 +113,28 @@ def test_pages_and_app_links(client):
         assert r.headers["cache-control"] == "no-store"
     links = client.get("/.well-known/assetlinks.json").json()
     assert links[0]["target"]["package_name"] == "il.superfreetracker.superfreetracker"
+
+
+def test_settings_save_after_reads_on_the_real_pool(db_url):
+    """Regression: reads mark the pooled connection read-only; a save on the same
+    connection afterwards must still work (it failed on Render with ReadOnlySqlTransaction)."""
+    from psycopg_pool import ConnectionPool
+
+    with psycopg.connect(db_url) as c:
+        migrate(c)
+    pool = ConnectionPool(db_url, min_size=1, max_size=1, open=True)  # one connection, reused
+    app.state.pool = pool
+    app.dependency_overrides[auth.get_verifier] = lambda: auth.TokenVerifier(
+        ISSUER, API, jwk_client=OneKey()
+    )
+    try:
+        client = TestClient(app)  # no "with": keep our pool instead of the app's own
+        h = bearer(token(sub="pool-user"))
+        assert client.get("/me/settings", headers=h).status_code == 200
+        r = client.put("/me/settings", headers=h, json={"language": "he", "items": []})
+        assert r.status_code == 200, r.text
+        assert client.get("/me/settings", headers=h).json()["settings"]["language"] == "he"
+        assert client.get("/chains").status_code == 200  # reads still work afterwards
+    finally:
+        app.dependency_overrides.clear()
+        pool.close()

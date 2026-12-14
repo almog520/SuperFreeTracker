@@ -106,26 +106,37 @@ class Account extends ChangeNotifier {
         return;
       }
       _setUser(await api!.me());
-      final saved = await api!.loadSettings();
-      if (saved == null) {
-        await api!.saveSettings(_payload());
-      } else {
-        _apply(saved);
-      }
-      prefs.setBool(_dirtyKey, false);
       _status = AccountStatus.signedIn;
       _listen();
       notifyListeners();
     } catch (e) {
-      await auth!.signOut();
-      _setUser(null);
-      _status = AccountStatus.signedOut;
-      _problem = e is ApiException && e.kind == ApiErrorKind.offline
-          ? AccountProblem.offline
-          : AccountProblem.failed;
-      _detail = e is SignInFailure ? e.detail : '$e';
-      notifyListeners();
+      await _failSignIn(e);
+      return;
     }
+    // Signed in. A sync problem now must not undo that: keep the phone's copy and save later.
+    try {
+      final saved = await api!.loadSettings();
+      if (saved == null) {
+        await _save();
+      } else {
+        _apply(saved);
+        prefs.setBool(_dirtyKey, false);
+      }
+    } catch (e) {
+      prefs.setBool(_dirtyKey, true);
+      await _handle(e);
+    }
+  }
+
+  Future<void> _failSignIn(Object e) async {
+    await auth!.signOut();
+    _setUser(null);
+    _status = AccountStatus.signedOut;
+    _problem = e is ApiException && e.kind == ApiErrorKind.offline
+        ? AccountProblem.offline
+        : AccountProblem.failed;
+    _detail = e is SignInFailure ? e.detail : '$e';
+    notifyListeners();
   }
 
   Future<void> signOut() async {
