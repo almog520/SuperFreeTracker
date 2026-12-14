@@ -15,14 +15,23 @@ jobs:
     timeout-minutes: 10
     steps:
       - name: API
+        continue-on-error: true
         run: |
+          set +e
+          echo "== waking it (free plan sleeps)"
+          for i in 1 2 3 4; do
+            curl -s -m 60 -o body -w "try $i: HTTP %{http_code} in %{time_total}s\n" "$API/health"
+            grep -q ok body && break
+          done
           for p in /health /chains "/stores/near?lat=32.0158&lon=34.7874&radius_km=5" "/deals?lat=32.0158&lon=34.7874&radius_km=5&limit=3"; do
             echo "== GET $p"
             curl -s -m 90 -o body -w "HTTP %{http_code} in %{time_total}s\n" "$API$p"
             head -c 600 body; echo
           done
       - name: Neon Auth
+        if: always()
         run: |
+          set +e
           for p in /ok /.well-known/jwks.json /get-session /open-api/generate-schema; do
             echo "== GET $p"
             curl -s -m 30 -o body -w "HTTP %{http_code}\n" "$AUTH$p"
