@@ -67,7 +67,15 @@ def test_stale_chain_is_an_error_and_stale_branch_a_warning(conn):
     assert any("1 branches without prices" in m for m in messages(found, "warning"))
     conn.execute("delete from price_load where store_pk = 2")
     errors = messages(check_chain(conn, SHUF, TODAY), "error")
-    assert any("only 0 of 2" in m for m in errors)
+    assert any("only 0 of 1" in m for m in errors)  # branch 2 never published: not counted
+
+
+def test_branches_that_never_published_are_a_warning_not_an_error(conn):
+    load(conn, 1, TODAY, 1000)  # branch 2 has never had a price file
+    promo_seen(conn, 1, TODAY)
+    found = check_chain(conn, SHUF, TODAY)
+    assert messages(found, "error") == []
+    assert any("1 in-area branches have never published" in m for m in messages(found, "warning"))
 
 
 def test_item_count_collapse_and_many_changes(conn):
