@@ -16,6 +16,9 @@ import 'package:superfreetracker/state/app_state.dart';
 final en = lookupL10n(const Locale('en'));
 final he = lookupL10n(const Locale('he'));
 
+/// The notifier the app was started with (initialized, so a tap opens the alerts).
+late AlertNotifier startedNotifier;
+
 Future<SharedPreferences> startApp(PatrolIntegrationTester $) async {
   final prefs = await SharedPreferences.getInstance();
   await prefs.clear();
@@ -23,7 +26,7 @@ Future<SharedPreferences> startApp(PatrolIntegrationTester $) async {
   final list = ShoppingList(prefs);
   // Price-drop notifications as in main.dart: the real scheduler and notifier.
   final alerts = PriceAlerts(prefs);
-  final notifier = AlertNotifier();
+  final notifier = startedNotifier = AlertNotifier();
   await Workmanager().initialize(alertCallbackDispatcher);
   await notifier.init(onTap: alerts.requestOpen);
   await $.pumpWidgetAndSettle(
@@ -152,20 +155,24 @@ void main() {
 
     await openTab($, en.navSettings);
     await $(const Key('alerts-notify')).scrollTo().tap();
-    await allowIfAsked($); // Android 13+: the notification permission
-    await $.pumpAndSettle();
+    await allowIfAsked($); // Android 13+: the notification permission (the test install may
+    await $.pumpAndSettle(); // have granted it already, then no dialog shows)
+    expect(prefs.getBool(PriceAlerts.notifyKey), isTrue, reason: 'the switch did not turn on');
 
     // What the background check does every few hours, run now.
     final ok = await checkAndNotify(
       api: DemoPriceApi(),
       prefs: prefs,
-      show: AlertNotifier().show,
+      show: startedNotifier.show,
       deviceLocale: const Locale('en'),
     );
     expect(ok, isTrue);
     await $.platform.mobile.openNotifications();
     final shown = await $.platform.mobile.getNotifications();
-    expect(shown.any((n) => n.title.contains('חלב')), isTrue);
+    debugPrint(
+      'notifications: ${[for (final n in shown) '${n.appName} | ${n.title} | ${n.content}']}',
+    );
+    expect(shown.any((n) => '${n.title} ${n.content}'.contains('חלב')), isTrue);
     await $.platform.mobile.tapOnNotificationByIndex(0);
     await $(const Key('alert-1')).waitUntilVisible(timeout: const Duration(seconds: 15));
   });
