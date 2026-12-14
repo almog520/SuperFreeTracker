@@ -7,9 +7,11 @@ import '../data/api.dart';
 import '../data/models.dart';
 import '../design/components.dart';
 import '../l10n/app_localizations.dart';
+import '../state/alerts.dart';
 import '../state/app_state.dart';
 import '../widgets/async_view.dart';
 import '../widgets/demo_banner.dart';
+import 'alerts_screen.dart';
 import 'home_shell.dart';
 import 'product_screen.dart';
 
@@ -25,6 +27,18 @@ class _ListScreenState extends State<ListScreen> {
   final _search = TextEditingController();
   Timer? _debounce;
   String _query = '';
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // Ask about price drops for the list as it is now (skipped when nothing changed), once
+    // this frame is built.
+    final items = context.watch<ShoppingList>().items;
+    final area = context.watch<Settings>().area;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) context.read<PriceAlerts>().refresh(context.read<PriceApi>(), items, area);
+    });
+  }
 
   @override
   void dispose() {
@@ -51,7 +65,7 @@ class _ListScreenState extends State<ListScreen> {
     final list = context.watch<ShoppingList>();
     final searching = _query.length >= 2;
     return Scaffold(
-      appBar: AppBar(title: Text(l.navList)),
+      appBar: AppBar(title: Text(l.navList), actions: const [AlertsButton()]),
       body: Column(
         children: [
           const DemoBanner(),
@@ -186,6 +200,28 @@ class _ListScreenState extends State<ListScreen> {
           ),
         );
       },
+    );
+  }
+}
+
+/// A bell with the number of new price drops; opens the alerts.
+class AlertsButton extends StatelessWidget {
+  const AlertsButton({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final l = L10n.of(context);
+    final unseen = context.watch<PriceAlerts>().unseen;
+    return IconButton(
+      key: const Key('alerts-button'),
+      tooltip: l.alertsTooltip,
+      icon: Badge(
+        isLabelVisible: unseen > 0,
+        label: Text('$unseen'),
+        child: Icon(unseen > 0 ? Icons.notifications_active : Icons.notifications_none),
+      ),
+      onPressed: () =>
+          Navigator.of(context).push(MaterialPageRoute(builder: (_) => const AlertsScreen())),
     );
   }
 }

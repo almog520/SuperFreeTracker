@@ -237,5 +237,51 @@
   },
   "appVersionLocal": "Developer build",
   "checkForUpdates": "Check for updates",
-  "upToDate": "You have the latest version."
+  "upToDate": "You have the latest version.",
+  "alertsTitle": "Price drops",
+  "alertsTooltip": "Price drops on your list",
+  "alertsEmptyTitle": "No price drops this week",
+  "alertsEmptyBody": "We check the items on your list at the branches near you, and show here when one gets cheaper.",
+  "alertWas": "Best nearby a week ago: {price}",
+  "@alertWas": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "alertNew": "New",
+  "alertNotifyOne": "{name} is now {price}",
+  "@alertNotifyOne": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "alertNotifyAt": "{pct}% cheaper than a week ago, at {store}",
+  "@alertNotifyAt": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      },
+      "store": {
+        "type": "String"
+      }
+    }
+  },
+  "alertNotifyMany": "{count} items on your list got cheaper",
+  "@alertNotifyMany": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "alertsNotify": "Notify me about price drops",
+  "alertsNotifyBody": "Checks your list a few times a day, even when the app is closed.",
+  "alertsNotifyDenied": "Notifications are blocked. Allow them in the phone's settings."
 }

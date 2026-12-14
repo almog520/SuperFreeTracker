@@ -1,0 +1,3 @@
+/// The API's address is built into the APK: flutter build apk --dart-define=API_URL=https://...
+/// Without it the app runs on sample data and says so.
+const apiUrl = String.fromEnvironment('API_URL');

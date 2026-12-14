@@ -203,6 +203,41 @@ def test_deals(client, db):
     assert ("ביצים L", 990) in {(d["product"]["name_he"], d["deal_price"]) for d in with_card}
 
 
+def test_alerts_price_drop_and_new_deals(client, db):
+    ids, card = db.ids, db.clubs[CARD[1]]
+    body = HOLON | {
+        "since": "2026-12-07",
+        "items": [{"product_id": ids["milk"]}, {"product_id": ids["bread"], "qty": 2},
+                  {"product_id": ids["eggs"]}, {"product_id": ids["coffee"]},
+                  {"product_id": ids["cola"]}],
+    }  # fmt: skip
+    r = client.post("/alerts", json=body).json()
+    assert r["since"] == "2026-12-07"
+    got = {a["product"]["name_he"]: a for a in r["alerts"]}
+    # Milk: 7.90 on Dec 7, 6.90 today. Bread: 2 for 18 is new and below every past price.
+    # Coffee's "sale" is fake, eggs need the card, cola had no price on Dec 7.
+    assert set(got) == {"חלב 3%", "לחם אחיד"}
+    milk = got["חלב 3%"]
+    assert (milk["kind"], milk["price"], milk["was_price"], milk["saving"]) == (
+        "price_drop", 690, 790, 100)  # fmt: skip
+    assert milk["store"]["store_id"] == 1 and milk["drop_pct"] == 12.7
+    bread = got["לחם אחיד"]
+    assert (bread["kind"], bread["price"], bread["deal_text"]) == ("deal", 900, "2 ב-18")
+    assert [a["product"]["name_he"] for a in r["alerts"]] == ["חלב 3%", "לחם אחיד"]
+
+    with_card = client.post("/alerts", json=body | {"clubs": [card]}).json()["alerts"]
+    assert with_card[0]["product"]["name_he"] == "ביצים L" and with_card[0]["price"] == 990
+
+    # One bread alone doesn't get "2 for 18"; a 15% floor leaves out milk's 12.7%.
+    body["items"][1]["qty"] = 1
+    # (Tiv Taam's bread at 9.00 is not a drop: that branch had no bread price on Dec 7.)
+    names = [a["product"]["name_he"] for a in client.post("/alerts", json=body).json()["alerts"]]
+    assert names == ["חלב 3%"]
+    assert client.post("/alerts", json=body | {"min_drop_pct": 15}).json()["alerts"] == []
+    # Since yesterday: milk was already 6.90, nothing new.
+    assert client.post("/alerts", json=body | {"since": "2026-12-12"}).json()["alerts"] == []
+
+
 def test_sector_filter_leaves_out_pharmacies(client, db):
     db.execute(
         "insert into chain (chain_key, name_en, name_he, gs1_chain_id, source, sector)"

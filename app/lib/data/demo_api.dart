@@ -109,6 +109,13 @@ class DemoPriceApi implements PriceApi {
     (5, 11): (2790, null, 'קפה במבצע', 'fake'),
   };
 
+  /// product -> (store, price now, best price nearby a week ago, kind, deal text)
+  static const alertsData = {
+    1: (12, 650, 690, 'price_drop', null),
+    6: (12, 850, 990, 'price_drop', null),
+    2: (11, 900, 1000, 'deal', '2 ב-18'),
+  };
+
   Future<T> _run<T>(T Function() f) async {
     if (delay > Duration.zero) await Future<void>.delayed(delay);
     final fail = failWith;
@@ -307,5 +314,25 @@ class DemoPriceApi implements PriceApi {
     });
     out.sort((a, b) => b.savingPct.compareTo(a.savingPct));
     return out;
+  });
+
+  @override
+  Future<List<PriceAlert>> alerts(List<ListEntry> items, Area area, {DateTime? since}) => _run(() {
+    final near = {for (final s in _near(area)) s.id};
+    return [
+      for (final i in items)
+        if (alertsData[i.productId] case final a? when near.contains(a.$1))
+          PriceAlert(
+            product: productsData.firstWhere((p) => p.id == i.productId),
+            store: _store(a.$1),
+            kind: a.$4,
+            price: a.$2,
+            regularPrice: regular[i.productId]![a.$1],
+            wasPrice: a.$3,
+            dropPct: ((a.$3 - a.$2) * 1000 / a.$3).round() / 10,
+            dealText: a.$5,
+            verdict: 'real',
+          ),
+    ]..sort((a, b) => b.dropPct.compareTo(a.dropPct));
   });
 }

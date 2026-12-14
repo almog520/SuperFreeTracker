@@ -196,6 +196,10 @@ void main() {
       await tester.tap(club);
       await tester.pumpAndSettle();
       expect(h.settings.clubs, {2});
+      // The price-drop section sits between the radius and the clubs: scroll back up.
+      await tester.scrollUntilVisible(find.byKey(const Key('radius')), -200);
+      await tester.drag(find.byType(Scrollable).first, const Offset(0, 200));
+      await tester.pumpAndSettle();
       await tester.drag(find.byKey(const Key('radius')), const Offset(-500, 0));
       await tester.pumpAndSettle();
       expect(h.settings.radiusKm, lessThan(5));
