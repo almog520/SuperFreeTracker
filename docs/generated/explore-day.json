@@ -1,6 +1,6 @@
 {
-  "checked_at": "2026-12-13T19:21:32.808539+00:00",
-  "runner": "GitHub Actions 1000000016",
+  "checked_at": "2026-12-14T18:59:22.708090+00:00",
+  "runner": "GitHub Actions 1000000278",
   "gov_roster": [
     {
       "slug": "shufersal",
@@ -240,14 +240,14 @@
         "Stores": 1
       },
       "newest_file_names": {
-        "Price": "Price7290027600007-001-001-20261213-210000.gz",
-        "PriceFull": "PriceFull7290027600007-001-001-20261213-030000.gz",
+        "Price": "Price7290027600007-001-001-20261214-200000.gz",
+        "PriceFull": "PriceFull7290027600007-001-001-20261214-030000.gz",
         "Promo": "Promo7290027600007-000-878-20261207-010000.gz",
-        "PromoFull": "PromoFull7290027600007-000-878-20261213-030000.gz",
-        "Stores": "Stores7290027600007-000-20261213-020.gz"
+        "PromoFull": "PromoFull7290027600007-000-878-20261214-030000.gz",
+        "Stores": "Stores7290027600007-000-20261214-020.gz"
       },
       "stores": {
-        "file": "Stores7290027600007-000-20261213-020.gz",
+        "file": "Stores7290027600007-000-20261214-020.gz",
         "total": 416,
         "in_area_by_city_name": 77,
         "city_is_numeric_code": 415,
@@ -332,34 +332,34 @@
         "sub_chain_name": "שופרסל שלי"
       },
       "price_file": {
-        "file": "PriceFull7290027600007-001-287-20261213-030000.gz",
-        "bytes": 276396
+        "file": "PriceFull7290027600007-001-287-20261214-030000.gz",
+        "bytes": 276888
       },
       "prices": {
-        "items": 5313,
-        "barcoded": 5256,
+        "items": 5321,
+        "barcoded": 5264,
         "internal_codes": 57,
-        "weighted": 348,
+        "weighted": 349,
         "item_type_counts": {
-          "1": 5312,
+          "1": 5320,
           "0": 1
         },
         "unit_of_measure_top": [
           [
             "100 גרם",
-            3002
+            3004
           ],
           [
             "100 מיליליטר",
-            773
+            775
           ],
           [
             "יחידות",
-            556
+            558
           ],
           [
             "1קילוגרם",
-            495
+            497
           ],
           [
             "1ליטר",
@@ -451,17 +451,17 @@
         ]
       },
       "promo_file": {
-        "file": "PromoFull7290027600007-001-287-20261213-030000.gz",
-        "bytes": 118327
+        "file": "PromoFull7290027600007-001-287-20261214-030000.gz",
+        "bytes": 118524
       },
       "promos": {
-        "promotions": 1200,
-        "promotion_item_rows": 6567,
+        "promotions": 1216,
+        "promotion_item_rows": 6545,
         "club_only": 1,
         "club_labels": [
           [
             "0 - כלל הלקוחות",
-            1199
+            1215
           ],
           [
             "2 - מועדון אשראי של הקמעונאי",
@@ -471,26 +471,26 @@
         "reward_types": [
           [
             "10",
-            542
+            535
           ],
           [
             "3",
-            370
+            362
           ],
           [
             "1",
-            175
+            172
           ],
           [
             "2",
-            68
+            104
           ],
           [
             "0",
-            45
+            43
           ]
         ],
-        "with_min_qty_over_1": 722,
+        "with_min_qty_over_1": 712,
         "with_min_purchase_amount": 0,
         "is_coupon": 110,
         "sample_descriptions": [
@@ -505,28 +505,28 @@
         ]
       },
       "status": "ok",
-      "seconds": 16.0
+      "seconds": 9.1
     },
     {
       "key": "rami-levy",
       "name": "Rami Levy",
       "ip_slug": "rami-levy",
       "files_listed_by_type": {
-        "PromoFull": 392,
-        "PriceFull": 392,
-        "Promo": 888,
-        "Price": 1630,
+        "Price": 1622,
+        "PromoFull": 400,
+        "PriceFull": 400,
+        "Promo": 785,
         "Stores": 3
       },
       "newest_file_names": {
-        "PromoFull": "PromoFull7290058140886-001-732-20261213-211154.gz",
-        "PriceFull": "PriceFull7290058140886-001-732-20261213-211130.gz",
-        "Promo": "Promo7290058140886-001-022-20261213-210114.gz",
-        "Price": "Price7290058140886-001-203-20261213-210020.gz",
-        "Stores": "Stores7290058140886-000-20261213-050500.xml"
+        "Price": "Price7290058140886-001-717-20261214-210019.gz",
+        "PromoFull": "PromoFull7290058140886-001-732-20261214-201152.gz",
+        "PriceFull": "PriceFull7290058140886-001-732-20261214-201130.gz",
+        "Promo": "Promo7290058140886-001-022-20261214-190056.gz",
+        "Stores": "Stores7290058140886-000-20261214-050500.xml"
       },
       "stores": {
-        "file": "Stores7290058140886-000-20261213-050500.xml",
+        "file": "Stores7290058140886-000-20261214-050500.xml",
         "total": 99,
         "in_area_by_city_name": 14,
         "city_is_numeric_code": 99,
@@ -611,16 +611,16 @@
         "sub_chain_name": "1"
       },
       "price_file": {
-        "file": "PriceFull7290058140886-001-016-20261213-180030.gz",
-        "bytes": 1058201
+        "file": "PriceFull7290058140886-001-016-20261214-180011.gz",
+        "bytes": 1050599
       },
       "prices": {
-        "items": 13561,
-        "barcoded": 13246,
+        "items": 13564,
+        "barcoded": 13249,
         "internal_codes": 315,
-        "weighted": 659,
+        "weighted": 660,
         "item_type_counts": {
-          "1": 13561
+          "1": 13564
         },
         "unit_of_measure_top": [
           [
@@ -629,7 +629,7 @@
           ],
           [
             "יחידות",
-            3412
+            3413
           ],
           [
             "100 מיליליטר",
@@ -637,7 +637,7 @@
           ],
           [
             "קילוגרם",
-            982
+            983
           ],
           [
             "ליטר",
@@ -681,70 +681,70 @@
         },
         "sample": [
           {
-            "item_code": "7290000051002",
+            "item_code": "7290019611028",
             "item_type": "1",
-            "name": "עגבניה",
-            "manufacturer": "לא ידוע",
-            "manufacture_country": "לא ידוע",
-            "manufacturer_description": "עגבניה",
-            "unit_qty": "קילוגרם",
+            "name": "מרכך כביסה מרוכז 1 ל",
+            "manufacturer": "סאסאטק",
+            "manufacture_country": "ישראל",
+            "manufacturer_description": "מרכך כביסה מרוכז 1 ל",
+            "unit_qty": "לא ידוע",
             "quantity": "1.00",
-            "unit_of_measure": "קילוגרם",
-            "is_weighted": "True",
-            "price": "8.90",
-            "unit_price": "8.90",
+            "unit_of_measure": "ליטר",
+            "is_weighted": "False",
+            "price": "19.90",
+            "unit_price": "19.90",
             "allow_discount": "True",
-            "price_update_time": "2026-12-13 08:30:50",
-            "last_sale_time": "2026-09-28 15:58:15"
+            "price_update_time": "2025-02-09 07:37:16",
+            "last_sale_time": "2026-12-14 16:40:26"
           },
           {
-            "item_code": "7290000799802",
+            "item_code": "7290120126770",
             "item_type": "1",
-            "name": "פיקדון שישיה 1.8 ש\"ח",
+            "name": "טישו דו שכבתי רמי לו",
             "manufacturer": "לא ידוע",
             "manufacture_country": "לא ידוע",
-            "manufacturer_description": "פיקדון שישיה 1.8 ש\"ח",
+            "manufacturer_description": "טישו דו שכבתי רמי לו",
             "unit_qty": "יחידות",
             "quantity": "1.00",
             "unit_of_measure": "יחידות",
             "is_weighted": "False",
-            "price": "1.80",
-            "unit_price": "1.80",
+            "price": "5.90",
+            "unit_price": "5.90",
             "allow_discount": "True",
-            "price_update_time": "2018-04-08 11:30:49",
-            "last_sale_time": "2026-12-13 17:58:28"
+            "price_update_time": "2025-07-30 07:51:10",
+            "last_sale_time": "2026-12-14 14:06:17"
           },
           {
-            "item_code": "7290002133506",
+            "item_code": "8700216965484",
             "item_type": "1",
-            "name": "יוגורט של פעם חלב עי",
-            "manufacturer": "מחלבת השומרון",
-            "manufacture_country": "ישראל",
-            "manufacturer_description": "יוגורט של פעם חלב עי",
-            "unit_qty": "מיליליטר",
-            "quantity": "400.00",
-            "unit_of_measure": "100 מיליליטר",
+            "name": "אבקת כביסה אריאל שוש",
+            "manufacturer": "לא ידוע",
+            "manufacture_country": "צכיה",
+            "manufacturer_description": "אבקת כביסה אריאל שוש",
+            "unit_qty": "קילוגרם",
+            "quantity": "9.00",
+            "unit_of_measure": "קילוגרם",
             "is_weighted": "False",
-            "price": "15.90",
-            "unit_price": "3.98",
+            "price": "69.90",
+            "unit_price": "7.77",
             "allow_discount": "True",
-            "price_update_time": "2025-08-05 13:31:10",
-            "last_sale_time": "2026-12-13 14:26:25"
+            "price_update_time": "2025-06-03 11:11:17",
+            "last_sale_time": "2026-12-13 19:57:20"
           }
         ]
       },
       "promo_file": {
-        "file": "PromoFull7290058140886-001-016-20261213-180120.gz",
-        "bytes": 375110
+        "file": "PromoFull7290058140886-001-016-20261214-120102.gz",
+        "bytes": 359453
       },
       "promos": {
-        "promotions": 2540,
-        "promotion_item_rows": 13718,
+        "promotions": 2544,
+        "promotion_item_rows": 13754,
         "club_only": 19,
         "club_labels": [
           [
             "0",
-            2521
+            2525
           ],
           [
             "((2=מועדון לקוחות אשראי))&(3=תווי זיכוי מימוש|3=עיגול אגורות|3=מולטיפס תו רמי לוי)",
@@ -766,41 +766,41 @@
         "reward_types": [
           [
             "3",
-            1234
+            1225
           ],
           [
             "10",
-            807
+            805
           ],
           [
             "1",
-            233
+            236
           ],
           [
             "2",
-            216
+            214
           ],
           [
             "0",
-            50
+            64
           ]
         ],
-        "with_min_qty_over_1": 942,
+        "with_min_qty_over_1": 948,
         "with_min_purchase_amount": 0,
         "is_coupon": 338,
         "sample_descriptions": [
           "קופון סופגניות 15 יח ב 1ש ח",
           "פטריות חתוכות/שלמות רמי לוי 2ב8.90",
           "באלג יו פסטה 500גר טעמן 4ב11",
+          "כרוב לבן ב2.9 מוגבל ל3",
           "לבבות חסה קיסר א.אדמה 2ב15.90",
           "מארז קופסאות 24 חלקים ב-79.90 ש ח",
           "פלפל צהוב ב5.9 מוגבל ל3",
-          "בצל יבש ב3.9 מוגבל ל3",
-          "פלפל אדום ב5.9 מוגבל ל3"
+          "פמפרס פרמיום ב19.90 מעל 75 מו3"
         ]
       },
       "status": "ok",
-      "seconds": 38.6
+      "seconds": 6.3
     },
     {
       "key": "victory",
@@ -809,28 +809,28 @@
       "status": "error",
       "error": "PortalError: GET https://laibcatalog.co.il/webapi/api/getfiles failed after 3 attempts: timed out",
       "trace": "Traceback (most recent call last):\n  File \"/home/runner/work/SuperFreeTracker/SuperFreeTracker/backend/scripts/explore_day.py\", line 135, in explore_chain\n    for ref in adapter.iter_files():\n               ^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/israeli_prices/chains/laib.py\", line 34, in iter_files\n    resp = self.client.get(\n           ^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/israeli_prices/core/http.py\", line 38, in get\n    return self._request(\"GET\", url, params=params)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/israeli_prices/core/http.py\", line 62, in _request\n    raise PortalError(\nisraeli_prices.exceptions.PortalError: GET https://laibcatalog.co.il/webapi/api/getfiles failed after 3 attempts: timed out\n",
-      "seconds": 93.4
+      "seconds": 94.0
     },
     {
       "key": "yochananof",
       "name": "Yochananof",
       "ip_slug": "yochananof",
       "files_listed_by_type": {
-        "Promo": 610,
-        "Price": 558,
+        "Promo": 515,
+        "Price": 654,
         "Stores": 3,
         "PromoFull": 47,
         "PriceFull": 66
       },
       "newest_file_names": {
-        "Promo": "Promo7290803800003-000-073-20261213-204000.gz",
-        "Price": "Price7290803800003-000-073-20261213-204000.gz",
-        "Stores": "Stores7290803800003-000-20261213-010001.xml",
-        "PromoFull": "PromoFull7290803800003-000-073-20261213-004033.gz",
-        "PriceFull": "PriceFull7290803800003-000-073-20261213-004033.gz"
+        "Promo": "Promo7290803800003-000-073-20261214-203959.gz",
+        "Price": "Price7290803800003-000-073-20261214-203959.gz",
+        "Stores": "Stores7290803800003-000-20261214-010000.xml",
+        "PromoFull": "PromoFull7290803800003-000-073-20261214-004032.gz",
+        "PriceFull": "PriceFull7290803800003-000-073-20261214-004032.gz"
       },
       "stores": {
-        "file": "Stores7290803800003-000-20261213-010001.xml",
+        "file": "Stores7290803800003-000-20261214-010000.xml",
         "total": 51,
         "in_area_by_city_name": 10,
         "city_is_numeric_code": 51,
@@ -915,16 +915,16 @@
         "sub_chain_name": "1"
       },
       "price_file": {
-        "file": "PriceFull7290803800003-000-001-20261213-004033.gz",
-        "bytes": 496931
+        "file": "PriceFull7290803800003-000-001-20261214-004032.gz",
+        "bytes": 496799
       },
       "prices": {
-        "items": 10678,
+        "items": 10677,
         "barcoded": 10143,
-        "internal_codes": 535,
+        "internal_codes": 534,
         "weighted": 664,
         "item_type_counts": {
-          "0": 413,
+          "0": 412,
           "1": 10265
         },
         "unit_of_measure_top": [
@@ -934,7 +934,7 @@
           ],
           [
             "יחידות",
-            1887
+            1886
           ],
           [
             "100 מיליליטר",
@@ -1032,17 +1032,17 @@
         ]
       },
       "promo_file": {
-        "file": "PromoFull7290803800003-000-001-20261213-004033.gz",
-        "bytes": 103010
+        "file": "PromoFull7290803800003-000-001-20261214-004032.gz",
+        "bytes": 103517
       },
       "promos": {
-        "promotions": 1367,
-        "promotion_item_rows": 4237,
+        "promotions": 1372,
+        "promotion_item_rows": 4224,
         "club_only": 13,
         "club_labels": [
           [
             "0 - כלל הלקוחות",
-            1354
+            1359
           ],
           [
             "1 - מועדון עובדים",
@@ -1052,15 +1052,15 @@
         "reward_types": [
           [
             "10",
-            632
+            628
           ],
           [
             "3",
-            498
+            501
           ],
           [
             "1",
-            205
+            211
           ],
           [
             "2",
@@ -1071,7 +1071,7 @@
             16
           ]
         ],
-        "with_min_qty_over_1": 836,
+        "with_min_qty_over_1": 838,
         "with_min_purchase_amount": 0,
         "is_coupon": 24,
         "sample_descriptions": [
@@ -1086,28 +1086,28 @@
         ]
       },
       "status": "ok",
-      "seconds": 6.4
+      "seconds": 5.0
     },
     {
       "key": "osher-ad",
       "name": "Osher Ad",
       "ip_slug": "osher-ad",
       "files_listed_by_type": {
-        "Promo": 176,
-        "Price": 188,
+        "Price": 187,
+        "Promo": 161,
         "PromoFull": 72,
         "PriceFull": 72,
         "Stores": 3
       },
       "newest_file_names": {
-        "Promo": "Promo7290103152017-001-001-20261213-200102.gz",
-        "Price": "Price7290103152017-001-034-20261213-200014.gz",
-        "PromoFull": "PromoFull7290103152017-001-013-20261213-141527.gz",
-        "PriceFull": "PriceFull7290103152017-001-013-20261213-141502.gz",
-        "Stores": "Stores7290103152017-000-20261213-080500.xml"
+        "Price": "Price7290103152017-001-032-20261214-210012.gz",
+        "Promo": "Promo7290103152017-001-001-20261214-200046.gz",
+        "PromoFull": "PromoFull7290103152017-001-013-20261214-141526.gz",
+        "PriceFull": "PriceFull7290103152017-001-013-20261214-141501.gz",
+        "Stores": "Stores7290103152017-000-20261214-080500.xml"
       },
       "stores": {
-        "file": "Stores7290103152017-000-20261213-080500.xml",
+        "file": "Stores7290103152017-000-20261214-080500.xml",
         "total": 24,
         "in_area_by_city_name": 6,
         "city_is_numeric_code": 24,
@@ -1192,38 +1192,38 @@
         "sub_chain_name": "1"
       },
       "price_file": {
-        "file": "PriceFull7290103152017-001-011-20261213-140501.gz",
-        "bytes": 435320
+        "file": "PriceFull7290103152017-001-011-20261214-140501.gz",
+        "bytes": 435404
       },
       "prices": {
-        "items": 5987,
-        "barcoded": 5841,
+        "items": 5982,
+        "barcoded": 5836,
         "internal_codes": 146,
-        "weighted": 557,
+        "weighted": 559,
         "item_type_counts": {
-          "1": 5984,
+          "1": 5979,
           "0": 3
         },
         "unit_of_measure_top": [
           [
             "100 גרם",
-            2777
+            2774
           ],
           [
             "יחידה",
-            1506
+            1508
           ],
           [
             "ליטר",
-            644
+            643
           ],
           [
             "100 מ\"ל",
-            632
+            631
           ],
           [
             "ק\"ג",
-            382
+            380
           ],
           [
             "מטר",
@@ -1263,91 +1263,91 @@
         },
         "sample": [
           {
-            "item_code": "7290107947473",
+            "item_code": "7290122783520",
             "item_type": "1",
-            "name": "מאגדת אנרג'י תחתית פ",
-            "manufacturer": "שטראוס",
+            "name": "סירופ ויטמינצ'יק בטע",
+            "manufacturer": "אסם",
             "manufacture_country": "ישראל",
-            "manufacturer_description": "מאגדת אנרג'י תחתית פ",
-            "unit_qty": "גרם",
-            "quantity": "198.00",
-            "unit_of_measure": "100 גרם",
+            "manufacturer_description": "סירופ ויטמינצ'יק בטע",
+            "unit_qty": "לא ידוע",
+            "quantity": "1.00",
+            "unit_of_measure": "ליטר",
             "is_weighted": "False",
-            "price": "12.80",
-            "unit_price": "6.46",
+            "price": "12.90",
+            "unit_price": "12.90",
             "allow_discount": "True",
-            "price_update_time": "2019-11-06 15:05:48",
-            "last_sale_time": "2026-11-18 22:37:36"
+            "price_update_time": "2026-10-19 08:34:16",
+            "last_sale_time": "2026-12-14 13:36:12"
           },
           {
-            "item_code": "7290110563851",
+            "item_code": "7290004263799",
             "item_type": "1",
-            "name": "מאגדת אנרג'י תחתית ח",
-            "manufacturer": "שטראוס",
+            "name": "בשר מס 5 צלי כתף קפו",
+            "manufacturer": "עטרה",
             "manufacture_country": "ישראל",
-            "manufacturer_description": "מאגדת אנרג'י תחתית ח",
-            "unit_qty": "גרם",
-            "quantity": "144.00",
-            "unit_of_measure": "100 גרם",
-            "is_weighted": "False",
-            "price": "12.80",
-            "unit_price": "8.89",
+            "manufacturer_description": "בשר מס 5 צלי כתף קפו",
+            "unit_qty": "יחידות",
+            "quantity": "1.00",
+            "unit_of_measure": "יחידה",
+            "is_weighted": "True",
+            "price": "89.90",
+            "unit_price": "89.90",
             "allow_discount": "True",
-            "price_update_time": "2018-06-27 10:35:13",
-            "last_sale_time": "2026-12-13 13:48:00"
+            "price_update_time": "2026-05-17 11:47:39",
+            "last_sale_time": "2026-12-13 22:09:57"
           },
           {
-            "item_code": "7290107646826",
+            "item_code": "7290122783544",
             "item_type": "1",
-            "name": "מארז חטיף דגנים שוגי",
-            "manufacturer": "יוניליוור",
+            "name": "סירופ ויטמינצ'יק בטע",
+            "manufacturer": "אסם",
             "manufacture_country": "ישראל",
-            "manufacturer_description": "מארז חטיף דגנים שוגי",
-            "unit_qty": "גרם",
-            "quantity": "188.00",
-            "unit_of_measure": "100 גרם",
+            "manufacturer_description": "סירופ ויטמינצ'יק בטע",
+            "unit_qty": "לא ידוע",
+            "quantity": "1.00",
+            "unit_of_measure": "ליטר",
             "is_weighted": "False",
-            "price": "14.90",
-            "unit_price": "7.93",
+            "price": "12.90",
+            "unit_price": "12.90",
             "allow_discount": "True",
-            "price_update_time": "2025-06-08 09:35:15",
-            "last_sale_time": "2026-12-13 13:49:42"
+            "price_update_time": "2026-10-19 08:34:17",
+            "last_sale_time": "2026-11-08 14:22:38"
           }
         ]
       },
       "promo_file": {
-        "file": "PromoFull7290103152017-001-011-20261213-140529.gz",
-        "bytes": 103994
+        "file": "PromoFull7290103152017-001-011-20261214-140534.gz",
+        "bytes": 105765
       },
       "promos": {
-        "promotions": 728,
-        "promotion_item_rows": 2872,
+        "promotions": 781,
+        "promotion_item_rows": 3058,
         "club_only": 0,
         "club_labels": [
           [
             "0",
-            728
+            781
           ]
         ],
         "reward_types": [
           [
             "10",
-            441
+            474
           ],
           [
             "1",
-            209
+            216
           ],
           [
             "3",
-            77
+            90
           ],
           [
             "6",
             1
           ]
         ],
-        "with_min_qty_over_1": 660,
+        "with_min_qty_over_1": 701,
         "with_min_purchase_amount": 0,
         "is_coupon": 0,
         "sample_descriptions": [
@@ -1362,7 +1362,7 @@
         ]
       },
       "status": "ok",
-      "seconds": 8.3
+      "seconds": 3.5
     },
     {
       "key": "yeinot-bitan",
@@ -1371,7 +1371,7 @@
       "status": "error",
       "error": "PortalError: GET https://prices.carrefour.co.il/ failed after 3 attempts: timed out",
       "trace": "Traceback (most recent call last):\n  File \"/home/runner/work/SuperFreeTracker/SuperFreeTracker/backend/scripts/explore_day.py\", line 135, in explore_chain\n    for ref in adapter.iter_files():\n               ^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/israeli_prices/chains/carrefour.py\", line 43, in iter_files\n    page = self.client.get(f\"{BASE_URL}/\").text\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/israeli_prices/core/http.py\", line 38, in get\n    return self._request(\"GET\", url, params=params)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/israeli_prices/core/http.py\", line 62, in _request\n    raise PortalError(\nisraeli_prices.exceptions.PortalError: GET https://prices.carrefour.co.il/ failed after 3 attempts: timed out\n",
-      "seconds": 93.1
+      "seconds": 93.2
     },
     {
       "key": "hatzi-hinam",
@@ -1387,21 +1387,21 @@
       "name": "Tiv Taam",
       "ip_slug": "tiv-taam",
       "files_listed_by_type": {
-        "Promo": 308,
-        "Price": 412,
-        "PromoFull": 161,
-        "PriceFull": 163,
-        "Stores": 3
+        "Promo": 583,
+        "Price": 281,
+        "Stores": 3,
+        "PromoFull": 108,
+        "PriceFull": 108
       },
       "newest_file_names": {
-        "Promo": "Promo7290873255550-000-519-20261213-204004.gz",
-        "Price": "Price7290873255550-000-519-20261213-204004.gz",
-        "PromoFull": "PromoFull7290873255550-000-523-20261213-120145.gz",
-        "PriceFull": "PriceFull7290873255550-000-523-20261213-120145.gz",
-        "Stores": "Stores7290873255550-000-20261213-050506.xml"
+        "Promo": "Promo7290873255550-000-519-20261214-204004.gz",
+        "Price": "Price7290873255550-000-519-20261214-204004.gz",
+        "Stores": "Stores7290873255550-000-20261214-050503.xml",
+        "PromoFull": "PromoFull7290873255550-000-523-20261214-031705.gz",
+        "PriceFull": "PriceFull7290873255550-000-523-20261214-031705.gz"
       },
       "stores": {
-        "file": "Stores7290873255550-000-20261213-050506.xml",
+        "file": "Stores7290873255550-000-20261214-050503.xml",
         "total": 54,
         "in_area_by_city_name": 10,
         "city_is_numeric_code": 54,
@@ -1486,38 +1486,38 @@
         "sub_chain_name": "1"
       },
       "price_file": {
-        "file": "PriceFull7290873255550-000-006-20261213-120145.gz",
-        "bytes": 805215
+        "file": "PriceFull7290873255550-000-006-20261214-031705.gz",
+        "bytes": 803282
       },
       "prices": {
-        "items": 16003,
-        "barcoded": 14982,
-        "internal_codes": 1021,
-        "weighted": 892,
+        "items": 15952,
+        "barcoded": 14939,
+        "internal_codes": 1013,
+        "weighted": 888,
         "item_type_counts": {
-          "1": 15348,
-          "0": 655
+          "1": 15301,
+          "0": 651
         },
         "unit_of_measure_top": [
           [
             "100 גרם",
-            8921
+            8906
           ],
           [
             "100 מיליליטר",
-            3176
+            3163
           ],
           [
             "יחידות",
-            2311
+            2297
           ],
           [
             "1קילוגרם",
-            1047
+            1041
           ],
           [
             "1ליטר",
-            499
+            496
           ],
           [
             "מטרים",
@@ -1533,7 +1533,7 @@
           "item_type": 1.0,
           "name": 1.0,
           "manufacturer": 1.0,
-          "manufacture_country": 0.849,
+          "manufacture_country": 0.848,
           "manufacturer_description": 1.0,
           "unit_qty": 1.0,
           "quantity": 1.0,
@@ -1604,17 +1604,17 @@
         ]
       },
       "promo_file": {
-        "file": "PromoFull7290873255550-000-006-20261213-120145.gz",
-        "bytes": 315261
+        "file": "PromoFull7290873255550-000-006-20261214-031705.gz",
+        "bytes": 314741
       },
       "promos": {
-        "promotions": 2260,
-        "promotion_item_rows": 30657,
-        "club_only": 1388,
+        "promotions": 2259,
+        "promotion_item_rows": 30640,
+        "club_only": 1387,
         "club_labels": [
           [
             "1 - המועדון החדש",
-            1388
+            1387
           ],
           [
             "0 - כלל הלקוחות",
@@ -1624,11 +1624,11 @@
         "reward_types": [
           [
             "3",
-            1371
+            1368
           ],
           [
             "10",
-            671
+            672
           ],
           [
             "1",
@@ -1636,7 +1636,7 @@
           ],
           [
             "0",
-            23
+            24
           ],
           [
             "2",
@@ -1647,7 +1647,7 @@
             1
           ]
         ],
-        "with_min_qty_over_1": 852,
+        "with_min_qty_over_1": 853,
         "with_min_purchase_amount": 0,
         "is_coupon": 6,
         "sample_descriptions": [
@@ -1662,28 +1662,28 @@
         ]
       },
       "status": "ok",
-      "seconds": 14.2
+      "seconds": 6.5
     },
     {
       "key": "neto-hischon",
-      "name": "Neto Hischon (Super Sapir)",
+      "name": "Super Sapir (incl. Neto Hischon)",
       "ip_slug": "super-sapir",
       "files_listed_by_type": {
-        "Price": 625,
-        "Promo": 195,
-        "PromoFull": 86,
+        "Price": 630,
+        "Promo": 197,
+        "PromoFull": 79,
         "PriceFull": 93,
         "Stores": 1
       },
       "newest_file_names": {
-        "Price": "Price7290058156016-010-275-20261213-212239.GZ",
-        "Promo": "Promo7290058156016-012-036-20261213-161227.GZ",
-        "PromoFull": "PromoFull7290058156016-012-119-20261213-054304.GZ",
-        "PriceFull": "PriceFull7290058156016-012-149-20261213-054304.GZ",
-        "Stores": "Stores7290058156016-000-20261213-053530.GZ"
+        "Price": "Price7290058156016-010-275-20261214-195215.GZ",
+        "Promo": "Promo7290058156016-001-077-20261214-181150.GZ",
+        "PromoFull": "PromoFull7290058156016-012-119-20261214-054309.GZ",
+        "PriceFull": "PriceFull7290058156016-012-149-20261214-054309.GZ",
+        "Stores": "Stores7290058156016-000-20261214-053531.GZ"
       },
       "stores": {
-        "file": "Stores7290058156016-000-20261213-053530.GZ",
+        "file": "Stores7290058156016-000-20261214-053531.GZ",
         "total": 131,
         "in_area_by_city_name": 21,
         "city_is_numeric_code": 131,
@@ -1768,41 +1768,41 @@
         "sub_chain_name": "סופר ספיר"
       },
       "price_file": {
-        "file": "PriceFull7290058156016-001-190-20261213-053530.GZ",
-        "bytes": 240398
+        "file": "PriceFull7290058156016-001-190-20261214-053531.GZ",
+        "bytes": 244244
       },
       "prices": {
-        "items": 5437,
-        "barcoded": 5091,
-        "internal_codes": 346,
-        "weighted": 214,
+        "items": 5430,
+        "barcoded": 5087,
+        "internal_codes": 343,
+        "weighted": 216,
         "item_type_counts": {
-          "1": 5437
+          "1": 5430
         },
         "unit_of_measure_top": [
           [
             "100 גרם",
-            2636
+            2634
           ],
           [
             null,
-            1122
+            1124
           ],
           [
             "100 מיליליטר",
-            645
+            639
           ],
           [
             "1 ליטר",
-            353
+            350
           ],
           [
             "1 קילוגרם",
-            285
+            286
           ],
           [
             "יחידות",
-            251
+            252
           ],
           [
             "1 גרם",
@@ -1814,7 +1814,7 @@
           ]
         ],
         "price_min": 0.01,
-        "price_median": 12.9,
+        "price_median": 13.1,
         "price_max": 1000.0,
         "zero_or_missing_price": 0,
         "fill_rates": {
@@ -1824,9 +1824,9 @@
           "manufacturer": 1.0,
           "manufacture_country": 1.0,
           "manufacturer_description": 1.0,
-          "unit_qty": 0.798,
+          "unit_qty": 0.797,
           "quantity": 1.0,
-          "unit_of_measure": 0.794,
+          "unit_of_measure": 0.793,
           "is_weighted": 1.0,
           "qty_in_package": 0.0,
           "price": 1.0,
@@ -1852,7 +1852,7 @@
             "unit_price": "12.9",
             "allow_discount": "True",
             "status": "0",
-            "price_update_time": "2026-12-11 22:49:00",
+            "price_update_time": "2026-12-14 00:54:00",
             "last_sale_time": "2026-12-10 07:06:00"
           },
           {
@@ -1868,7 +1868,7 @@
             "unit_price": "16.9",
             "allow_discount": "True",
             "status": "0",
-            "price_update_time": "2026-12-11 16:30:00",
+            "price_update_time": "2026-12-13 21:08:00",
             "last_sale_time": "2026-12-07 07:04:00"
           },
           {
@@ -1886,40 +1886,40 @@
             "unit_price": "5.9",
             "allow_discount": "True",
             "status": "0",
-            "price_update_time": "2026-12-11 22:49:00",
-            "last_sale_time": "2026-12-11 08:45:00"
+            "price_update_time": "2026-12-14 00:54:00",
+            "last_sale_time": "2026-12-13 10:58:00"
           }
         ]
       },
       "promo_file": {
-        "file": "PromoFull7290058156016-001-190-20261213-053530.GZ",
-        "bytes": 51004
+        "file": "PromoFull7290058156016-001-190-20261214-053531.GZ",
+        "bytes": 50956
       },
       "promos": {
-        "promotions": 615,
-        "promotion_item_rows": 1835,
+        "promotions": 613,
+        "promotion_item_rows": 1830,
         "club_only": 0,
         "club_labels": [
           [
             "0",
-            615
+            613
           ]
         ],
         "reward_types": [
           [
             "10",
-            327
+            326
           ],
           [
             "3",
-            211
+            210
           ],
           [
             "1",
             77
           ]
         ],
-        "with_min_qty_over_1": 404,
+        "with_min_qty_over_1": 403,
         "with_min_purchase_amount": 0,
         "is_coupon": 0,
         "sample_descriptions": [
@@ -1934,7 +1934,1666 @@
         ]
       },
       "status": "ok",
-      "seconds": 7.9
+      "seconds": 3.7
+    },
+    {
+      "key": "fresh-market",
+      "name": "Fresh Market / Super Dosh",
+      "ip_slug": "fresh-market",
+      "files_listed_by_type": {
+        "Price": 53,
+        "Promo": 4,
+        "Stores": 3,
+        "PromoFull": 53,
+        "PriceFull": 52
+      },
+      "newest_file_names": {
+        "Price": "Price7290876100000-001-004-20261214-163807.gz",
+        "Promo": "Promo7290876100000-001-022-20261214-130030.gz",
+        "Stores": "Stores7290876100000-000-20261214-060000.xml",
+        "PromoFull": "PromoFull7290876100000-001-050-20261214-050202.gz",
+        "PriceFull": "PriceFull7290876100000-001-050-20261214-050003.gz"
+      },
+      "stores": {
+        "file": "Stores7290876100000-000-20261214-060000.xml",
+        "total": 73,
+        "in_area_by_city_name": 9,
+        "city_is_numeric_code": 73,
+        "fill_rates": {
+          "store_id": 1.0,
+          "name": 1.0,
+          "address": 1.0,
+          "city": 1.0,
+          "zip_code": 1.0,
+          "store_type": 1.0,
+          "bikoret_no": 1.0,
+          "sub_chain_id": 1.0,
+          "sub_chain_name": 1.0
+        },
+        "area_sample": [
+          {
+            "store_id": "004",
+            "name": "פרשמרקט אזורי חו",
+            "address": "אורי צבי גרינברג 25 תל אביב",
+            "city": "5000",
+            "zip_code": "6937931",
+            "store_type": 1,
+            "bikoret_no": 3,
+            "sub_chain_id": "001",
+            "sub_chain_name": "1"
+          },
+          {
+            "store_id": "010",
+            "name": "היפר דודו באר יעקב",
+            "address": "דרך צהל 22 אזור תעשיה",
+            "city": "2530",
+            "zip_code": "7030000",
+            "store_type": 1,
+            "bikoret_no": 6,
+            "sub_chain_id": "001",
+            "sub_chain_name": "1"
+          },
+          {
+            "store_id": "011",
+            "name": "פרשמרקט יהוד",
+            "address": "ויצמן 19 יהוד",
+            "city": "9400",
+            "zip_code": "5623509",
+            "store_type": 1,
+            "bikoret_no": 5,
+            "sub_chain_id": "001",
+            "sub_chain_name": "1"
+          },
+          {
+            "store_id": "035",
+            "name": "סופר דוש קניון בת ים",
+            "address": "יוספטל 92",
+            "city": "6200",
+            "zip_code": "0000000",
+            "store_type": 1,
+            "bikoret_no": 5,
+            "sub_chain_id": "001",
+            "sub_chain_name": "1"
+          },
+          {
+            "store_id": "039",
+            "name": "סופר דוש חולון",
+            "address": "דוד שלתיאל",
+            "city": "6600",
+            "zip_code": "0000000",
+            "store_type": 1,
+            "bikoret_no": 1,
+            "sub_chain_id": "001",
+            "sub_chain_name": "1"
+          }
+        ]
+      },
+      "sample_store": {
+        "store_id": "004",
+        "name": "פרשמרקט אזורי חו",
+        "address": "אורי צבי גרינברג 25 תל אביב",
+        "city": "5000",
+        "zip_code": "6937931",
+        "store_type": 1,
+        "bikoret_no": 3,
+        "sub_chain_id": "001",
+        "sub_chain_name": "1"
+      },
+      "price_file": {
+        "file": "PriceFull7290876100000-001-004-20261214-001015.gz",
+        "bytes": 553669
+      },
+      "prices": {
+        "items": 8295,
+        "barcoded": 7850,
+        "internal_codes": 445,
+        "weighted": 276,
+        "item_type_counts": {
+          "0": 8263,
+          "1": 32
+        },
+        "unit_of_measure_top": [
+          [
+            "100 גרם",
+            4823
+          ],
+          [
+            "100 מיליליטר",
+            1954
+          ],
+          [
+            "יחידה",
+            931
+          ],
+          [
+            "קילוגרם",
+            274
+          ],
+          [
+            "100 יחידות",
+            176
+          ],
+          [
+            "100 ליטר",
+            68
+          ],
+          [
+            "100 קילוגרם",
+            37
+          ],
+          [
+            "100 מטרים",
+            11
+          ]
+        ],
+        "price_min": 1.0,
+        "price_median": 17.9,
+        "price_max": 460.0,
+        "zero_or_missing_price": 0,
+        "fill_rates": {
+          "item_code": 1.0,
+          "item_type": 1.0,
+          "name": 1.0,
+          "manufacturer": 1.0,
+          "manufacture_country": 1.0,
+          "manufacturer_description": 1.0,
+          "unit_qty": 1.0,
+          "quantity": 1.0,
+          "unit_of_measure": 1.0,
+          "is_weighted": 1.0,
+          "qty_in_package": 0.0,
+          "price": 1.0,
+          "unit_price": 1.0,
+          "allow_discount": 1.0,
+          "status": 0.0,
+          "price_update_time": 1.0,
+          "last_sale_time": 1.0
+        },
+        "sample": [
+          {
+            "item_code": "80406",
+            "item_type": "0",
+            "name": "אסאדו עע",
+            "manufacturer": "לא ידוע",
+            "manufacture_country": "ישראל",
+            "manufacturer_description": "אסאדו עע",
+            "unit_qty": "קילוגרם",
+            "quantity": "1.00",
+            "unit_of_measure": "קילוגרם",
+            "is_weighted": "True",
+            "price": "89.90",
+            "unit_price": "89.90",
+            "allow_discount": "True",
+            "price_update_time": "2026-05-27 15:32:59",
+            "last_sale_time": "2026-12-11 13:38:16"
+          },
+          {
+            "item_code": "7290001009123",
+            "item_type": "0",
+            "name": "לחם כוסמין 100% 600",
+            "manufacturer": "לא ידוע",
+            "manufacture_country": "לא ידוע",
+            "manufacturer_description": "לחם כוסמין 100% 600",
+            "unit_qty": "גרם",
+            "quantity": "600.00",
+            "unit_of_measure": "100 גרם",
+            "is_weighted": "False",
+            "price": "19.90",
+            "unit_price": "3.32",
+            "allow_discount": "True",
+            "price_update_time": "2026-04-08 11:14:11",
+            "last_sale_time": "2026-12-13 12:19:50"
+          },
+          {
+            "item_code": "5034",
+            "item_type": "0",
+            "name": "צלעות כבש טרי",
+            "manufacturer": "לא ידוע",
+            "manufacture_country": "ישראל",
+            "manufacturer_description": "צלעות כבש טרי",
+            "unit_qty": "קילוגרם",
+            "quantity": "1.00",
+            "unit_of_measure": "קילוגרם",
+            "is_weighted": "True",
+            "price": "199.00",
+            "unit_price": "199.00",
+            "allow_discount": "True",
+            "price_update_time": "2025-03-18 10:54:38",
+            "last_sale_time": "2026-11-25 12:03:27"
+          }
+        ]
+      },
+      "promo_file": {
+        "file": "PromoFull7290876100000-001-004-20261214-001318.gz",
+        "bytes": 131556
+      },
+      "promos": {
+        "promotions": 848,
+        "promotion_item_rows": 5876,
+        "club_only": 2,
+        "club_labels": [
+          [
+            "0",
+            846
+          ],
+          [
+            "1=עובדי פז",
+            1
+          ],
+          [
+            "1=",
+            1
+          ]
+        ],
+        "reward_types": [
+          [
+            "10",
+            362
+          ],
+          [
+            "3",
+            330
+          ],
+          [
+            "1",
+            115
+          ],
+          [
+            "0",
+            27
+          ],
+          [
+            "2",
+            14
+          ]
+        ],
+        "with_min_qty_over_1": 496,
+        "with_min_purchase_amount": 0,
+        "is_coupon": 2,
+        "sample_descriptions": [
+          "מארז מאפה דונאטס ב27.90",
+          "מארז 12 סוללות ארטוס ב9.90",
+          "שוופס מוגז /עדין ב8.90",
+          "מאפה אישי 3 ב15",
+          "כוסות שתיה קרה 3 ב12",
+          "בקרדי בריזר בקבוק ב13.90",
+          "סדרת תומר תומס 2ב55",
+          "עגבניות חתוכות מארז 2 ב34"
+        ]
+      },
+      "status": "ok",
+      "seconds": 3.8
+    },
+    {
+      "key": "super-yuda",
+      "name": "Super Yuda",
+      "ip_slug": "super-yuda",
+      "files_listed_by_type": {
+        "Promo": 4094,
+        "Price": 4078,
+        "Stores": 3,
+        "PromoFull": 503,
+        "PriceFull": 504
+      },
+      "newest_file_names": {
+        "Promo": "Promo7290058177776-999-202612142100.gz",
+        "Price": "Price7290058177776-999-202612142100.gz",
+        "Stores": "Stores7290058177776-000-20261214-060000.xml",
+        "PromoFull": "PromoFull7290058177776-001-216-20261214-011153.gz",
+        "PriceFull": "PriceFull7290058177776-001-216-20261214-011004.gz"
+      },
+      "stores": {
+        "file": "Stores7290058177776-000-20261214-060000.xml",
+        "total": 26,
+        "in_area_by_city_name": 5,
+        "city_is_numeric_code": 26,
+        "fill_rates": {
+          "store_id": 1.0,
+          "name": 1.0,
+          "address": 1.0,
+          "city": 1.0,
+          "zip_code": 1.0,
+          "store_type": 1.0,
+          "bikoret_no": 1.0,
+          "sub_chain_id": 1.0,
+          "sub_chain_name": 1.0
+        },
+        "area_sample": [
+          {
+            "store_id": "210",
+            "name": "סופר יודה יהודה מכבי",
+            "address": "יהודה מכבי 72",
+            "city": "5000",
+            "zip_code": "6230027",
+            "store_type": 1,
+            "bikoret_no": 2,
+            "sub_chain_id": "001",
+            "sub_chain_name": "1"
+          },
+          {
+            "store_id": "213",
+            "name": "סופר יודה בית אלעל",
+            "address": "בן יהודה 32",
+            "city": "5000",
+            "zip_code": "6380501",
+            "store_type": 1,
+            "bikoret_no": 9,
+            "sub_chain_id": "001",
+            "sub_chain_name": "1"
+          },
+          {
+            "store_id": "230",
+            "name": "סופר יודה חולון",
+            "address": "גאולים 46",
+            "city": "6600",
+            "zip_code": "5840219",
+            "store_type": 1,
+            "bikoret_no": 6,
+            "sub_chain_id": "001",
+            "sub_chain_name": "1"
+          },
+          {
+            "store_id": "235",
+            "name": "סופר יודה אבן יהודה",
+            "address": "המיסדים 61",
+            "city": "182",
+            "zip_code": "4051133",
+            "store_type": 1,
+            "bikoret_no": 1,
+            "sub_chain_id": "001",
+            "sub_chain_name": "1"
+          },
+          {
+            "store_id": "238",
+            "name": "סופר יודה נוריות",
+            "address": "שער יפו 5",
+            "city": "8300",
+            "zip_code": "7568953",
+            "store_type": 1,
+            "bikoret_no": 8,
+            "sub_chain_id": "001",
+            "sub_chain_name": "1"
+          }
+        ]
+      },
+      "sample_store": {
+        "store_id": "210",
+        "name": "סופר יודה יהודה מכבי",
+        "address": "יהודה מכבי 72",
+        "city": "5000",
+        "zip_code": "6230027",
+        "store_type": 1,
+        "bikoret_no": 2,
+        "sub_chain_id": "001",
+        "sub_chain_name": "1"
+      },
+      "price_file": {
+        "file": "PriceFull7290058177776-001-210-20261214-010009.gz",
+        "bytes": 379203
+      },
+      "prices": {
+        "items": 6252,
+        "barcoded": 5926,
+        "internal_codes": 326,
+        "weighted": 128,
+        "item_type_counts": {
+          "1": 6250,
+          "0": 2
+        },
+        "unit_of_measure_top": [
+          [
+            "100 גרם",
+            3222
+          ],
+          [
+            "יחידה",
+            1974
+          ],
+          [
+            "100 מ\"ל",
+            749
+          ],
+          [
+            "100 ליטר",
+            126
+          ],
+          [
+            "100",
+            24
+          ],
+          [
+            "100 מ''ל",
+            20
+          ],
+          [
+            "100 יחידה",
+            18
+          ],
+          [
+            "100 מל",
+            17
+          ]
+        ],
+        "price_min": 0.01,
+        "price_median": 17.9,
+        "price_max": 515.0,
+        "zero_or_missing_price": 0,
+        "fill_rates": {
+          "item_code": 1.0,
+          "item_type": 1.0,
+          "name": 1.0,
+          "manufacturer": 1.0,
+          "manufacture_country": 1.0,
+          "manufacturer_description": 1.0,
+          "unit_qty": 1.0,
+          "quantity": 1.0,
+          "unit_of_measure": 1.0,
+          "is_weighted": 1.0,
+          "qty_in_package": 0.0,
+          "price": 1.0,
+          "unit_price": 1.0,
+          "allow_discount": 1.0,
+          "status": 0.0,
+          "price_update_time": 1.0,
+          "last_sale_time": 1.0
+        },
+        "sample": [
+          {
+            "item_code": "21200513152",
+            "item_type": "1",
+            "name": "שלישיית ספוגי קרצוף",
+            "manufacturer": "לא ידוע",
+            "manufacture_country": "לא ידוע",
+            "manufacturer_description": "שלישיית ספוגי קרצוף",
+            "unit_qty": "יחידות",
+            "quantity": "0.00",
+            "unit_of_measure": "יחידה",
+            "is_weighted": "False",
+            "price": "19.90",
+            "unit_price": "0.00",
+            "allow_discount": "True",
+            "price_update_time": "2025-05-28 10:11:06",
+            "last_sale_time": "2026-12-11 17:25:55"
+          },
+          {
+            "item_code": "21200572357",
+            "item_type": "1",
+            "name": "שלישיית ספוגי קרצוף",
+            "manufacturer": "לא ידוע",
+            "manufacture_country": "לא ידוע",
+            "manufacturer_description": "שלישיית ספוגי קרצוף",
+            "unit_qty": "יחידות",
+            "quantity": "0.00",
+            "unit_of_measure": "יחידה",
+            "is_weighted": "False",
+            "price": "19.90",
+            "unit_price": "0.00",
+            "allow_discount": "True",
+            "price_update_time": "2025-05-28 10:11:06",
+            "last_sale_time": "2026-12-12 20:23:24"
+          },
+          {
+            "item_code": "4000576027933",
+            "item_type": "1",
+            "name": "ג'אן קרול צמרוני אוז",
+            "manufacturer": "לא ידוע",
+            "manufacture_country": "לא ידוע",
+            "manufacturer_description": "ג'אן קרול צמרוני אוז",
+            "unit_qty": "יחידות",
+            "quantity": "0.00",
+            "unit_of_measure": "יחידה",
+            "is_weighted": "False",
+            "price": "9.90",
+            "unit_price": "0.00",
+            "allow_discount": "True",
+            "price_update_time": "2024-01-10 11:54:56",
+            "last_sale_time": "2026-12-07 17:21:22"
+          }
+        ]
+      },
+      "promo_file": {
+        "file": "PromoFull7290058177776-001-210-20261214-010332.gz",
+        "bytes": 72434
+      },
+      "promos": {
+        "promotions": 422,
+        "promotion_item_rows": 3178,
+        "club_only": 0,
+        "club_labels": [
+          [
+            "0",
+            422
+          ]
+        ],
+        "reward_types": [
+          [
+            "10",
+            202
+          ],
+          [
+            "3",
+            185
+          ],
+          [
+            "1",
+            26
+          ],
+          [
+            "0",
+            8
+          ],
+          [
+            "2",
+            1
+          ]
+        ],
+        "with_min_qty_over_1": 232,
+        "with_min_purchase_amount": 0,
+        "is_coupon": 1,
+        "sample_descriptions": [
+          "גלידת בן אנד ג ריס 2 ב45",
+          "נביעות טו גו שישייה 2ב35",
+          "מים מינרלים נביעות 3 ב15",
+          "משקה אנרגיה אקסל 4 ב20",
+          "קולה/זירו/ספרייט 3 ב22",
+          "פחית קולה/זירו/ספרייט/פאנטה 3 ב18",
+          "סירופ ויטמינצ יק 2 ב32",
+          "קולה/זירו/ספרייט/פאנטה 2 ב18"
+        ]
+      },
+      "status": "ok",
+      "seconds": 8.5
+    },
+    {
+      "key": "city-market",
+      "name": "City Market",
+      "ip_slug": "city-market",
+      "files_listed_by_type": {
+        "Price": 493,
+        "Promo": 192,
+        "PromoFull": 175,
+        "PriceFull": 135,
+        "Stores": 5
+      },
+      "newest_file_names": {
+        "Price": "Price7290058266241-000-078-20261214-200506.GZ",
+        "Promo": "Promo7290058266241-000-080-20261214-150453.GZ",
+        "PromoFull": "PromoFull7290058288090-000-079-20261214-030436.GZ",
+        "PriceFull": "PriceFull7290058288090-000-079-20261214-030436.GZ",
+        "Stores": "Stores7290058266241-000-20261214-020443.GZ"
+      },
+      "stores": {
+        "file": "Stores7290058266241-000-20261214-020443.GZ",
+        "total": 73,
+        "in_area_by_city_name": 35,
+        "city_is_numeric_code": 73,
+        "fill_rates": {
+          "store_id": 1.0,
+          "name": 1.0,
+          "address": 1.0,
+          "city": 1.0,
+          "zip_code": 1.0,
+          "store_type": 1.0,
+          "bikoret_no": 1.0,
+          "sub_chain_id": 1.0,
+          "sub_chain_name": 0.0
+        },
+        "area_sample": [
+          {
+            "store_id": "006",
+            "name": "חנקין חולון",
+            "address": "חנקין 71",
+            "city": "6600",
+            "zip_code": "0000000",
+            "store_type": 1,
+            "bikoret_no": 0,
+            "sub_chain_id": "000",
+            "sub_chain_name": null
+          },
+          {
+            "store_id": "006",
+            "name": "סיטי מרקט חולון",
+            "address": "שנקר 25",
+            "city": "6600",
+            "zip_code": "5828016",
+            "store_type": 1,
+            "bikoret_no": 0,
+            "sub_chain_id": "000",
+            "sub_chain_name": null
+          },
+          {
+            "store_id": "007",
+            "name": "רש\"י 33 רמת גן",
+            "address": "רש\"י 33",
+            "city": "8600",
+            "zip_code": "5256047",
+            "store_type": 1,
+            "bikoret_no": 0,
+            "sub_chain_id": "000",
+            "sub_chain_name": null
+          },
+          {
+            "store_id": "007",
+            "name": "רש\"י 33 רמת גן",
+            "address": "רש\"י 33",
+            "city": "8600",
+            "zip_code": "5256045",
+            "store_type": 1,
+            "bikoret_no": 0,
+            "sub_chain_id": "000",
+            "sub_chain_name": null
+          },
+          {
+            "store_id": "007",
+            "name": "רשי 33 רמת גן",
+            "address": "רש\"י 33",
+            "city": "8600",
+            "zip_code": "0000000",
+            "store_type": 1,
+            "bikoret_no": 0,
+            "sub_chain_id": "000",
+            "sub_chain_name": null
+          }
+        ]
+      },
+      "price_errors": [
+        "006: city-market: no PriceFull file for store 006",
+        "006: city-market: no PriceFull file for store 006"
+      ],
+      "sample_store": {
+        "store_id": "007",
+        "name": "רש\"י 33 רמת גן",
+        "address": "רש\"י 33",
+        "city": "8600",
+        "zip_code": "5256047",
+        "store_type": 1,
+        "bikoret_no": 0,
+        "sub_chain_id": "000",
+        "sub_chain_name": null
+      },
+      "price_file": {
+        "file": "PriceFull7290058288090-000-007-20261214-030436.GZ",
+        "bytes": 155296
+      },
+      "prices": {
+        "items": 3691,
+        "barcoded": 3560,
+        "internal_codes": 131,
+        "weighted": 56,
+        "item_type_counts": {
+          "1": 3691
+        },
+        "unit_of_measure_top": [
+          [
+            "100 גרם",
+            2039
+          ],
+          [
+            "100 יחידה",
+            478
+          ],
+          [
+            "100 מ''ל",
+            474
+          ],
+          [
+            "100 ליטר",
+            276
+          ],
+          [
+            null,
+            271
+          ],
+          [
+            "100 קילו",
+            84
+          ],
+          [
+            "1 ק\"ג",
+            54
+          ],
+          [
+            "100 מ\"ל",
+            9
+          ]
+        ],
+        "price_min": 0.01,
+        "price_median": 15.9,
+        "price_max": 239.9,
+        "zero_or_missing_price": 0,
+        "fill_rates": {
+          "item_code": 1.0,
+          "item_type": 1.0,
+          "name": 1.0,
+          "manufacturer": 1.0,
+          "manufacture_country": 1.0,
+          "manufacturer_description": 1.0,
+          "unit_qty": 0.961,
+          "quantity": 1.0,
+          "unit_of_measure": 0.927,
+          "is_weighted": 1.0,
+          "qty_in_package": 0.0,
+          "price": 1.0,
+          "unit_price": 0.888,
+          "allow_discount": 1.0,
+          "status": 1.0,
+          "price_update_time": 1.0,
+          "last_sale_time": 1.0
+        },
+        "sample": [
+          {
+            "item_code": "991",
+            "item_type": "1",
+            "name": "פחם 5 קג",
+            "manufacturer": "לא ידוע",
+            "manufacture_country": "unknown",
+            "manufacturer_description": "פחם 5 קג",
+            "quantity": "1",
+            "is_weighted": "False",
+            "price": "39.90",
+            "unit_price": "39.9",
+            "allow_discount": "False",
+            "status": "0",
+            "price_update_time": "2026-12-08 22:01:00",
+            "last_sale_time": "2026-12-12 00:01:00"
+          },
+          {
+            "item_code": "1537",
+            "item_type": "1",
+            "name": "פריט כללי ללא מע\"מ",
+            "manufacturer": "לא ידוע",
+            "manufacture_country": "unknown",
+            "manufacturer_description": "פריט כללי ללא מע\"מ",
+            "quantity": "1",
+            "is_weighted": "False",
+            "price": "0.01",
+            "allow_discount": "False",
+            "status": "0",
+            "price_update_time": "2026-12-08 22:01:00",
+            "last_sale_time": "2026-12-13 06:04:00"
+          },
+          {
+            "item_code": "9474",
+            "item_type": "1",
+            "name": "תות שדה 250 ג'",
+            "manufacturer": "לא ידוע",
+            "manufacture_country": "unknown",
+            "manufacturer_description": "תות שדה 250 ג'",
+            "unit_qty": "יחידה",
+            "quantity": "1",
+            "is_weighted": "False",
+            "price": "19.90",
+            "unit_price": "19.9",
+            "allow_discount": "False",
+            "status": "0",
+            "price_update_time": "2026-12-08 22:01:00",
+            "last_sale_time": "2026-12-10 06:45:00"
+          }
+        ]
+      },
+      "promo_file": {
+        "file": "PromoFull7290058288090-000-007-20261214-030436.GZ",
+        "bytes": 206
+      },
+      "promos": {
+        "promotions": 0,
+        "promotion_item_rows": 0,
+        "club_only": 0,
+        "club_labels": [],
+        "reward_types": [],
+        "with_min_qty_over_1": 0,
+        "with_min_purchase_amount": 0,
+        "is_coupon": 0,
+        "sample_descriptions": []
+      },
+      "status": "ok",
+      "seconds": 3.8
+    },
+    {
+      "key": "super-bareket",
+      "name": "Super Bareket",
+      "ip_slug": "super-bareket",
+      "files_listed_by_type": {
+        "Price": 258,
+        "Promo": 562,
+        "PromoFull": 90,
+        "PriceFull": 84,
+        "Stores": 6
+      },
+      "newest_file_names": {
+        "Price": "Price7290875100001-002-065-20261214-180809.GZ",
+        "Promo": "Promo7290875100001-002-068-20261214-160856.GZ",
+        "PromoFull": "PromoFull7290875100001-002-068-20261214-041005.GZ",
+        "PriceFull": "PriceFull7290875100001-002-068-20261214-041005.GZ",
+        "Stores": "Stores7290875100001-000-20261214-041005.GZ"
+      },
+      "stores": {
+        "file": "Stores7290875100001-000-20261214-041005.GZ",
+        "total": 15,
+        "in_area_by_city_name": 9,
+        "city_is_numeric_code": 15,
+        "fill_rates": {
+          "store_id": 1.0,
+          "name": 1.0,
+          "address": 1.0,
+          "city": 1.0,
+          "zip_code": 1.0,
+          "store_type": 1.0,
+          "bikoret_no": 1.0,
+          "sub_chain_id": 1.0,
+          "sub_chain_name": 1.0
+        },
+        "area_sample": [
+          {
+            "store_id": "002",
+            "name": "יהוד",
+            "address": "התעשייה 29",
+            "city": "9400",
+            "zip_code": "0000000",
+            "store_type": 3,
+            "bikoret_no": 0,
+            "sub_chain_id": "001",
+            "sub_chain_name": "רשת ברקת"
+          },
+          {
+            "store_id": "005",
+            "name": "נס ציונה",
+            "address": "החרש 9",
+            "city": "7200",
+            "zip_code": "0000000",
+            "store_type": 3,
+            "bikoret_no": 0,
+            "sub_chain_id": "001",
+            "sub_chain_name": "רשת ברקת"
+          },
+          {
+            "store_id": "006",
+            "name": "תל אביב",
+            "address": "שלבים 26",
+            "city": "0",
+            "zip_code": "0000000",
+            "store_type": 3,
+            "bikoret_no": 0,
+            "sub_chain_id": "001",
+            "sub_chain_name": "רשת ברקת"
+          },
+          {
+            "store_id": "007",
+            "name": "ראשון לציון בקר",
+            "address": "משה בקר 17",
+            "city": "8300",
+            "zip_code": "0000000",
+            "store_type": 3,
+            "bikoret_no": 0,
+            "sub_chain_id": "001",
+            "sub_chain_name": "רשת ברקת"
+          },
+          {
+            "store_id": "008",
+            "name": "ראשון לציון גנים",
+            "address": "הנגבה 24",
+            "city": "8300",
+            "zip_code": "0000000",
+            "store_type": 3,
+            "bikoret_no": 0,
+            "sub_chain_id": "002",
+            "sub_chain_name": "ברקת שכונתי"
+          }
+        ]
+      },
+      "sample_store": {
+        "store_id": "002",
+        "name": "יהוד",
+        "address": "התעשייה 29",
+        "city": "9400",
+        "zip_code": "0000000",
+        "store_type": 3,
+        "bikoret_no": 0,
+        "sub_chain_id": "001",
+        "sub_chain_name": "רשת ברקת"
+      },
+      "price_file": {
+        "file": "PriceFull7290875100001-001-002-20261214-041005.GZ",
+        "bytes": 261798
+      },
+      "prices": {
+        "items": 6568,
+        "barcoded": 6281,
+        "internal_codes": 287,
+        "weighted": 233,
+        "item_type_counts": {
+          "1": 6568
+        },
+        "unit_of_measure_top": [
+          [
+            "100 גרם",
+            2695
+          ],
+          [
+            null,
+            1999
+          ],
+          [
+            "100 מ\"ל",
+            664
+          ],
+          [
+            "1 ליטר",
+            356
+          ],
+          [
+            "1 ק\"ג",
+            250
+          ],
+          [
+            "100 מל",
+            141
+          ],
+          [
+            "100 יחידו",
+            139
+          ],
+          [
+            "1 יחידה",
+            123
+          ]
+        ],
+        "price_min": 0.1,
+        "price_median": 13.9,
+        "price_max": 219.9,
+        "zero_or_missing_price": 0,
+        "fill_rates": {
+          "item_code": 1.0,
+          "item_type": 1.0,
+          "name": 1.0,
+          "manufacturer": 1.0,
+          "manufacture_country": 1.0,
+          "manufacturer_description": 1.0,
+          "unit_qty": 0.794,
+          "quantity": 1.0,
+          "unit_of_measure": 0.696,
+          "is_weighted": 1.0,
+          "qty_in_package": 0.0,
+          "price": 1.0,
+          "unit_price": 0.884,
+          "allow_discount": 1.0,
+          "status": 1.0,
+          "price_update_time": 1.0,
+          "last_sale_time": 1.0
+        },
+        "sample": [
+          {
+            "item_code": "1",
+            "item_type": "1",
+            "name": "אבוקדו",
+            "manufacturer": "לא ידוע",
+            "manufacture_country": "IL",
+            "manufacturer_description": "אבוקדו",
+            "unit_qty": "ק\"ג",
+            "quantity": "1",
+            "unit_of_measure": "1 ק\"ג",
+            "is_weighted": "True",
+            "price": "8.90",
+            "unit_price": "8.9",
+            "allow_discount": "False",
+            "status": "0",
+            "price_update_time": "2026-12-08 07:27:00",
+            "last_sale_time": "2026-12-13 09:09:00"
+          },
+          {
+            "item_code": "3",
+            "item_type": "1",
+            "name": "קישוא זוקיני",
+            "manufacturer": "לא ידוע",
+            "manufacture_country": "unknown",
+            "manufacturer_description": "קישוא זוקיני",
+            "unit_qty": "ק\"ג",
+            "quantity": "1",
+            "unit_of_measure": "1 ק\"ג",
+            "is_weighted": "True",
+            "price": "9.90",
+            "unit_price": "9.9",
+            "allow_discount": "False",
+            "status": "0",
+            "price_update_time": "2026-12-08 07:27:00",
+            "last_sale_time": "2026-12-13 09:09:00"
+          },
+          {
+            "item_code": "5",
+            "item_type": "1",
+            "name": "אבטיח",
+            "manufacturer": "לא ידוע",
+            "manufacture_country": "unknown",
+            "manufacturer_description": "אבטיח",
+            "unit_qty": "ק\"ג",
+            "quantity": "1",
+            "unit_of_measure": "1 ק\"ג",
+            "is_weighted": "True",
+            "price": "7.90",
+            "unit_price": "7.9",
+            "allow_discount": "False",
+            "status": "0",
+            "price_update_time": "2026-12-08 07:27:00",
+            "last_sale_time": "2026-12-01 09:15:00"
+          }
+        ]
+      },
+      "promo_file": {
+        "file": "PromoFull7290875100001-001-002-20261214-041005.GZ",
+        "bytes": 76055
+      },
+      "promos": {
+        "promotions": 924,
+        "promotion_item_rows": 2410,
+        "club_only": 0,
+        "club_labels": [
+          [
+            "0",
+            924
+          ]
+        ],
+        "reward_types": [
+          [
+            "3",
+            592
+          ],
+          [
+            "10",
+            249
+          ],
+          [
+            "1",
+            82
+          ],
+          [
+            "2",
+            1
+          ]
+        ],
+        "with_min_qty_over_1": 331,
+        "with_min_purchase_amount": 0,
+        "is_coupon": 0,
+        "sample_descriptions": [
+          "בייגל -בייגלה דקים דקים-2ב18",
+          "אסאדו עגל עם עצם טרי-2 ק\"ג ב110",
+          "בשר בקר טחון טרי- 3 ק\"ג ב150",
+          "חזה עוף חצוי טרי-2ב70",
+          "שלישית עגבניות חתוכות דק-7.90",
+          "מאסטר שף אטריות עבות/דקות-ב7.90",
+          "עוגיות חיוכים שוקו/וניל 600 גרם-ב14.90",
+          "טעמיX/חטיפי פסק זמן-6ב 20"
+        ]
+      },
+      "status": "ok",
+      "seconds": 3.5
+    },
+    {
+      "key": "keshet-teamim",
+      "name": "Keshet Teamim",
+      "ip_slug": "keshet-teamim",
+      "files_listed_by_type": {
+        "Promo": 68,
+        "Price": 50,
+        "PromoFull": 30,
+        "PriceFull": 29,
+        "Stores": 3
+      },
+      "newest_file_names": {
+        "Promo": "Promo7290785400000-001-017-20261214-210130.gz",
+        "Price": "Price7290785400000-001-017-20261214-160017.gz",
+        "PromoFull": "PromoFull7290785400000-001-104-20261214-063118.gz",
+        "PriceFull": "PriceFull7290785400000-001-103-20261214-063020.gz",
+        "Stores": "Stores7290785400000-000-20261214-051000.xml"
+      },
+      "stores": {
+        "file": "Stores7290785400000-000-20261214-051000.xml",
+        "total": 28,
+        "in_area_by_city_name": 5,
+        "city_is_numeric_code": 28,
+        "fill_rates": {
+          "store_id": 1.0,
+          "name": 1.0,
+          "address": 0.893,
+          "city": 1.0,
+          "zip_code": 0.893,
+          "store_type": 1.0,
+          "bikoret_no": 1.0,
+          "sub_chain_id": 1.0,
+          "sub_chain_name": 1.0
+        },
+        "area_sample": [
+          {
+            "store_id": "005",
+            "name": "קרית אליעזר",
+            "address": "תל אביב 11",
+            "city": "0",
+            "zip_code": "3541633",
+            "store_type": 1,
+            "bikoret_no": 2,
+            "sub_chain_id": "001",
+            "sub_chain_name": "1"
+          },
+          {
+            "store_id": "013",
+            "name": "ראשון לציון",
+            "address": "ברשבסקי 33|",
+            "city": "0",
+            "zip_code": "7536376",
+            "store_type": 3,
+            "bikoret_no": 5,
+            "sub_chain_id": "001",
+            "sub_chain_name": "1"
+          },
+          {
+            "store_id": "024",
+            "name": "ראשון לציון מערב",
+            "address": "לח\"י 4",
+            "city": "0",
+            "zip_code": "7570687",
+            "store_type": 1,
+            "bikoret_no": 1,
+            "sub_chain_id": "001",
+            "sub_chain_name": "1"
+          },
+          {
+            "store_id": "102",
+            "name": "קולינריק קרית אונו",
+            "address": "המייסדים 3",
+            "city": "0",
+            "zip_code": "5552103",
+            "store_type": 1,
+            "bikoret_no": 4,
+            "sub_chain_id": "001",
+            "sub_chain_name": "1"
+          },
+          {
+            "store_id": "104",
+            "name": "קולינריק רמת גן",
+            "address": "ביאליק 39",
+            "city": "0",
+            "zip_code": "5246105",
+            "store_type": 1,
+            "bikoret_no": 2,
+            "sub_chain_id": "001",
+            "sub_chain_name": "1"
+          }
+        ]
+      },
+      "sample_store": {
+        "store_id": "005",
+        "name": "קרית אליעזר",
+        "address": "תל אביב 11",
+        "city": "0",
+        "zip_code": "3541633",
+        "store_type": 1,
+        "bikoret_no": 2,
+        "sub_chain_id": "001",
+        "sub_chain_name": "1"
+      },
+      "price_file": {
+        "file": "PriceFull7290785400000-001-005-20261214-001006.gz",
+        "bytes": 1076138
+      },
+      "prices": {
+        "items": 15270,
+        "barcoded": 13801,
+        "internal_codes": 1469,
+        "weighted": 1237,
+        "item_type_counts": {
+          "1": 13792,
+          "0": 1478
+        },
+        "unit_of_measure_top": [
+          [
+            "100 גרם",
+            8334
+          ],
+          [
+            "Unknown",
+            2895
+          ],
+          [
+            "100 מיליליטר",
+            2540
+          ],
+          [
+            "1 ליטר",
+            881
+          ],
+          [
+            "1 קילוגרם",
+            387
+          ],
+          [
+            "יחידות",
+            198
+          ],
+          [
+            "מטרים",
+            28
+          ],
+          [
+            "לא מנהל יחידת מידה",
+            7
+          ]
+        ],
+        "price_min": 0.01,
+        "price_median": 15.9,
+        "price_max": 799.0,
+        "zero_or_missing_price": 0,
+        "fill_rates": {
+          "item_code": 1.0,
+          "item_type": 1.0,
+          "name": 1.0,
+          "manufacturer": 1.0,
+          "manufacture_country": 1.0,
+          "manufacturer_description": 1.0,
+          "unit_qty": 1.0,
+          "quantity": 1.0,
+          "unit_of_measure": 1.0,
+          "is_weighted": 1.0,
+          "qty_in_package": 0.905,
+          "price": 1.0,
+          "unit_price": 1.0,
+          "allow_discount": 1.0,
+          "status": 0.0,
+          "price_update_time": 1.0,
+          "last_sale_time": 1.0
+        },
+        "sample": [
+          {
+            "item_code": "4860053011998",
+            "item_type": "1",
+            "name": "ברנדי אסקנלי 8 כוכבי",
+            "manufacturer": "סקיני ברנדס",
+            "manufacture_country": "לא ידוע",
+            "manufacturer_description": "ברנדי אסקנלי 8 כוכבים 500 מ\"ל",
+            "unit_qty": "מיליליטר",
+            "quantity": "500.00",
+            "unit_of_measure": "100 מיליליטר",
+            "is_weighted": "False",
+            "qty_in_package": "12",
+            "price": "74.90",
+            "unit_price": "14.98",
+            "allow_discount": "True",
+            "price_update_time": "2024-09-01 10:45:15",
+            "last_sale_time": "2026-12-04 15:21:43"
+          },
+          {
+            "item_code": "7290006515926",
+            "item_type": "1",
+            "name": "מארז אפרול 700 מל +",
+            "manufacturer": ",",
+            "manufacture_country": "לא ידוע",
+            "manufacturer_description": "מארז אפרול 700 מ\"ל+ פרו שפריץ",
+            "unit_qty": "מיליליטר",
+            "quantity": "700.00",
+            "unit_of_measure": "100 מיליליטר",
+            "is_weighted": "False",
+            "qty_in_package": "1",
+            "price": "99.90",
+            "unit_price": "14.27",
+            "allow_discount": "True",
+            "price_update_time": "2024-08-12 10:49:29",
+            "last_sale_time": "2026-12-12 15:05:10"
+          },
+          {
+            "item_code": "7290000104676",
+            "item_type": "1",
+            "name": "אפונת גינה 800 גר",
+            "manufacturer": ",",
+            "manufacture_country": "לא ידוע",
+            "manufacturer_description": "אפונת גינה 800 ג\"ר",
+            "unit_qty": "גרם",
+            "quantity": "800.00",
+            "unit_of_measure": "100 גרם",
+            "is_weighted": "False",
+            "qty_in_package": "1",
+            "price": "16.90",
+            "unit_price": "2.11",
+            "allow_discount": "True",
+            "price_update_time": "2025-08-13 09:29:38",
+            "last_sale_time": "2026-12-13 17:24:52"
+          }
+        ]
+      },
+      "promo_file": {
+        "file": "PromoFull7290785400000-001-005-20261214-001240.gz",
+        "bytes": 375514
+      },
+      "promos": {
+        "promotions": 2862,
+        "promotion_item_rows": 9970,
+        "club_only": 634,
+        "club_labels": [
+          [
+            "0",
+            2228
+          ],
+          [
+            "1=",
+            634
+          ]
+        ],
+        "reward_types": [
+          [
+            "3",
+            1679
+          ],
+          [
+            "10",
+            770
+          ],
+          [
+            "0",
+            214
+          ],
+          [
+            "1",
+            190
+          ],
+          [
+            "2",
+            9
+          ]
+        ],
+        "with_min_qty_over_1": 974,
+        "with_min_purchase_amount": 0,
+        "is_coupon": 1,
+        "sample_descriptions": [
+          "שישיית בירה בנדיקטינר 330 מל ב 39.90",
+          "מבחר ממתקים אקסקלוסיב 160 גר ב 34.90",
+          "מבחר ממתקי שוקולד 280 גר ב 49.90",
+          "בקניה 100 ש באוכל מוכן קבל עוף בגריל ב39",
+          "מבחר ממתקי שוקולד 355-360 גר ב 64.90",
+          "חטיפי תפוא ברוטו 120 גר ב 10.90",
+          "מפיות מודפסות 2 ב 12.90",
+          "עוגיות בישקוטים פינוקים 200 גר 2 ב 14.90"
+        ]
+      },
+      "status": "ok",
+      "seconds": 6.9
+    },
+    {
+      "key": "good-pharm",
+      "name": "Good Pharm",
+      "ip_slug": "good-pharm",
+      "files_listed_by_type": {
+        "Price": 795,
+        "Promo": 87,
+        "PromoFull": 84,
+        "PriceFull": 34
+      },
+      "newest_file_names": {
+        "Price": "Price7290058197699-000-970-20261214-200435.GZ",
+        "Promo": "Promo7290058197699-000-55562-20261214-160440.GZ",
+        "PromoFull": "PromoFull7290058197699-000-970-20261214-040432.GZ",
+        "PriceFull": "PriceFull7290058197699-000-970-20261214-040432.GZ"
+      },
+      "stores": {
+        "file": "Stores7290058197699-000-20261214-040432.GZ",
+        "total": 85,
+        "in_area_by_city_name": 34,
+        "city_is_numeric_code": 85,
+        "fill_rates": {
+          "store_id": 1.0,
+          "name": 1.0,
+          "address": 1.0,
+          "city": 1.0,
+          "zip_code": 1.0,
+          "store_type": 1.0,
+          "bikoret_no": 1.0,
+          "sub_chain_id": 1.0,
+          "sub_chain_name": 0.0
+        },
+        "area_sample": [
+          {
+            "store_id": "048",
+            "name": "נס ציונה - הבנים",
+            "address": "הבנים 1",
+            "city": "7200",
+            "zip_code": "7407101",
+            "store_type": 1,
+            "bikoret_no": 0,
+            "sub_chain_id": "000",
+            "sub_chain_name": null
+          },
+          {
+            "store_id": "051",
+            "name": "ת\"א - כיכר רבין",
+            "address": "בלוך 2",
+            "city": "0",
+            "zip_code": "6811112",
+            "store_type": 1,
+            "bikoret_no": 0,
+            "sub_chain_id": "000",
+            "sub_chain_name": null
+          },
+          {
+            "store_id": "070",
+            "name": "יהוד - מקלב",
+            "address": "מקלב 8",
+            "city": "0",
+            "zip_code": "5626605",
+            "store_type": 1,
+            "bikoret_no": 0,
+            "sub_chain_id": "000",
+            "sub_chain_name": null
+          },
+          {
+            "store_id": "073",
+            "name": "חולון - אילת",
+            "address": "אילת 4",
+            "city": "6600",
+            "zip_code": "5830224",
+            "store_type": 1,
+            "bikoret_no": 0,
+            "sub_chain_id": "000",
+            "sub_chain_name": null
+          },
+          {
+            "store_id": "075",
+            "name": "גבעתיים - תפוצות ישראל",
+            "address": "תפוצות ישראל 6",
+            "city": "6300",
+            "zip_code": "5358323",
+            "store_type": 1,
+            "bikoret_no": 0,
+            "sub_chain_id": "000",
+            "sub_chain_name": null
+          }
+        ]
+      },
+      "sample_store": {
+        "store_id": "048",
+        "name": "נס ציונה - הבנים",
+        "address": "הבנים 1",
+        "city": "7200",
+        "zip_code": "7407101",
+        "store_type": 1,
+        "bikoret_no": 0,
+        "sub_chain_id": "000",
+        "sub_chain_name": null
+      },
+      "price_file": {
+        "file": "PriceFull7290058197699-000-048-20261214-040432.GZ",
+        "bytes": 144211
+      },
+      "prices": {
+        "items": 2924,
+        "barcoded": 2885,
+        "internal_codes": 39,
+        "weighted": 0,
+        "item_type_counts": {
+          "1": 2924
+        },
+        "unit_of_measure_top": [
+          [
+            "יחידות",
+            1252
+          ],
+          [
+            "100 מיליליטר",
+            1003
+          ],
+          [
+            "100 גרם",
+            529
+          ],
+          [
+            "1 ליטר",
+            118
+          ],
+          [
+            "1 קילוגרם",
+            16
+          ],
+          [
+            null,
+            5
+          ],
+          [
+            "199 גרם",
+            1
+          ]
+        ],
+        "price_min": 0.01,
+        "price_median": 16.9,
+        "price_max": 745.0,
+        "zero_or_missing_price": 0,
+        "fill_rates": {
+          "item_code": 1.0,
+          "item_type": 1.0,
+          "name": 1.0,
+          "manufacturer": 1.0,
+          "manufacture_country": 0.988,
+          "manufacturer_description": 1.0,
+          "unit_qty": 0.998,
+          "quantity": 1.0,
+          "unit_of_measure": 0.998,
+          "is_weighted": 1.0,
+          "qty_in_package": 0.0,
+          "price": 1.0,
+          "unit_price": 0.984,
+          "allow_discount": 1.0,
+          "status": 1.0,
+          "price_update_time": 1.0,
+          "last_sale_time": 1.0
+        },
+        "sample": [
+          {
+            "item_code": "1",
+            "item_type": "1",
+            "name": "GOOD PHARM - שקית אל בד גדול",
+            "manufacturer": "לא ידוע",
+            "manufacture_country": "unknown",
+            "manufacturer_description": "GOOD PHARM - שקית אל בד גדול",
+            "unit_qty": "יחידות",
+            "quantity": "1",
+            "unit_of_measure": "יחידות",
+            "is_weighted": "False",
+            "price": "2.50",
+            "unit_price": "2.5",
+            "allow_discount": "True",
+            "status": "0",
+            "price_update_time": "2026-12-13 20:12:00",
+            "last_sale_time": "2026-12-11 08:48:00"
+          },
+          {
+            "item_code": "8905",
+            "item_type": "1",
+            "name": "הנחת קופון GOOD PHARM רביעיית מגבונים לחים פרימיום בייבי",
+            "manufacturer": "לא ידוע",
+            "manufacture_country": "unknown",
+            "manufacturer_description": "הנחת קופון GOOD PHARM רביעיית מגבונים לחים פרימיום בייבי",
+            "unit_qty": "יחידות",
+            "quantity": "1",
+            "unit_of_measure": "יחידות",
+            "is_weighted": "False",
+            "price": "0.01",
+            "allow_discount": "True",
+            "status": "0",
+            "price_update_time": "2026-12-13 20:12:00",
+            "last_sale_time": "2026-12-04 08:09:00"
+          },
+          {
+            "item_code": "8944",
+            "item_type": "1",
+            "name": "הנחת קופון מאמי סטור סוד ג'ל כביסה (2 יח')",
+            "manufacturer": "לא ידוע",
+            "manufacture_country": "unknown",
+            "manufacturer_description": "הנחת קופון מאמי סטור סוד ג'ל כביסה (2 יח')",
+            "quantity": "1",
+            "is_weighted": "False",
+            "price": "0.01",
+            "allow_discount": "True",
+            "status": "0",
+            "price_update_time": "2026-12-13 20:12:00",
+            "last_sale_time": "2026-12-13 08:05:00"
+          }
+        ]
+      },
+      "promo_file": {
+        "file": "PromoFull7290058197699-000-048-20261214-040432.GZ",
+        "bytes": 27012
+      },
+      "promos": {
+        "promotions": 327,
+        "promotion_item_rows": 944,
+        "club_only": 0,
+        "club_labels": [
+          [
+            "0",
+            327
+          ]
+        ],
+        "reward_types": [
+          [
+            "10",
+            139
+          ],
+          [
+            "3",
+            87
+          ],
+          [
+            "1",
+            65
+          ],
+          [
+            "2",
+            21
+          ],
+          [
+            "0",
+            15
+          ]
+        ],
+        "with_min_qty_over_1": 209,
+        "with_min_purchase_amount": 0,
+        "is_coupon": 8,
+        "sample_descriptions": [
+          "קרפרי מגן תחתון 3 ב-33 ש\"ח",
+          "אודם קוסמטיקה בשמים 2 ב-150 ש\"ח",
+          "מחית פרי פאוץ 100 גרם תפו\"ע 5 ב-10 ש\"ח",
+          "ליגורי ספגטי/פסטה 500 גרם 2 ב-10 ש\"ח",
+          "בסט טישו ממחטות אף עשירייה 2 ב-15 ש\"ח",
+          "קמיל בלו סנסטיב/אלדמע 1 ליטר ב-23.90 ש\"ח",
+          "סרקל סטודיו קרם לחות 400 מ\"ל ב-24.90",
+          "לק שאנל ב-14.90 ש\"ח"
+        ]
+      },
+      "status": "ok",
+      "seconds": 3.5
+    },
+    {
+      "key": "super-pharm",
+      "name": "Super-Pharm",
+      "ip_slug": "super-pharm",
+      "status": "error",
+      "error": "PortalError: GET https://prices.super-pharm.co.il -> HTTP 247: not a file listing (522 bytes)",
+      "trace": "Traceback (most recent call last):\n  File \"/home/runner/work/SuperFreeTracker/SuperFreeTracker/backend/scripts/explore_day.py\", line 135, in explore_chain\n    for ref in adapter.iter_files():\n               ^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/israeli_prices/chains/superpharm.py\", line 69, in iter_files\n    raise PortalError(\nisraeli_prices.exceptions.PortalError: GET https://prices.super-pharm.co.il -> HTTP 247: not a file listing (522 bytes)\n",
+      "seconds": 0.4
     }
   ]
 }

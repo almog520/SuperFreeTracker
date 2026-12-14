@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-14T16:20:49.445021+00:00",
+  "checked_at": "2026-12-14T19:02:57.493092+00:00",
   "chains": [
     {
       "slug": "dor-alon",
@@ -68,7 +68,7 @@
       "mb15": 34.4,
       "mb20": 41.9,
       "status": "ok",
-      "seconds": 13.0
+      "seconds": 2.9
     },
     {
       "slug": "super-cofix",
@@ -137,7 +137,7 @@
         "337: super-cofix: no PriceFull file for store 337"
       ],
       "status": "ok",
-      "seconds": 9.5
+      "seconds": 2.7
     },
     {
       "slug": "politzer",
@@ -152,7 +152,7 @@
       "r20": 0,
       "nearest": [],
       "status": "ok",
-      "seconds": 4.2
+      "seconds": 1.8
     },
     {
       "slug": "stop-market",
@@ -191,7 +191,7 @@
       "mb15": 7.7,
       "mb20": 13.6,
       "status": "ok",
-      "seconds": 11.6
+      "seconds": 3.9
     },
     {
       "slug": "salach-dabach",
@@ -206,7 +206,7 @@
       "r20": 0,
       "nearest": [],
       "status": "ok",
-      "seconds": 4.3
+      "seconds": 1.8
     },
     {
       "slug": "yellow",
@@ -275,7 +275,7 @@
       "mb15": 12.4,
       "mb20": 14.9,
       "status": "ok",
-      "seconds": 5.5
+      "seconds": 2.5
     },
     {
       "slug": "king-store",
@@ -347,7 +347,7 @@
       "mb15": 1.9,
       "mb20": 1.9,
       "status": "ok",
-      "seconds": 1.8
+      "seconds": 2.3
     },
     {
       "slug": "meshnat-yosef",
@@ -362,7 +362,7 @@
       "r20": 0,
       "nearest": [],
       "status": "ok",
-      "seconds": 0.9
+      "seconds": 0.8
     },
     {
       "slug": "shefa-birkat-hashem",
@@ -406,8 +406,8 @@
       "physical": 18,
       "unplaced": 1,
       "r10": 3,
-      "r15": 4,
-      "r20": 5,
+      "r15": 5,
+      "r20": 6,
       "nearest": [
         {
           "store_id": "014",
@@ -434,6 +434,12 @@
           "km": 12.0
         },
         {
+          "store_id": "023",
+          "name": "רמלה נאות שמיר",
+          "city": "רמלה",
+          "km": 12.0
+        },
+        {
           "store_id": "016",
           "name": "אפרת",
           "city": "אפרת",
@@ -443,8 +449,8 @@
       "sample_branch": "חולון סיירים (חולון, 0.9 km)",
       "items": 4375,
       "mb10": 3.2,
-      "mb15": 3.9,
-      "mb20": 4.6,
+      "mb15": 4.6,
+      "mb20": 5.3,
       "status": "ok",
       "seconds": 2.0
     },
@@ -473,7 +479,7 @@
       "mb15": 2.7,
       "mb20": 2.7,
       "status": "ok",
-      "seconds": 2.5
+      "seconds": 2.1
     },
     {
       "slug": "mahsanei-hashuk",
@@ -482,7 +488,7 @@
       "sector": "supermarket",
       "status": "error",
       "error": "PortalError: GET https://laibcatalog.co.il/webapi/api/getfiles failed after 3 attempts: timed out",
-      "seconds": 93.8
+      "seconds": 93.7
     },
     {
       "slug": "het-cohen",
@@ -491,7 +497,7 @@
       "sector": "supermarket",
       "status": "error",
       "error": "PortalError: GET https://laibcatalog.co.il/webapi/api/getfiles failed after 3 attempts: timed out",
-      "seconds": 93.5
+      "seconds": 93.8
     }
   ]
 }
