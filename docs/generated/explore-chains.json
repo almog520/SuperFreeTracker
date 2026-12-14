@@ -1,83 +1,74 @@
 {
-  "checked_at": "2026-12-14T15:18:56.506766+00:00",
+  "checked_at": "2026-12-14T15:27:46.327583+00:00",
   "chains": [
     {
       "slug": "dor-alon",
       "name": "Dor Alon",
       "name_he": "דור אלון",
       "sector": "convenience",
-      "status": "error",
-      "error": "HTTPStatusError: Server error '503 first byte timeout' for url 'https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=il&q=%D7%99%D7%93+%D7%A0%D7%AA%D7%9F%2C+%D7%99%D7%A9%D7%A8%D7%90%D7%9C'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/5",
-      "seconds": 24.0
-    },
-    {
-      "slug": "keshet-teamim",
-      "name": "Keshet Teamim",
-      "name_he": "קשת טעמים",
-      "sector": "supermarket",
-      "branches": 28,
-      "physical": 26,
-      "unplaced": 7,
-      "r10": 6,
-      "r15": 8,
-      "r20": 9,
+      "branches": 157,
+      "physical": 155,
+      "unplaced": 2,
+      "r10": 47,
+      "r15": 53,
+      "r20": 65,
       "nearest": [
         {
-          "store_id": "013",
-          "name": "ראשון לציון",
+          "store_id": "529",
+          "name": "Am-pm בן גוריון",
+          "city": "בת ים",
+          "km": 2.8
+        },
+        {
+          "store_id": "571",
+          "name": "Am-pmבן גוריון בת ים",
+          "city": "בת ים",
+          "km": 2.8
+        },
+        {
+          "store_id": "579",
+          "name": "AM-PM הקוממיות 16",
+          "city": "בת ים",
+          "km": 2.8
+        },
+        {
+          "store_id": "595",
+          "name": "AM-PMזבוטינסקי בת ים",
+          "city": "בת ים",
+          "km": 2.8
+        },
+        {
+          "store_id": "918",
+          "name": "בית דגן",
+          "city": "בית דגן",
+          "km": 4.8
+        },
+        {
+          "store_id": "597",
+          "name": "AM-PM נרקיסים",
           "city": "ראשון לציון",
           "km": 6.0
         },
         {
-          "store_id": "024",
-          "name": "ראשון לציון מערב",
-          "city": "ראשון לציון",
-          "km": 6.0
+          "store_id": "531",
+          "name": "Am-pmכצנלסון גבעתיים",
+          "city": "גבעתיים",
+          "km": 7.2
         },
         {
-          "store_id": "104",
-          "name": "קולינריק רמת גן",
-          "city": "רמת גן",
-          "km": 7.7
-        },
-        {
-          "store_id": "005",
-          "name": "קרית אליעזר",
-          "city": "תל אביב - יפו",
-          "km": 8.3
-        },
-        {
-          "store_id": "091",
-          "name": "פודטראק עזריאלי",
-          "city": "תל אביב - יפו",
-          "km": 8.3
-        },
-        {
-          "store_id": "102",
-          "name": "קולינריק קרית אונו",
-          "city": "קרית אונו",
-          "km": 9.0
-        },
-        {
-          "store_id": "020",
-          "name": "פתח תקווה",
-          "city": "פתח תקווה",
-          "km": 13.2
-        },
-        {
-          "store_id": "120",
-          "name": "ממ\"ר פתח תקווה",
-          "city": "פתח תקווה",
-          "km": 13.2
+          "store_id": "556",
+          "name": "Am- pm עליית הנוער",
+          "city": "גבעתיים",
+          "km": 7.2
         }
       ],
-      "sample_branch": "ראשון לציון (ראשון לציון, 6.0 km)",
-      "items": 19517,
-      "mb10": 23.6,
-      "mb15": 29.9,
-      "mb20": 33.0,
+      "sample_branch": "Am-pm בן גוריון (בת ים, 2.8 km)",
+      "items": 3937,
+      "mb10": 30.6,
+      "mb15": 34.4,
+      "mb20": 41.9,
       "status": "ok",
-      "seconds": 4.5
+      "seconds": 133.3
     },
     {
       "slug": "super-cofix",
@@ -146,7 +137,7 @@
         "337: super-cofix: no PriceFull file for store 337"
       ],
       "status": "ok",
-      "seconds": 3.1
+      "seconds": 4.5
     },
     {
       "slug": "politzer",
@@ -161,7 +152,7 @@
       "r20": 0,
       "nearest": [],
       "status": "ok",
-      "seconds": 1.9
+      "seconds": 2.7
     },
     {
       "slug": "stop-market",
@@ -200,76 +191,7 @@
       "mb15": 7.7,
       "mb20": 13.6,
       "status": "ok",
-      "seconds": 5.5
-    },
-    {
-      "slug": "fresh-market",
-      "name": "Fresh Market",
-      "name_he": "פרש מרקט",
-      "sector": "supermarket",
-      "branches": 73,
-      "physical": 73,
-      "unplaced": 0,
-      "r10": 36,
-      "r15": 43,
-      "r20": 50,
-      "nearest": [
-        {
-          "store_id": "023",
-          "name": "סופר דוש וולפסון",
-          "city": "חולון",
-          "km": 0.9
-        },
-        {
-          "store_id": "039",
-          "name": "סופר דוש חולון",
-          "city": "חולון",
-          "km": 0.9
-        },
-        {
-          "store_id": "323",
-          "name": "סופר יודה גאולים",
-          "city": "חולון",
-          "km": 0.9
-        },
-        {
-          "store_id": "324",
-          "name": "סופר יודה רמת השרון",
-          "city": "חולון",
-          "km": 0.9
-        },
-        {
-          "store_id": "035",
-          "name": "סופר דוש קניון בת ים",
-          "city": "בת ים",
-          "km": 2.8
-        },
-        {
-          "store_id": "036",
-          "name": "סופר דוש בתימון",
-          "city": "בת ים",
-          "km": 2.8
-        },
-        {
-          "store_id": "037",
-          "name": "סופר דוש העצמאות",
-          "city": "בת ים",
-          "km": 2.8
-        },
-        {
-          "store_id": "046",
-          "name": "סופר כרמים",
-          "city": "ראשון לציון",
-          "km": 6.0
-        }
-      ],
-      "sample_branch": "סופר דוש וולפסון (חולון, 0.9 km)",
-      "items": 9188,
-      "mb10": 55.2,
-      "mb15": 65.5,
-      "mb20": 75.8,
-      "status": "ok",
-      "seconds": 3.5
+      "seconds": 5.1
     },
     {
       "slug": "salach-dabach",
@@ -284,232 +206,109 @@
       "r20": 0,
       "nearest": [],
       "status": "ok",
-      "seconds": 8.3
-    },
-    {
-      "slug": "super-yuda",
-      "name": "Super Yuda",
-      "name_he": "סופר יודה",
-      "sector": "supermarket",
-      "branches": 26,
-      "physical": 26,
-      "unplaced": 0,
-      "r10": 20,
-      "r15": 22,
-      "r20": 24,
-      "nearest": [
-        {
-          "store_id": "230",
-          "name": "סופר יודה חולון",
-          "city": "חולון",
-          "km": 0.9
-        },
-        {
-          "store_id": "231",
-          "name": "סופר יודה אשלים",
-          "city": "ראשון לציון",
-          "km": 6.0
-        },
-        {
-          "store_id": "238",
-          "name": "סופר יודה נוריות",
-          "city": "ראשון לציון",
-          "km": 6.0
-        },
-        {
-          "store_id": "201",
-          "name": "סופר יודה בוגרשוב",
-          "city": "תל אביב - יפו",
-          "km": 8.3
-        },
-        {
-          "store_id": "202",
-          "name": "סופר יודה אלנבי",
-          "city": "תל אביב - יפו",
-          "km": 8.3
-        },
-        {
-          "store_id": "203",
-          "name": "סופר יודהנחלת בנימין",
-          "city": "תל אביב - יפו",
-          "km": 8.3
-        },
-        {
-          "store_id": "204",
-          "name": "סופר יודה הרצל",
-          "city": "תל אביב - יפו",
-          "km": 8.3
-        },
-        {
-          "store_id": "205",
-          "name": "סופר יודה ישעיהו",
-          "city": "תל אביב - יפו",
-          "km": 8.3
-        }
-      ],
-      "sample_branch": "סופר יודה חולון (חולון, 0.9 km)",
-      "items": 5553,
-      "mb10": 19.2,
-      "mb15": 20.9,
-      "mb20": 22.7,
-      "status": "ok",
-      "seconds": 2.9
+      "seconds": 2.6
     },
     {
       "slug": "yellow",
       "name": "Yellow",
       "name_he": "ילו",
       "sector": "convenience",
-      "status": "error",
-      "error": "HTTPStatusError: Server error '503 first byte timeout' for url 'https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=il&q=%D7%9B%D7%A4%D7%A8+%D7%A7%D7%90%D7%A1%D7%9D%2C+%D7%99%D7%A9%D7%A8%D7%90%D7%9C'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/H",
-      "seconds": 23.7
-    },
-    {
-      "slug": "good-pharm",
-      "name": "Good Pharm",
-      "name_he": "גוד פארם",
-      "sector": "pharmacy",
-      "branches": 85,
-      "physical": 84,
-      "unplaced": 17,
-      "r10": 18,
-      "r15": 23,
-      "r20": 30,
+      "branches": 242,
+      "physical": 242,
+      "unplaced": 5,
+      "r10": 37,
+      "r15": 54,
+      "r20": 65,
       "nearest": [
         {
-          "store_id": "073",
-          "name": "חולון - אילת",
+          "store_id": "114",
+          "name": "חולון - משה זנזורי",
           "city": "חולון",
           "km": 0.9
         },
         {
-          "store_id": "129",
-          "name": "חולון - סוקולוב",
+          "store_id": "190",
+          "name": "קרית שרת - סרגיי מיש",
           "city": "חולון",
           "km": 0.9
         },
         {
-          "store_id": "753",
-          "name": "חולון - פרימיום",
+          "store_id": "218",
+          "name": "מויאל- עידן רבי",
           "city": "חולון",
           "km": 0.9
         },
         {
-          "store_id": "145",
-          "name": "בת ים - בלפור",
+          "store_id": "186",
+          "name": "דוד בת-ים",
           "city": "בת ים",
           "km": 2.8
         },
         {
-          "store_id": "257",
-          "name": "בת ים - רוטשילד",
-          "city": "בת ים",
-          "km": 2.8
+          "store_id": "121",
+          "name": "מתחם צבר מקוה ישראל",
+          "city": "אזור",
+          "km": 2.9
         },
         {
-          "store_id": "300",
-          "name": "בת ים - מבצע סיני",
-          "city": "בת ים",
-          "km": 2.8
+          "store_id": "108",
+          "name": "הסיירים - רוזי ריזה",
+          "city": "בית דגן",
+          "km": 4.8
         },
         {
-          "store_id": "146",
-          "name": "ראשל\"צ - הרצל",
+          "store_id": "159",
+          "name": "עוז-ראשלצ - בטי שלמ",
           "city": "ראשון לציון",
           "km": 6.0
         },
         {
-          "store_id": "075",
-          "name": "גבעתיים - תפוצות ישראל",
-          "city": "גבעתיים",
-          "km": 7.2
+          "store_id": "195",
+          "name": "מתחם מנחם - אלירן לו",
+          "city": "ראשון לציון",
+          "km": 6.0
         }
       ],
-      "sample_branch": "חולון - אילת (חולון, 0.9 km)",
-      "items": 2552,
-      "mb10": 8.0,
-      "mb15": 10.0,
-      "mb20": 12.9,
+      "sample_branch": "חולון - משה זנזורי (חולון, 0.9 km)",
+      "items": 1397,
+      "mb10": 8.6,
+      "mb15": 12.4,
+      "mb20": 14.9,
       "status": "ok",
-      "seconds": 2.4
-    },
-    {
-      "slug": "super-bareket",
-      "name": "Super Bareket",
-      "name_he": "סופר ברקת",
-      "sector": "supermarket",
-      "branches": 15,
-      "physical": 15,
-      "unplaced": 1,
-      "r10": 9,
-      "r15": 12,
-      "r20": 13,
-      "nearest": [
-        {
-          "store_id": "062",
-          "name": "חולון",
-          "city": "חולון",
-          "km": 0.9
-        },
-        {
-          "store_id": "007",
-          "name": "ראשון לציון בקר",
-          "city": "ראשון לציון",
-          "km": 6.0
-        },
-        {
-          "store_id": "008",
-          "name": "ראשון לציון גנים",
-          "city": "ראשון לציון",
-          "km": 6.0
-        },
-        {
-          "store_id": "068",
-          "name": "רמת גן",
-          "city": "רמת גן",
-          "km": 7.7
-        },
-        {
-          "store_id": "006",
-          "name": "תל אביב",
-          "city": "תל אביב - יפו",
-          "km": 8.3
-        },
-        {
-          "store_id": "005",
-          "name": "נס ציונה",
-          "city": "נס ציונה",
-          "km": 9.2
-        },
-        {
-          "store_id": "060",
-          "name": "נס ציונה סנונית",
-          "city": "נס ציונה",
-          "km": 9.2
-        },
-        {
-          "store_id": "009",
-          "name": "גבעת שמואל",
-          "city": "גבעת שמואל",
-          "km": 10.0
-        }
-      ],
-      "sample_branch": "חולון (חולון, 0.9 km)",
-      "items": 4752,
-      "mb10": 8.0,
-      "mb15": 10.3,
-      "mb20": 11.1,
-      "status": "ok",
-      "seconds": 2.1
+      "seconds": 79.7
     },
     {
       "slug": "king-store",
       "name": "King Store",
       "name_he": "קינג סטור",
       "sector": "supermarket",
-      "status": "error",
-      "error": "HTTPStatusError: Server error '503 first byte timeout' for url 'https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=il&q=%D7%99%D7%A4%D7%99%D7%A2%2C+%D7%99%D7%A9%D7%A8%D7%90%D7%9C'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/503",
-      "seconds": 36.1
+      "branches": 48,
+      "physical": 29,
+      "unplaced": 3,
+      "r10": 1,
+      "r15": 2,
+      "r20": 2,
+      "nearest": [
+        {
+          "store_id": "018",
+          "name": "יפת-יפו תל אביב יום ביום",
+          "city": "תל אביב - יפו",
+          "km": 8.3
+        },
+        {
+          "store_id": "019",
+          "name": "רמלה",
+          "city": "רמלה",
+          "km": 12.0
+        }
+      ],
+      "sample_branch": "יפת-יפו תל אביב יום ביום (תל אביב - יפו, 8.3 km)",
+      "items": 2007,
+      "mb10": 0.8,
+      "mb15": 1.1,
+      "mb20": 1.1,
+      "status": "ok",
+      "seconds": 4.5
     },
     {
       "slug": "maayan-2000",
@@ -548,7 +347,7 @@
       "mb15": 1.9,
       "mb20": 1.9,
       "status": "ok",
-      "seconds": 1.9
+      "seconds": 3.3
     },
     {
       "slug": "meshnat-yosef",
@@ -563,7 +362,7 @@
       "r20": 0,
       "nearest": [],
       "status": "ok",
-      "seconds": 0.7
+      "seconds": 1.1
     },
     {
       "slug": "shefa-birkat-hashem",
@@ -596,7 +395,7 @@
       "mb15": 2.5,
       "mb20": 3.5,
       "status": "ok",
-      "seconds": 3.5
+      "seconds": 2.8
     },
     {
       "slug": "shuk-hayir",
@@ -607,8 +406,8 @@
       "physical": 18,
       "unplaced": 1,
       "r10": 3,
-      "r15": 4,
-      "r20": 5,
+      "r15": 5,
+      "r20": 6,
       "nearest": [
         {
           "store_id": "014",
@@ -635,6 +434,12 @@
           "km": 12.0
         },
         {
+          "store_id": "023",
+          "name": "רמלה נאות שמיר",
+          "city": "רמלה",
+          "km": 12.0
+        },
+        {
           "store_id": "016",
           "name": "אפרת",
           "city": "אפרת",
@@ -644,10 +449,10 @@
       "sample_branch": "חולון סיירים (חולון, 0.9 km)",
       "items": 4375,
       "mb10": 3.2,
-      "mb15": 3.9,
-      "mb20": 4.6,
+      "mb15": 4.6,
+      "mb20": 5.3,
       "status": "ok",
-      "seconds": 12.7
+      "seconds": 2.6
     },
     {
       "slug": "zol-vebegadol",
@@ -674,80 +479,7 @@
       "mb15": 2.7,
       "mb20": 2.7,
       "status": "ok",
-      "seconds": 4.3
-    },
-    {
-      "slug": "city-market",
-      "name": "City Market",
-      "name_he": "סיטי מרקט",
-      "sector": "supermarket",
-      "branches": 73,
-      "physical": 73,
-      "unplaced": 30,
-      "r10": 21,
-      "r15": 27,
-      "r20": 28,
-      "nearest": [
-        {
-          "store_id": "006",
-          "name": "חנקין חולון",
-          "city": "חולון",
-          "km": 0.9
-        },
-        {
-          "store_id": "006",
-          "name": "סיטי מרקט חולון",
-          "city": "חולון",
-          "km": 0.9
-        },
-        {
-          "store_id": "058",
-          "name": "סיטי מרקט בלפור בת ים",
-          "city": "בת ים",
-          "km": 2.8
-        },
-        {
-          "store_id": "058",
-          "name": "בת ים",
-          "city": "בת ים",
-          "km": 2.8
-        },
-        {
-          "store_id": "011",
-          "name": "נרקיסים",
-          "city": "ראשון לציון",
-          "km": 6.0
-        },
-        {
-          "store_id": "011",
-          "name": "נרקיסים",
-          "city": "ראשון לציון",
-          "km": 6.0
-        },
-        {
-          "store_id": "013",
-          "name": "בן גוריון ראשלצ",
-          "city": "ראשון לציון",
-          "km": 6.0
-        },
-        {
-          "store_id": "013",
-          "name": "בן גוריון",
-          "city": "ראשון לציון",
-          "km": 6.0
-        }
-      ],
-      "price_errors": [
-        "006: city-market: no PriceFull file for store 006",
-        "006: city-market: no PriceFull file for store 006"
-      ],
-      "sample_branch": "סיטי מרקט בלפור בת ים (בת ים, 2.8 km)",
-      "items": 3033,
-      "mb10": 10.9,
-      "mb15": 13.9,
-      "mb20": 14.3,
-      "status": "ok",
-      "seconds": 3.1
+      "seconds": 3.0
     },
     {
       "slug": "mahsanei-hashuk",
@@ -756,7 +488,7 @@
       "sector": "supermarket",
       "status": "error",
       "error": "PortalError: GET https://laibcatalog.co.il/webapi/api/getfiles failed after 3 attempts: timed out",
-      "seconds": 93.9
+      "seconds": 94.6
     },
     {
       "slug": "het-cohen",
@@ -765,7 +497,7 @@
       "sector": "supermarket",
       "status": "error",
       "error": "PortalError: GET https://laibcatalog.co.il/webapi/api/getfiles failed after 3 attempts: timed out",
-      "seconds": 93.7
+      "seconds": 94.2
     }
   ]
 }
