@@ -5,6 +5,7 @@ import 'package:superfreetracker/app.dart';
 import 'package:superfreetracker/data/account_api.dart';
 import 'package:superfreetracker/data/sign_in.dart';
 import 'package:superfreetracker/data/demo_api.dart';
+import 'package:superfreetracker/data/updates.dart';
 import 'package:superfreetracker/l10n/app_localizations.dart';
 import 'package:superfreetracker/state/account.dart';
 import 'package:superfreetracker/state/app_state.dart';
@@ -106,6 +107,7 @@ Future<Harness> pumpApp(
   DemoPriceApi? api,
   FakeAuth? auth,
   FakeAccountApi? accountApi,
+  Updater? updater,
 }) async {
   tester.view.physicalSize = const Size(1080, 2340);
   tester.view.devicePixelRatio = 2.75;
@@ -141,6 +143,7 @@ Future<Harness> pumpApp(
       location: location ?? FakeLocation(),
       demo: true,
       scanner: fakeScanner,
+      updater: updater,
     ),
   );
   await tester.pumpAndSettle();
