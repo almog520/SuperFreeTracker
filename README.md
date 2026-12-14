@@ -16,7 +16,7 @@ files Israeli chains must publish every day under the price transparency law.
 - **Club prices:** every chain's club, and what joining each one would save you.
 - Hebrew and English, right-to-left layout, Google sign-in so lists and settings are saved.
 
-Area: branches within 20 km of Holon (10 km until Dec 2026). Chains: Shufersal, Rami Levy, Victory, Yochananof,
+Area: branches within 10 km of Holon. Chains: Shufersal, Rami Levy, Victory, Yochananof,
 Osher Ad, Yeinot Bitan (now Carrefour), Hatzi Hinam, Tiv Taam, Neto Hischon (under Super Sapir), Universe (under Shufersal).
 
 ## How it fits together

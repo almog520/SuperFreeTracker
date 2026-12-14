@@ -33,7 +33,7 @@ Report: [generated/stores.md](generated/stores.md). As of 2026-12-13: 1,004 acti
   (e.g. כישור in Holon); those branches keep the city centre and are marked approximate.
 - Online and delivery stores (web addresses, "משלוחים", Wolt listings) are flagged `is_online`
   and never count as nearby.
-- The area is a setting: `app_setting` holds the centre and `area_radius_km` (20 since migration 009; was 10). The Stores
+- The area is a setting: `app_setting` holds the centre and `area_radius_km` (10). The Stores
   workflow can override the radius for one run. Branches that disappear are marked inactive.
 - Kaggle CSVs fill file-level columns (file name, sub-chain) only on each file's first row; the
   loader carries them down. The price loader must do the same.

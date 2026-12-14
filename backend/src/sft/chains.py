@@ -124,7 +124,7 @@ CHAINS: tuple[Chain, ...] = (
         "SUPER_SAPIR",
         kaggle_folder="supersapir",
     ),
-    # Added 2026-12-14 when the area grew to 20 km; branch counts and size estimates in
+    # Added 2026-12-14; branch counts and size estimates in
     # docs/generated/explore-chains.md. All answer GitHub's US runners directly.
     Chain(
         "fresh-market",
