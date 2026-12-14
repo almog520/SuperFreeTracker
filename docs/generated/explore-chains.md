@@ -1,6 +1,6 @@
 # Chains we could add
 
-Generated 2026-12-14T19:02Z by `backend/scripts/explore_chains.py`. Distances are from Holon to each branch's city centre, so they are rough. Space estimate = branches x items x 160 B + one product row per item; it does not include promotions or the price history that builds up over time.
+Generated 2026-12-14T21:14Z by `backend/scripts/explore_chains.py`. Distances are from Holon to each branch's city centre, so they are rough. Space estimate = branches x items x 160 B + one product row per item; it does not include promotions or the price history that builds up over time.
 
 | Chain | Sector | Branches | ≤10 km | ≤15 km | ≤20 km | Items (sample branch) | MB at 10 | MB at 15 | MB at 20 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |

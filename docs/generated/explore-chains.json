@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-14T19:02:57.493092+00:00",
+  "checked_at": "2026-12-14T21:14:13.781481+00:00",
   "chains": [
     {
       "slug": "dor-alon",
@@ -137,7 +137,7 @@
         "337: super-cofix: no PriceFull file for store 337"
       ],
       "status": "ok",
-      "seconds": 2.7
+      "seconds": 2.8
     },
     {
       "slug": "politzer",
@@ -152,7 +152,7 @@
       "r20": 0,
       "nearest": [],
       "status": "ok",
-      "seconds": 1.8
+      "seconds": 2.0
     },
     {
       "slug": "stop-market",
@@ -191,7 +191,7 @@
       "mb15": 7.7,
       "mb20": 13.6,
       "status": "ok",
-      "seconds": 3.9
+      "seconds": 4.4
     },
     {
       "slug": "salach-dabach",
@@ -206,7 +206,7 @@
       "r20": 0,
       "nearest": [],
       "status": "ok",
-      "seconds": 1.8
+      "seconds": 1.7
     },
     {
       "slug": "yellow",
@@ -275,7 +275,7 @@
       "mb15": 12.4,
       "mb20": 14.9,
       "status": "ok",
-      "seconds": 2.5
+      "seconds": 2.6
     },
     {
       "slug": "king-store",
@@ -347,7 +347,7 @@
       "mb15": 1.9,
       "mb20": 1.9,
       "status": "ok",
-      "seconds": 2.3
+      "seconds": 2.2
     },
     {
       "slug": "meshnat-yosef",
@@ -395,7 +395,7 @@
       "mb15": 2.5,
       "mb20": 3.5,
       "status": "ok",
-      "seconds": 2.1
+      "seconds": 2.0
     },
     {
       "slug": "shuk-hayir",
@@ -479,7 +479,7 @@
       "mb15": 2.7,
       "mb20": 2.7,
       "status": "ok",
-      "seconds": 2.1
+      "seconds": 2.0
     },
     {
       "slug": "mahsanei-hashuk",
@@ -488,7 +488,7 @@
       "sector": "supermarket",
       "status": "error",
       "error": "PortalError: GET https://laibcatalog.co.il/webapi/api/getfiles failed after 3 attempts: timed out",
-      "seconds": 93.7
+      "seconds": 94.0
     },
     {
       "slug": "het-cohen",
@@ -497,7 +497,7 @@
       "sector": "supermarket",
       "status": "error",
       "error": "PortalError: GET https://laibcatalog.co.il/webapi/api/getfiles failed after 3 attempts: timed out",
-      "seconds": 93.8
+      "seconds": 93.9
     }
   ]
 }
