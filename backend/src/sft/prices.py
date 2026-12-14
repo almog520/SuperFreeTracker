@@ -108,12 +108,27 @@ def file_date(file_name: str) -> date | None:
         return None
 
 
-def load_snapshot(conn, store_pk: int, snap: Snapshot) -> MergeResult:
-    """Upsert a snapshot's products, then merge its prices into the branch's history."""
-    ids = upsert_products(conn, [line.product for line in snap.lines])
-    conn.commit()
-    prices = {ids[line.product.item_key]: (line.price, line.unit_price) for line in snap.lines}
-    return merge_store_snapshot(conn, store_pk, snap.price_date, prices, snap.source_file)
+def load_snapshot(conn, store_pk: int, snap: Snapshot, attempts: int = 3) -> MergeResult:
+    """Upsert a snapshot's products, then merge its prices into the branch's history.
+    Retried on a deadlock with another loader (the work is idempotent)."""
+    import time
+
+    from psycopg.errors import DeadlockDetected
+
+    for attempt in range(1, attempts + 1):
+        try:
+            ids = upsert_products(conn, [line.product for line in snap.lines])
+            conn.commit()
+            prices = {
+                ids[line.product.item_key]: (line.price, line.unit_price) for line in snap.lines
+            }
+            return merge_store_snapshot(conn, store_pk, snap.price_date, prices, snap.source_file)
+        except DeadlockDetected:
+            conn.rollback()
+            if attempt == attempts:
+                raise
+            time.sleep(2 * attempt)
+    raise AssertionError("unreachable")
 
 
 # --- direct, via israeli-prices --------------------------------------------------------

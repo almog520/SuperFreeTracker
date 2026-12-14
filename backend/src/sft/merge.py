@@ -86,6 +86,7 @@ def upsert_products(conn: psycopg.Connection, products: list[ProductRow]) -> dic
             select item_key, gtin, chain_key, name_he, manufacturer, quantity, unit_qty,
                    unit_of_measure, coalesce(is_weighted, false)
             from stg_product
+            order by item_key  -- one lock order for all writers, so parallel loads can't deadlock
             on conflict (item_key) do update set
                 manufacturer = coalesce(product.manufacturer, excluded.manufacturer),
                 quantity = coalesce(product.quantity, excluded.quantity),

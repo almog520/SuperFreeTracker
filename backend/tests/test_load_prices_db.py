@@ -79,3 +79,35 @@ def test_load_prices_end_to_end(db_url, monkeypatch, tmp_path):
     report = (tmp_path / "report.md").read_text(encoding="utf-8")
     assert "| Shufersal | 2/2 | 2026-12-13 |" in report
     assert "not in the Kaggle price file" in report
+
+
+def test_load_snapshot_retries_a_deadlock(db_url, monkeypatch):
+    from datetime import date
+
+    import psycopg
+    from psycopg.errors import DeadlockDetected
+
+    from sft import prices
+    from sft.chains import BY_KEY
+    from sft.migrate import migrate
+    from sft.prices import Snapshot, load_snapshot, make_line
+
+    with psycopg.connect(db_url) as conn:
+        migrate(conn)
+        conn.execute("insert into chain values ('victory', 'Victory', 'ויקטורי', null, 'kaggle')")
+        conn.execute("insert into store (chain_key, branch_code) values ('victory', '5')")
+        conn.commit()
+        snap = Snapshot("5", date(2026, 12, 1), "f.xml")
+        snap.lines.append(make_line(BY_KEY["victory"], "7290000000015", "חלב", "7.90", None))
+        real, calls = prices.upsert_products, []
+
+        def flaky(c, rows):
+            calls.append(1)
+            if len(calls) == 1:
+                raise DeadlockDetected("deadlock detected")
+            return real(c, rows)
+
+        monkeypatch.setattr(prices, "upsert_products", flaky)
+        monkeypatch.setattr("time.sleep", lambda s: None)
+        assert load_snapshot(conn, 1, snap).inserted == 1
+        assert len(calls) == 2
