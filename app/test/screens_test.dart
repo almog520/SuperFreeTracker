@@ -318,6 +318,22 @@ void main() {
       expect((server.stored!['items'] as List).length, 1);
     });
 
+    testWidgets('a failed first save keeps you signed in and saves on the next change', (
+      tester,
+    ) async {
+      final server = _FailingSave();
+      final h = await pumpApp(tester, auth: FakeAuth(), accountApi: server);
+      await openTab(tester, en.navSettings);
+      await tester.tap(find.byKey(const Key('sign-in')));
+      await tester.pumpAndSettle();
+      expect(h.account.signedIn, isTrue);
+      expect(find.byKey(const Key('account-problem')), findsNothing);
+      server.broken = false;
+      h.settings.setRadius(9);
+      await tester.pumpAndSettle();
+      expect(server.stored!['radius_km'], 9);
+    });
+
     testWidgets('signing out keeps the list on the phone', (tester) async {
       final h = await pumpApp(tester, listIds: [1], auth: FakeAuth(saved: true));
       await openAccount(tester);
@@ -329,4 +345,15 @@ void main() {
       expect(find.byKey(const Key('sign-in')), findsOneWidget);
     });
   });
+}
+
+/// The server's save fails (as it did on Render) until [broken] is cleared.
+class _FailingSave extends FakeAccountApi {
+  bool broken = true;
+
+  @override
+  Future<void> saveSettings(Map<String, dynamic> settings) async {
+    if (broken) throw const ApiException(ApiErrorKind.server, 'HTTP 500');
+    await super.saveSettings(settings);
+  }
 }
