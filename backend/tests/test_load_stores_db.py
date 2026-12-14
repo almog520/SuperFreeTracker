@@ -90,7 +90,7 @@ def test_load_flags_area_and_deactivates_closed(db_url, monkeypatch, tmp_path):
             "kaggle"
         )
         settings = dict(conn.execute("select key, value from app_setting"))
-        assert settings["area_radius_km"] == "10"
+        assert settings["area_radius_km"] == "20"  # 009 grew it from 10
 
     # Second run: branch 2 closed; Victory's source fails, so its branches must stay active.
     second = {"shufersal": [store("1", "6600"), store("3", "6600")]}

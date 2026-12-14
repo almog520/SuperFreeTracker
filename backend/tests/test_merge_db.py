@@ -195,3 +195,15 @@ def test_upsert_products_fills_blanks_but_keeps_first_name(conn):
         "select name_he, manufacturer from product where item_key = '07290000000042'"
     ).fetchone()
     assert row == ("קפה", "עלית")
+
+
+def test_upsert_products_does_not_rewrite_rows_with_nothing_new(conn):
+    row = ProductRow("07290000000059", "07290000000059", None, "מלח")  # no details at all
+    upsert_products(conn, [row])
+    conn.commit()
+    before = conn.execute("select xmin from product where item_key = %s", (row.item_key,))
+    before = before.fetchone()[0]
+    upsert_products(conn, [row])  # the same blanks again: nothing to fill
+    conn.commit()
+    after = conn.execute("select xmin from product where item_key = %s", (row.item_key,))
+    assert after.fetchone()[0] == before  # same row version, so no dead tuple was left behind
