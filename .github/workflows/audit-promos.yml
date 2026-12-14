@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     branches: ["claude/**"]
-    paths: ["backend/scripts/audit_promos.py", ".github/workflows/audit-promos.yml"]
+    paths: ["backend/scripts/audit_prices.py"]
 
 permissions:
   contents: write
@@ -29,7 +29,9 @@ jobs:
           cache-dependency-path: backend/pyproject.toml
       - run: pip install -e backend
       - working-directory: backend
-        run: OUT_DIR=../out/promo-audit python scripts/audit_promos.py
+        run: |
+          OUT_DIR=../out/promo-audit python scripts/audit_promos.py
+          OUT_DIR=../out/price-audit python scripts/audit_prices.py
       - name: Commit the report
         if: always()
         run: |
@@ -37,6 +39,7 @@ jobs:
           mkdir -p docs/generated
           cp out/promo-audit/report.md docs/generated/promo-audit.md
           cp out/promo-audit/report.json docs/generated/promo-audit.json
+          cp out/price-audit/report.md docs/generated/price-audit.md || true
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add docs/generated
