@@ -92,8 +92,13 @@ def upsert_products(conn: psycopg.Connection, products: list[ProductRow]) -> dic
                 quantity = coalesce(product.quantity, excluded.quantity),
                 unit_qty = coalesce(product.unit_qty, excluded.unit_qty),
                 unit_of_measure = coalesce(product.unit_of_measure, excluded.unit_of_measure)
-            where product.manufacturer is null or product.quantity is null
-               or product.unit_qty is null or product.unit_of_measure is null
+            -- Only when the new row fills a blank. Without this, a product whose source never
+            -- has (say) a manufacturer was rewritten on every load: 1.9M updates of 78k rows
+            -- bloated the table from 12 MB to 120 MB in a day.
+            where (product.manufacturer is null and excluded.manufacturer is not null)
+               or (product.quantity is null and excluded.quantity is not null)
+               or (product.unit_qty is null and excluded.unit_qty is not null)
+               or (product.unit_of_measure is null and excluded.unit_of_measure is not null)
             """
         )
         rows = cur.execute(

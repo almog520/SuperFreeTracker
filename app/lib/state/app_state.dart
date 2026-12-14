@@ -16,24 +16,39 @@ abstract interface class LocationService {
 }
 
 class GpsLocationService implements LocationService {
+  /// Each call to the phone's location service gets a time limit: when Google's location
+  /// service is broken it can stop answering, and the app must not wait forever.
+  static const _quick = Duration(seconds: 5);
+
   @override
   Future<({double lat, double lon})?> current() async {
-    if (!await Geolocator.isLocationServiceEnabled()) return null;
-    var perm = await Geolocator.checkPermission();
-    if (perm == LocationPermission.denied) perm = await Geolocator.requestPermission();
-    if (perm == LocationPermission.denied || perm == LocationPermission.deniedForever) return null;
+    try {
+      if (!await Geolocator.isLocationServiceEnabled().timeout(_quick)) return null;
+      var perm = await Geolocator.checkPermission().timeout(_quick);
+      // No limit here: the user is reading the permission dialog.
+      if (perm == LocationPermission.denied) perm = await Geolocator.requestPermission();
+      if (perm == LocationPermission.denied || perm == LocationPermission.deniedForever) {
+        return null;
+      }
+    } catch (_) {
+      return null; // the location service didn't answer: use Holon
+    }
     try {
       final p = await Geolocator.getCurrentPosition(
         locationSettings: const LocationSettings(
           accuracy: LocationAccuracy.medium,
           timeLimit: Duration(seconds: 8),
         ),
-      );
+      ).timeout(const Duration(seconds: 10));
       return (lat: p.latitude, lon: p.longitude);
     } catch (_) {
       // No fix in time (indoors, emulator): the last known point is good enough for 5 km.
-      final last = await Geolocator.getLastKnownPosition();
-      return last == null ? null : (lat: last.latitude, lon: last.longitude);
+      try {
+        final last = await Geolocator.getLastKnownPosition().timeout(_quick);
+        return last == null ? null : (lat: last.latitude, lon: last.longitude);
+      } catch (_) {
+        return null;
+      }
     }
   }
 }
@@ -50,6 +65,7 @@ class Settings extends ChangeNotifier {
     _lon = p.getDouble('lon') ?? holon.lon;
     _usingGps = p.getBool('using_gps') ?? false;
     _onboarded = p.getBool('onboarded') ?? false;
+    _includeDrugstores = p.getBool('include_drugstores') ?? true;
   }
 
   final SharedPreferences _prefs;
@@ -61,6 +77,7 @@ class Settings extends ChangeNotifier {
   late double _lon;
   late bool _usingGps;
   late bool _onboarded;
+  late bool _includeDrugstores;
 
   /// '' follows the phone; else 'he' or 'en'.
   String get language => _language;
@@ -70,7 +87,14 @@ class Settings extends ChangeNotifier {
   Set<int> get clubs => Set.unmodifiable(_clubs);
   bool get usingGps => _usingGps;
   bool get onboarded => _onboarded;
-  Area get area => Area(lat: _lat, lon: _lon, radiusKm: _radiusKm, clubs: _clubs);
+  bool get includeDrugstores => _includeDrugstores;
+  Area get area => Area(
+    lat: _lat,
+    lon: _lon,
+    radiusKm: _radiusKm,
+    clubs: _clubs,
+    includeDrugstores: _includeDrugstores,
+  );
 
   void setLanguage(String code) {
     _language = code;
@@ -87,6 +111,12 @@ class Settings extends ChangeNotifier {
   void setRadius(double km) {
     _radiusKm = km;
     _prefs.setDouble('radius_km', km);
+    notifyListeners();
+  }
+
+  void setIncludeDrugstores(bool on) {
+    _includeDrugstores = on;
+    _prefs.setBool('include_drugstores', on);
     notifyListeners();
   }
 
@@ -129,6 +159,7 @@ class Settings extends ChangeNotifier {
     'theme': _theme.name,
     'radius_km': _radiusKm,
     'clubs': [..._clubs]..sort(),
+    'include_drugstores': _includeDrugstores,
   };
 
   /// Takes the account's saved settings; unknown or broken values keep what the phone has.
@@ -139,6 +170,8 @@ class Settings extends ChangeNotifier {
     if (theme != null) setTheme(theme);
     final r = j['radius_km'];
     if (r is num) setRadius(r.toDouble().clamp(1, 25));
+    final drugstores = j['include_drugstores'];
+    if (drugstores is bool) setIncludeDrugstores(drugstores);
     final clubs = j['clubs'];
     if (clubs is List) {
       _clubs = {

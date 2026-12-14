@@ -49,6 +49,17 @@ def fetch(chain: Chain, api_holder: dict) -> list[dict]:
     return stores_kaggle(chain, api_holder["api"])
 
 
+def cap_branches(stores, limit: int | None) -> int:
+    """Keep only the ``limit`` nearest in-area branches in the area; return how many were
+    dropped from it."""
+    if limit is None:
+        return 0
+    inside = sorted((s for s in stores if s["in_area"]), key=lambda s: s["distance_km"])
+    for s in inside[limit:]:
+        s["in_area"] = False
+    return max(0, len(inside) - limit)
+
+
 def upsert_store(conn, chain_key: str, s: dict) -> None:
     conn.execute(
         """
@@ -120,16 +131,25 @@ def main() -> int:
                 s["is_online"] = is_online(s["name"], s["address"], s["sub_chain_name"])
                 s["in_area"] = bool(point and s["distance_km"] <= radius and not s["is_online"])
 
+            capped = cap_branches(stores.values(), chain.max_branches)
+
             with conn.transaction():
                 conn.execute(
                     """
-                    insert into chain (chain_key, name_en, name_he, gs1_chain_id, source)
-                    values (%s, %s, %s, %s, %s)
+                    insert into chain (chain_key, name_en, name_he, gs1_chain_id, source, sector)
+                    values (%s, %s, %s, %s, %s, %s)
                     on conflict (chain_key) do update set name_en = excluded.name_en,
                         name_he = excluded.name_he, gs1_chain_id = excluded.gs1_chain_id,
-                        source = excluded.source
+                        source = excluded.source, sector = excluded.sector
                     """,
-                    (chain.key, chain.name_en, chain.name_he, chain.chain_id, chain.source),
+                    (
+                        chain.key,
+                        chain.name_en,
+                        chain.name_he,
+                        chain.chain_id,
+                        chain.source,
+                        chain.sector,
+                    ),
                 )
                 for s in stores.values():
                     upsert_store(conn, chain.key, s)
@@ -149,6 +169,7 @@ def main() -> int:
                 online=sum(1 for s in vals if s["is_online"]),
                 sub_chains=Counter((s["sub_chain_id"], s["sub_chain_name"]) for s in vals),
                 deactivated=gone,
+                capped=capped,
             )
             print(f"   {len(vals)} branches, {len(res['in_area'])} in area", flush=True)
 
@@ -158,7 +179,13 @@ def main() -> int:
         ).fetchone()
 
     geo.save()
-    report = render(results, centre_name, radius, geo.lookups, totals)
+    lookups = f"{geo.lookups}" + (
+        f" ({geo.failures} failed after retries; those branches use the city centre until the"
+        " next run)"
+        if geo.failures
+        else ""
+    )
+    report = render(results, centre_name, radius, lookups, totals)
     (OUT / "report.md").write_text(report, encoding="utf-8")
     print(report)
     failed = [r["chain"].name_en for r in results if r["status"] != "ok"]
@@ -187,7 +214,9 @@ def render(results, centre_name, radius, lookups, totals) -> str:
             continue
         p = r["precision"]
         lines.append(
-            f"| {c.name_en} | {c.source} | {r['total']} | {len(r['in_area'])} |"
+            f"| {c.name_en} | {c.source} | {r['total']} | {len(r['in_area'])}"
+            + (f" (nearest kept; {r['capped']} more left out)" if r.get("capped") else "")
+            + " |"
             f" {p.get('address', 0)} | {p.get('street', 0)} | {p.get('city', 0)} |"
             f" {p.get(None, 0)} |"
             f" {r['online']} | {r['deactivated']} |"

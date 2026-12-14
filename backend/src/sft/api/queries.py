@@ -51,9 +51,16 @@ def chains(conn) -> list[dict]:
             }  # fmt: skip
         )
     return [
-        {"chain": k, "name_en": en, "name_he": he, "source": src, "clubs": clubs.get(k, [])}
-        for k, en, he, src in conn.execute(
-            "select chain_key, name_en, name_he, source from chain order by name_en"
+        {
+            "chain": k,
+            "name_en": en,
+            "name_he": he,
+            "source": src,
+            "sector": sector,
+            "clubs": clubs.get(k, []),
+        }
+        for k, en, he, src, sector in conn.execute(
+            "select chain_key, name_en, name_he, source, sector from chain order by name_en"
         ).fetchall()
     ]
 
@@ -61,23 +68,27 @@ def chains(conn) -> list[dict]:
 # --- stores ---------------------------------------------------------------------------------
 
 
-def stores_near(conn, lat: float, lon: float, radius_km: float) -> list[dict]:
-    """Active, physical branches with prices within radius_km of the point, nearest first."""
+def stores_near(
+    conn, lat: float, lon: float, radius_km: float, sectors: list[str] | None = None
+) -> list[dict]:
+    """Active, physical branches with prices within radius_km of the point, nearest first.
+    ``sectors`` (e.g. ["supermarket"]) keeps only those kinds of chain; empty or None keeps all."""
     rows = conn.execute(
         f"""
         select * from (
             select s.store_pk, s.chain_key, c.name_en, c.name_he, s.branch_code,
                    s.sub_chain_name, s.name, s.address, s.city_name, s.lat, s.lon,
-                   s.geo_precision, {DISTANCE_SQL} as km,
+                   s.geo_precision, {DISTANCE_SQL} as km, c.sector,
                    (select max(price_date) from price_load l where l.store_pk = s.store_pk)
                        as prices_date
             from store s join chain c using (chain_key)
             where s.is_active and not coalesce(s.is_online, false) and s.lat is not null
+              and (cardinality(%(sectors)s::text[]) = 0 or c.sector = any(%(sectors)s::text[]))
         ) t
         where km <= %(r)s and prices_date is not null
         order by km
         """,
-        {"lat": lat, "lon": lon, "r": radius_km},
+        {"lat": lat, "lon": lon, "r": radius_km, "sectors": list(sectors or [])},
     ).fetchall()
     return [
         {
@@ -94,7 +105,8 @@ def stores_near(conn, lat: float, lon: float, radius_km: float) -> list[dict]:
             "lon": r[10],
             "location_precision": r[11],
             "distance_km": round(r[12], 2),
-            "prices_date": r[13],
+            "sector": r[13],
+            "prices_date": r[14],
         }  # fmt: skip
         for r in rows
     ]

@@ -1,0 +1,49 @@
+name: "Explore chains we could add"
+
+# Read-only: no database access. Counts each untracked chain's branches near Holon and estimates
+# the space it would take. Runs by hand, or when the script changes.
+on:
+  workflow_dispatch:
+    inputs:
+      candidates:
+        description: "Comma-separated israeli-prices slugs (empty = every chain we don't track)"
+        required: false
+        default: ""
+  push:
+    paths: ["backend/scripts/explore_chains.py", ".github/workflows/explore-chains.yml"]
+
+permissions:
+  contents: write  # commits the report and the geocode cache
+
+concurrency:
+  group: explore-chains-${{ github.ref }}
+
+jobs:
+  explore:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: backend/pyproject.toml
+      - run: pip install -e backend
+      - name: Count branches and estimate size
+        working-directory: backend
+        env:
+          CANDIDATES: ${{ github.event.inputs.candidates }}
+        run: |
+          OUT_DIR=../out/explore-chains python scripts/explore_chains.py
+          cat ../out/explore-chains/report.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Commit the report and geocode cache
+        run: |
+          mkdir -p docs/generated
+          cp out/explore-chains/report.md docs/generated/explore-chains.md
+          cp out/explore-chains/summary.json docs/generated/explore-chains.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/generated backend/seed
+          git diff --cached --quiet || git commit -m "Explore-chains report [skip ci]"
+          git pull --rebase && git push

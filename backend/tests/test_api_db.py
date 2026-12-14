@@ -236,3 +236,35 @@ def test_alerts_price_drop_and_new_deals(client, db):
     assert client.post("/alerts", json=body | {"min_drop_pct": 15}).json()["alerts"] == []
     # Since yesterday: milk was already 6.90, nothing new.
     assert client.post("/alerts", json=body | {"since": "2026-12-12"}).json()["alerts"] == []
+
+
+def test_sector_filter_leaves_out_pharmacies(client, db):
+    db.execute(
+        "insert into chain (chain_key, name_en, name_he, gs1_chain_id, source, sector)"
+        " values ('super-pharm', 'Super-Pharm', 'סופר-פארם', null, 'kaggle', 'pharmacy')"
+    )
+    pk = db.execute(
+        "insert into store (chain_key, branch_code, name, lat, lon, in_area, is_active, is_online)"
+        " values ('super-pharm', '5', 'סופר-פארם חולון', 32.0109, 34.7801, true, true, false)"
+        " returning store_pk"
+    ).fetchone()[0]
+    merge_store_snapshot(db, pk, date(2026, 12, 12), {db.ids["milk"]: (600, None)})
+    db.commit()
+
+    chains = {c["chain"]: c["sector"] for c in client.get("/chains").json()}
+    assert chains == {"shufersal": "supermarket", "tiv-taam": "supermarket",
+                      "super-pharm": "pharmacy"}  # fmt: skip
+    near = client.get("/stores/near", params=HOLON).json()
+    assert pk in [s["store_id"] for s in near]
+    assert {s["sector"] for s in near} == {"supermarket", "pharmacy"}
+    only_super = client.get("/stores/near", params=HOLON | {"sector": "supermarket"}).json()
+    assert [s["store_id"] for s in only_super] == [1, 2]
+    assert client.get("/stores/near", params=HOLON | {"sector": "bakery"}).status_code == 422
+
+    milk = {"items": [{"product_id": db.ids["milk"]}]} | HOLON
+    assert client.post("/compare", json=milk).json()["stores"][0]["store_id"] == pk  # cheapest
+    groceries = client.post("/compare", json=milk | {"sectors": ["supermarket"]}).json()
+    assert pk not in [s["store_id"] for s in groceries["stores"]]
+    # A scanned product still shows its price at every kind of shop.
+    prices = client.get(f"/products/barcode/{MILK}", params=HOLON).json()["prices"]
+    assert prices[0]["store_id"] == pk and prices[0]["sector"] == "pharmacy"

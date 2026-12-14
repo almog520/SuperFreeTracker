@@ -10,6 +10,23 @@ What the chains' price files look like, from one day of real files (2026-12-13) 
 | Shufersal, Rami Levy, Yochananof, Osher Ad, Tiv Taam, Neto Hischon | Direct, via `israeli-prices` (MIT) | Portals answer from GitHub's US runners |
 | Victory, Carrefour / Yeinot Bitan, Hatzi Hinam | Kaggle daily dataset | Portals block non-Israeli IPs (timeout or HTTP 403) |
 | Universe | Included in Shufersal | Universe (יוניברס) is Shufersal sub-chain 8, with 31 branches |
+| Super-Pharm (drugstore) | Kaggle daily dataset | Portal answers outside Israel with HTTP 247, "geo_blocked" in the scraper project's reachability report of 2026-12-07 |
+
+## Super-Pharm (drugstore, added 2026-12-14)
+
+Super-Pharm publishes under the same transparency law (chain 7290172900007, portal
+prices.super-pharm.co.il). Most of its items are cosmetics, health and baby products, so its
+chain row has `sector = 'pharmacy'` and the app has a switch, **Include drugstores**, that
+leaves it out of comparisons, deals and nearby branches. A scanned product always shows every
+shop's price, so a shampoo at Shufersal and at Super-Pharm can be compared.
+
+**Size limits (first guesses, check after the first runs):**
+
+- In Kaggle its files are the biggest of any chain: PriceFull 1.2 GB, PromoFull 3.3 GB (CSV,
+  2026-12-11). Both are read in chunks, keeping only the wanted branches.
+- Only the **10 nearest** in-area branches are kept (`max_branches` in `sft/chains.py`). Estimate:
+  about 20,000 items a branch, so about 200,000 price rows, 20 to 25 MB with indexes, plus new
+  cosmetics products. Raise the cap once the storage report shows the real cost.
 
 **Brands are sub-chains.** Each stores file has a `sub_chain_name`, which is the brand on the
 shop sign, so the app shows it per branch:

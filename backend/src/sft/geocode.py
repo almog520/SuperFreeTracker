@@ -61,6 +61,8 @@ class Geocoder:
             json.loads(CACHE_FILE.read_text(encoding="utf-8")) if CACHE_FILE.exists() else {}
         )
         self.lookups = 0
+        self.failures = 0  # lookups that failed even after retries (not cached)
+        self.retry_pause_s = 10.0
         self._last = 0.0
 
     def save(self) -> None:
@@ -75,21 +77,42 @@ class Geocoder:
         if query in self.cache:
             hit = self.cache[query]
             return tuple(hit) if hit else None
-        wait = self.pause_s - (time.monotonic() - self._last)
-        if wait > 0:
-            time.sleep(wait)
-        self._last = time.monotonic()
-        self.lookups += 1
         params = {"format": "jsonv2", "limit": 1, "countrycodes": "il"}
         params.update(structured or {"q": query})
-        resp = self.client.get(NOMINATIM_URL, params=params)
-        resp.raise_for_status()
-        data = resp.json()
+        data = self._get(params)
+        if data is None:  # Nominatim kept failing: no answer, and nothing cached
+            self.failures += 1
+            return None
         point = [float(data[0]["lat"]), float(data[0]["lon"])] if data else None
         self.cache[query] = point
         if self.lookups % 25 == 0:
             self.save()
         return tuple(point) if point else None
+
+    def _get(self, params: dict, attempts: int = 3):
+        """One Nominatim search. A busy server (HTTP 429 or 5xx) or a timeout is retried with a
+        growing pause; after the last attempt, None, so one bad answer never stops the job."""
+        for attempt in range(1, attempts + 1):
+            wait = self.pause_s - (time.monotonic() - self._last)
+            if wait > 0:
+                time.sleep(wait)
+            self._last = time.monotonic()
+            self.lookups += 1
+            try:
+                resp = self.client.get(NOMINATIM_URL, params=params)
+                if resp.status_code == 429 or resp.status_code >= 500:
+                    raise httpx.HTTPStatusError(
+                        f"HTTP {resp.status_code}", request=resp.request, response=resp
+                    )
+                resp.raise_for_status()
+                return resp.json()
+            except (httpx.TransportError, httpx.HTTPStatusError) as exc:
+                status = exc.response.status_code if isinstance(exc, httpx.HTTPStatusError) else 0
+                if 400 <= status < 500 and status != 429:
+                    raise
+                if attempt < attempts:
+                    time.sleep(self.retry_pause_s * attempt)
+        return None
 
     def city(self, city_he: str) -> tuple[float, float] | None:
         return self.lookup(f"{city_he}, ישראל")

@@ -67,6 +67,25 @@ Future<void> allowIfAsked(PatrolIntegrationTester $) async {
   }
 }
 
+/// Waits for [target] while answering the permission dialog whenever it shows. On a busy
+/// emulator the dialog can appear late, or be missed by one look, so this keeps checking
+/// both instead of betting on the dialog's timing.
+Future<void> allowUntilVisible(
+  PatrolIntegrationTester $,
+  String target, {
+  Duration timeout = const Duration(seconds: 90),
+}) async {
+  final end = DateTime.now().add(timeout);
+  while (DateTime.now().isBefore(end)) {
+    await $.pump(const Duration(milliseconds: 500));
+    if ($(target).exists) return;
+    if (await $.platform.mobile.isPermissionDialogVisible(timeout: const Duration(seconds: 3))) {
+      await $.platform.mobile.grantPermissionWhenInUse();
+    }
+  }
+  await $(target).waitUntilVisible(); // fails with Patrol's usual message
+}
+
 Future<void> openTab(PatrolIntegrationTester $, String label) async {
   await $(NavigationBar).$(label).tap();
 }
@@ -78,9 +97,8 @@ void main() {
     await $('English').tap();
     await $(en.continueLabel).tap();
     await $(en.allowLocation).tap();
-    await allowIfAsked($);
-    // Finding the position can take a few seconds (the app gives up after 8).
-    await $(en.listEmptyTitle).waitUntilVisible(timeout: const Duration(seconds: 30));
+    // Grant the dialog whenever it shows; then finding the position takes up to 8 seconds.
+    await allowUntilVisible($, en.listEmptyTitle);
   });
 
   patrolTest('build a list and compare it across branches', ($) async {

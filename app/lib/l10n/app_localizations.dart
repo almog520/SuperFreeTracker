@@ -537,6 +537,24 @@ abstract class L10n {
   /// **'Search radius'**
   String get radius;
 
+  /// No description provided for @includeDrugstores.
+  ///
+  /// In en, this message translates to:
+  /// **'Include drugstores'**
+  String get includeDrugstores;
+
+  /// No description provided for @includeDrugstoresHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Super-Pharm: cosmetics, health and baby products. Turn off to compare supermarkets only.'**
+  String get includeDrugstoresHelp;
+
+  /// No description provided for @drugstore.
+  ///
+  /// In en, this message translates to:
+  /// **'Drugstore'**
+  String get drugstore;
+
   /// No description provided for @radiusValue.
   ///
   /// In en, this message translates to:

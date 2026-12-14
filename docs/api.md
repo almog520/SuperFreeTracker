@@ -6,6 +6,10 @@ A small FastAPI service the app calls. Code: `backend/src/sft/api/`. Tests:
 Money is in **agorot** (whole numbers): `790` means ₪7.90. Places are latitude and longitude;
 when the app sends none, Holon's centre is used. `radius_km` is 5 by default, 25 at most.
 `clubs` lists the club ids the shopper has (from `/chains`); their member deals then count.
+Each chain and branch has a `sector`: `supermarket` or `pharmacy` (Super-Pharm). To leave
+drugstores out, pass `sector=supermarket` to `/stores/near` and `/deals`, or
+`"sectors": ["supermarket"]` in the `/compare` and `/clubs/savings` body. Empty means all.
+Product prices (`/products/...`) always include every sector.
 
 Interactive docs: once running, open `/docs` on the API's address.
 

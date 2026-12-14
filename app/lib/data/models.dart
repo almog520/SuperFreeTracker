@@ -69,6 +69,7 @@ class Store {
     this.address,
     this.city,
     this.pricesDate,
+    this.sector = 'supermarket',
   });
 
   factory Store.fromJson(Map<String, dynamic> j) => Store(
@@ -81,6 +82,7 @@ class Store {
     city: j['city'] as String?,
     distanceKm: _d(j['distance_km']),
     pricesDate: _date(j['prices_date']),
+    sector: j['sector'] as String? ?? 'supermarket',
   );
 
   final int id;
@@ -92,6 +94,10 @@ class Store {
   final String? city;
   final double distanceKm;
   final DateTime? pricesDate;
+
+  /// 'supermarket' or 'pharmacy' (a drugstore such as Super-Pharm).
+  final String sector;
+  bool get isPharmacy => sector == 'pharmacy';
 }
 
 class Product {
@@ -339,18 +345,32 @@ class Deal {
 
 /// Where and as whom to search: the shopper's point, radius and clubs.
 class Area {
-  const Area({required this.lat, required this.lon, required this.radiusKm, this.clubs = const {}});
+  const Area({
+    required this.lat,
+    required this.lon,
+    required this.radiusKm,
+    this.clubs = const {},
+    this.includeDrugstores = true,
+  });
 
   final double lat;
   final double lon;
   final double radiusKm;
   final Set<int> clubs;
 
+  /// False leaves drugstores (Super-Pharm) out of comparisons, deals and nearby branches.
+  /// A scanned product still shows its price everywhere.
+  final bool includeDrugstores;
+
+  /// Kinds of chain to ask the API for; empty means all.
+  List<String> get sectors => includeDrugstores ? const [] : const ['supermarket'];
+
   Map<String, dynamic> toQuery() => {
     'lat': '$lat',
     'lon': '$lon',
     'radius_km': '$radiusKm',
     if (clubs.isNotEmpty) 'clubs': [for (final c in clubs) '$c'],
+    if (sectors.isNotEmpty) 'sector': sectors,
   };
 }
 

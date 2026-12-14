@@ -8,6 +8,10 @@ Sources:
 - ``geo_blocked``: the chain's portal refuses requests from outside Israel, so a
   GitHub-hosted runner (in the US) cannot download it directly. Source: the scraper
   project's weekly reachability report (2026-12-07).
+- ``sector``: ``supermarket`` or ``pharmacy`` (a drugstore such as Super-Pharm, mostly
+  cosmetics and health). The app lets shoppers leave pharmacies out of comparisons.
+- ``max_branches``: keep only this many in-area branches, nearest first, to save database
+  space. ``None`` keeps every branch in the area.
 """
 
 from __future__ import annotations
@@ -26,6 +30,8 @@ class Chain:
     geo_blocked: bool = False
     kaggle_folder: str | None = None  # folder in the Kaggle dataset (daily for geo-blocked
     # chains; backfill for all)
+    sector: str = "supermarket"  # supermarket | pharmacy
+    max_branches: int | None = None
 
     @property
     def source(self) -> str:
@@ -124,6 +130,82 @@ CHAINS: tuple[Chain, ...] = (
         "SUPER_SAPIR",
         kaggle_folder="supersapir",
     ),
+    # Added 2026-12-14; branch counts and size estimates in
+    # docs/generated/explore-chains.md. All answer GitHub's US runners directly.
+    Chain(
+        "fresh-market",
+        "Fresh Market / Super Dosh",
+        "פרש מרקט / סופר דוש",
+        "7290876100000",
+        "fresh-market",
+        "FRESH_MARKET_AND_SUPER_DOSH",
+        kaggle_folder="freshmarketandsuperdosh",
+    ),
+    Chain(
+        "super-yuda",
+        "Super Yuda",
+        "סופר יודה",
+        "7290058177776",
+        "super-yuda",
+        "SUPER_YUDA",
+        kaggle_folder="superyuda",
+    ),  # fmt: skip
+    Chain(
+        "city-market",
+        "City Market",
+        "סיטי מרקט",
+        "7290058266241",
+        "city-market",
+        "CITY_MARKET_KIRYATGAT",
+        kaggle_folder="citymarketkiryatgat",
+    ),
+    Chain(
+        "super-bareket",
+        "Super Bareket",
+        "סופר ברקת",
+        "7290875100001",
+        "super-bareket",
+        "BAREKET",
+        kaggle_folder="bareket",
+    ),  # fmt: skip
+    Chain(
+        "keshet-teamim",
+        "Keshet Teamim",
+        "קשת טעמים",
+        "7290785400000",
+        "keshet-teamim",
+        "KESHET",
+        kaggle_folder="keshet",
+    ),  # fmt: skip
+    # A pharmacy chain: mostly cosmetics and toiletries, few groceries.
+    Chain(
+        "good-pharm",
+        "Good Pharm",
+        "גוד פארם",
+        "7290058197699",
+        "good-pharm",
+        "GOOD_PHARM",
+        kaggle_folder="goodpharm",
+        sector="pharmacy",
+    ),
+    # Drugstore chain: cosmetics, health and some groceries. Geo-blocked (reachability report
+    # of 2026-12-07), so it comes from Kaggle. Its PriceFull CSV there is the biggest of all
+    # (1.2 GB, promotions 3.3 GB), so only the nearest branches are kept (a first guess; see
+    # docs/data-notes.md).
+    Chain(
+        "super-pharm",
+        "Super-Pharm",
+        "סופר-פארם",
+        "7290172900007",
+        "super-pharm",
+        "SUPER_PHARM",
+        geo_blocked=True,
+        kaggle_folder="superpharm",
+        sector="pharmacy",
+        max_branches=10,
+    ),
 )
+
+SECTORS = ("supermarket", "pharmacy")
 
 BY_KEY = {c.key: c for c in CHAINS}

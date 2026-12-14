@@ -263,6 +263,16 @@ class L10nHe extends L10n {
   String get radius => 'רדיוס חיפוש';
 
   @override
+  String get includeDrugstores => 'לכלול פארם';
+
+  @override
+  String get includeDrugstoresHelp =>
+      'סופר-פארם: קוסמטיקה, בריאות ותינוקות. כבו כדי להשוות רק סופרמרקטים.';
+
+  @override
+  String get drugstore => 'פארם';
+
+  @override
   String radiusValue(String km) {
     return '$km ק\"מ';
   }
