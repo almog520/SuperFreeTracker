@@ -380,3 +380,26 @@ def deals(conn, store_ids: list[int], clubs: list[int], today: date, limit: int)
         }  # fmt: skip
         for r in rows
     ]
+
+
+def stats_for(conn, pairs: list[tuple[int, int]], today: date) -> dict[tuple[int, int], dict]:
+    """Last-30-day regular price stats for many (store_id, product_id) pairs in one query."""
+    if not pairs:
+        return {}
+    since = today - timedelta(days=30)
+    stores = [s for s, _ in pairs]
+    products = [p for _, p in pairs]
+    rows = conn.execute(
+        """
+        select h.store_pk, h.product_id, h.price_agorot, h.valid_from, h.valid_to
+        from price_history h
+        join unnest(%s::bigint[], %s::integer[]) as want(store_pk, product_id)
+          on want.store_pk = h.store_pk and want.product_id = h.product_id
+        where h.valid_to is null or h.valid_to > %s
+        """,
+        (stores, products, since),
+    ).fetchall()
+    periods: dict[tuple[int, int], list[dict]] = defaultdict(list)
+    for s, p, price, f, t in rows:
+        periods[(s, p)].append({"price": price, "valid_from": f, "valid_to": t})
+    return {k: window_stats(v, today, 30) for k, v in periods.items()}

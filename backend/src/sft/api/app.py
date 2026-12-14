@@ -18,6 +18,7 @@ from pydantic import BaseModel, Field
 from sft.api import queries as q
 from sft.db import database_url
 from sft.geo import HOLON
+from sft.verdict import verdict
 
 ISRAEL = ZoneInfo("Asia/Jerusalem")
 
@@ -111,7 +112,7 @@ def search(conn: Conn, q_: Annotated[str, Query(alias="q", min_length=2, max_len
 
 
 @app.get("/products/barcode/{code}")
-def product_by_barcode(code: str, conn: Conn, lat: Lat = HOLON[0], lon: Lon = HOLON[1],
+def product_by_barcode(code: str, conn: Conn, now: Today, lat: Lat = HOLON[0], lon: Lon = HOLON[1],
                        radius_km: Radius = 5.0, clubs: Clubs = []):  # noqa: B006  # fmt: skip
     """A scanned product and its price at each nearby branch, cheapest first."""
     if not code.isdigit() or not 7 <= len(code) <= 14:
@@ -120,27 +121,32 @@ def product_by_barcode(code: str, conn: Conn, lat: Lat = HOLON[0], lon: Lon = HO
     if not product:
         raise HTTPException(404, "Unknown barcode")
     return product | {"prices": _prices_near(conn, product["product_id"], lat, lon, radius_km,
-                                             clubs)}  # fmt: skip
+                                             clubs, now)}  # fmt: skip
 
 
 @app.get("/products/{product_id}")
-def product(product_id: int, conn: Conn, lat: Lat = HOLON[0], lon: Lon = HOLON[1],
+def product(product_id: int, conn: Conn, now: Today, lat: Lat = HOLON[0], lon: Lon = HOLON[1],
             radius_km: Radius = 5.0, clubs: Clubs = []):  # noqa: B006  # fmt: skip
     """A product and its price at each nearby branch, cheapest first."""
     p = q.product_by_id(conn, product_id)
     if not p:
         raise HTTPException(404, "Unknown product")
-    return p | {"prices": _prices_near(conn, product_id, lat, lon, radius_km, clubs)}
+    return p | {"prices": _prices_near(conn, product_id, lat, lon, radius_km, clubs, now)}
 
 
-def _prices_near(conn, product_id, lat, lon, radius_km, clubs) -> list[dict]:
+def _prices_near(conn, product_id, lat, lon, radius_km, clubs, now) -> list[dict]:
     near = {s["store_id"]: s for s in q.stores_near(conn, lat, lon, radius_km)}
     baskets = q.baskets(conn, list(near), {product_id: Decimal(1)}, clubs)
+    stats = q.stats_for(conn, [(sid, product_id) for sid in baskets], now)
     out = []
     for sid, b in baskets.items():
         line = b.lines.get(product_id)
         if line:
-            out.append(near[sid] | _line(line))
+            row = near[sid] | _line(line)
+            st = stats.get((sid, product_id))
+            row["last_30_days"] = st
+            row["verdict"] = verdict(row["price"], row["price"] < line.regular, st)
+            out.append(row)
     return sorted(out, key=lambda r: (r["price"], r["distance_km"]))
 
 
@@ -157,11 +163,25 @@ def _line(line: q.Line) -> dict:
 @app.get("/products/{product_id}/history")
 def history(product_id: int, conn: Conn, now: Today,
             store_id: Annotated[int, Query(description="Branch (store_id from /stores/near)")],
-            days: Annotated[int, Query(ge=7, le=730)] = 90):  # fmt: skip
-    """Price periods of the product at the branch (a step chart), with last-30-day stats."""
+            days: Annotated[int, Query(ge=7, le=730)] = 90,
+            clubs: Clubs = []):  # noqa: B006  # fmt: skip
+    """Price periods of the product at the branch (a step chart), the last 30 days' stats, and
+    today's price there with its verdict (great, real, normal, fake or unknown)."""
     if not q.product_by_id(conn, product_id):
         raise HTTPException(404, "Unknown product")
-    return q.price_history(conn, product_id, store_id, days, now)
+    out = q.price_history(conn, product_id, store_id, days, now)
+    line = q.baskets(conn, [store_id], {product_id: Decimal(1)}, clubs)[store_id].lines.get(
+        product_id
+    )
+    if line is None:
+        return out | {"current": None, "verdict": "unknown"}
+    current = _line(line)
+    return out | {
+        "current": current,
+        "verdict": verdict(
+            current["price"], current["price"] < line.regular, out["last_30_days"]
+        ),  # fmt: skip
+    }
 
 
 @app.post("/compare")
@@ -256,10 +276,17 @@ def _items(basket: Basket) -> dict[int, Decimal]:
 def deals(conn: Conn, now: Today, lat: Lat = HOLON[0], lon: Lon = HOLON[1],
           radius_km: Radius = 5.0, clubs: Clubs = [],  # noqa: B006
           limit: Annotated[int, Query(ge=1, le=100)] = 30):  # fmt: skip
-    """Deals of the day: the biggest savings near you, one per product, at its best branch."""
+    """Deals of the day: the biggest savings near you, one per product, at its best branch.
+    Fake deals (not below the last 30 days' usual price) are left out."""
     near = {s["store_id"]: s for s in q.stores_near(conn, lat, lon, radius_km)}
-    found = q.deals(conn, list(near), clubs, now, limit)
-    names = q.products_by_ids(conn, [d["product_id"] for d in found])
-    return [
-        d | {"product": names.get(d["product_id"]), "store": near[d["store_id"]]} for d in found
-    ]
+    # Ask for more than needed: fake deals are dropped below.
+    found = q.deals(conn, list(near), clubs, now, limit * 3)
+    stats = q.stats_for(conn, [(d["store_id"], d["product_id"]) for d in found], now)
+    kept = []
+    for d in found:
+        v = verdict(d["deal_price"], True, stats.get((d["store_id"], d["product_id"])))
+        if v != "fake":
+            kept.append(d | {"verdict": v})
+    kept = kept[:limit]
+    names = q.products_by_ids(conn, [d["product_id"] for d in kept])
+    return [d | {"product": names.get(d["product_id"]), "store": near[d["store_id"]]} for d in kept]

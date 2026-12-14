@@ -16,6 +16,7 @@ from sft.promos import EVERYONE, ClubRule, DealItem, Promo
 
 TODAY = date(2026, 12, 13)
 MILK, BREAD, EGGS, COLA = "7290000000015", "7290000000022", "7290000000039", "7290000000046"
+COFFEE = "7290000000053"
 CARD = (2, "מועדון אשראי של הקמעונאי")
 TIV_CLUB = (1, "המועדון החדש")
 HOLON = {"lat": 32.0108, "lon": 34.7800}
@@ -47,15 +48,17 @@ def db(db_url):
                 ProductRow("0" + BREAD, "0" + BREAD, None, "לחם אחיד"),
                 ProductRow("0" + EGGS, "0" + EGGS, None, "ביצים L"),
                 ProductRow("0" + COLA, "0" + COLA, None, "קולה 1.5 ליטר"),
+                ProductRow("0" + COFFEE, "0" + COFFEE, None, "קפה נמס"),
             ],
         )
         c.commit()
         m, b, e, k = (ids["0" + x] for x in (MILK, BREAD, EGGS, COLA))
+        f = ids["0" + COFFEE]
         # Store 1: milk 7.90 since Dec 1, 6.90 from Dec 12 (a price drop); bread; eggs.
-        merge_store_snapshot(c, 1, date(2026, 12, 1), {m: (790, None), b: (1000, None),
-                                                        e: (1290, None)})  # fmt: skip
-        merge_store_snapshot(c, 1, date(2026, 12, 12), {m: (690, None), b: (1000, None),
-                                                         e: (1290, None)})  # fmt: skip
+        # Coffee: 5.00, raised to 8.00 on Dec 10, then a 7.00 "sale".
+        for day, milk, coffee in [(1, 790, 500), (10, 790, 800), (12, 690, 800)]:
+            snap = {m: (milk, None), b: (1000, None), e: (1290, None), f: (coffee, None)}
+            merge_store_snapshot(c, 1, date(2026, 12, day), snap)
         # Store 2 (Tiv Taam): no eggs; cola.
         merge_store_snapshot(c, 2, date(2026, 12, 12), {m: (750, None), b: (900, None),
                                                          k: (800, None)})  # fmt: skip
@@ -63,6 +66,8 @@ def db(db_url):
         save_store_promos(c, BY_KEY["shufersal"], 1, TODAY, [
             Promo("P1", "2 ב-18", None, None, EVERYONE, None, None, True, None,
                   [DealItem(BREAD, Decimal(2), unit_price_agorot=900)]),
+            Promo("P3", "קפה במבצע", None, None, EVERYONE, None, None, True, None,
+                  [DealItem(COFFEE, Decimal(1), unit_price_agorot=700)]),
             Promo("P2", "ביצים באשראי", None, None, ClubRule((CARD,)), None, None, True, None,
                   [DealItem(EGGS, Decimal(1), unit_price_agorot=990)]),
         ])  # fmt: skip
@@ -71,7 +76,7 @@ def db(db_url):
                   None, True, None, [DealItem(COLA, Decimal(1), unit_price_agorot=500)]),
         ])  # fmt: skip
         c.commit()
-        c.ids = {"milk": m, "bread": b, "eggs": e, "cola": k}
+        c.ids = {"milk": m, "bread": b, "eggs": e, "cola": k, "coffee": f}
         c.clubs = dict(c.execute("select label, club_id from club").fetchall())
         yield c
 
@@ -124,7 +129,8 @@ def test_product_by_barcode_prices_near(client):
     r = client.get(f"/products/barcode/{MILK}", params=HOLON).json()
     assert r["name_he"] == "חלב 3%"
     assert [(p["store_id"], p["price"]) for p in r["prices"]] == [(1, 690), (2, 750)]
-    assert client.get("/products/barcode/7290000000053").status_code == 404
+    assert [p["verdict"] for p in r["prices"]] == ["real", "unknown"]
+    assert client.get("/products/barcode/7290000000060").status_code == 404
     assert client.get("/products/barcode/abc").status_code == 422
 
 
@@ -148,6 +154,12 @@ def test_history(client, db):
     ]
     # Dec 1-11 at 7.90 (11 days), Dec 12-13 at 6.90 (2 days)
     assert body["last_30_days"] == {"min": 690, "max": 790, "median": 790, "days_known": 13}
+    assert body["current"]["price"] == 690 and body["verdict"] == "real"  # a price drop
+    coffee = client.get(f"/products/{db.ids['coffee']}/history", params={"store_id": 1}).json()
+    assert coffee["current"]["deal_price"] == 700
+    assert coffee["verdict"] == "fake"  # raised from 5.00 to 8.00 before a 7.00 "sale"
+    bread = client.get(f"/products/{db.ids['bread']}/history", params={"store_id": 2}).json()
+    assert bread["verdict"] == "unknown"  # two days of history
     assert client.get("/products/999999/history", params={"store_id": 1}).status_code == 404
 
 
@@ -182,7 +194,9 @@ def test_club_savings(client, db):
 def test_deals(client, db):
     rows = client.get("/deals", params=HOLON).json()
     got = {(d["product"]["name_he"], d["kind"], d["deal_price"]) for d in rows}
-    assert got == {("חלב 3%", "price_drop", 690), ("לחם אחיד", "promotion", 900)}
+    assert got == {("חלב 3%", "price_drop", 690), ("לחם אחיד", "promotion", 900)}  # no coffee
+    verdicts = {d["product"]["name_he"]: d["verdict"] for d in rows}
+    assert verdicts == {"חלב 3%": "real", "לחם אחיד": "great"}
     assert rows[0]["saving_pct"] >= rows[-1]["saving_pct"]
     card = db.clubs[CARD[1]]
     with_card = client.get("/deals", params=HOLON | {"clubs": [card]}).json()

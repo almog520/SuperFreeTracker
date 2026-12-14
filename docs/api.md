@@ -66,7 +66,22 @@ A deal lowers an item's price only when all of these hold:
 - your list's regular total at that branch reaches its minimum basket ("above ₪75").
 
 Deals of the day also include **price drops**: a regular price that fell in the last two days.
-Whether a deal is *real* (below the last 30 days' prices) comes in milestone 13.
+
+## Is it a real deal? (milestone 13)
+
+Prices at a branch (`/products/...`, `/products/{id}/history`) and deals carry a `verdict`,
+comparing today's price there with that branch's regular price over the last 30 days
+(`backend/src/sft/verdict.py`):
+
+| Verdict | When | Example (30 days: ₪6.90 to ₪9.90, usually ₪7.90) |
+| --- | --- | --- |
+| `great` | below the lowest price of the 30 days | deal at ₪5.90 |
+| `real` | below the usual (median) price | deal at ₪7.00, or the price dropped to ₪7.00 |
+| `fake` | a deal not below the usual price | "sale" at ₪7.90, or a price raised to ₪9.90 and then "cut" to ₪8.50 |
+| `normal` | no deal, the usual price | ₪7.90 |
+| `unknown` | under 7 days of history | a product first seen this week |
+
+Deals of the day leave out `fake` deals.
 
 ## Run it locally
 
