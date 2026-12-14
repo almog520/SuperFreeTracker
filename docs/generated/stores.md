@@ -1,6 +1,6 @@
 # Stores within 10 km of Holon
 
-Generated 2026-12-14T10:43+00:00 by `backend/scripts/load_stores.py`. Active branches in the database: 1004; in the area: 188. New geocoding lookups this run: 0.
+Generated 2026-12-14T10:47+00:00 by `backend/scripts/load_stores.py`. Active branches in the database: 1004; in the area: 188. New geocoding lookups this run: 0.
 
 | Chain | Source | Branches | In area | Address | Street | City only | No location | Online | Closed since last run |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
