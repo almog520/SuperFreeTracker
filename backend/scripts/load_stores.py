@@ -179,7 +179,13 @@ def main() -> int:
         ).fetchone()
 
     geo.save()
-    report = render(results, centre_name, radius, geo.lookups, totals)
+    lookups = f"{geo.lookups}" + (
+        f" ({geo.failures} failed after retries; those branches use the city centre until the"
+        " next run)"
+        if geo.failures
+        else ""
+    )
+    report = render(results, centre_name, radius, lookups, totals)
     (OUT / "report.md").write_text(report, encoding="utf-8")
     print(report)
     failed = [r["chain"].name_en for r in results if r["status"] != "ok"]
