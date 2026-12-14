@@ -299,7 +299,7 @@ class L10nHe extends L10n {
   String get account => 'חשבון';
 
   @override
-  String get signInGoogle => 'התחברות עם Google';
+  String get signInGoogle => 'התחברות עם Google או אימייל';
 
   @override
   String get signInWhy => 'שמירת הרשימה, המועדונים וההגדרות גם כשמחליפים טלפון.';
