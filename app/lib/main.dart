@@ -2,18 +2,18 @@ import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:workmanager/workmanager.dart';
 
 import 'app.dart';
+import 'background/alert_worker.dart';
+import 'config.dart';
 import 'data/account_api.dart';
 import 'data/api.dart';
 import 'data/demo_api.dart';
 import 'data/sign_in.dart';
 import 'state/account.dart';
+import 'state/alerts.dart';
 import 'state/app_state.dart';
-
-/// The API's address is built into the APK: flutter build apk --dart-define=API_URL=https://...
-/// Without it the app runs on sample data and says so.
-const apiUrl = String.fromEnvironment('API_URL');
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -33,12 +33,20 @@ Future<void> main() async {
     api: auth == null ? null : HttpAccountApi(apiUrl, auth.accessToken),
   );
   unawaited(account.init());
+  // Price drops: the background check, and opening the alerts from a tapped notification.
+  final alerts = PriceAlerts(prefs);
+  final notifier = AlertNotifier();
+  await Workmanager().initialize(alertCallbackDispatcher);
+  await notifier.init(onTap: alerts.requestOpen);
+  if (await notifier.launchedFromNotification()) alerts.requestOpen();
   runApp(
     SftApp(
       api: api,
       settings: settings,
       list: list,
       account: account,
+      alerts: alerts,
+      alertScheduler: WorkmanagerAlertScheduler(notifier),
       location: GpsLocationService(),
       demo: apiUrl.isEmpty,
     ),

@@ -4,7 +4,9 @@ import 'package:provider/provider.dart';
 import '../data/api.dart';
 import '../data/models.dart';
 import '../design/components.dart';
+import '../background/alert_worker.dart';
 import '../l10n/app_localizations.dart';
+import '../state/alerts.dart';
 import '../state/app_state.dart';
 import '../widgets/async_view.dart';
 import 'account_section.dart';
@@ -146,6 +148,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
             ],
           ),
           const SizedBox(height: Space.xl),
+          SectionHeader(l.alertsTitle),
+          const _AlertsSwitch(),
+          const SizedBox(height: Space.xl),
           SectionHeader(l.clubs),
           Text(
             l.clubsHelp,
@@ -174,6 +179,38 @@ class _SettingsScreenState extends State<SettingsScreen> {
           ),
         ],
       ),
+    );
+  }
+}
+
+/// Phone notifications for price drops on the list (asks for Android's permission).
+class _AlertsSwitch extends StatelessWidget {
+  const _AlertsSwitch();
+
+  @override
+  Widget build(BuildContext context) {
+    final l = L10n.of(context);
+    final alerts = context.watch<PriceAlerts>();
+    return SwitchListTile(
+      key: const Key('alerts-notify'),
+      contentPadding: EdgeInsets.zero,
+      value: alerts.notify,
+      title: Text(l.alertsNotify),
+      subtitle: Text(l.alertsNotifyBody),
+      onChanged: (on) async {
+        final scheduler = context.read<AlertScheduler>();
+        final messenger = ScaffoldMessenger.of(context);
+        if (!on) {
+          alerts.setNotify(false);
+          await scheduler.disable();
+          return;
+        }
+        if (await scheduler.enable()) {
+          alerts.setNotify(true);
+        } else {
+          messenger.showSnackBar(SnackBar(content: Text(l.alertsNotifyDenied)));
+        }
+      },
     );
   }
 }

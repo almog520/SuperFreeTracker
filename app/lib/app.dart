@@ -3,6 +3,7 @@ import 'package:flutter_localizations/flutter_localizations.dart' show GlobalWid
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
+import 'background/alert_worker.dart';
 import 'data/api.dart';
 import 'design/components.dart';
 import 'l10n/app_localizations.dart';
@@ -10,6 +11,7 @@ import 'screens/home_shell.dart';
 import 'screens/onboarding_screen.dart';
 import 'screens/scan_screen.dart';
 import 'state/account.dart';
+import 'state/alerts.dart';
 import 'state/app_state.dart';
 import 'widgets/demo_banner.dart';
 
@@ -22,6 +24,8 @@ class SftApp extends StatelessWidget {
     required this.list,
     required this.location,
     required this.account,
+    required this.alerts,
+    this.alertScheduler = const NoAlertScheduler(),
     this.demo = false,
     this.scanner,
   });
@@ -31,6 +35,8 @@ class SftApp extends StatelessWidget {
   final ShoppingList list;
   final LocationService location;
   final Account account;
+  final PriceAlerts alerts;
+  final AlertScheduler alertScheduler;
   final bool demo;
 
   /// The camera view; tests pass a fake one.
@@ -43,10 +49,12 @@ class SftApp extends StatelessWidget {
         Provider<PriceApi>.value(value: api),
         Provider<LocationService>.value(value: location),
         Provider<DemoMode>.value(value: DemoMode(demo)),
+        Provider<AlertScheduler>.value(value: alertScheduler),
         Provider<ScannerBuilder>.value(value: scanner ?? cameraScanner),
         ChangeNotifierProvider.value(value: settings),
         ChangeNotifierProvider.value(value: list),
         ChangeNotifierProvider.value(value: account),
+        ChangeNotifierProvider.value(value: alerts),
       ],
       child: Consumer<Settings>(
         builder: (context, s, _) => MaterialApp(

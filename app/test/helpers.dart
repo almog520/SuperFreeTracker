@@ -2,11 +2,13 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:superfreetracker/app.dart';
+import 'package:superfreetracker/background/alert_worker.dart';
 import 'package:superfreetracker/data/account_api.dart';
 import 'package:superfreetracker/data/sign_in.dart';
 import 'package:superfreetracker/data/demo_api.dart';
 import 'package:superfreetracker/l10n/app_localizations.dart';
 import 'package:superfreetracker/state/account.dart';
+import 'package:superfreetracker/state/alerts.dart';
 import 'package:superfreetracker/state/app_state.dart';
 
 final en = lookupL10n(const Locale('en'));
@@ -88,11 +90,12 @@ class FakeAccountApi implements AccountApi {
 }
 
 class Harness {
-  Harness(this.api, this.settings, this.list, this.account);
+  Harness(this.api, this.settings, this.list, this.account, this.alerts);
   final DemoPriceApi api;
   final Settings settings;
   final ShoppingList list;
   final Account account;
+  final PriceAlerts alerts;
 }
 
 /// Pumps the whole app on a phone-sized screen, on demo data.
@@ -106,6 +109,8 @@ Future<Harness> pumpApp(
   DemoPriceApi? api,
   FakeAuth? auth,
   FakeAccountApi? accountApi,
+  AlertScheduler alertScheduler = const NoAlertScheduler(),
+  bool openAlerts = false,
 }) async {
   tester.view.physicalSize = const Size(1080, 2340);
   tester.view.devicePixelRatio = 2.75;
@@ -132,9 +137,13 @@ Future<Harness> pumpApp(
     saveDelay: Duration.zero,
   );
   await account.init();
+  final alerts = PriceAlerts(prefs);
+  if (openAlerts) alerts.requestOpen();
   await tester.pumpWidget(
     SftApp(
       account: account,
+      alerts: alerts,
+      alertScheduler: alertScheduler,
       api: demo,
       settings: settings,
       list: list,
@@ -144,7 +153,7 @@ Future<Harness> pumpApp(
     ),
   );
   await tester.pumpAndSettle();
-  return Harness(demo, settings, list, account);
+  return Harness(demo, settings, list, account, alerts);
 }
 
 Future<void> openTab(WidgetTester tester, String label) async {

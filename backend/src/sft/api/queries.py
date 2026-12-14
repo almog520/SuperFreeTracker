@@ -403,3 +403,33 @@ def stats_for(conn, pairs: list[tuple[int, int]], today: date) -> dict[tuple[int
     for s, p, price, f, t in rows:
         periods[(s, p)].append({"price": price, "valid_from": f, "valid_to": t})
     return {k: window_stats(v, today, 30) for k, v in periods.items()}
+
+
+# --- price-drop alerts ----------------------------------------------------------------------
+
+
+def prices_on(
+    conn, store_ids: list[int], product_ids: list[int], day: date
+) -> dict[tuple[int, int], int]:
+    """Regular price of each (store, product) on ``day``, where it was sold then."""
+    if not store_ids or not product_ids:
+        return {}
+    rows = conn.execute(
+        """
+        select store_pk, product_id, price_agorot from price_history
+        where store_pk = any(%s) and product_id = any(%s)
+          and valid_from <= %s and (valid_to is null or valid_to > %s)
+        """,
+        (store_ids, product_ids, day, day),
+    ).fetchall()
+    return {(s, p): price for s, p, price in rows}
+
+
+def promo_starts(conn, promo_ids: list[int]) -> dict[int, date | None]:
+    """When each promotion started (None when the chain did not say)."""
+    if not promo_ids:
+        return {}
+    rows = conn.execute(
+        "select promo_pk, starts_at from promotion where promo_pk = any(%s)", (promo_ids,)
+    ).fetchall()
+    return {pk: (start.date() if start else None) for pk, start in rows}

@@ -370,3 +370,46 @@ class ListEntry {
 
   Map<String, dynamic> toJson() => {'id': productId, 'name': nameHe, 'qty': qty};
 }
+
+/// A list item that got cheaper near the shopper (POST /alerts): today's best price nearby
+/// against the best regular price nearby a few days ago.
+class PriceAlert {
+  const PriceAlert({
+    required this.product,
+    required this.store,
+    required this.kind,
+    required this.price,
+    required this.wasPrice,
+    required this.dropPct,
+    this.regularPrice,
+    this.dealText,
+    this.verdict = 'unknown',
+  });
+
+  factory PriceAlert.fromJson(Map<String, dynamic> j) => PriceAlert(
+    product: Product.fromJson(j['product'] as Map<String, dynamic>),
+    store: Store.fromJson(j['store'] as Map<String, dynamic>),
+    kind: _s(j['kind']),
+    price: _i(j['price']),
+    regularPrice: (j['regular_price'] as num?)?.toInt(),
+    wasPrice: _i(j['was_price']),
+    dropPct: _d(j['drop_pct']),
+    dealText: j['deal_text'] as String?,
+    verdict: _s(j['verdict']).isEmpty ? 'unknown' : _s(j['verdict']),
+  );
+
+  final Product product;
+  final Store store;
+  final String kind; // deal | price_drop
+  final int price;
+  final int? regularPrice;
+  final int wasPrice;
+  final double dropPct;
+  final String? dealText;
+  final String verdict;
+
+  int get saving => wasPrice - price;
+
+  /// The same drop at the same price is shown and notified once; a further drop is new.
+  String get key => '${product.id}:${store.id}:$price';
+}

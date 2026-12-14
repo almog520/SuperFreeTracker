@@ -2,6 +2,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../l10n/app_localizations.dart';
+import '../state/alerts.dart';
+import 'alerts_screen.dart';
 import 'compare_screen.dart';
 import 'deals_screen.dart';
 import 'list_screen.dart';
@@ -23,9 +25,26 @@ class HomeShell extends StatefulWidget {
 
 class _HomeShellState extends State<HomeShell> {
   final _tab = TabIndex();
+  late final PriceAlerts _alerts;
+
+  @override
+  void initState() {
+    super.initState();
+    _alerts = context.read<PriceAlerts>()..addListener(_openAlerts);
+    WidgetsBinding.instance.addPostFrameCallback((_) => _openAlerts());
+  }
+
+  /// A tapped price-drop notification opens the list and its alerts.
+  void _openAlerts() {
+    if (!mounted || !_alerts.openRequested) return;
+    _alerts.opened();
+    _tab.value = TabIndex.list;
+    Navigator.of(context).push(MaterialPageRoute(builder: (_) => const AlertsScreen()));
+  }
 
   @override
   void dispose() {
+    _alerts.removeListener(_openAlerts);
     _tab.dispose();
     super.dispose();
   }

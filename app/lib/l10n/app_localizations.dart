@@ -728,6 +728,78 @@ abstract class L10n {
   /// In en, this message translates to:
   /// **'Prices from {date}'**
   String pricesFrom(String date);
+
+  /// No description provided for @alertsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Price drops'**
+  String get alertsTitle;
+
+  /// No description provided for @alertsTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Price drops on your list'**
+  String get alertsTooltip;
+
+  /// No description provided for @alertsEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No price drops this week'**
+  String get alertsEmptyTitle;
+
+  /// No description provided for @alertsEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'We check the items on your list at the branches near you, and show here when one gets cheaper.'**
+  String get alertsEmptyBody;
+
+  /// No description provided for @alertWas.
+  ///
+  /// In en, this message translates to:
+  /// **'Best nearby a week ago: {price}'**
+  String alertWas(String price);
+
+  /// No description provided for @alertNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New'**
+  String get alertNew;
+
+  /// No description provided for @alertNotifyOne.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is now {price}'**
+  String alertNotifyOne(String name, String price);
+
+  /// No description provided for @alertNotifyAt.
+  ///
+  /// In en, this message translates to:
+  /// **'{pct}% cheaper than a week ago, at {store}'**
+  String alertNotifyAt(String pct, String store);
+
+  /// No description provided for @alertNotifyMany.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} items on your list got cheaper'**
+  String alertNotifyMany(String count);
+
+  /// No description provided for @alertsNotify.
+  ///
+  /// In en, this message translates to:
+  /// **'Notify me about price drops'**
+  String get alertsNotify;
+
+  /// No description provided for @alertsNotifyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Checks your list a few times a day, even when the app is closed.'**
+  String get alertsNotifyBody;
+
+  /// No description provided for @alertsNotifyDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications are blocked. Allow them in the phone\'s settings.'**
+  String get alertsNotifyDenied;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

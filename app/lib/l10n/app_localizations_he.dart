@@ -365,4 +365,49 @@ class L10nHe extends L10n {
   String pricesFrom(String date) {
     return 'מחירים מ-$date';
   }
+
+  @override
+  String get alertsTitle => 'ירידות מחיר';
+
+  @override
+  String get alertsTooltip => 'ירידות מחיר ברשימה';
+
+  @override
+  String get alertsEmptyTitle => 'אין ירידות מחיר השבוע';
+
+  @override
+  String get alertsEmptyBody =>
+      'אנחנו בודקים את הפריטים ברשימה בסניפים הקרובים, ומציגים כאן כשמשהו מוזל.';
+
+  @override
+  String alertWas(String price) {
+    return 'הכי זול בסביבה לפני שבוע: $price';
+  }
+
+  @override
+  String get alertNew => 'חדש';
+
+  @override
+  String alertNotifyOne(String name, String price) {
+    return '$name עכשיו ב-$price';
+  }
+
+  @override
+  String alertNotifyAt(String pct, String store) {
+    return 'זול ב-$pct% מלפני שבוע, בסניף $store';
+  }
+
+  @override
+  String alertNotifyMany(String count) {
+    return '$count פריטים ברשימה הוזלו';
+  }
+
+  @override
+  String get alertsNotify => 'התראה על ירידות מחיר';
+
+  @override
+  String get alertsNotifyBody => 'בדיקת הרשימה כמה פעמים ביום, גם כשהאפליקציה סגורה.';
+
+  @override
+  String get alertsNotifyDenied => 'ההתראות חסומות. אפשר לאשר אותן בהגדרות הטלפון.';
 }

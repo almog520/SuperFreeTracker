@@ -7,7 +7,7 @@ Money is in agorot (integers): 790 means ₪7.90.
 from __future__ import annotations
 
 from contextlib import asynccontextmanager
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 from decimal import Decimal
 from typing import Annotated
 from zoneinfo import ZoneInfo
@@ -15,6 +15,7 @@ from zoneinfo import ZoneInfo
 from fastapi import Depends, FastAPI, HTTPException, Query, Request
 from pydantic import BaseModel, Field
 
+from sft import alerts as al
 from sft.api import queries as q
 from sft.api.auth import CurrentUser, SavedSettings
 from sft.api.auth import router as auth_router
@@ -302,6 +303,76 @@ def deals(conn: Conn, now: Today, lat: Lat = HOLON[0], lon: Lon = HOLON[1],
     kept = kept[:limit]
     names = q.products_by_ids(conn, [d["product_id"] for d in kept])
     return [d | {"product": names.get(d["product_id"]), "store": near[d["store_id"]]} for d in kept]
+
+
+class AlertsRequest(Basket):
+    since: date | None = Field(
+        default=None,
+        description="The day to compare with (the app's last check). Default: a week ago.",
+    )
+    min_drop_pct: float = Field(default=5, ge=0, le=90)
+
+
+@app.post("/alerts")
+def alerts(body: AlertsRequest, conn: Conn, now: Today):
+    """Price drops on the list's items near the shopper: for each item, today's best price
+    nearby (with deals open to their clubs) against the best regular price nearby on `since`.
+    One alert per item at most, biggest drop first. See sft/alerts.py for the rules."""
+    since = body.since or now - timedelta(days=7)
+    since = min(max(since, now - timedelta(days=60)), now - timedelta(days=1))
+    items = _items(body)
+    near = {s["store_id"]: s for s in q.stores_near(conn, body.lat, body.lon, body.radius_km)}
+    found = q.baskets(conn, list(near), items, body.clubs)
+    before = q.prices_on(conn, list(near), list(items), since)
+    stats = q.stats_for(
+        conn, [(sid, pid) for sid, b in found.items() for pid in b.lines], now
+    )  # fmt: skip
+    starts = q.promo_starts(
+        conn, [ln.promo_id for b in found.values() for ln in b.lines.values() if ln.promo_id]
+    )
+    offers: dict[int, list[al.Offer]] = {}
+    for sid, b in found.items():
+        for pid, line in b.lines.items():
+            unit = round(line.total / line.qty)
+            is_deal = unit < line.regular
+            offers.setdefault(pid, []).append(
+                al.Offer(
+                    store_id=sid,
+                    unit_price=unit,
+                    regular_price=line.regular,
+                    is_deal=is_deal,
+                    deal_text=line.promo_text if is_deal else None,
+                    deal_start=starts.get(line.promo_id) if is_deal else None,
+                    verdict=verdict(unit, is_deal, stats.get((sid, pid))),
+                )
+            )
+    out = []
+    for pid in items:
+        was = {sid: price for (sid, p), price in before.items() if p == pid}
+        a = al.find_drop(pid, offers.get(pid, []), was, since, body.min_drop_pct)
+        if a:
+            out.append(a)
+    out.sort(key=lambda a: (-a.drop_pct, a.product_id))
+    names = q.products_by_ids(conn, [a.product_id for a in out])
+    return {
+        "since": since,
+        "alerts": [
+            {
+                "product": names.get(a.product_id),
+                "store": near[a.offer.store_id],
+                "kind": a.kind,
+                "price": a.offer.unit_price,
+                "regular_price": a.offer.regular_price,
+                "deal_text": a.offer.deal_text,
+                "verdict": a.offer.verdict,
+                "was_price": a.was_price,
+                "was_store_id": a.was_store_id,
+                "saving": a.saving,
+                "drop_pct": a.drop_pct,
+            }  # fmt: skip
+            for a in out
+        ],
+    }
 
 
 # --- signed-in user (milestone 10) ----------------------------------------------------------
