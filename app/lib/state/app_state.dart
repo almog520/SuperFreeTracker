@@ -16,24 +16,39 @@ abstract interface class LocationService {
 }
 
 class GpsLocationService implements LocationService {
+  /// Each call to the phone's location service gets a time limit: when Google's location
+  /// service is broken it can stop answering, and the app must not wait forever.
+  static const _quick = Duration(seconds: 5);
+
   @override
   Future<({double lat, double lon})?> current() async {
-    if (!await Geolocator.isLocationServiceEnabled()) return null;
-    var perm = await Geolocator.checkPermission();
-    if (perm == LocationPermission.denied) perm = await Geolocator.requestPermission();
-    if (perm == LocationPermission.denied || perm == LocationPermission.deniedForever) return null;
+    try {
+      if (!await Geolocator.isLocationServiceEnabled().timeout(_quick)) return null;
+      var perm = await Geolocator.checkPermission().timeout(_quick);
+      // No limit here: the user is reading the permission dialog.
+      if (perm == LocationPermission.denied) perm = await Geolocator.requestPermission();
+      if (perm == LocationPermission.denied || perm == LocationPermission.deniedForever) {
+        return null;
+      }
+    } catch (_) {
+      return null; // the location service didn't answer: use Holon
+    }
     try {
       final p = await Geolocator.getCurrentPosition(
         locationSettings: const LocationSettings(
           accuracy: LocationAccuracy.medium,
           timeLimit: Duration(seconds: 8),
         ),
-      );
+      ).timeout(const Duration(seconds: 10));
       return (lat: p.latitude, lon: p.longitude);
     } catch (_) {
       // No fix in time (indoors, emulator): the last known point is good enough for 5 km.
-      final last = await Geolocator.getLastKnownPosition();
-      return last == null ? null : (lat: last.latitude, lon: last.longitude);
+      try {
+        final last = await Geolocator.getLastKnownPosition().timeout(_quick);
+        return last == null ? null : (lat: last.latitude, lon: last.longitude);
+      } catch (_) {
+        return null;
+      }
     }
   }
 }
