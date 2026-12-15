@@ -1,6 +1,6 @@
 # Receipt scanning: plan
 
-Status: **plan only, nothing built yet.** Written Dec 14 2026. Open decisions are at the end.
+Status: **plan only, nothing built yet.** Written Dec 14 2026. Decisions taken Dec 15 2026 (see the end).
 
 ## Goal
 
@@ -187,19 +187,19 @@ keyword map on the Hebrew name, or let Gemini tag each new product once and stor
   scanned the same day may find no prices for D yet. Match on the latest day we have, and
   re-match once D arrives.
 
-## Open decisions (for Almog)
+## Decisions (Almog, Dec 15 2026)
 
-1. **Reader and privacy:** Gemini on the free tier (free, Google may use the receipts), Gemini
-   paid (well under 1 agora a receipt, private), or Cloud Vision (1,000 free a month, private,
-   more parsing work for us)? Recommended: free tier for phase 0 and while only you use it, paid
-   before anyone else does.
-2. **Sample receipts:** can you photograph 10 to 20 receipts from the chains you use? This
-   decides the reader and tells us whether item barcodes are printed.
-3. **Digital receipts:** do your chains send you a digital receipt (SMS link, app or email)?
-   If so, reading those is more accurate than a photo and could come first.
-4. **Signed-out users:** may they scan (receipts kept on the phone only), or is scanning for
-   signed-in users only? Recommended: signed-in only in phase 1.
-5. **Keep the photo?** Recommended: no, only the parsed lines.
+1. **Reader and privacy:** Gemini **free tier** for phase 0 and while Almog is the only user;
+   switch to the **paid tier before anyone else uses the app** (the free tier lets Google use
+   the receipts). Cloud Vision and Tesseract stay as fallbacks behind `ReceiptReader`.
+2. **Sample receipts:** yes, Almog photographs 10 to 20 receipts from the chains he shops at.
+   They contain personal data, so they **never go in this repository** (it is public): they
+   live in a private Google Drive folder, are copied into the phase 0 run's scratch space
+   and deleted after.
+3. **Digital receipts:** none found in Gmail; SMS or chain-app receipts unknown. Plan for
+   **photos**; add a digital source later if one turns up.
+4. **Signed-out users:** **signed-in only** in phase 1.
+5. **Keep the photo:** **no**, only the parsed lines.
 
 ## Sources (checked Dec 14 2026)
 
