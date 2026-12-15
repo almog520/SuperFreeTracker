@@ -248,7 +248,9 @@ def is_total(s: Slot, lines: list[Line]) -> bool:
     above that sum) and well above any single item. It has no code, though OCR sometimes
     sees one in its Hebrew words, so a code is allowed when the amount is far above every
     item."""
-    big = s.vote("largest")
+    # prefer the amount column: other numbers on the row (like "++7.90" in a discount's
+    # description) can misread as a large amount
+    big = s.vote("amount") or s.vote("largest")
     paid = [x.amount for x in lines if x.kind == "item" and x.amount]
     if big is None or len(paid) < 3 or big < 0.7 * sum(x.amount or 0 for x in lines):
         return False

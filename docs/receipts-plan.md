@@ -2,7 +2,7 @@
 
 Status: **phase 0 (test) running.** Written Dec 14 2026. Decisions taken Dec 15 2026 (see the end).
 Dec 15: Almog chose **no Gemini** (no card, no risk of a bill): the reader is **Tesseract**, free,
-on our own machine. First results are under "Phase 0 results".
+on our own machine. Results: "Phase 0 results" below.
 
 ## Goal
 
@@ -197,6 +197,29 @@ keyword map on the Hebrew name, or a free category list if one is found. Decide 
 - **Data delay:** Victory, Carrefour and Hatzi Hinam reach us 1 to 3 days late, so a receipt
   scanned the same day may find no prices for D yet. Match on the latest day we have, and
   re-match once D arrives.
+
+## Phase 0 results (Dec 15 2026, Tesseract)
+
+Run with `backend/scripts/receipts_phase0.py`; the photos stay in the private Drive folder.
+
+| Receipt | Lines read | Right after the database check | Notes |
+| --- | --- | --- | --- |
+| Super Sapir (Neto Hisachon Bat Yam), Dec 13, one phone photo, curled | 32 items + 2 discounts, all found | **31 of 32 products**, 32 of 34 amounts (checked by hand, line by line) | 8 barcodes were misread and fixed by check digit + database + price. The one miss is in the small, curled print at the bottom. The total was hidden behind the phone's buttons in the screenshot |
+| Super Sapir, Nov 29, several photos stitched into one image | 121 items + 28 discounts | 114 matched to a real product (79 with the same shelf price), 7 unmatched | The photos overlap, so sections repeat; not checked line by line. Our Bat Yam prices start Dec 2, so Dec 2 prices stood in |
+| Shufersal Deal, 2012 (from a news site), low resolution, folded | 13 items + 5 discounts of 21 lines | Most amounts right, most codes wrong | Too blurry for Tesseract; shows that a sharp photo matters |
+
+What this tells us:
+
+- On a reasonable phone photo, numbers-only Tesseract + check digits + our prices gets about
+  **95% of lines right**; the review screen handles the rest.
+- **Photo quality decides it:** flat, well-lit, whole receipt in one photo. The app should
+  guide the photo (a frame, "hold flat") and warn when it is too blurry.
+- **Overlapping photos** of a long receipt need de-duplication (phase 1), or one photo per
+  part with the app joining them.
+- **Speed:** about 45 to 60 s of CPU per receipt here, 4 min for the long stitched image. Too
+  slow for Render's free plan as is (see API).
+
+Still needed: 2 to 3 more receipts (other chains, flat and well lit) to confirm.
 
 ## Decisions (Almog, Dec 15 2026)
 
