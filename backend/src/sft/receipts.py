@@ -138,6 +138,59 @@ def read_fields(row: Row, code_x: float, left: float = 0.0) -> Fields:
     return f
 
 
+def rows_from_lines(lines: list[list[tuple[float, float, float, float, str]]]) -> list[Row]:
+    """One pass of a reader that splits a printed row into several lines (the phone's text
+    reader puts the amount, the name and the code in separate blocks): joins lines whose
+    middles are at the same height into one Row. Each line: words as (x0, y0, x1, y1, text)."""
+    parts = []
+    for words in lines:
+        words = [w for w in words if str(w[4]).strip()]
+        if not words:
+            continue
+        mid = statistics.median((w[1] + w[3]) / 2 for w in words)
+        height = statistics.median(w[3] - w[1] for w in words)
+        parts.append((mid, height, [Word(w[0], w[2], str(w[4]).strip()) for w in words]))
+    if not parts:
+        return []
+    tol = 0.5 * statistics.median(h for _, h, _ in parts)
+    parts.sort(key=lambda p: p[0])
+    rows: list[Row] = []
+    for mid, height, words in parts:
+        last = rows[-1] if rows else None
+        if last and abs(last.y - mid) <= tol:
+            n = len(last.words)
+            last.words.extend(words)
+            last.y = (last.y * n + mid * len(words)) / len(last.words)
+        else:
+            rows.append(Row(mid, height, list(words)))
+    return rows
+
+
+_DATE = re.compile(r"(?<!\d)(\d{1,2})[/.](\d{1,2})[/.](\d{4}|\d{2})(?!\d)")
+_TIME = re.compile(r"(?<!\d)([01]?\d|2[0-3]):([0-5]\d)(?!\d)")
+
+
+def find_date(passes: list[list[Row]]) -> tuple[str | None, str | None]:
+    """The purchase date (YYYY-MM-DD) and time (HH:MM) printed on the receipt, by vote."""
+    import datetime as dt
+
+    dates, times = Counter(), Counter()
+    for rows in passes:
+        for r in rows:
+            for m in _DATE.finditer(r.text):
+                d, mo, y = int(m.group(1)), int(m.group(2)), int(m.group(3))
+                y = y + 2000 if y < 100 else y
+                try:
+                    dates[dt.date(y, mo, d).isoformat()] += 1
+                except ValueError:
+                    pass
+            for m in _TIME.finditer(r.text):
+                times[f"{int(m.group(1)):02d}:{m.group(2)}"] += 1
+    date = dates.most_common(1)[0][0] if dates else None
+    time = times.most_common(1)[0][0] if times else None
+    return date, time
+
+
 # --- lining up passes ---------------------------------------------------------------------
 
 
@@ -206,7 +259,8 @@ def line_up(passes: list[list[Row]], code_x: float) -> list[Slot]:
             else:
                 slots.append(Slot(r.y, [f]))
     slots.sort(key=lambda s: s.y)
-    quorum = max(2, len(passes) // 4)  # a row seen by too few passes is noise
+    # a row seen by too few passes is noise; with one or two passes (the phone) keep all
+    quorum = 1 if len(passes) <= 2 else max(2, len(passes) // 4)
     return [s for s in slots if len(s.seen) >= quorum]
 
 
@@ -373,9 +427,13 @@ def resolve(lines: list[Line], known: dict[str, dict]) -> list[dict]:
                 return (same_price, c == line.code, line.reads.get(c, 0))
 
             if real:
-                best = max(real, key=score)
+                ranked = sorted(real, key=score, reverse=True)
+                best = ranked[0]
                 d.update(code=best, product=known[best]["name"], price=known[best].get("price"))
+                if "product_id" in known[best]:
+                    d["product_id"] = known[best]["product_id"]
                 d["matched"] = "price agrees" if score(best)[0] else "product found"
+                d["options"] = [{"code": c} | known[c] for c in ranked[:4]]
             else:
                 d["matched"] = "unmatched"
         d.pop("candidates", None)

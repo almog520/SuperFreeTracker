@@ -18,6 +18,7 @@ from pydantic import BaseModel, Field
 
 from sft import alerts as al
 from sft.api import queries as q
+from sft.api import receipts as rx
 from sft.api.auth import CurrentUser, SavedSettings
 from sft.api.auth import router as auth_router
 from sft.db import database_url
@@ -454,3 +455,35 @@ def put_settings(body: SavedSettings, user: CurrentUser, conn: WriteConn):
     ).fetchone()
     conn.commit()
     return {"settings": body.model_dump(), "updated_at": row[0]}
+
+
+# --- scanned receipts (receipts phase 1) ----------------------------------------------------
+
+
+@app.post("/me/receipts/read")
+def read_receipt(body: rx.ReceiptScan, user: CurrentUser, conn: Conn, now: Today):
+    """What the phone read on a receipt photo -> receipt lines matched to products, and the
+    store (found by its shelf prices, or the one given). Saves nothing."""
+    return rx.read(body, conn, now)
+
+
+@app.post("/me/receipts")
+def save_receipt(body: rx.ReceiptIn, user: CurrentUser, conn: WriteConn):
+    """Save a receipt the user checked."""
+    return rx.save(body, user.id, conn)
+
+
+@app.get("/me/receipts")
+def my_receipts(user: CurrentUser, conn: Conn):
+    """My receipts, newest first."""
+    return rx.list_mine(user.id, conn)
+
+
+@app.get("/me/receipts/{receipt_id}")
+def my_receipt(receipt_id: int, user: CurrentUser, conn: Conn):
+    return rx.get_one(receipt_id, user.id, conn)
+
+
+@app.delete("/me/receipts/{receipt_id}", status_code=204)
+def delete_receipt(receipt_id: int, user: CurrentUser, conn: WriteConn):
+    rx.delete(receipt_id, user.id, conn)
