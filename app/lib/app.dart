@@ -5,6 +5,7 @@ import 'package:provider/provider.dart';
 
 import 'background/alert_worker.dart';
 import 'data/api.dart';
+import 'data/receipts.dart';
 import 'data/updates.dart';
 import 'design/components.dart';
 import 'l10n/app_localizations.dart';
@@ -14,7 +15,24 @@ import 'screens/scan_screen.dart';
 import 'state/account.dart';
 import 'state/alerts.dart';
 import 'state/app_state.dart';
+import 'state/receipts.dart';
 import 'widgets/demo_banner.dart';
+
+const _noReceipts = ReceiptTools(api: null, reader: _NoReader(), photos: _NoPhotos());
+
+class _NoReader implements ReceiptReader {
+  const _NoReader();
+  @override
+  Future<List<OcrPass>> read(String imagePath) async => const [];
+}
+
+class _NoPhotos implements PhotoSource {
+  const _NoPhotos();
+  @override
+  Future<String?> take() async => null;
+  @override
+  Future<String?> pick() async => null;
+}
 
 /// The whole app, with its dependencies passed in so tests can use fakes.
 class SftApp extends StatelessWidget {
@@ -30,6 +48,7 @@ class SftApp extends StatelessWidget {
     this.demo = false,
     this.scanner,
     this.updater,
+    this.receipts,
   });
 
   final PriceApi api;
@@ -47,6 +66,9 @@ class SftApp extends StatelessWidget {
   /// Checks for and installs new APKs; null (tests, local builds) turns it off.
   final Updater? updater;
 
+  /// Receipt scanning; null turns it off (as in the demo).
+  final ReceiptTools? receipts;
+
   @override
   Widget build(BuildContext context) {
     return MultiProvider(
@@ -56,6 +78,7 @@ class SftApp extends StatelessWidget {
         Provider<DemoMode>.value(value: DemoMode(demo)),
         Provider<AlertScheduler>.value(value: alertScheduler),
         Provider<ScannerBuilder>.value(value: scanner ?? cameraScanner),
+        Provider<ReceiptTools>.value(value: receipts ?? _noReceipts),
         ChangeNotifierProvider.value(value: settings),
         ChangeNotifierProvider.value(value: list),
         ChangeNotifierProvider.value(value: account),

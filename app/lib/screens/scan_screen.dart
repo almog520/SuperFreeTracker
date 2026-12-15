@@ -5,6 +5,7 @@ import 'package:provider/provider.dart';
 import '../design/components.dart';
 import '../l10n/app_localizations.dart';
 import 'product_screen.dart';
+import 'receipt_screens.dart';
 
 /// Builds the camera view; calls [onCode] with each barcode it reads. Tests pass a fake.
 typedef ScannerBuilder = Widget Function(BuildContext context, ValueChanged<String> onCode);
@@ -79,6 +80,7 @@ class ScanScreen extends StatefulWidget {
 class _ScanScreenState extends State<ScanScreen> {
   final _code = TextEditingController();
   bool _open = false; // a product page is open: ignore the camera until it closes
+  bool _receipt = false; // receipt mode: no live camera, take a photo instead
 
   @override
   void dispose() {
@@ -98,71 +100,96 @@ class _ScanScreenState extends State<ScanScreen> {
   @override
   Widget build(BuildContext context) {
     final l = L10n.of(context);
-    final scanner = context.read<ScannerBuilder>();
     return Scaffold(
-      appBar: AppBar(title: Text(l.scanTitle)),
+      appBar: AppBar(title: Text(_receipt ? l.scanReceipt : l.scanTitle)),
       body: ListView(
         padding: const EdgeInsets.all(Space.lg),
         children: [
-          ClipRRect(
-            borderRadius: BorderRadius.circular(Corner.lg),
-            child: ColoredBox(
-              color: Colors.black,
-              child: AspectRatio(
-                aspectRatio: 4 / 3,
-                child: Stack(
-                  fit: StackFit.expand,
-                  children: [
-                    scanner(context, _show),
-                    IgnorePointer(
-                      child: Center(
-                        child: FractionallySizedBox(
-                          widthFactor: 0.7,
-                          heightFactor: 0.4,
-                          child: DecoratedBox(
-                            decoration: BoxDecoration(
-                              border: Border.all(color: Colors.white, width: 3),
-                              borderRadius: BorderRadius.circular(Corner.md),
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
+          SegmentedButton<bool>(
+            key: const Key('scan-mode'),
+            segments: [
+              ButtonSegment(
+                value: false,
+                icon: const Icon(Icons.qr_code_scanner),
+                label: Text(l.scanModeProduct),
               ),
-            ),
-          ),
-          const SizedBox(height: Space.sm),
-          Text(l.scanHint, textAlign: TextAlign.center, style: context.text.bodyMedium),
-          const SizedBox(height: Space.xl),
-          SectionHeader(l.typeBarcode),
-          Row(
-            children: [
-              Expanded(
-                child: TextField(
-                  key: const Key('barcode-field'),
-                  controller: _code,
-                  keyboardType: TextInputType.number,
-                  textInputAction: TextInputAction.search,
-                  onSubmitted: _show,
-                  decoration: InputDecoration(
-                    hintText: l.barcodeHint,
-                    prefixIcon: const Icon(Icons.qr_code),
-                  ),
-                ),
-              ),
-              const SizedBox(width: Space.md),
-              PrimaryButton(
-                key: const Key('check-button'),
-                label: l.check,
-                expand: false,
-                onPressed: () => _show(_code.text),
+              ButtonSegment(
+                value: true,
+                icon: const Icon(Icons.receipt_long),
+                label: Text(l.scanModeReceipt),
               ),
             ],
+            selected: {_receipt},
+            onSelectionChanged: (v) => setState(() => _receipt = v.first),
           ),
+          const SizedBox(height: Space.lg),
+          if (_receipt) const ReceiptPanel() else ..._product(context),
         ],
       ),
     );
+  }
+
+  List<Widget> _product(BuildContext context) {
+    final l = L10n.of(context);
+    final scanner = context.read<ScannerBuilder>();
+    return [
+      ClipRRect(
+        borderRadius: BorderRadius.circular(Corner.lg),
+        child: ColoredBox(
+          color: Colors.black,
+          child: AspectRatio(
+            aspectRatio: 4 / 3,
+            child: Stack(
+              fit: StackFit.expand,
+              children: [
+                scanner(context, _show),
+                IgnorePointer(
+                  child: Center(
+                    child: FractionallySizedBox(
+                      widthFactor: 0.7,
+                      heightFactor: 0.4,
+                      child: DecoratedBox(
+                        decoration: BoxDecoration(
+                          border: Border.all(color: Colors.white, width: 3),
+                          borderRadius: BorderRadius.circular(Corner.md),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+      const SizedBox(height: Space.sm),
+      Text(l.scanHint, textAlign: TextAlign.center, style: context.text.bodyMedium),
+      const SizedBox(height: Space.xl),
+      SectionHeader(l.typeBarcode),
+      Row(
+        children: [
+          Expanded(
+            child: TextField(
+              key: const Key('barcode-field'),
+              controller: _code,
+              keyboardType: TextInputType.number,
+              textInputAction: TextInputAction.search,
+              onSubmitted: _show,
+              decoration: InputDecoration(
+                hintText: l.barcodeHint,
+                prefixIcon: const Icon(Icons.qr_code),
+              ),
+            ),
+          ),
+          const SizedBox(width: Space.md),
+          PrimaryButton(
+            key: const Key('check-button'),
+            label: l.check,
+            expand: false,
+            onPressed: () => _show(_code.text),
+          ),
+        ],
+      ),
+    ];
   }
 }

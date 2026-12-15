@@ -1,5 +1,8 @@
 // End-to-end: the real app on an Android emulator, with the real camera and location
 // permission dialogs, on sample data. Run: patrol test -t patrol_test/app_test.dart
+import 'dart:io';
+import 'dart:ui' as ui;
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:patrol/patrol.dart';
@@ -8,6 +11,7 @@ import 'package:workmanager/workmanager.dart';
 import 'package:superfreetracker/app.dart';
 import 'package:superfreetracker/background/alert_worker.dart';
 import 'package:superfreetracker/data/demo_api.dart';
+import 'package:superfreetracker/data/receipt_reader.dart';
 import 'package:superfreetracker/l10n/app_localizations.dart';
 import 'package:superfreetracker/state/account.dart';
 import 'package:superfreetracker/state/alerts.dart';
@@ -15,6 +19,33 @@ import 'package:superfreetracker/state/app_state.dart';
 
 final en = lookupL10n(const Locale('en'));
 final he = lookupL10n(const Locale('he'));
+
+/// A receipt drawn on the device (no photo of a real one in the repository): black text
+/// on white, saved as a PNG in the temp folder.
+Future<String> drawReceipt() async {
+  const lines = [
+    'SUPER TEST LTD',
+    '13/12/2026 19:47',
+    '7290000000015   MILK 3%      6.90',
+    '7290000000022   BREAD       10.00',
+    'TOTAL                       16.90',
+  ];
+  final rec = ui.PictureRecorder();
+  final canvas = ui.Canvas(rec)
+    ..drawRect(const ui.Rect.fromLTWH(0, 0, 1100, 700), ui.Paint()..color = Colors.white);
+  for (var i = 0; i < lines.length; i++) {
+    final b = ui.ParagraphBuilder(ui.ParagraphStyle(fontSize: 40, fontFamily: 'monospace'))
+      ..pushStyle(ui.TextStyle(color: Colors.black))
+      ..addText(lines[i]);
+    final para = b.build()..layout(const ui.ParagraphConstraints(width: 1050));
+    canvas.drawParagraph(para, ui.Offset(30, 40 + i * 120.0));
+  }
+  final image = await rec.endRecording().toImage(1100, 700);
+  final png = await image.toByteData(format: ui.ImageByteFormat.png);
+  final file = File('${Directory.systemTemp.path}/receipt_e2e.png');
+  await file.writeAsBytes(png!.buffer.asUint8List());
+  return file.path;
+}
 
 /// The notifier the app was started with (initialized, so a tap opens the alerts).
 late AlertNotifier startedNotifier;
@@ -204,5 +235,26 @@ void main() {
     expect(shown.any((n) => '${n.title} ${n.content}'.contains('חלב')), isTrue);
     await $.platform.mobile.tapOnNotificationByIndex(0);
     await $(const Key('alert-1')).waitUntilVisible(timeout: const Duration(seconds: 15));
+  });
+
+  patrolTest('receipts: the phone reads the numbers on a receipt, then deletes the photo', (
+    $,
+  ) async {
+    final path = await drawReceipt();
+    final passes = await MlKitReceiptReader().read(path);
+    final words = [
+      for (final p in passes)
+        for (final line in p)
+          for (final w in line) w.text,
+    ];
+    debugPrint('receipt words: $words');
+    expect(passes, hasLength(2), reason: 'the photo and its high-contrast copy');
+    expect(words, contains('7290000000015'));
+    expect(words, contains('10.00'));
+    expect(
+      passes.first.expand((l) => l).every((w) => w.right > w.left && w.bottom > w.top),
+      isTrue,
+    );
+    expect(File(path).existsSync(), isFalse, reason: 'the photo must not stay on the phone');
   });
 }

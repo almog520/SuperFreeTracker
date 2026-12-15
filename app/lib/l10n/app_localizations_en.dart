@@ -460,4 +460,221 @@ class L10nEn extends L10n {
   @override
   String get alertsNotifyDenied =>
       'Notifications are blocked. Allow them in the phone\'s settings.';
+
+  @override
+  String get scanModeProduct => 'Product';
+
+  @override
+  String get scanModeReceipt => 'Receipt';
+
+  @override
+  String get receiptIntro =>
+      'Photograph a supermarket receipt to keep a record of what you bought and what you paid.';
+
+  @override
+  String get receiptTips =>
+      'For the best reading: lay the receipt flat, in good light, with its whole width in the photo. A long receipt can be photographed from a little further away.';
+
+  @override
+  String get takePhoto => 'Take a photo';
+
+  @override
+  String get chooseFromGallery => 'Choose from gallery';
+
+  @override
+  String get receiptPrivacy =>
+      'The photo is read on your phone and then deleted. Only the numbers on it are sent.';
+
+  @override
+  String get myReceipts => 'My receipts';
+
+  @override
+  String get receiptSignInTitle => 'Sign in to scan receipts';
+
+  @override
+  String get receiptSignInBody =>
+      'Receipts are saved to your account, so you can see them on any phone.';
+
+  @override
+  String get signIn => 'Sign in';
+
+  @override
+  String get receiptDemo => 'Receipts work in the online version of the app.';
+
+  @override
+  String get photoFailed => 'Couldn\'t get the photo. Try again.';
+
+  @override
+  String get receiptReading => 'Reading the receipt…';
+
+  @override
+  String get receiptMatching => 'Finding the products…';
+
+  @override
+  String get receiptWaitHint => 'The first time this can take up to a minute.';
+
+  @override
+  String get receiptNothingTitle => 'No items found';
+
+  @override
+  String get receiptNothingBody =>
+      'The receipt couldn\'t be read. Try again with the receipt flat, in good light, and its whole width in the photo.';
+
+  @override
+  String get retakePhoto => 'Take another photo';
+
+  @override
+  String get receiptReviewTitle => 'Check the receipt';
+
+  @override
+  String get receiptStoreUnknown => 'Store not found';
+
+  @override
+  String get change => 'Change';
+
+  @override
+  String get receiptDateLabel => 'Date';
+
+  @override
+  String receiptTotalOk(String total) {
+    return 'The items add up to the total, $total';
+  }
+
+  @override
+  String receiptTotalOff(String sum, String total) {
+    return 'The items add up to $sum; the receipt says $total';
+  }
+
+  @override
+  String receiptSum(String sum) {
+    return 'The items add up to $sum';
+  }
+
+  @override
+  String receiptUnmatched(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items weren\'t recognized',
+      one: '1 item wasn\'t recognized',
+    );
+    return '$_temp0. Tap an item to choose the product, or save it as it is.';
+  }
+
+  @override
+  String receiptItemCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items',
+      one: '1 item',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get saveReceipt => 'Save receipt';
+
+  @override
+  String get receiptSaved => 'Receipt saved';
+
+  @override
+  String get lineMatchPrice => 'Same as the shelf price';
+
+  @override
+  String lineMatchProduct(String price) {
+    return 'Shelf price $price';
+  }
+
+  @override
+  String get lineMatchNone => 'Not recognized';
+
+  @override
+  String get discount => 'Discount';
+
+  @override
+  String unknownItem(String code) {
+    return 'Item $code';
+  }
+
+  @override
+  String get unknownItemNoCode => 'Unrecognized item';
+
+  @override
+  String weighed(String kg, String price) {
+    return '$kg kg × $price';
+  }
+
+  @override
+  String get editLine => 'Edit item';
+
+  @override
+  String get linePaid => 'Price paid (₪)';
+
+  @override
+  String get suggestions => 'Is it one of these?';
+
+  @override
+  String get searchProduct => 'Search for the product';
+
+  @override
+  String get removeLine => 'Remove from receipt';
+
+  @override
+  String get lineRemoved => 'Item removed';
+
+  @override
+  String get done => 'Done';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get pickStoreTitle => 'Which branch is this receipt from?';
+
+  @override
+  String storeMatches(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count prices match',
+      one: '1 price matches',
+      zero: 'No prices match',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get changeStoreTitle => 'Change the store?';
+
+  @override
+  String get changeStoreBody =>
+      'The receipt will be matched again at the new store, and your changes will be undone.';
+
+  @override
+  String get receiptsEmptyTitle => 'No receipts yet';
+
+  @override
+  String get receiptsEmptyBody => 'Receipts you scan and save show up here.';
+
+  @override
+  String get scanReceipt => 'Scan a receipt';
+
+  @override
+  String get deleteReceipt => 'Delete receipt';
+
+  @override
+  String get deleteReceiptBody => 'Delete this receipt from your account? This can\'t be undone.';
+
+  @override
+  String get delete => 'Delete';
+
+  @override
+  String get receiptDeleted => 'Receipt deleted';
+
+  @override
+  String get receiptPaid => 'Paid';
+
+  @override
+  String get receiptSaveFailed => 'The receipt wasn\'t saved. Try again.';
 }

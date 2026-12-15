@@ -6,11 +6,14 @@ import 'package:superfreetracker/background/alert_worker.dart';
 import 'package:superfreetracker/data/account_api.dart';
 import 'package:superfreetracker/data/sign_in.dart';
 import 'package:superfreetracker/data/demo_api.dart';
+import 'package:superfreetracker/data/models.dart';
+import 'package:superfreetracker/data/receipts.dart';
 import 'package:superfreetracker/data/updates.dart';
 import 'package:superfreetracker/l10n/app_localizations.dart';
 import 'package:superfreetracker/state/account.dart';
 import 'package:superfreetracker/state/alerts.dart';
 import 'package:superfreetracker/state/app_state.dart';
+import 'package:superfreetracker/state/receipts.dart';
 
 final en = lookupL10n(const Locale('en'));
 final he = lookupL10n(const Locale('he'));
@@ -113,6 +116,7 @@ Future<Harness> pumpApp(
   AlertScheduler alertScheduler = const NoAlertScheduler(),
   bool openAlerts = false,
   Updater? updater,
+  ReceiptTools? receipts,
 }) async {
   tester.view.physicalSize = const Size(1080, 2340);
   tester.view.devicePixelRatio = 2.75;
@@ -153,6 +157,7 @@ Future<Harness> pumpApp(
       demo: true,
       scanner: fakeScanner,
       updater: updater,
+      receipts: receipts,
     ),
   );
   await tester.pumpAndSettle();
@@ -161,5 +166,166 @@ Future<Harness> pumpApp(
 
 Future<void> openTab(WidgetTester tester, String label) async {
   await tester.tap(find.descendant(of: find.byType(NavigationBar), matching: find.text(label)));
+  await tester.pumpAndSettle();
+}
+
+/// Stands in for the phone's camera or gallery: "takes" [path] (null: the user cancelled).
+class FakePhotos implements PhotoSource {
+  FakePhotos([this.path = '/photo.jpg']);
+  String? path;
+  int taken = 0;
+
+  @override
+  Future<String?> take() async {
+    taken++;
+    return path;
+  }
+
+  @override
+  Future<String?> pick() async => path;
+}
+
+/// Stands in for the on-phone text reader: one reading with one word, or none.
+class FakeReader implements ReceiptReader {
+  FakeReader({this.empty = false});
+  bool empty;
+
+  @override
+  Future<List<OcrPass>> read(String imagePath) async => [
+    if (!empty)
+      [
+        [const OcrWord(0, 0, 10, 10, '7290000000015')],
+      ],
+  ];
+}
+
+const shufersal = ReceiptStore(
+  id: 1,
+  chainNameEn: 'Shufersal',
+  chainNameHe: 'שופרסל',
+  name: 'שופרסל דיל חולון',
+  matches: 3,
+);
+const tivTaam = ReceiptStore(
+  id: 2,
+  chainNameEn: 'Tiv Taam',
+  chainNameHe: 'טיב טעם',
+  name: 'טיב טעם חולון',
+  matches: 1,
+);
+
+/// What the service "read" on the fake receipt: two matched items, a discount, a weighed
+/// item and one it didn't recognize (with suggestions). Adds up to the printed total.
+ReceiptScan sampleScan({ReceiptStore store = shufersal}) => ReceiptScan(
+  date: DateTime(2026, 12, 13),
+  datePrinted: true,
+  time: '19:47',
+  total: 2911,
+  store: store,
+  stores: const [shufersal, tivTaam],
+  lines: const [
+    ReceiptLine(
+      kind: 'item',
+      amount: 690,
+      code: '7290000000015',
+      productId: 1,
+      name: 'חלב 3% 1 ליטר',
+      shelfPrice: 690,
+      match: LineMatch.price,
+    ),
+    ReceiptLine(
+      kind: 'item',
+      amount: 1000,
+      code: '7290000000022',
+      productId: 2,
+      name: 'לחם אחיד פרוס',
+      shelfPrice: 1090,
+      match: LineMatch.product,
+    ),
+    ReceiptLine(kind: 'discount', amount: -100),
+    ReceiptLine(
+      kind: 'item',
+      amount: 711,
+      code: '1557',
+      productId: 3,
+      name: 'בטטה',
+      weightKg: 0.9,
+      unitPrice: 790,
+      shelfPrice: 790,
+      match: LineMatch.price,
+    ),
+    ReceiptLine(
+      kind: 'item',
+      amount: 610,
+      code: '7290000000039',
+      match: LineMatch.none,
+      options: [ReceiptOption(productId: 4, name: 'קפה נמס 200 גרם', shelfPrice: 610)],
+    ),
+  ],
+);
+
+/// The receipts service, in memory.
+class FakeReceiptApi implements ReceiptApi {
+  FakeReceiptApi({List<SavedReceipt>? saved}) : saved = saved ?? [];
+  final List<SavedReceipt> saved;
+  ReceiptScan Function(int? storeId)? scan;
+  final reads = <int?>[];
+  List<ReceiptLine>? lastSaved;
+  Object? error;
+
+  @override
+  Future<ReceiptScan> read(List<OcrPass> passes, Area area, {int? storeId, DateTime? date}) async {
+    reads.add(storeId);
+    if (error != null) throw error!;
+    return (scan ?? (id) => sampleScan(store: id == 2 ? tivTaam : shufersal))(storeId);
+  }
+
+  @override
+  Future<SavedReceipt> save({
+    required DateTime date,
+    required List<ReceiptLine> lines,
+    int? storeId,
+    String? time,
+    int? total,
+  }) async {
+    lastSaved = lines;
+    final store = storeId == 2 ? tivTaam : shufersal;
+    final r = SavedReceipt(
+      id: saved.length + 1,
+      date: date,
+      time: time,
+      total: total,
+      storeName: store.name,
+      chainNameEn: store.chainNameEn,
+      chainNameHe: store.chainNameHe,
+      items: lines.where((l) => !l.isDiscount).length,
+      sum: lines.fold(0, (s, l) => s + l.amount),
+      lines: lines,
+    );
+    saved.insert(0, r);
+    return r;
+  }
+
+  @override
+  Future<List<SavedReceipt>> list() async => List.of(saved);
+
+  @override
+  Future<SavedReceipt> get(int id) async => saved.firstWhere((r) => r.id == id);
+
+  @override
+  Future<void> delete(int id) async => saved.removeWhere((r) => r.id == id);
+}
+
+ReceiptTools fakeReceipts({FakeReceiptApi? api, FakeReader? reader, FakePhotos? photos}) =>
+    ReceiptTools(
+      api: api ?? FakeReceiptApi(),
+      reader: reader ?? FakeReader(),
+      photos: photos ?? FakePhotos(),
+    );
+
+/// The Scan tab in receipt mode.
+Future<void> openReceipts(WidgetTester tester, L10n l) async {
+  await openTab(tester, l.navScan);
+  await tester.tap(find.text(l.scanModeReceipt));
   await tester.pumpAndSettle();
 }

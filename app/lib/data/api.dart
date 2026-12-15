@@ -33,6 +33,7 @@ Future<dynamic> sendRequest(Future<http.Response> Function() call, Duration time
   if (r.statusCode == 401) throw const ApiException(ApiErrorKind.signedOut);
   if (r.statusCode == 404) throw const ApiException(ApiErrorKind.notFound);
   if (r.statusCode >= 400) throw ApiException(ApiErrorKind.server, 'HTTP ${r.statusCode}');
+  if (r.bodyBytes.isEmpty) return null; // e.g. 204 after a delete
   return jsonDecode(utf8.decode(r.bodyBytes));
 }
 

@@ -103,4 +103,57 @@ void main() {
       );
     });
   }
+
+  for (final (lang, theme) in [
+    ('he', ThemeMode.light),
+    ('en', ThemeMode.light),
+    ('he', ThemeMode.dark),
+  ]) {
+    testWidgets('receipt review $lang ${theme.name}', (tester) async {
+      final l = lang == 'he' ? he : en;
+      await pumpApp(
+        tester,
+        language: lang,
+        theme: theme,
+        auth: FakeAuth(saved: true),
+        receipts: fakeReceipts(),
+      );
+      await openReceipts(tester, l);
+      await tester.tap(find.byKey(const Key('receipt-camera')));
+      await tester.pumpAndSettle();
+      await expectLater(
+        find.byType(SftApp),
+        matchesGoldenFile('images/receipt_review_${lang}_${theme.name}.png'),
+      );
+    });
+  }
+
+  testWidgets('receipt panel he light', (tester) async {
+    await pumpApp(tester, language: 'he', auth: FakeAuth(saved: true), receipts: fakeReceipts());
+    await openReceipts(tester, he);
+    await expectLater(find.byType(SftApp), matchesGoldenFile('images/receipt_panel_he_light.png'));
+  });
+
+  testWidgets('receipt detail he light', (tester) async {
+    final api = FakeReceiptApi();
+    await api.save(
+      date: DateTime(2026, 12, 13),
+      time: '19:47',
+      total: 2911,
+      lines: sampleScan().lines,
+      storeId: 1,
+    );
+    await pumpApp(
+      tester,
+      language: 'he',
+      auth: FakeAuth(saved: true),
+      receipts: fakeReceipts(api: api),
+    );
+    await openReceipts(tester, he);
+    await tester.tap(find.byKey(const Key('my-receipts')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('receipt-1')));
+    await tester.pumpAndSettle();
+    await expectLater(find.byType(SftApp), matchesGoldenFile('images/receipt_detail_he_light.png'));
+  });
 }

@@ -10,11 +10,14 @@ import 'config.dart';
 import 'data/account_api.dart';
 import 'data/api.dart';
 import 'data/demo_api.dart';
+import 'data/receipt_reader.dart';
+import 'data/receipts.dart';
 import 'data/sign_in.dart';
 import 'data/updates.dart';
 import 'state/account.dart';
 import 'state/alerts.dart';
 import 'state/app_state.dart';
+import 'state/receipts.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -54,6 +57,11 @@ Future<void> main() async {
       location: GpsLocationService(),
       demo: apiUrl.isEmpty,
       updater: updater,
+      receipts: ReceiptTools(
+        api: auth == null ? null : HttpReceiptApi(apiUrl, auth.accessToken),
+        reader: MlKitReceiptReader(),
+        photos: PickerPhotoSource(),
+      ),
     ),
   );
 }

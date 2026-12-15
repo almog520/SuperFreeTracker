@@ -878,6 +878,354 @@ abstract class L10n {
   /// In en, this message translates to:
   /// **'Notifications are blocked. Allow them in the phone\'s settings.'**
   String get alertsNotifyDenied;
+
+  /// No description provided for @scanModeProduct.
+  ///
+  /// In en, this message translates to:
+  /// **'Product'**
+  String get scanModeProduct;
+
+  /// No description provided for @scanModeReceipt.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt'**
+  String get scanModeReceipt;
+
+  /// No description provided for @receiptIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Photograph a supermarket receipt to keep a record of what you bought and what you paid.'**
+  String get receiptIntro;
+
+  /// No description provided for @receiptTips.
+  ///
+  /// In en, this message translates to:
+  /// **'For the best reading: lay the receipt flat, in good light, with its whole width in the photo. A long receipt can be photographed from a little further away.'**
+  String get receiptTips;
+
+  /// No description provided for @takePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a photo'**
+  String get takePhoto;
+
+  /// No description provided for @chooseFromGallery.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose from gallery'**
+  String get chooseFromGallery;
+
+  /// No description provided for @receiptPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'The photo is read on your phone and then deleted. Only the numbers on it are sent.'**
+  String get receiptPrivacy;
+
+  /// No description provided for @myReceipts.
+  ///
+  /// In en, this message translates to:
+  /// **'My receipts'**
+  String get myReceipts;
+
+  /// No description provided for @receiptSignInTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to scan receipts'**
+  String get receiptSignInTitle;
+
+  /// No description provided for @receiptSignInBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipts are saved to your account, so you can see them on any phone.'**
+  String get receiptSignInBody;
+
+  /// No description provided for @signIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in'**
+  String get signIn;
+
+  /// No description provided for @receiptDemo.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipts work in the online version of the app.'**
+  String get receiptDemo;
+
+  /// No description provided for @photoFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t get the photo. Try again.'**
+  String get photoFailed;
+
+  /// No description provided for @receiptReading.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading the receipt…'**
+  String get receiptReading;
+
+  /// No description provided for @receiptMatching.
+  ///
+  /// In en, this message translates to:
+  /// **'Finding the products…'**
+  String get receiptMatching;
+
+  /// No description provided for @receiptWaitHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The first time this can take up to a minute.'**
+  String get receiptWaitHint;
+
+  /// No description provided for @receiptNothingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No items found'**
+  String get receiptNothingTitle;
+
+  /// No description provided for @receiptNothingBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The receipt couldn\'t be read. Try again with the receipt flat, in good light, and its whole width in the photo.'**
+  String get receiptNothingBody;
+
+  /// No description provided for @retakePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Take another photo'**
+  String get retakePhoto;
+
+  /// No description provided for @receiptReviewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the receipt'**
+  String get receiptReviewTitle;
+
+  /// No description provided for @receiptStoreUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Store not found'**
+  String get receiptStoreUnknown;
+
+  /// No description provided for @change.
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get change;
+
+  /// No description provided for @receiptDateLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get receiptDateLabel;
+
+  /// No description provided for @receiptTotalOk.
+  ///
+  /// In en, this message translates to:
+  /// **'The items add up to the total, {total}'**
+  String receiptTotalOk(String total);
+
+  /// No description provided for @receiptTotalOff.
+  ///
+  /// In en, this message translates to:
+  /// **'The items add up to {sum}; the receipt says {total}'**
+  String receiptTotalOff(String sum, String total);
+
+  /// No description provided for @receiptSum.
+  ///
+  /// In en, this message translates to:
+  /// **'The items add up to {sum}'**
+  String receiptSum(String sum);
+
+  /// No description provided for @receiptUnmatched.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 item wasn\'t recognized} other{{count} items weren\'t recognized}}. Tap an item to choose the product, or save it as it is.'**
+  String receiptUnmatched(int count);
+
+  /// No description provided for @receiptItemCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 item} other{{count} items}}'**
+  String receiptItemCount(int count);
+
+  /// No description provided for @saveReceipt.
+  ///
+  /// In en, this message translates to:
+  /// **'Save receipt'**
+  String get saveReceipt;
+
+  /// No description provided for @receiptSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt saved'**
+  String get receiptSaved;
+
+  /// No description provided for @lineMatchPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Same as the shelf price'**
+  String get lineMatchPrice;
+
+  /// No description provided for @lineMatchProduct.
+  ///
+  /// In en, this message translates to:
+  /// **'Shelf price {price}'**
+  String lineMatchProduct(String price);
+
+  /// No description provided for @lineMatchNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Not recognized'**
+  String get lineMatchNone;
+
+  /// No description provided for @discount.
+  ///
+  /// In en, this message translates to:
+  /// **'Discount'**
+  String get discount;
+
+  /// No description provided for @unknownItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Item {code}'**
+  String unknownItem(String code);
+
+  /// No description provided for @unknownItemNoCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Unrecognized item'**
+  String get unknownItemNoCode;
+
+  /// No description provided for @weighed.
+  ///
+  /// In en, this message translates to:
+  /// **'{kg} kg × {price}'**
+  String weighed(String kg, String price);
+
+  /// No description provided for @editLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit item'**
+  String get editLine;
+
+  /// No description provided for @linePaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Price paid (₪)'**
+  String get linePaid;
+
+  /// No description provided for @suggestions.
+  ///
+  /// In en, this message translates to:
+  /// **'Is it one of these?'**
+  String get suggestions;
+
+  /// No description provided for @searchProduct.
+  ///
+  /// In en, this message translates to:
+  /// **'Search for the product'**
+  String get searchProduct;
+
+  /// No description provided for @removeLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from receipt'**
+  String get removeLine;
+
+  /// No description provided for @lineRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Item removed'**
+  String get lineRemoved;
+
+  /// No description provided for @done.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get done;
+
+  /// No description provided for @cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancel;
+
+  /// No description provided for @pickStoreTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Which branch is this receipt from?'**
+  String get pickStoreTitle;
+
+  /// No description provided for @storeMatches.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No prices match} =1{1 price matches} other{{count} prices match}}'**
+  String storeMatches(int count);
+
+  /// No description provided for @changeStoreTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Change the store?'**
+  String get changeStoreTitle;
+
+  /// No description provided for @changeStoreBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The receipt will be matched again at the new store, and your changes will be undone.'**
+  String get changeStoreBody;
+
+  /// No description provided for @receiptsEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No receipts yet'**
+  String get receiptsEmptyTitle;
+
+  /// No description provided for @receiptsEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipts you scan and save show up here.'**
+  String get receiptsEmptyBody;
+
+  /// No description provided for @scanReceipt.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan a receipt'**
+  String get scanReceipt;
+
+  /// No description provided for @deleteReceipt.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete receipt'**
+  String get deleteReceipt;
+
+  /// No description provided for @deleteReceiptBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this receipt from your account? This can\'t be undone.'**
+  String get deleteReceiptBody;
+
+  /// No description provided for @delete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get delete;
+
+  /// No description provided for @receiptDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt deleted'**
+  String get receiptDeleted;
+
+  /// No description provided for @receiptPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid'**
+  String get receiptPaid;
+
+  /// No description provided for @receiptSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The receipt wasn\'t saved. Try again.'**
+  String get receiptSaveFailed;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

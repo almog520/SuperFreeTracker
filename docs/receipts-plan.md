@@ -1,6 +1,15 @@
 # Receipt scanning: plan
 
-Status: **phase 0 (test) running.** Written Dec 14 2026. Decisions taken Dec 15 2026 (see the end).
+Status: **phase 1 built** (Dec 15 2026): scan, check and save receipts in the app. Written Dec 14
+2026. Decisions taken Dec 15 2026 (see the end).
+
+Phase 1 as built: the Scan tab has a **Product | Receipt** switch. A receipt is photographed (or
+picked from the gallery) and read **on the phone** by Google's on-device text reader (ML Kit,
+free, offline), twice: as taken and as a high-contrast copy. The photo is then deleted; only the
+words and their positions go to `POST /me/receipts/read`, which lines them up, finds the store
+(by which branch's shelf prices match the printed ones), the date and the products. The user
+checks the result (change store or date, pick the product for an unrecognized line, fix a price,
+remove a line) and saves it; **My receipts** lists, opens and deletes saved receipts.
 Dec 15: Almog chose **no Gemini** (no card, no risk of a bill): the reader is **Tesseract**, free,
 on our own machine. Results: "Phase 0 results" below.
 

@@ -454,4 +454,217 @@ class L10nHe extends L10n {
 
   @override
   String get alertsNotifyDenied => 'ההתראות חסומות. אפשר לאשר אותן בהגדרות הטלפון.';
+
+  @override
+  String get scanModeProduct => 'מוצר';
+
+  @override
+  String get scanModeReceipt => 'קבלה';
+
+  @override
+  String get receiptIntro => 'צלמו קבלה מהסופר כדי לשמור תיעוד של מה שקניתם וכמה שילמתם.';
+
+  @override
+  String get receiptTips =>
+      'לקריאה הכי טובה: הניחו את הקבלה שטוחה, באור טוב, כשכל הרוחב שלה בתמונה. קבלה ארוכה אפשר לצלם מקצת יותר רחוק.';
+
+  @override
+  String get takePhoto => 'צילום';
+
+  @override
+  String get chooseFromGallery => 'בחירה מהגלריה';
+
+  @override
+  String get receiptPrivacy => 'התמונה נקראת בטלפון ואז נמחקת. רק המספרים שעליה נשלחים.';
+
+  @override
+  String get myReceipts => 'הקבלות שלי';
+
+  @override
+  String get receiptSignInTitle => 'התחברו כדי לסרוק קבלות';
+
+  @override
+  String get receiptSignInBody => 'הקבלות נשמרות בחשבון שלכם, כך שתראו אותן בכל טלפון.';
+
+  @override
+  String get signIn => 'התחברות';
+
+  @override
+  String get receiptDemo => 'קבלות עובדות בגרסה המקוונת של האפליקציה.';
+
+  @override
+  String get photoFailed => 'לא הצלחנו לקבל את התמונה. נסו שוב.';
+
+  @override
+  String get receiptReading => 'קוראים את הקבלה…';
+
+  @override
+  String get receiptMatching => 'מחפשים את המוצרים…';
+
+  @override
+  String get receiptWaitHint => 'בפעם הראשונה זה יכול לקחת עד דקה.';
+
+  @override
+  String get receiptNothingTitle => 'לא נמצאו פריטים';
+
+  @override
+  String get receiptNothingBody =>
+      'לא הצלחנו לקרוא את הקבלה. נסו שוב כשהקבלה שטוחה, באור טוב, וכל הרוחב שלה בתמונה.';
+
+  @override
+  String get retakePhoto => 'צילום נוסף';
+
+  @override
+  String get receiptReviewTitle => 'בדיקת הקבלה';
+
+  @override
+  String get receiptStoreUnknown => 'הסניף לא נמצא';
+
+  @override
+  String get change => 'שינוי';
+
+  @override
+  String get receiptDateLabel => 'תאריך';
+
+  @override
+  String receiptTotalOk(String total) {
+    return 'הפריטים מסתכמים בסך הכול, $total';
+  }
+
+  @override
+  String receiptTotalOff(String sum, String total) {
+    return 'הפריטים מסתכמים ב־$sum; בקבלה כתוב $total';
+  }
+
+  @override
+  String receiptSum(String sum) {
+    return 'הפריטים מסתכמים ב־$sum';
+  }
+
+  @override
+  String receiptUnmatched(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count פריטים לא זוהו',
+      one: 'פריט אחד לא זוהה',
+    );
+    return '$_temp0. הקישו על פריט כדי לבחור את המוצר, או שמרו אותו כמו שהוא.';
+  }
+
+  @override
+  String receiptItemCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count פריטים',
+      one: 'פריט אחד',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get saveReceipt => 'שמירת הקבלה';
+
+  @override
+  String get receiptSaved => 'הקבלה נשמרה';
+
+  @override
+  String get lineMatchPrice => 'זהה למחיר על המדף';
+
+  @override
+  String lineMatchProduct(String price) {
+    return 'מחיר על המדף $price';
+  }
+
+  @override
+  String get lineMatchNone => 'לא זוהה';
+
+  @override
+  String get discount => 'הנחה';
+
+  @override
+  String unknownItem(String code) {
+    return 'פריט $code';
+  }
+
+  @override
+  String get unknownItemNoCode => 'פריט לא מזוהה';
+
+  @override
+  String weighed(String kg, String price) {
+    return '$kg ק״ג × $price';
+  }
+
+  @override
+  String get editLine => 'עריכת פריט';
+
+  @override
+  String get linePaid => 'המחיר ששולם (₪)';
+
+  @override
+  String get suggestions => 'האם זה אחד מאלה?';
+
+  @override
+  String get searchProduct => 'חיפוש המוצר';
+
+  @override
+  String get removeLine => 'הסרה מהקבלה';
+
+  @override
+  String get lineRemoved => 'הפריט הוסר';
+
+  @override
+  String get done => 'סיום';
+
+  @override
+  String get cancel => 'ביטול';
+
+  @override
+  String get pickStoreTitle => 'מאיזה סניף הקבלה?';
+
+  @override
+  String storeMatches(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count מחירים תואמים',
+      one: 'מחיר אחד תואם',
+      zero: 'אין מחירים תואמים',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get changeStoreTitle => 'להחליף סניף?';
+
+  @override
+  String get changeStoreBody => 'הקבלה תותאם מחדש בסניף החדש, והשינויים שעשיתם יבוטלו.';
+
+  @override
+  String get receiptsEmptyTitle => 'אין עדיין קבלות';
+
+  @override
+  String get receiptsEmptyBody => 'קבלות שתסרקו ותשמרו יופיעו כאן.';
+
+  @override
+  String get scanReceipt => 'סריקת קבלה';
+
+  @override
+  String get deleteReceipt => 'מחיקת הקבלה';
+
+  @override
+  String get deleteReceiptBody => 'למחוק את הקבלה מהחשבון? אי אפשר לבטל את זה.';
+
+  @override
+  String get delete => 'מחיקה';
+
+  @override
+  String get receiptDeleted => 'הקבלה נמחקה';
+
+  @override
+  String get receiptPaid => 'שולם';
+
+  @override
+  String get receiptSaveFailed => 'הקבלה לא נשמרה. נסו שוב.';
 }

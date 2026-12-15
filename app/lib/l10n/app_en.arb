@@ -283,5 +283,132 @@
   },
   "alertsNotify": "Notify me about price drops",
   "alertsNotifyBody": "Checks your list a few times a day, even when the app is closed.",
-  "alertsNotifyDenied": "Notifications are blocked. Allow them in the phone's settings."
+  "alertsNotifyDenied": "Notifications are blocked. Allow them in the phone's settings.",
+  "scanModeProduct": "Product",
+  "scanModeReceipt": "Receipt",
+  "receiptIntro": "Photograph a supermarket receipt to keep a record of what you bought and what you paid.",
+  "receiptTips": "For the best reading: lay the receipt flat, in good light, with its whole width in the photo. A long receipt can be photographed from a little further away.",
+  "takePhoto": "Take a photo",
+  "chooseFromGallery": "Choose from gallery",
+  "receiptPrivacy": "The photo is read on your phone and then deleted. Only the numbers on it are sent.",
+  "myReceipts": "My receipts",
+  "receiptSignInTitle": "Sign in to scan receipts",
+  "receiptSignInBody": "Receipts are saved to your account, so you can see them on any phone.",
+  "signIn": "Sign in",
+  "receiptDemo": "Receipts work in the online version of the app.",
+  "photoFailed": "Couldn't get the photo. Try again.",
+  "receiptReading": "Reading the receipt…",
+  "receiptMatching": "Finding the products…",
+  "receiptWaitHint": "The first time this can take up to a minute.",
+  "receiptNothingTitle": "No items found",
+  "receiptNothingBody": "The receipt couldn't be read. Try again with the receipt flat, in good light, and its whole width in the photo.",
+  "retakePhoto": "Take another photo",
+  "receiptReviewTitle": "Check the receipt",
+  "receiptStoreUnknown": "Store not found",
+  "change": "Change",
+  "receiptDateLabel": "Date",
+  "receiptTotalOk": "The items add up to the total, {total}",
+  "@receiptTotalOk": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "receiptTotalOff": "The items add up to {sum}; the receipt says {total}",
+  "@receiptTotalOff": {
+    "placeholders": {
+      "sum": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "receiptSum": "The items add up to {sum}",
+  "@receiptSum": {
+    "placeholders": {
+      "sum": {
+        "type": "String"
+      }
+    }
+  },
+  "receiptUnmatched": "{count, plural, =1{1 item wasn't recognized} other{{count} items weren't recognized}}. Tap an item to choose the product, or save it as it is.",
+  "@receiptUnmatched": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "receiptItemCount": "{count, plural, =1{1 item} other{{count} items}}",
+  "@receiptItemCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "saveReceipt": "Save receipt",
+  "receiptSaved": "Receipt saved",
+  "lineMatchPrice": "Same as the shelf price",
+  "lineMatchProduct": "Shelf price {price}",
+  "@lineMatchProduct": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "lineMatchNone": "Not recognized",
+  "discount": "Discount",
+  "unknownItem": "Item {code}",
+  "@unknownItem": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "unknownItemNoCode": "Unrecognized item",
+  "weighed": "{kg} kg × {price}",
+  "@weighed": {
+    "placeholders": {
+      "kg": {
+        "type": "String"
+      },
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "editLine": "Edit item",
+  "linePaid": "Price paid (₪)",
+  "suggestions": "Is it one of these?",
+  "searchProduct": "Search for the product",
+  "removeLine": "Remove from receipt",
+  "lineRemoved": "Item removed",
+  "done": "Done",
+  "cancel": "Cancel",
+  "pickStoreTitle": "Which branch is this receipt from?",
+  "storeMatches": "{count, plural, =0{No prices match} =1{1 price matches} other{{count} prices match}}",
+  "@storeMatches": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "changeStoreTitle": "Change the store?",
+  "changeStoreBody": "The receipt will be matched again at the new store, and your changes will be undone.",
+  "receiptsEmptyTitle": "No receipts yet",
+  "receiptsEmptyBody": "Receipts you scan and save show up here.",
+  "scanReceipt": "Scan a receipt",
+  "deleteReceipt": "Delete receipt",
+  "deleteReceiptBody": "Delete this receipt from your account? This can't be undone.",
+  "delete": "Delete",
+  "receiptDeleted": "Receipt deleted",
+  "receiptPaid": "Paid",
+  "receiptSaveFailed": "The receipt wasn't saved. Try again."
 }
