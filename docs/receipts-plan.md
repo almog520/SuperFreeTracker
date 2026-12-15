@@ -194,7 +194,7 @@ keyword map on the Hebrew name, or let Gemini tag each new product once and stor
    the receipts). Cloud Vision and Tesseract stay as fallbacks behind `ReceiptReader`.
 2. **Sample receipts:** yes, Almog photographs 10 to 20 receipts from the chains he shops at.
    They contain personal data, so they **never go in this repository** (it is public): they
-   live in a private Google Drive folder, are copied into the phase 0 run's scratch space
+   live in Almog's private Google Drive folder "SuperFreeTracker receipts" (owner-only), are copied into the phase 0 run's scratch space
    and deleted after.
 3. **Digital receipts:** none found in Gmail; SMS or chain-app receipts unknown. Plan for
    **photos**; add a digital source later if one turns up.
