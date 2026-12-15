@@ -126,3 +126,27 @@ def test_unknown_code_stays_unmatched():
     (out,) = resolve([line], {})
     assert out["matched"] == "unmatched"
     assert out["code"] == "6712"
+
+
+def test_quantity_row_gives_the_amount_and_payments_are_not_items():
+    """Shufersal style: "barcode name" then "amount  price x qty"; reading stops at the total,
+    so payment and savings rows below it are not taken for items."""
+    one = [
+        row(100, (10, "9.99"), (200, "7290004131074")),
+        row(130, (10, "7.35"), (200, "7290000051352")),
+        row(160, (10, "5.90"), (200, "7290004127329")),
+        row(190, (80, "name"), (200, "7296073091165")),
+        row(220, (10, "17.37"), (100, "5.79"), (140, "x"), (160, "3")),
+        row(260, (10, "40.61"), (100, "total")),
+        row(300, (10, "255.10"), (300, "0130")),  # card payment row with a "code"
+    ]
+    passes = [one, one]
+    slots = line_up(passes, code_column(passes))
+    lines = build_lines(slots)
+    assert [(x.code, x.amount) for x in lines] == [
+        ("7290004131074", 9.99),
+        ("7290000051352", 7.35),
+        ("7290004127329", 5.90),
+        ("7296073091165", 17.37),
+    ]
+    assert find_total(slots, lines) == 40.61

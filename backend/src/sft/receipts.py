@@ -99,7 +99,7 @@ _GAP = re.compile(r"(?<=\d)[ ;:i!|l'](?=\d)")
 @dataclass
 class Fields:
     barcode: str | None = None  # 12-14 digits as read (check digit not yet verified)
-    short_code: str | None = None  # chain-internal code (weighed produce), 3-5 digits
+    short_code: str | None = None  # chain-internal code (produce, own brands), 3-7 digits
     amount: float | None = None  # left column
     weight: float | None = None  # kg, from "weight X price"
     unit_price: float | None = None
@@ -107,9 +107,9 @@ class Fields:
     largest: float | None = None  # largest amount anywhere on the row (for the total)
 
 
-def read_fields(row: Row, code_x: float) -> Fields:
-    """Fields of one row. code_x: left edge of the barcode column (amounts sit well left of
-    it, codes right of it)."""
+def read_fields(row: Row, code_x: float, left: float = 0.0) -> Fields:
+    """Fields of one row. code_x: left edge of the barcode column; left: the receipt's left
+    edge. Amounts sit in the left half between the two, codes right of code_x."""
     f = Fields()
     text = row.text
     # barcodes only in the code column (the header has phone and company numbers)
@@ -125,13 +125,13 @@ def read_fields(row: Row, code_x: float) -> Fields:
     f.largest = max(found, default=None)
     for w in words:  # leftmost amount-looking word in the amount column
         m = AMOUNT.match(w.text)
-        if m and w.x < code_x * 0.5:
+        if m and w.x < left + (code_x - left) * 0.5:
             f.amount = float(f"{m.group(1)}.{m.group(2)}")
             f.negative = w.text.startswith("-") or m.group(3) == "-"
             break
     if not f.barcode and f.weight is None:
         right = [w for w in words if w.x > code_x - 20]
-        if right and re.fullmatch(r"\d{3,5}", right[-1].text):
+        if right and re.fullmatch(r"\d{3,7}", right[-1].text):
             f.short_code = right[-1].text
     if text.rstrip().endswith("*") or text.lstrip().startswith("*"):
         f.negative = f.negative or (f.amount is not None and not f.barcode)
@@ -188,12 +188,15 @@ def code_column(passes: list[list[Row]]) -> float:
 
 def line_up(passes: list[list[Row]], code_x: float) -> list[Slot]:
     """Group rows of all passes that sit at the same height into slots."""
+    # the receipt's left edge (the photo may have background on the left)
+    lefts = sorted(w.x0 for rows in passes for r in rows for w in r.words)
+    left = lefts[len(lefts) // 50] if lefts else 0.0
     heights = [r.height for rows in passes for r in rows if r.height > 0]
     tol = 0.45 * (statistics.median(heights) if heights else 30)
     slots: list[Slot] = []
     for rows in passes:
         for r in rows:
-            f = read_fields(r, code_x)
+            f = read_fields(r, code_x, left)
             if not any((f.barcode, f.short_code, f.amount, f.weight, f.largest)):
                 continue
             near = min(slots, key=lambda s: abs(s.y - r.y), default=None)
@@ -227,14 +230,31 @@ class Line:
 
 
 def find_total(slots: list[Slot], lines: list[Line]) -> float | None:
-    """The amount to pay: the largest amount printed below the last line, if it is at least
-    the sum of the lines (else a later row, like VAT or change, was read instead)."""
+    """The amount to pay: the first amount below the last line that is near the sum of the
+    lines (rows further down hold payments, VAT and club savings)."""
     if not lines:
         return None
-    below = [s.vote("largest") for s in slots if s.y > lines[-1].y + 5]
-    total = max((v for v in below if v is not None), default=None)
     summed = sum(line.amount or 0 for line in lines)
-    return total if total is not None and total >= summed * 0.5 else None
+    for s in slots:
+        v = s.vote("largest")
+        if s.y > lines[-1].y + 5 and v is not None and v >= summed * 0.5:
+            return v
+    return None
+
+
+def is_total(s: Slot, lines: list[Line]) -> bool:
+    """Is this the subtotal or total row, which ends the purchases? Its amount is at least
+    most of the sum read so far (no upper bound: when rows were missed, the printed total is
+    above that sum) and well above any single item. It has no code, though OCR sometimes
+    sees one in its Hebrew words, so a code is allowed when the amount is far above every
+    item."""
+    big = s.vote("largest")
+    paid = [x.amount for x in lines if x.kind == "item" and x.amount]
+    if big is None or len(paid) < 3 or big < 0.7 * sum(x.amount or 0 for x in lines):
+        return False
+    coded = any(f.barcode or f.short_code for f in s.seen)
+    top = max(paid)
+    return (not coded and big > 2 * top) or (len(paid) >= 5 and big > 3 * top)
 
 
 def build_lines(slots: list[Slot]) -> list[Line]:
@@ -249,6 +269,8 @@ def build_lines(slots: list[Slot]) -> list[Line]:
         return bool(line and line.kind == "item" and line.code and len(line.code) < 8)
 
     for s in slots:
+        if is_total(s, lines):
+            break
         reads = s.barcode_reads()
         n_barcode = sum(reads.values())
         n_short = sum(1 for f in s.seen if f.short_code)
@@ -261,7 +283,10 @@ def build_lines(slots: list[Slot]) -> list[Line]:
             # item's discount
             spill = {c for c in reads if edit_distance(c, prev.code) <= 2}
             spill |= {
-                f.short_code for f in s.seen if f.short_code and prev.code.endswith(f.short_code)
+                f.short_code
+                for f in s.seen
+                if f.short_code
+                and edit_distance(f.short_code, prev.code[-len(f.short_code) :]) <= 1
             }
             leaked = spill and n_barcode + n_short == sum(
                 1 for f in s.seen if f.barcode in spill or f.short_code in spill
@@ -308,6 +333,8 @@ def build_lines(slots: list[Slot]) -> list[Line]:
                 w, u, a = weighed
                 code = s.vote("short_code")
                 lines.append(Line("item", s.y, code, True, {}, a or amount, w, u, [code]))
+        elif amount is not None and prev and prev.kind == "item" and prev.amount is None:
+            prev.amount = amount  # "price x qty" row under the item: the amount is here
         elif amount is not None and prev and prev.kind == "item":
             # a row with only an amount, right under an item: that item's discount
             # (Tesseract often drops the minus sign, so it is not required)
@@ -316,6 +343,10 @@ def build_lines(slots: list[Slot]) -> list[Line]:
     for line in lines:  # weight x price is printed: fill a missing amount
         if line.amount is None and line.weight is not None and line.unit_price is not None:
             line.amount = round(line.weight * line.unit_price + 1e-9, 2)
+    # the header (phone, company and till numbers) can look like codes: purchases start at
+    # the first line with an amount
+    while lines and lines[0].amount is None:
+        lines.pop(0)
     return lines
 
 
