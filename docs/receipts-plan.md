@@ -1,6 +1,8 @@
 # Receipt scanning: plan
 
-Status: **plan only, nothing built yet.** Written Dec 14 2026. Decisions taken Dec 15 2026 (see the end).
+Status: **phase 0 (test) running.** Written Dec 14 2026. Decisions taken Dec 15 2026 (see the end).
+Dec 15: Almog chose **no Gemini** (no card, no risk of a bill): the reader is **Tesseract**, free,
+on our own machine. First results are under "Phase 0 results".
 
 ## Goal
 
@@ -36,11 +38,22 @@ The options, checked Dec 14 2026:
 | Azure Document Intelligence, receipt model | cloud | Hebrew listed as a language, but receipt locales are only English ones | free tier (F0) of about 500 pages a month | Structured output, but its receipt fields are tuned for US/UK formats; needs a test |
 | **Gemini Flash-Lite (vision LLM)** | cloud | yes | free tier; paid ~$0.10 per 1M input tokens, so well under 1 agora a receipt | Returns structured JSON (store, date, lines) straight from the photo; handles messy layouts. **On the free tier, Google may use the content to improve its products** |
 
-**Recommendation:** the API (on Render) sends the photo to **Gemini 2.5 Flash-Lite** with a
-fixed JSON schema, and the phone never holds an API key. The model does the hard part (which
-text is an item, a quantity, a discount line), and step 3 corrects its reading errors against
-our own price data. Keep the OCR behind one interface (`ReceiptReader`) so Cloud Vision or
-Tesseract can be swapped in. Tesseract stays the fallback if privacy wins over accuracy.
+**Chosen (Dec 15): Tesseract, numbers only.** We do not need the Hebrew text at all: the
+product name comes from our database once the barcode or chain code is known. So the reader
+only has to get digits right: barcodes, internal codes, amounts, weights. How
+(`backend/src/sft/receipts.py`):
+
+1. Read the photo several times (3 sizes x 3 clean-ups x 2 Tesseract page modes = 18 passes),
+   because each pass misreads different digits.
+2. Line the passes up row by row and vote on each field.
+3. Check each barcode's GS1 check digit; it rejects almost every misread. For a barcode that
+   still fails, list every one-digit fix that passes the check digit.
+4. The database picks the candidate that is a real product, preferring the one whose shelf
+   price at that store that day equals the printed amount.
+
+Anything still unsure goes to the review screen (step 4). Note on **ML Kit**: it cannot read
+Hebrew, but since only digits are needed, its Latin model (free, on the phone, offline) is
+worth a test in phase 1; it may beat Tesseract and needs no server time.
 
 Before building, test on 10 to 20 real receipts from different chains (see decisions).
 
@@ -105,7 +118,7 @@ New migration `backend/sql/010_receipts.sql`. Per user, keyed by the Neon Auth u
 
 | Table | One row per | Key columns |
 | --- | --- | --- |
-| `receipt` | scanned receipt | `receipt_id`, `user_id`, `store_pk` (null if unknown), `chain_key`, `purchased_at`, `total_agorot`, `item_count`, `status` (`review`, `saved`), `reader` (e.g. `gemini-2.5-flash-lite`), `created_at` |
+| `receipt` | scanned receipt | `receipt_id`, `user_id`, `store_pk` (null if unknown), `chain_key`, `purchased_at`, `total_agorot`, `item_count`, `status` (`review`, `saved`), `reader` (e.g. `tesseract-5`), `created_at` |
 | `receipt_line` | line on a receipt | `receipt_id`, `line_no`, `raw_text`, `raw_code`, `qty`, `weight_kg`, `unit_price_agorot`, `discount_agorot`, `total_agorot`, `product_id` (null if unmatched), `match_kind`, `match_score` |
 | `receipt_alias` | learned name per chain | `chain_key`, `raw_text`, `product_id`, `user_id`, `times_used` |
 
@@ -134,8 +147,10 @@ decision).
 | `GET /me/purchases/{product_id}/history` | What I paid each time, plus the branch's price history (reuses `/products/{id}/history`) |
 | `GET /me/spending?from&to&by=month|chain|category` | Phase 3: totals for the dashboard |
 
-The Gemini key lives in Render's environment (`GEMINI_API_KEY`), never in the APK. A limit of
-e.g. 20 reads per user per day protects the free quota.
+No API key or paid service. Reading takes about a minute of CPU per receipt in our test
+container (18 Tesseract passes); Render's free plan has a tenth of a CPU, so phase 1 must cut
+the passes, run them in the daily GitHub job's spare time, or read on the phone (ML Kit
+digits). Decide in phase 1 with the phase 0 numbers.
 
 ## App
 
@@ -151,28 +166,24 @@ e.g. 20 reads per user per day protects the free quota.
 
 - A receipt shows where and when someone shopped, and sometimes the last 4 card digits and a
   club member name or number. It is personal data.
-- The photo goes phone -> our API -> the OCR service and is **not stored** by us. Only the
+- The photo goes phone -> our API, is read there by Tesseract and is **not stored** and not
+  sent to any other service. Only the
   parsed lines are saved, under the user's id, readable only through `/me/...` with their token.
 - The parser drops card digits, member names and numbers; they are never saved.
-- **The free tier of Gemini lets Google use the content to improve its products; the paid tier
-  does not.** Cloud Vision and Azure do not train on customer data. For a personal app with
-  Almog's own receipts this may be fine; for other users it should be the paid tier (cost:
-  a few agorot a month per user) or another reader. Open decision below.
 - "Delete receipt" and "Delete all my purchases" in Settings.
 
 ## Phases
 
 | Phase | What | Done when |
 | --- | --- | --- |
-| **0. Test** (1 to 2 days) | Script in `backend/scripts/` that runs 10 to 20 real receipt photos through Gemini and Cloud Vision, matches against the DB, and reports per chain: lines read, matched by code, by price, unmatched | We know the match rate per chain and pick the reader |
+| **0. Test** (1 to 2 days) | Script in `backend/scripts/` that runs 10 to 20 real receipt photos through Tesseract (`scripts/receipts_phase0.py`), matches against the DB, and reports per chain: lines read, matched by code, by price, unmatched | We know the match rate per chain and pick the reader |
 | **1. Scan and save** | Migration, `read` + save endpoints, receipt mode in Scan, review screen, My purchases list | A receipt from Shufersal, Rami Levy and Victory saves with 90%+ lines matched after review |
 | **2. Use it** | "Repeat last shop" and "Often bought" on the list, "You paid" on the product chart, alias learning | A list can be built from the last receipt in one tap |
 | **3. Breakdown** | Spending per month, per chain, per category; savings: what the same basket would have cost at the cheapest nearby branch that day | Numbers match a hand count on 3 receipts |
 | **4. Dashboard** | A small home card: this month's spending, trend, top items, "you could have saved ₪X" | - |
 
 Categories (phase 3) need a product category, which the price files do not give. Options: a
-keyword map on the Hebrew name, or let Gemini tag each new product once and store it on
-`product`. Decide in phase 3.
+keyword map on the Hebrew name, or a free category list if one is found. Decide in phase 3.
 
 ## Risks
 
@@ -189,9 +200,9 @@ keyword map on the Hebrew name, or let Gemini tag each new product once and stor
 
 ## Decisions (Almog, Dec 15 2026)
 
-1. **Reader and privacy:** Gemini **free tier** for phase 0 and while Almog is the only user;
-   switch to the **paid tier before anyone else uses the app** (the free tier lets Google use
-   the receipts). Cloud Vision and Tesseract stay as fallbacks behind `ReceiptReader`.
+1. **Reader:** **Tesseract, free, on our own machine; no Gemini** and no other paid or
+   card-requiring service (Almog, Dec 15: no risk of unexpected bills). Photos go to no third
+   party. (This replaces the first answer, Gemini's free tier.)
 2. **Sample receipts:** yes, Almog photographs 10 to 20 receipts from the chains he shops at.
    They contain personal data, so they **never go in this repository** (it is public): they
    live in Almog's private Google Drive folder "SuperFreeTracker receipts" (owner-only), are copied into the phase 0 run's scratch space
@@ -205,6 +216,5 @@ keyword map on the Hebrew name, or let Gemini tag each new product once and stor
 
 - ML Kit text recognition languages: https://developers.google.com/ml-kit/vision/text-recognition/languages
 - Cloud Vision pricing: https://cloud.google.com/vision/pricing
-- Gemini API pricing and free-tier data use: https://ai.google.dev/gemini-api/docs/pricing
 - Azure Document Intelligence prebuilt language support: https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/language-support/prebuilt?view=doc-intel-4.0.0
 - Tesseract for Flutter: https://pub.dev/packages/flutter_tesseract_ocr
