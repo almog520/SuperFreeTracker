@@ -91,7 +91,12 @@ class Row:
 
 
 AMOUNT = re.compile(r"^[*\-~“\"'‘(]?(\d{1,4})[.,](\d{2})(-?)$")
-WEIGHT = re.compile(r"(\d)[.,](\d{3})\s*\S{0,3}?\s*[xX×¥*]\s*(\d{1,3})[.,](\d{2})")
+# "0.575 X 8.90"; OCR may drop the weight's last digit ("1.06 X 6.90") but then only a bare
+# "X" may follow, so "8.80 4 X 2.20" (amount, then quantity) is not taken for a weight
+WEIGHT = re.compile(
+    r"(\d)[.,](\d{3}(?=\s*\S{0,3}?\s*[xX×¥*])|\d{2}(?=\s*[xX×¥*]))\s*\S{0,3}?\s*[xX×¥*]"
+    r"\s*(\d{1,3})[.,](\d{2})"
+)
 # Characters Tesseract puts inside a digit run where the photo had a gap or a blot.
 _GAP = re.compile(r"(?<=\d)[ ;:i!|l'](?=\d)")
 
@@ -113,9 +118,14 @@ def read_fields(row: Row, code_x: float, left: float = 0.0) -> Fields:
     f = Fields()
     text = row.text
     # barcodes only in the code column (the header has phone and company numbers)
-    in_column = " ".join(w.text for w in sorted(row.words, key=lambda w: w.x0) if w.x1 > code_x)
-    if m := re.search(r"(?<!\d)(\d{12,14})(?!\d)", _GAP.sub("", in_column)):
-        f.barcode = m.group(1)
+    # A barcode is one printed word: match word by word first, so a neighbouring word that
+    # reaches into the column (the column drifts on a curved receipt) can't glue digits onto
+    # it. Only when OCR split the barcode itself, join the column's words.
+    column = [w for w in sorted(row.words, key=lambda w: w.x0) if w.x1 > code_x]
+    for piece in [*(w.text for w in reversed(column)), " ".join(w.text for w in column)]:
+        if m := re.search(r"(?<!\d)(\d{12,14})(?!\d)", _GAP.sub("", piece)):
+            f.barcode = m.group(1)
+            break
     if m := WEIGHT.search(text.replace(" .", ".")):
         f.weight = float(f"{m.group(1)}.{m.group(2)}")
         f.unit_price = float(f"{m.group(3)}.{m.group(4)}")

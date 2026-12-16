@@ -240,3 +240,52 @@ def test_a_row_cut_by_the_photo_edge_is_not_doubled():
 def test_photos_without_overlap_are_put_one_after_the_other():
     a, b = _item("7290000000015", 6.9), _item("7290000000022", 10.0)
     assert [x.code for x in join_photos([[a], [b]])] == [a.code, b.code]
+
+
+def test_a_word_reaching_into_the_code_column_is_not_glued_to_the_barcode():
+    """On a curved receipt the code column drifts: lower rows put their barcodes further left,
+    so a name word ending in digits on an upper row reaches past the column's edge."""
+    one = [
+        row(100, (10, "17.90"), (300, "y11"), (360, "7290018050460")),  # word ends at 330
+        row(140, (10, "10.90"), (300, "1J0"), (360, "7290108352481")),
+        row(180, (10, "6.00"), (300, "name"), (310, "7290002868996")),
+        row(220, (10, "5.90"), (300, "name"), (310, "7290013010018")),
+        row(260, (10, "4.90"), (300, "name"), (310, "7290016408980")),
+        row(300, (10, "9.50"), (300, "name"), (310, "72901"), (370, "16932033")),  # split code
+    ]
+    passes = [one]
+    lines = build_lines(line_up(passes, code_column(passes)))
+    assert [(x.code, x.amount) for x in lines] == [
+        ("7290018050460", 17.90),
+        ("7290108352481", 10.90),
+        ("7290002868996", 6.00),
+        ("7290013010018", 5.90),
+        ("7290016408980", 4.90),
+        ("7290116932033", 9.50),
+    ]
+
+
+def test_a_weight_read_with_two_decimals_still_counts():
+    one = [
+        row(100, (10, "17.90"), (310, "7290018050460")),
+        row(140, (300, "1755")),
+        row(180, (10, "7.31"), (200, "1.06"), (250, "X"), (270, "6.90")),
+        row(220, (10, "6.00"), (310, "7290002868996")),
+    ]
+    passes = [one]
+    lines = build_lines(line_up(passes, code_column(passes)))
+    assert [(x.code, x.amount, x.weight) for x in lines] == [
+        ("7290018050460", 17.90, None),
+        ("1755", 7.31, 1.06),
+        ("7290002868996", 6.00, None),
+    ]
+
+
+def test_an_amount_before_a_quantity_is_not_a_weight():
+    one = [
+        row(100, (300, "7290002111085")),
+        row(140, (10, "8.80"), (200, "4"), (250, "X"), (270, "2.20")),
+    ]
+    passes = [one]
+    lines = build_lines(line_up(passes, code_column(passes)))
+    assert [(x.code, x.amount, x.weight) for x in lines] == [("7290002111085", 8.80, None)]
