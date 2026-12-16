@@ -97,6 +97,7 @@ void main() {
       await tester.tap(find.byKey(const Key('save-receipt')));
       await tester.pumpAndSettle();
       expect(api.lastSaved, hasLength(5));
+      expect(api.lastReading, hasLength(1)); // what the phone read, kept with the receipt
       expect(api.lastSaved!.last.productId, 4);
       // The saved receipt opens.
       expect(find.text(en.receiptPaid), findsOneWidget);
@@ -131,6 +132,60 @@ void main() {
       await tester.tap(find.text(en.undo));
       await tester.pumpAndSettle();
       expect(find.text(en.receiptItemCount(4)), findsOneWidget);
+    });
+
+    testWidgets('a second photo of a long receipt is read with the first', (tester) async {
+      final api = FakeReceiptApi();
+      await pumpApp(
+        tester,
+        auth: FakeAuth(saved: true),
+        receipts: fakeReceipts(api: api),
+      );
+      await openReceipts(tester, en);
+      await scanOne(tester);
+
+      await tester.scrollUntilVisible(
+        find.byKey(const Key('add-photo')),
+        300,
+        scrollable: find.byType(Scrollable).last,
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('add-photo')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('add-photo-camera')));
+      await tester.pumpAndSettle();
+      expect(api.photoCounts, [1, 2]);
+      expect(find.textContaining(en.photoCount(2)), findsOneWidget);
+
+      await tester.tap(find.byKey(const Key('save-receipt')));
+      await tester.pumpAndSettle();
+      expect(api.lastReading, hasLength(2));
+    });
+
+    testWidgets('an unreadable second photo keeps the receipt as it was', (tester) async {
+      final api = FakeReceiptApi();
+      final reader = FakeReader();
+      await pumpApp(
+        tester,
+        auth: FakeAuth(saved: true),
+        receipts: fakeReceipts(api: api, reader: reader),
+      );
+      await openReceipts(tester, en);
+      await scanOne(tester);
+      reader.empty = true;
+      await tester.scrollUntilVisible(
+        find.byKey(const Key('add-photo')),
+        300,
+        scrollable: find.byType(Scrollable).last,
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('add-photo')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('add-photo-camera')));
+      await tester.pumpAndSettle();
+      expect(find.text(en.photoUnreadable), findsOneWidget);
+      expect(api.photoCounts, [1]);
+      expect(find.text('Shufersal'), findsOneWidget);
     });
 
     testWidgets('changing the store matches the receipt there', (tester) async {
@@ -280,7 +335,9 @@ void main() {
       final got = await api.read(
         [
           [
-            [const OcrWord(1, 2, 3, 4, '12.90')],
+            [
+              [const OcrWord(1, 2, 3, 4, '12.90')],
+            ],
           ],
         ],
         const Area(lat: 32, lon: 34.7, radiusKm: 5),
@@ -288,10 +345,12 @@ void main() {
       );
       expect(req.url.path, '/me/receipts/read');
       expect(req.headers['authorization'], 'Bearer tok');
-      expect(sent['passes'], [
+      expect(sent['photos'], [
         [
           [
-            [1.0, 2.0, 3.0, 4.0, '12.90'],
+            [
+              [1.0, 2.0, 3.0, 4.0, '12.90'],
+            ],
           ],
         ],
       ]);

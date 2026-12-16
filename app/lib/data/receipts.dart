@@ -23,9 +23,12 @@ class OcrWord {
 /// One reading of a photo: its text lines, each a list of words.
 typedef OcrPass = List<List<OcrWord>>;
 
+/// The readings of one photo. A long receipt can take several photos, top to bottom.
+typedef OcrPhoto = List<OcrPass>;
+
 /// Reads the text on a receipt photo, on the phone. Returns one or more readings.
 abstract interface class ReceiptReader {
-  Future<List<OcrPass>> read(String imagePath);
+  Future<OcrPhoto> read(String imagePath);
 }
 
 /// Takes or picks a receipt photo; returns its file path, or null if the user cancelled.
@@ -257,13 +260,18 @@ class SavedReceipt {
 
 /// The signed-in receipt calls.
 abstract interface class ReceiptApi {
-  Future<ReceiptScan> read(List<OcrPass> passes, Area area, {int? storeId, DateTime? date});
+  /// What is on a receipt, from its photos' readings (top to bottom).
+  Future<ReceiptScan> read(List<OcrPhoto> photos, Area area, {int? storeId, DateTime? date});
+
+  /// Saves the checked lines; [reading] (what the phone read) is kept with the receipt so it
+  /// can be read again when the reader improves.
   Future<SavedReceipt> save({
     required DateTime date,
     required List<ReceiptLine> lines,
     int? storeId,
     String? time,
     int? total,
+    List<OcrPhoto>? reading,
   });
   Future<List<SavedReceipt>> list();
   Future<SavedReceipt> get(int id);
@@ -292,15 +300,20 @@ class HttpReceiptApi implements ReceiptApi {
     }, _timeout);
   }
 
-  @override
-  Future<ReceiptScan> read(List<OcrPass> passes, Area area, {int? storeId, DateTime? date}) async {
-    final j = await _call('POST', '/me/receipts/read', {
-      'passes': [
-        for (final p in passes)
+  static List<Object> _photosJson(List<OcrPhoto> photos) => [
+    for (final photo in photos.take(3))
+      [
+        for (final p in photo.take(4))
           [
             for (final line in p.take(2000)) [for (final w in line.take(60)) w.toJson()],
           ],
       ],
+  ];
+
+  @override
+  Future<ReceiptScan> read(List<OcrPhoto> photos, Area area, {int? storeId, DateTime? date}) async {
+    final j = await _call('POST', '/me/receipts/read', {
+      'photos': _photosJson(photos),
       'lat': area.lat,
       'lon': area.lon,
       'radius_km': area.radiusKm < 10 ? 10 : area.radiusKm,
@@ -317,8 +330,10 @@ class HttpReceiptApi implements ReceiptApi {
     int? storeId,
     String? time,
     int? total,
+    List<OcrPhoto>? reading,
   }) async {
     final j = await _call('POST', '/me/receipts', {
+      if (reading != null && reading.isNotEmpty) 'reading': _photosJson(reading),
       'date': _day(date),
       'lines': [for (final l in lines) l.toSave()],
       'store_id': ?storeId,

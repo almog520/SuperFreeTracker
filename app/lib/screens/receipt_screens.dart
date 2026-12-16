@@ -410,6 +410,78 @@ class _ReviewList extends StatelessWidget {
             showMatch: true,
             onTap: () => _edit(context, r, i),
           ),
+        const SizedBox(height: Space.lg),
+        _AddPhoto(review: r),
+      ],
+    );
+  }
+}
+
+/// A long receipt in parts: a photo of the rest, read and matched with the photos before.
+class _AddPhoto extends StatelessWidget {
+  const _AddPhoto({required this.review});
+
+  final ReceiptReview review;
+
+  Future<void> _add(BuildContext context) async {
+    final l = L10n.of(context);
+    final photos = context.read<ReceiptTools>().photos;
+    final camera = await showModalBottomSheet<bool>(
+      context: context,
+      showDragHandle: true,
+      builder: (c) => SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            ListTile(
+              key: const Key('add-photo-camera'),
+              leading: const Icon(Icons.photo_camera_outlined),
+              title: Text(l.takePhoto),
+              onTap: () => Navigator.of(c).pop(true),
+            ),
+            ListTile(
+              key: const Key('add-photo-gallery'),
+              leading: const Icon(Icons.photo_library_outlined),
+              title: Text(l.chooseFromGallery),
+              onTap: () => Navigator.of(c).pop(false),
+            ),
+          ],
+        ),
+      ),
+    );
+    if (camera == null) return;
+    String? path;
+    try {
+      path = camera ? await photos.take() : await photos.pick();
+    } catch (_) {
+      path = null;
+    }
+    if (path == null || !context.mounted) return;
+    final messenger = ScaffoldMessenger.of(context);
+    if (!await review.addPhoto(path)) {
+      messenger.showSnackBar(SnackBar(content: Text(l.photoUnreadable)));
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = L10n.of(context);
+    final muted = context.colors.onSurfaceVariant;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        SecondaryButton(
+          key: const Key('add-photo'),
+          label: l.addPhoto,
+          icon: Icons.add_a_photo_outlined,
+          onPressed: () => _add(context),
+        ),
+        const SizedBox(height: Space.xs),
+        Text(
+          review.photos > 1 ? '${l.photoCount(review.photos)} · ${l.addPhotoHint}' : l.addPhotoHint,
+          style: context.text.bodySmall?.copyWith(color: muted),
+          textAlign: TextAlign.center,
+        ),
       ],
     );
   }

@@ -900,7 +900,7 @@ abstract class L10n {
   /// No description provided for @receiptTips.
   ///
   /// In en, this message translates to:
-  /// **'For the best reading: lay the receipt flat, in good light, with its whole width in the photo. A long receipt can be photographed from a little further away.'**
+  /// **'For the best reading: lay the receipt flat, in good light, with its whole width in the photo. A long receipt can be photographed in parts: start at the top, then add the rest on the next screen.'**
   String get receiptTips;
 
   /// No description provided for @takePhoto.
@@ -1226,6 +1226,30 @@ abstract class L10n {
   /// In en, this message translates to:
   /// **'The receipt wasn\'t saved. Try again.'**
   String get receiptSaveFailed;
+
+  /// No description provided for @addPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a photo of the rest'**
+  String get addPhoto;
+
+  /// No description provided for @addPhotoHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Long receipt? Photograph the part that\'s missing, with a few lines of overlap.'**
+  String get addPhotoHint;
+
+  /// No description provided for @photoCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 photo} other{{count} photos}}'**
+  String photoCount(int count);
+
+  /// No description provided for @photoUnreadable.
+  ///
+  /// In en, this message translates to:
+  /// **'No text could be read on that photo. Try again in better light.'**
+  String get photoUnreadable;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

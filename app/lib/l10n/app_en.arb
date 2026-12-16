@@ -287,7 +287,7 @@
   "scanModeProduct": "Product",
   "scanModeReceipt": "Receipt",
   "receiptIntro": "Photograph a supermarket receipt to keep a record of what you bought and what you paid.",
-  "receiptTips": "For the best reading: lay the receipt flat, in good light, with its whole width in the photo. A long receipt can be photographed from a little further away.",
+  "receiptTips": "For the best reading: lay the receipt flat, in good light, with its whole width in the photo. A long receipt can be photographed in parts: start at the top, then add the rest on the next screen.",
   "takePhoto": "Take a photo",
   "chooseFromGallery": "Choose from gallery",
   "receiptPrivacy": "The photo is read on your phone and then deleted. Only the numbers on it are sent.",
@@ -410,5 +410,16 @@
   "delete": "Delete",
   "receiptDeleted": "Receipt deleted",
   "receiptPaid": "Paid",
-  "receiptSaveFailed": "The receipt wasn't saved. Try again."
+  "receiptSaveFailed": "The receipt wasn't saved. Try again.",
+  "addPhoto": "Add a photo of the rest",
+  "addPhotoHint": "Long receipt? Photograph the part that's missing, with a few lines of overlap.",
+  "photoCount": "{count, plural, =1{1 photo} other{{count} photos}}",
+  "@photoCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "photoUnreadable": "No text could be read on that photo. Try again in better light."
 }

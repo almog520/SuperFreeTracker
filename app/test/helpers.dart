@@ -191,7 +191,7 @@ class FakeReader implements ReceiptReader {
   bool empty;
 
   @override
-  Future<List<OcrPass>> read(String imagePath) async => [
+  Future<OcrPhoto> read(String imagePath) async => [
     if (!empty)
       [
         [const OcrWord(0, 0, 10, 10, '7290000000015')],
@@ -270,12 +270,15 @@ class FakeReceiptApi implements ReceiptApi {
   final List<SavedReceipt> saved;
   ReceiptScan Function(int? storeId)? scan;
   final reads = <int?>[];
+  final photoCounts = <int>[];
   List<ReceiptLine>? lastSaved;
+  List<OcrPhoto>? lastReading;
   Object? error;
 
   @override
-  Future<ReceiptScan> read(List<OcrPass> passes, Area area, {int? storeId, DateTime? date}) async {
+  Future<ReceiptScan> read(List<OcrPhoto> photos, Area area, {int? storeId, DateTime? date}) async {
     reads.add(storeId);
+    photoCounts.add(photos.length);
     if (error != null) throw error!;
     return (scan ?? (id) => sampleScan(store: id == 2 ? tivTaam : shufersal))(storeId);
   }
@@ -287,8 +290,10 @@ class FakeReceiptApi implements ReceiptApi {
     int? storeId,
     String? time,
     int? total,
+    List<OcrPhoto>? reading,
   }) async {
     lastSaved = lines;
+    lastReading = reading;
     final store = storeId == 2 ? tivTaam : shufersal;
     final r = SavedReceipt(
       id: saved.length + 1,

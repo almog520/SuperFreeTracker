@@ -12,7 +12,7 @@ import 'receipts.dart';
 /// The photo never leaves the phone; only the words and their boxes do.
 class MlKitReceiptReader implements ReceiptReader {
   @override
-  Future<List<OcrPass>> read(String imagePath) async {
+  Future<OcrPhoto> read(String imagePath) async {
     final recognizer = TextRecognizer(script: TextRecognitionScript.latin);
     final passes = <OcrPass>[];
     String? enhanced;

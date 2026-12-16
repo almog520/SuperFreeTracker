@@ -466,7 +466,7 @@ class L10nHe extends L10n {
 
   @override
   String get receiptTips =>
-      'לקריאה הכי טובה: הניחו את הקבלה שטוחה, באור טוב, כשכל הרוחב שלה בתמונה. קבלה ארוכה אפשר לצלם מקצת יותר רחוק.';
+      'לקריאה הכי טובה: הניחו את הקבלה שטוחה, באור טוב, כשכל הרוחב שלה בתמונה. קבלה ארוכה אפשר לצלם בחלקים: מתחילים מלמעלה, ואת ההמשך מוסיפים במסך הבא.';
 
   @override
   String get takePhoto => 'צילום';
@@ -667,4 +667,24 @@ class L10nHe extends L10n {
 
   @override
   String get receiptSaveFailed => 'הקבלה לא נשמרה. נסו שוב.';
+
+  @override
+  String get addPhoto => 'הוספת צילום של ההמשך';
+
+  @override
+  String get addPhotoHint => 'קבלה ארוכה? צלמו את החלק שחסר, עם כמה שורות חפיפה.';
+
+  @override
+  String photoCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count צילומים',
+      one: 'צילום אחד',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get photoUnreadable => 'לא הצלחנו לקרוא טקסט בצילום הזה. נסו שוב באור טוב יותר.';
 }

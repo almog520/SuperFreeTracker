@@ -38,7 +38,8 @@ class ReceiptReview extends ChangeNotifier {
 
   ReviewStep _step = ReviewStep.reading;
   Object? _error;
-  List<OcrPass> _passes = const [];
+  List<OcrPhoto> _photos = const [];
+  bool _storePicked = false; // the user chose the store: keep it when a photo is added
   ReceiptScan? _scan;
   List<ReceiptLine> _lines = const [];
   DateTime? _date;
@@ -68,30 +69,58 @@ class ReceiptReview extends ChangeNotifier {
 
   int get unmatched => _lines.where((l) => !l.isDiscount && l.productId == null).length;
 
+  /// How many photos of this receipt were read.
+  int get photos => _photos.length;
+
   /// Reads the photo on the phone, then asks the service what is on it.
   Future<void> start(String imagePath) async {
     _set(ReviewStep.reading);
+    final OcrPhoto photo;
     try {
-      _passes = await reader.read(imagePath);
+      photo = await reader.read(imagePath);
     } catch (e) {
       _fail(e);
       return;
     }
-    if (_passes.every((p) => p.isEmpty)) {
+    if (photo.every((p) => p.isEmpty)) {
       _set(ReviewStep.nothing);
       return;
     }
+    _photos = [photo];
     await _match();
   }
 
+  /// A long receipt: reads a photo of the rest of it and matches all the photos together.
+  /// False when nothing could be read on the new photo (the receipt stays as it was).
+  Future<bool> addPhoto(String imagePath) async {
+    final before = _step;
+    _set(ReviewStep.reading);
+    OcrPhoto photo;
+    try {
+      photo = await reader.read(imagePath);
+    } catch (_) {
+      photo = const [];
+    }
+    if (photo.every((p) => p.isEmpty)) {
+      _set(before);
+      return false;
+    }
+    _photos = [..._photos, photo];
+    await _match(storeId: _storePicked ? _store?.id : null, date: _storePicked ? _date : null);
+    return true;
+  }
+
   /// The photo was read, so a failed match can be tried again without a new photo.
-  bool get canRetry => _passes.isNotEmpty;
+  bool get canRetry => _photos.isNotEmpty;
 
   /// Tries the matching again (the reading is kept).
   Future<void> retry() => canRetry ? _match(storeId: _store?.id, date: _date) : Future.value();
 
   /// The receipt is from another branch: match its codes and prices there.
-  Future<void> changeStore(ReceiptStore s) => _match(storeId: s.id, date: _date);
+  Future<void> changeStore(ReceiptStore s) {
+    _storePicked = true;
+    return _match(storeId: s.id, date: _date);
+  }
 
   /// The date printed was misread (or missing): keep the lines, change only the date.
   void setDate(DateTime d) {
@@ -121,7 +150,7 @@ class ReceiptReview extends ChangeNotifier {
   Future<void> _match({int? storeId, DateTime? date}) async {
     _set(ReviewStep.matching);
     try {
-      final s = await api.read(_passes, area, storeId: storeId, date: date);
+      final s = await api.read(_photos, area, storeId: storeId, date: date);
       _scan = s;
       _lines = s.lines;
       _date = date ?? s.date;
@@ -144,6 +173,7 @@ class ReceiptReview extends ChangeNotifier {
         storeId: _store?.id,
         time: _scan?.time,
         total: _scan?.total,
+        reading: _photos,
       );
       _set(ReviewStep.saved);
       return true;

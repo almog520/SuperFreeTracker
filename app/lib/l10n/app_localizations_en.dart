@@ -473,7 +473,7 @@ class L10nEn extends L10n {
 
   @override
   String get receiptTips =>
-      'For the best reading: lay the receipt flat, in good light, with its whole width in the photo. A long receipt can be photographed from a little further away.';
+      'For the best reading: lay the receipt flat, in good light, with its whole width in the photo. A long receipt can be photographed in parts: start at the top, then add the rest on the next screen.';
 
   @override
   String get takePhoto => 'Take a photo';
@@ -677,4 +677,25 @@ class L10nEn extends L10n {
 
   @override
   String get receiptSaveFailed => 'The receipt wasn\'t saved. Try again.';
+
+  @override
+  String get addPhoto => 'Add a photo of the rest';
+
+  @override
+  String get addPhotoHint =>
+      'Long receipt? Photograph the part that\'s missing, with a few lines of overlap.';
+
+  @override
+  String photoCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count photos',
+      one: '1 photo',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get photoUnreadable => 'No text could be read on that photo. Try again in better light.';
 }
