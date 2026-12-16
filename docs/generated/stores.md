@@ -1,13 +1,13 @@
 # Stores within 10 km of Holon
 
-Generated 2026-12-15T19:00+00:00 by `backend/scripts/load_stores.py`. Active branches in the database: 1572; in the area: 286. New geocoding lookups this run: 10.
+Generated 2026-12-16T13:04+00:00 by `backend/scripts/load_stores.py`. Active branches in the database: 1573; in the area: 287. New geocoding lookups this run: 5.
 
 | Chain | Source | Branches | In area | Address | Street | City only | No location | Online | Closed since last run |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Shufersal | direct | 416 | 81 | 98 | 21 | 291 | 6 | 1 | 0 |
+| Shufersal | direct | 416 | 82 | 96 | 21 | 293 | 6 | 1 | 0 |
 | Rami Levy | direct | 99 | 14 | 21 | 2 | 73 | 3 | 1 | 0 |
 | Victory | kaggle | 70 | 15 | 24 | 0 | 39 | 7 | 1 | 0 |
-| Yochananof | direct | 51 | 7 | 1 | 1 | 36 | 13 | 0 | 0 |
+| Yochananof | direct | 52 | 7 | 1 | 1 | 37 | 13 | 0 | 0 |
 | Osher Ad | direct | 24 | 3 | 4 | 2 | 18 | 0 | 0 | 0 |
 | Yeinot Bitan / Carrefour | kaggle | 147 | 28 | 37 | 9 | 90 | 11 | 3 | 0 |
 | Hatzi Hinam | kaggle | 13 | 8 | 7 | 0 | 5 | 1 | 1 | 0 |
@@ -19,7 +19,7 @@ Generated 2026-12-15T19:00+00:00 by `backend/scripts/load_stores.py`. Active bra
 | Super Bareket | direct | 15 | 6 | 8 | 0 | 6 | 1 | 0 | 0 |
 | Keshet Teamim | direct | 28 | 6 | 5 | 1 | 13 | 9 | 2 | 0 |
 | Good Pharm | direct | 85 | 17 | 21 | 0 | 46 | 18 | 1 | 0 |
-| Super-Pharm | kaggle | 307 | 10 (nearest kept; 58 more left out) | 80 | 13 | 211 | 3 | 1 | 0 |
+| Super-Pharm | kaggle | 307 | 10 (nearest kept; 57 more left out) | 78 | 13 | 212 | 4 | 1 | 0 |
 
 ## Sub-chains
 
@@ -29,13 +29,13 @@ Generated 2026-12-15T19:00+00:00 by `backend/scripts/load_stores.py`. Active bra
 
 ## Branches in the area
 
-### Shufersal (81)
+### Shufersal (82)
 
 | Code | Name | Address | City | km | Precision |
 | --- | --- | --- | --- | --- | --- |
-| 123 | דיל חולון- גולדה | גולדה מאיר  7 | חולון | 0.24 | address |
 | 82 | אקספרס חולון | שמריהו לוין 2 | חולון | 0.77 | address |
 | 18 | דיל חולון-קרן היסוד | קרן היסוד 1 ק.שר | חולון | 0.78 | street |
+| 123 | דיל חולון- גולדה | גולדהמאיר  7 | חולון | 0.95 | city |
 | 247 | שלי חולון- רבינוביץ | רבינוביץ 58 | חולון | 1.53 | address |
 | 265 | אקספרס חולון - זלמן ארן | זלמן ארן 1 | חולון | 1.53 | address |
 | 631 | סניף וולפסון | הלוחמים 62 | חולון | 2.16 | address |
@@ -49,7 +49,7 @@ Generated 2026-12-15T19:00+00:00 by `backend/scripts/load_stores.py`. Active bra
 | 113 | דיל ראשל"צ- גולדה מאיר | גולדה מאיר 1 | ראשון לציון | 4.7 | address |
 | 391 | אקספרס אלקנה | אלנקווה | תל אביב - יפו | 4.79 | street |
 | 210 | יוניברס ראשל"צ- שמוטקין | שמוטקין 30 | ראשון לציון | 4.91 | address |
-| 184 | דילראשל"צ- זבוטינסקי | זבוטינסקי 16 | ראשון לציון | 5.12 | street |
+| 184 | דיל ראשל"צ- זבוטינסקי | זבוטינסקי 16 | ראשון לציון | 5.12 | street |
 | 274 | אקספרס ת"א- פלורנטין | פלורנטין 27 | תל אביב - יפו | 5.16 | address |
 | 618 | BE ראשון לציון | רוטשילד 49 | ראשון לציון | 5.47 | address |
 | 777 | אקספרס נרקיסים | 121 שדרות ירושליים | ראשון לציון | 5.97 | city |
@@ -112,6 +112,7 @@ Generated 2026-12-15T19:00+00:00 by `backend/scripts/load_stores.py`. Active bra
 | 771 | גוד מרקט בני ברק | הרב כהנמן 64 | בני ברק | 9.92 | address |
 | 219 | יש חסד בני ברק- עזרא | עזרה בני ברק | בני ברק | 9.93 | street |
 | 385 | אקספרס מאיר יערי תל אביב | מאיר יערי 19 | תל אביב - יפו | 9.95 | address |
+| 93 | שלי יהוד- סביונים | דרך משה דיין 7 | יהוד-מונוסון | 9.96 | street |
 | 256 | BE נס ציונה | הפטיש | נס ציונה | 9.96 | street |
 | 106 | יוניברס נס ציונה - הפטיש | הפטיש 8,א.ת. | נס ציונה | 9.96 | address |
 
