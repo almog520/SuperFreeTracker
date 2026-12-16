@@ -1,6 +1,6 @@
 # Data checks
 
-Generated 2026-12-16T07:42+00:00 for 2026-12-16 (Israel) by `backend/scripts/check_data.py`. Limits are in `backend/src/sft/checks.py`.
+Generated 2026-12-16T16:14+00:00 for 2026-12-16 (Israel) by `backend/scripts/check_data.py`. Limits are in `backend/src/sft/checks.py`.
 
 **0 errors, 26 warnings.**
 
@@ -50,4 +50,4 @@ Generated 2026-12-16T07:42+00:00 for 2026-12-16 (Israel) by `backend/scripts/che
 - **Keshet Teamim**: 1 of 6 branches have no promotions from the last 2 days
 - **Keshet Teamim**: 7 active branches have no location, so they may be in the area unseen
 - **Good Pharm**: 17 active branches have no location, so they may be in the area unseen
-- **Super-Pharm**: 2 active branches have no location, so they may be in the area unseen
+- **Super-Pharm**: 3 active branches have no location, so they may be in the area unseen
