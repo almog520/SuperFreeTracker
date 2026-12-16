@@ -1,12 +1,12 @@
 # Data checks
 
-Generated 2026-12-16T00:57+00:00 for 2026-12-16 (Israel) by `backend/scripts/check_data.py`. Limits are in `backend/src/sft/checks.py`.
+Generated 2026-12-16T06:08+00:00 for 2026-12-16 (Israel) by `backend/scripts/check_data.py`. Limits are in `backend/src/sft/checks.py`.
 
 **0 errors, 26 warnings.**
 
 | Chain | Newest prices | Errors | Warnings |
 | --- | --- | --- | --- |
-| Shufersal | 2026-12-15 | 0 | 1 |
+| Shufersal | 2026-12-16 | 0 | 1 |
 | Rami Levy | 2026-12-16 | 0 | 1 |
 | Victory | 2026-12-15 | 0 | 1 |
 | Yochananof | 2026-12-16 | 0 | 1 |
@@ -18,9 +18,9 @@ Generated 2026-12-16T00:57+00:00 for 2026-12-16 (Israel) by `backend/scripts/che
 | Fresh Market / Super Dosh | 2026-12-16 | 0 | 3 |
 | Super Yuda | 2026-12-16 | 0 | 0 |
 | City Market | 2026-12-16 | 0 | 4 |
-| Super Bareket | 2026-12-15 | 0 | 3 |
+| Super Bareket | 2026-12-16 | 0 | 3 |
 | Keshet Teamim | 2026-12-16 | 0 | 5 |
-| Good Pharm | 2026-12-15 | 0 | 1 |
+| Good Pharm | 2026-12-16 | 0 | 1 |
 | Super-Pharm | 2026-12-15 | 0 | 1 |
 
 ## Warnings
