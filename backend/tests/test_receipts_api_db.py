@@ -112,6 +112,24 @@ def test_read_finds_store_products_date_and_total(client, db):
     assert got["lines"][0]["options"][0]["name"] == "חלב 3%"
 
 
+def test_read_two_photos_of_one_receipt(client, db):
+    # the top photo ends with the bread; the bottom one starts with it again (they overlap)
+    top = [line for line in PHONE_PASS if line[0][1] < 145]
+    bottom = [
+        [[x0, y0 + 500, x1, y1 + 500, t] for x0, y0, x1, y1, t in line]
+        for line in PHONE_PASS
+        if line[0][1] > 115
+    ]
+    body = {"photos": [[top, top], [bottom]]}
+    got = client.post("/me/receipts/read", json=body, headers=bearer(token())).json()
+    assert [x["product_id"] for x in got["lines"]] == [
+        db.ids["milk"],
+        db.ids["bread"],  # once, though both photos have it
+        db.ids["sweet"],
+    ]
+    assert got["total"] == 2291 and got["date"] == "2026-12-13"
+
+
 def test_read_at_a_store_the_user_picked(client, db):
     body = {"passes": [PHONE_PASS], "store_id": 2}
     got = client.post("/me/receipts/read", json=body, headers=bearer(token())).json()
@@ -124,10 +142,10 @@ def test_read_at_a_store_the_user_picked(client, db):
 def test_read_rejects_an_empty_reading(client):
     r = client.post("/me/receipts/read", json={"passes": [[]]}, headers=bearer(token()))
     assert r.status_code == 422
-    assert (
-        client.post("/me/receipts/read", json={"passes": []}, headers=bearer(token())).status_code
-        == 422
-    )
+    for body in ({"passes": []}, {"photos": []}, {}, {"photos": [[[]]]}):
+        assert (
+            client.post("/me/receipts/read", json=body, headers=bearer(token())).status_code == 422
+        )
 
 
 def test_save_list_get_delete_per_user(client, db):
@@ -146,10 +164,14 @@ def test_save_list_get_delete_per_user(client, db):
              "unit_price": 790, "amount": 601},
         ],
     }  # fmt: skip
+    body["reading"] = [[PHONE_PASS]]
     r = client.post("/me/receipts", json=body, headers=me)
     assert r.status_code == 200, r.text
     saved = r.json()
     rid = saved["receipt_id"]
+    kept = db.execute("select reading from receipt where receipt_id = %s", (rid,)).fetchone()[0]
+    assert kept[0][0][1] == [[10, 90, 50, 110, "6.90"]]  # what the phone read, for re-reading
+    assert "reading" not in saved
     assert saved["items"] == 4 and saved["sum"] == 2201 and saved["chain"] == "shufersal"
     assert [x["name"] for x in saved["lines"]] == ["חלב 3%", "לחם אחיד", None, "שקית", "בטטה"]
 

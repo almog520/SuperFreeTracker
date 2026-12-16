@@ -16,6 +16,7 @@ from datetime import date, timedelta
 from typing import Annotated, Literal
 
 from fastapi import HTTPException
+from psycopg.types.json import Jsonb
 from pydantic import BaseModel, Field, StringConstraints
 
 from sft import receipts as rc
@@ -28,8 +29,14 @@ OcrLine = Annotated[list[OcrWord], Field(max_length=60)]
 OcrPass = Annotated[list[OcrLine], Field(max_length=2000)]
 
 
+Photo = Annotated[list[OcrPass], Field(min_length=1, max_length=4)]  # its readings
+
+
 class ReceiptScan(BaseModel):
-    passes: list[OcrPass] = Field(min_length=1, max_length=4)
+    # One photo's readings (older app versions), or several photos of one long receipt,
+    # top to bottom, each with its readings.
+    passes: list[OcrPass] | None = Field(default=None, min_length=1, max_length=4)
+    photos: list[Photo] | None = Field(default=None, min_length=1, max_length=3)
     lat: float = Field(default=HOLON[0], ge=29.0, le=34.0)
     lon: float = Field(default=HOLON[1], ge=34.0, le=36.0)
     radius_km: float = Field(default=10.0, gt=0, le=q.MAX_RADIUS_KM)
@@ -54,6 +61,8 @@ class ReceiptIn(BaseModel):
     time: Annotated[str, StringConstraints(pattern=r"^\d{2}:\d{2}$")] | None = None
     total: int | None = Field(default=None, ge=0, le=100_000_000)
     lines: list[ReceiptLineIn] = Field(min_length=1, max_length=300)
+    # what the phone read (ReceiptScan.photos), kept to re-read the receipt later
+    reading: list[Photo] | None = Field(default=None, max_length=3)
 
 
 def _agorot(shekels: float | None) -> int | None:
@@ -109,13 +118,28 @@ def _store_scores(
     return scores
 
 
+def _read_photos(photos: list[list]) -> tuple[list[rc.Line], float | None, list]:
+    """Lines and printed total of a receipt from one or more photos, top to bottom; also
+    every photo's rows, to look for the date."""
+    all_rows, parts, total = [], [], None
+    for photo in photos:
+        passes = [rc.rows_from_lines(p) for p in photo]
+        if not any(passes):
+            continue
+        all_rows += passes
+        slots = rc.line_up(passes, rc.code_column(passes))
+        lines = rc.build_lines(slots)
+        parts.append(lines)
+        total = rc.find_total(slots, lines) or total
+    lines = rc.join_photos(parts)
+    return lines, total, all_rows
+
+
 def read(body: ReceiptScan, conn, now: date) -> dict:
-    passes = [rc.rows_from_lines(p) for p in body.passes]
-    if not any(passes):
+    photos = body.photos or ([body.passes] if body.passes else [])
+    lines, total, passes = _read_photos(photos)
+    if not passes:
         raise HTTPException(422, "No text was read from the photo")
-    slots = rc.line_up(passes, rc.code_column(passes))
-    lines = rc.build_lines(slots)
-    total = rc.find_total(slots, lines)
     printed_day, printed_time = rc.find_date(passes)
     day = body.date or now
     if printed_day and now - timedelta(days=120) <= date.fromisoformat(printed_day) <= now:
@@ -211,8 +235,16 @@ def save(body: ReceiptIn, user_id: str, conn) -> dict:
         raise HTTPException(422, "Unknown product")
     rid = conn.execute(
         "insert into receipt (user_id, store_pk, chain_key, purchased_on, purchased_at,"
-        " total_agorot) values (%s, %s, %s, %s, %s, %s) returning receipt_id",
-        (user_id, body.store_id, chain, body.date, body.time, body.total),
+        " total_agorot, reading) values (%s, %s, %s, %s, %s, %s, %s) returning receipt_id",
+        (
+            user_id,
+            body.store_id,
+            chain,
+            body.date,
+            body.time,
+            body.total,
+            None if body.reading is None else Jsonb(body.reading),
+        ),
     ).fetchone()[0]
     with conn.cursor() as cur:
         cur.executemany(

@@ -138,21 +138,59 @@ def read_fields(row: Row, code_x: float, left: float = 0.0) -> Fields:
     return f
 
 
+def _piece_slant(words: list[tuple[float, float, float, float, str]], h: float) -> float | None:
+    """The slant (dy/dx) of one printed piece, from its words' middles (least squares), or
+    None when its words are too close together to tell."""
+    pts = [((w[0] + w[2]) / 2, (w[1] + w[3]) / 2) for w in words]
+    xs = [x for x, _ in pts]
+    if len(pts) < 2 or max(xs) - min(xs) < 3 * h:
+        return None
+    mx = sum(xs) / len(xs)
+    my = sum(y for _, y in pts) / len(pts)
+    sxx = sum((x - mx) ** 2 for x in xs)
+    k = sum((x - mx) * (y - my) for x, y in pts) / sxx
+    return k if abs(k) <= 0.25 else None
+
+
+def _slants(pieces: list[tuple[float, float | None]], h: float) -> list[float]:
+    """Each piece's slant: the median of the measured slants of pieces within a few rows of
+    it, since a photo of a long receipt is often bent or shot at an angle (the slant changes
+    down the receipt). Pieces: (middle height, own slant or None)."""
+    known = sorted((y, k) for y, k in pieces if k is not None)
+    if not known:
+        return [0.0] * len(pieces)
+    out = []
+    for y, _ in pieces:
+        near = [k for yk, k in known if abs(yk - y) <= 8 * h]
+        if len(near) < 3:  # too few nearby: the closest few
+            near = [k for _, k in sorted(known, key=lambda t: abs(t[0] - y))[:5]]
+        out.append(statistics.median(near))
+    return out
+
+
 def rows_from_lines(lines: list[list[tuple[float, float, float, float, str]]]) -> list[Row]:
     """One pass of a reader that splits a printed row into several lines (the phone's text
     reader puts the amount, the name and the code in separate blocks): joins lines whose
     middles are at the same height into one Row. Each line: words as (x0, y0, x1, y1, text)."""
-    parts = []
+    raw = []
     for words in lines:
         words = [w for w in words if str(w[4]).strip()]
         if not words:
             continue
         mid = statistics.median((w[1] + w[3]) / 2 for w in words)
         height = statistics.median(w[3] - w[1] for w in words)
-        parts.append((mid, height, [Word(w[0], w[2], str(w[4]).strip()) for w in words]))
-    if not parts:
+        x = (min(w[0] for w in words) + max(w[2] for w in words)) / 2
+        ws = [Word(w[0], w[2], str(w[4]).strip()) for w in words]
+        raw.append((x, mid, height, ws, _piece_slant(words, height)))
+    if not raw:
         return []
-    tol = 0.5 * statistics.median(h for _, h, _ in parts)
+    # A tilted photo puts the amount (left) and the code (right) of one row at different
+    # heights: straighten each piece by the slant measured around it.
+    h_all = statistics.median(r[2] for r in raw)
+    slopes = _slants([(r[1], r[4]) for r in raw], h_all)
+    x_mid = statistics.median(r[0] for r in raw)
+    parts = [(y - k * (x - x_mid), h, ws) for (x, y, h, ws, _), k in zip(raw, slopes, strict=True)]
+    tol = 0.6 * statistics.median(h for _, h, _ in parts)  # rows are straightened above
     parts.sort(key=lambda p: p[0])
     rows: list[Row] = []
     for mid, height, words in parts:
@@ -321,6 +359,8 @@ def build_lines(slots: list[Slot]) -> list[Line]:
             if gtin_ok(code):
                 pool[code] += n
 
+    n_passes = max((len(s.seen) for s in slots), default=0)
+
     def is_short(line: Line | None) -> bool:
         return bool(line and line.kind == "item" and line.code and len(line.code) < 8)
 
@@ -384,17 +424,31 @@ def build_lines(slots: list[Slot]) -> list[Line]:
             if is_short(prev) and prev.weight is None:
                 w, u, a = s.weighed(prev.amount, amount)
                 prev.weight, prev.unit_price = w, u
-                prev.amount = a or prev.amount or amount
+                # no reading of the amount agrees with weight x price: the printed amount is
+                # weight x price, so a misread amount loses to two readings that agree
+                prev.amount = a or round(w * u + 1e-9, 2)
             elif n_short:
                 w, u, a = weighed
                 code = s.vote("short_code")
-                lines.append(Line("item", s.y, code, True, {}, a or amount, w, u, [code]))
+                a = a or round(w * u + 1e-9, 2)
+                lines.append(Line("item", s.y, code, True, {}, a, w, u, [code]))
         elif amount is not None and prev and prev.kind == "item" and prev.amount is None:
             prev.amount = amount  # "price x qty" row under the item: the amount is here
         elif amount is not None and prev and prev.kind == "item":
             # a row with only an amount, right under an item: that item's discount
             # (Tesseract often drops the minus sign, so it is not required)
-            if prev.weight is None and prev.amount and amount <= prev.amount:
+            # A weighed item's own rows also carry amounts, so after one only a row marked
+            # as a discount ("-2.30", "2.30-", "*") counts.
+            marked = any(f.negative for f in s.seen)
+            echo = (
+                not marked
+                and prev.amount
+                and len(s.seen) * 2 <= n_passes
+                and edit_distance(f"{amount:.2f}", f"{prev.amount:.2f}") <= 1
+            )
+            if echo:  # the item's own amount, read a little lower by one pass
+                continue
+            if (prev.weight is None or marked) and prev.amount and amount <= prev.amount:
                 lines.append(Line("discount", s.y, None, False, {}, -abs(amount)))
     for line in lines:  # weight x price is printed: fill a missing amount
         if line.amount is None and line.weight is not None and line.unit_price is not None:
@@ -404,6 +458,51 @@ def build_lines(slots: list[Slot]) -> list[Line]:
     while lines and lines[0].amount is None:
         lines.pop(0)
     return lines
+
+
+def _same_line(a: Line, b: Line) -> bool:
+    """The same printed line, seen on two photos."""
+    if a.kind != b.kind or a.amount != b.amount:
+        return False
+    if a.kind == "discount":
+        return True
+    return bool(set(a.candidates) & set(b.candidates)) or a.code == b.code
+
+
+def _overlap(top: list[Line], bottom: list[Line]) -> int:
+    """How many lines that end `top` also start `bottom` (0 if none, or too unsure)."""
+    for n in range(min(len(top), len(bottom)), 0, -1):
+        tail, head = top[-n:], bottom[:n]
+        if all(_same_line(a, b) for a, b in zip(tail, head, strict=True)):
+            # one shared line could be chance (two equal items in a row); trust it only if
+            # it is a whole barcode line
+            if n >= 2 or (head[0].kind == "item" and len(head[0].code or "") >= 8):
+                return n
+            return 0
+    return 0
+
+
+def join_photos(parts: list[list[Line]]) -> list[Line]:
+    """One receipt from several photos, top to bottom. Photos of a long receipt overlap a
+    little: the lines that end one photo and start the next are kept once. A photo's edge can
+    cut a row in half, so the last line above and the first line below may be left out of
+    the overlap. Without an overlap the photos are put one after the other."""
+    out: list[Line] = []
+    for lines in parts:
+        best = (0, 0, 0)  # (shared lines, lines cut at the bottom of `out`, at the top of `lines`)
+        for cut_top in (0, 1):
+            for cut_bottom in (0, 1):
+                upper = out[: len(out) - cut_top] if cut_top else out
+                n = _overlap(upper, lines[cut_bottom:])
+                if n > best[0]:
+                    best = (n, cut_top, cut_bottom)
+        n, cut_top, cut_bottom = best
+        if n:
+            out = out[: len(out) - cut_top] if cut_top else out
+            out += lines[cut_bottom + n :]
+        else:
+            out += lines
+    return out
 
 
 # --- choosing among candidates with the database ------------------------------------------

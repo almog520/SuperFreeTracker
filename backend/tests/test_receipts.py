@@ -1,6 +1,7 @@
 """The receipt reader's logic, on hand-made OCR rows (no Tesseract needed)."""
 
 from sft.receipts import (
+    Line,
     Row,
     Word,
     build_lines,
@@ -8,9 +9,11 @@ from sft.receipts import (
     edit_distance,
     find_total,
     gtin_ok,
+    join_photos,
     line_up,
     one_digit_fixes,
     resolve,
+    rows_from_lines,
 )
 
 
@@ -150,3 +153,90 @@ def test_quantity_row_gives_the_amount_and_payments_are_not_items():
         ("7296073091165", 17.37),
     ]
     assert find_total(slots, lines) == 40.61
+
+
+def _phone_row(y: float, slant: float, amount: str | None, name: list[str], code: str | None):
+    """One printed row as the phone's reader sends it: the amount, the name and the code as
+    separate pieces, on a photo tilted by `slant` (dy/dx)."""
+    pieces = []
+
+    def word(x0, x1, text):
+        mid = y + slant * (x0 + x1) / 2
+        return (x0, mid - 8, x1, mid + 8, text)
+
+    if amount:
+        pieces.append([word(40, 110, amount)])
+    x = 200
+    words = []
+    for w in name:
+        words.append(word(x, x + 60, w))
+        x += 75
+    pieces.append(words)
+    if code:
+        pieces.append([word(480, 650, code)])
+    return pieces
+
+
+def _tilted_receipt(slant: float) -> list:
+    printed = [
+        ("17.90", ["cashew", "salted", "200g", "bag"], "7290018050460"),
+        ("12.90", ["melon", "seeds", "200g", "pack"], "7290000377452"),
+        ("-5.00", ["discount", "seeds", "2", "for"], None),
+        ("6.00", ["cottage", "cheese", "5%", "250g"], "7290002868996"),
+        (None, ["avocado", "per", "kg", "loose"], "1014"),
+        ("5.12", ["0.575", "X", "8.90", "kg"], None),
+        ("-2.30", ["discount", "avocado", "4.9", "kg"], None),
+        ("36.92", ["total", "to", "pay", "now"], None),
+    ]
+    lines = []
+    for i, (amount, name, code) in enumerate(printed):
+        lines += _phone_row(100 + 30 * i, slant, amount, name, code)
+    return lines
+
+
+def test_a_tilted_photo_keeps_each_amount_with_its_own_row():
+    # tilted by 0.06 the code at the right sits 26px lower than the amount at the left: almost
+    # a whole row (30px), so without straightening every amount pairs with the row above
+    for slant in (0.0, 0.06, -0.06):
+        passes = [rows_from_lines(_tilted_receipt(slant))] * 2
+        slots = line_up(passes, code_column(passes))
+        lines = build_lines(slots)
+        got = [(x.kind, x.code, x.amount, x.weight) for x in lines]
+        assert got == [
+            ("item", "7290018050460", 17.90, None),
+            ("item", "7290000377452", 12.90, None),
+            ("discount", None, -5.00, None),
+            ("item", "7290002868996", 6.00, None),
+            ("item", "1014", 5.12, 0.575),
+            ("discount", None, -2.30, None),
+        ], slant
+        assert find_total(slots, lines) == 36.92
+
+
+def _item(code: str, amount: float) -> Line:
+    return Line("item", 0, code, True, {code: 1}, amount, candidates=[code])
+
+
+def test_two_overlapping_photos_join_into_one_receipt():
+    milk, bread, eggs = "7290000000015", "7290000000022", "7290000000039"
+    tuna, pasta = "7290017617848", "7290013010018"
+    top = [_item(milk, 6.9), _item(bread, 10.0), _item(eggs, 36.34), _item(tuna, 18.9)]
+    disc = Line("discount", 0, None, False, {}, -5.0)
+    bottom = [_item(eggs, 36.34), _item(tuna, 18.9), disc, _item(pasta, 5.9)]
+    got = [(x.code, x.amount) for x in join_photos([top, bottom])]
+    assert got == [(milk, 6.9), (bread, 10.0), (eggs, 36.34), (tuna, 18.9), (None, -5.0),
+                   (pasta, 5.9)]  # fmt: skip
+
+
+def test_a_row_cut_by_the_photo_edge_is_not_doubled():
+    milk, bread, eggs, tuna = "7290000000015", "7290000000022", "7290000000039", "7290017617848"
+    cut = _item("72900", 1.9)  # the bottom row of the first photo, half in the picture
+    top = [_item(milk, 6.9), _item(bread, 10.0), _item(eggs, 36.34), cut]
+    bottom = [_item(bread, 10.0), _item(eggs, 36.34), _item(tuna, 18.9)]
+    got = [x.code for x in join_photos([top, bottom])]
+    assert got == [milk, bread, eggs, tuna]
+
+
+def test_photos_without_overlap_are_put_one_after_the_other():
+    a, b = _item("7290000000015", 6.9), _item("7290000000022", 10.0)
+    assert [x.code for x in join_photos([[a], [b]])] == [a.code, b.code]
