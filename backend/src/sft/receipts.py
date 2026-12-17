@@ -337,11 +337,19 @@ def find_total(slots: list[Slot], lines: list[Line]) -> float | None:
     if not lines:
         return None
     summed = sum(line.amount or 0 for line in lines)
-    for s in slots:
-        v = s.vote("largest")
-        if s.y > lines[-1].y + 5 and v is not None and v >= summed * 0.5:
+    below = [s.vote("largest") for s in slots if s.y > lines[-1].y + 5]
+    found = [v for v in below if v is not None and v >= summed * 0.5]
+    if not found:
+        return None
+    # OCR can miss the total row; the amount before VAT is the next one down. So prefer the
+    # amount that equals the sum of the lines, then one printed twice (total and payment)
+    for v in found:
+        if abs(v - summed) < 0.005:
             return v
-    return None
+    for v in found:
+        if found.count(v) > 1:
+            return v
+    return found[0]
 
 
 def is_total(s: Slot, lines: list[Line]) -> bool:

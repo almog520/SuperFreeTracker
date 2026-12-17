@@ -289,3 +289,20 @@ def test_an_amount_before_a_quantity_is_not_a_weight():
     passes = [one]
     lines = build_lines(line_up(passes, code_column(passes)))
     assert [(x.code, x.amount, x.weight) for x in lines] == [("7290002111085", 8.80, None)]
+
+
+def test_a_missed_total_row_does_not_take_the_amount_before_vat():
+    """The summary block: total (not read here), VAT, amount before VAT, VAT rate, and the
+    card payment, which repeats the total."""
+    one = [
+        row(100, (10, "40.00"), (300, "7290018050460")),
+        row(130, (10, "50.00"), (300, "7290000377452")),
+        row(160, (10, "28.00"), (300, "7290002868996")),
+        row(220, (170, "18.00"), (250, "vat")),
+        row(250, (170, "100.00"), (250, "before")),
+        row(280, (170, "18.00"), (250, "18.00%")),
+        row(340, (10, "118.00"), (200, "card")),
+    ]
+    passes = [one]
+    slots = line_up(passes, code_column(passes))
+    assert find_total(slots, build_lines(slots)) == 118.00
