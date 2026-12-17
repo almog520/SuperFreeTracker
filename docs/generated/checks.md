@@ -1,27 +1,27 @@
 # Data checks
 
-Generated 2026-12-16T22:29+00:00 for 2026-12-17 (Israel) by `backend/scripts/check_data.py`. Limits are in `backend/src/sft/checks.py`.
+Generated 2026-12-17T06:01+00:00 for 2026-12-17 (Israel) by `backend/scripts/check_data.py`. Limits are in `backend/src/sft/checks.py`.
 
 **0 errors, 26 warnings.**
 
 | Chain | Newest prices | Errors | Warnings |
 | --- | --- | --- | --- |
-| Shufersal | 2026-12-16 | 0 | 1 |
-| Rami Levy | 2026-12-16 | 0 | 1 |
-| Victory | 2026-12-15 | 0 | 1 |
-| Yochananof | 2026-12-16 | 0 | 1 |
+| Shufersal | 2026-12-17 | 0 | 1 |
+| Rami Levy | 2026-12-17 | 0 | 1 |
+| Victory | 2026-12-16 | 0 | 1 |
+| Yochananof | 2026-12-17 | 0 | 1 |
 | Osher Ad | 2026-12-16 | 0 | 0 |
-| Yeinot Bitan / Carrefour | 2026-12-15 | 0 | 4 |
-| Hatzi Hinam | 2026-12-15 | 0 | 0 |
-| Tiv Taam | 2026-12-16 | 0 | 0 |
-| Super Sapir (incl. Neto Hischon) | 2026-12-16 | 0 | 1 |
-| Fresh Market / Super Dosh | 2026-12-16 | 0 | 3 |
-| Super Yuda | 2026-12-16 | 0 | 0 |
-| City Market | 2026-12-16 | 0 | 4 |
-| Super Bareket | 2026-12-16 | 0 | 3 |
-| Keshet Teamim | 2026-12-16 | 0 | 5 |
-| Good Pharm | 2026-12-16 | 0 | 1 |
-| Super-Pharm | 2026-12-15 | 0 | 1 |
+| Yeinot Bitan / Carrefour | 2026-12-16 | 0 | 3 |
+| Hatzi Hinam | 2026-12-16 | 0 | 0 |
+| Tiv Taam | 2026-12-17 | 0 | 0 |
+| Super Sapir (incl. Neto Hischon) | 2026-12-17 | 0 | 1 |
+| Fresh Market / Super Dosh | 2026-12-17 | 0 | 3 |
+| Super Yuda | 2026-12-17 | 0 | 0 |
+| City Market | 2026-12-17 | 0 | 4 |
+| Super Bareket | 2026-12-17 | 0 | 3 |
+| Keshet Teamim | 2026-12-17 | 0 | 5 |
+| Good Pharm | 2026-12-17 | 0 | 2 |
+| Super-Pharm | 2026-12-16 | 0 | 1 |
 
 ## Warnings
 
@@ -31,7 +31,6 @@ Generated 2026-12-16T22:29+00:00 for 2026-12-17 (Israel) by `backend/scripts/che
 - **Yochananof**: 13 active branches have no location, so they may be in the area unseen
 - **Yeinot Bitan / Carrefour**: 9 in-area branches have never published a price file
 - **Yeinot Bitan / Carrefour**: 9 branches without prices from the last 4 days: 402 (never), 405 (never), 408 (never), 409 (never), 410 (never), 426 (never), 430 (never), 444 (never), 469 (never)
-- **Yeinot Bitan / Carrefour**: branch 37: 4,618 of 7,659 prices changed in one day
 - **Yeinot Bitan / Carrefour**: 8 active branches have no location, so they may be in the area unseen
 - **Super Sapir (incl. Neto Hischon)**: 14 active branches have no location, so they may be in the area unseen
 - **Fresh Market / Super Dosh**: 20 in-area branches have never published a price file
@@ -46,8 +45,9 @@ Generated 2026-12-16T22:29+00:00 for 2026-12-17 (Israel) by `backend/scripts/che
 - **Super Bareket**: 1 active branches have no location, so they may be in the area unseen
 - **Keshet Teamim**: 1 in-area branches have never published a price file
 - **Keshet Teamim**: 1 branches without prices from the last 2 days: 91 (never)
-- **Keshet Teamim**: 1,862 of 73,166 current prices are below ₪0.10 or above ₪3,000
+- **Keshet Teamim**: 1,864 of 73,123 current prices are below ₪0.10 or above ₪3,000
 - **Keshet Teamim**: 1 of 6 branches have no promotions from the last 2 days
 - **Keshet Teamim**: 7 active branches have no location, so they may be in the area unseen
+- **Good Pharm**: 57 of 55,300 current prices are below ₪0.10 or above ₪3,000
 - **Good Pharm**: 17 active branches have no location, so they may be in the area unseen
 - **Super-Pharm**: 3 active branches have no location, so they may be in the area unseen
