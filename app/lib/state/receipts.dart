@@ -72,42 +72,66 @@ class ReceiptReview extends ChangeNotifier {
   /// How many photos of this receipt were read.
   int get photos => _photos.length;
 
-  /// Reads the photo on the phone, then asks the service what is on it.
-  Future<void> start(String imagePath) async {
+  /// Reads the photos (a long receipt's parts, top to bottom) on the phone, then asks the
+  /// service what is on them.
+  Future<void> start(List<String> imagePaths) async {
     _set(ReviewStep.reading);
-    final OcrPhoto photo;
+    final List<OcrPhoto> photos;
     try {
-      photo = await reader.read(imagePath);
+      photos = await _readAll(imagePaths);
     } catch (e) {
       _fail(e);
       return;
     }
-    if (photo.every((p) => p.isEmpty)) {
+    if (photos.isEmpty) {
       _set(ReviewStep.nothing);
       return;
     }
-    _photos = [photo];
+    _photos = photos;
     await _match();
   }
 
-  /// A long receipt: reads a photo of the rest of it and matches all the photos together.
-  /// False when nothing could be read on the new photo (the receipt stays as it was).
-  Future<bool> addPhoto(String imagePath) async {
+  /// A long receipt: reads photos of the rest of it and matches all the photos together.
+  /// False when nothing could be read on the new photos (the receipt stays as it was).
+  Future<bool> addPhoto(List<String> imagePaths) async {
     final before = _step;
     _set(ReviewStep.reading);
-    OcrPhoto photo;
+    List<OcrPhoto> photos;
     try {
-      photo = await reader.read(imagePath);
+      photos = await _readAll(imagePaths);
     } catch (_) {
-      photo = const [];
+      photos = const [];
     }
-    if (photo.every((p) => p.isEmpty)) {
+    if (photos.isEmpty) {
       _set(before);
       return false;
     }
-    _photos = [..._photos, photo];
+    _photos = [..._photos, ...photos].take(maxPhotos).toList();
     await _match(storeId: _storePicked ? _store?.id : null, date: _storePicked ? _date : null);
     return true;
+  }
+
+  /// The service reads up to this many photos of one receipt.
+  static const maxPhotos = 3;
+
+  /// Room for more photos of this receipt.
+  bool get canAddPhoto => _photos.length < maxPhotos;
+
+  /// The photos with something on them, in order. Every photo is read (and so deleted),
+  /// also when an earlier one fails.
+  Future<List<OcrPhoto>> _readAll(List<String> paths) async {
+    final photos = <OcrPhoto>[];
+    Object? error;
+    for (final path in paths) {
+      try {
+        final photo = await reader.read(path);
+        if (photo.any((p) => p.isNotEmpty)) photos.add(photo);
+      } catch (e) {
+        error ??= e;
+      }
+    }
+    if (photos.isEmpty && error != null) throw error;
+    return photos;
   }
 
   /// The photo was read, so a failed match can be tried again without a new photo.

@@ -36,9 +36,9 @@ class ReceiptPanel extends StatelessWidget {
 
   Future<void> _scan(BuildContext context, {required bool camera}) async {
     final tools = context.read<ReceiptTools>();
-    String? path;
+    List<String> paths;
     try {
-      path = camera ? await tools.photos.take() : await tools.photos.pick();
+      paths = camera ? await tools.photos.take() : await tools.photos.pick();
     } catch (_) {
       if (context.mounted) {
         ScaffoldMessenger.of(context)
@@ -46,9 +46,9 @@ class ReceiptPanel extends StatelessWidget {
       }
       return;
     }
-    if (path == null || !context.mounted) return;
+    if (paths.isEmpty || !context.mounted) return;
     await Navigator.of(context)
-        .push(MaterialPageRoute(builder: (_) => ReceiptReviewScreen(imagePath: path!)));
+        .push(MaterialPageRoute(builder: (_) => ReceiptReviewScreen(imagePaths: paths)));
   }
 
   @override
@@ -88,7 +88,7 @@ class ReceiptPanel extends StatelessWidget {
         PrimaryButton(
           key: const Key('receipt-camera'),
           label: l.takePhoto,
-          icon: Icons.photo_camera_outlined,
+          icon: Icons.document_scanner_outlined,
           onPressed: () => _scan(context, camera: true),
         ),
         const SizedBox(height: Space.md),
@@ -147,9 +147,10 @@ class _Note extends StatelessWidget {
 
 /// From photo to saved receipt: reading, then the lines to check and fix, then save.
 class ReceiptReviewScreen extends StatelessWidget {
-  const ReceiptReviewScreen({super.key, required this.imagePath});
+  const ReceiptReviewScreen({super.key, required this.imagePaths});
 
-  final String imagePath;
+  /// The receipt's photos, top to bottom.
+  final List<String> imagePaths;
 
   @override
   Widget build(BuildContext context) {
@@ -157,7 +158,7 @@ class ReceiptReviewScreen extends StatelessWidget {
     return ChangeNotifierProvider(
       create: (c) =>
           ReceiptReview(api: tools.api!, reader: tools.reader, area: c.read<Settings>().area)
-            ..start(imagePath),
+            ..start(imagePaths),
       child: const _ReviewBody(),
     );
   }
@@ -411,7 +412,7 @@ class _ReviewList extends StatelessWidget {
             onTap: () => _edit(context, r, i),
           ),
         const SizedBox(height: Space.lg),
-        _AddPhoto(review: r),
+        if (r.canAddPhoto) _AddPhoto(review: r),
       ],
     );
   }
@@ -435,7 +436,7 @@ class _AddPhoto extends StatelessWidget {
           children: [
             ListTile(
               key: const Key('add-photo-camera'),
-              leading: const Icon(Icons.photo_camera_outlined),
+              leading: const Icon(Icons.document_scanner_outlined),
               title: Text(l.takePhoto),
               onTap: () => Navigator.of(c).pop(true),
             ),
@@ -450,15 +451,15 @@ class _AddPhoto extends StatelessWidget {
       ),
     );
     if (camera == null) return;
-    String? path;
+    List<String> paths;
     try {
-      path = camera ? await photos.take() : await photos.pick();
+      paths = camera ? await photos.take() : await photos.pick();
     } catch (_) {
-      path = null;
+      paths = const [];
     }
-    if (path == null || !context.mounted) return;
+    if (paths.isEmpty || !context.mounted) return;
     final messenger = ScaffoldMessenger.of(context);
-    if (!await review.addPhoto(path)) {
+    if (!await review.addPhoto(paths)) {
       messenger.showSnackBar(SnackBar(content: Text(l.photoUnreadable)));
     }
   }

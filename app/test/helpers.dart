@@ -169,20 +169,21 @@ Future<void> openTab(WidgetTester tester, String label) async {
   await tester.pumpAndSettle();
 }
 
-/// Stands in for the phone's camera or gallery: "takes" [path] (null: the user cancelled).
+/// Stands in for the document scanner or the gallery: "scans" [paths] (none: the user
+/// cancelled).
 class FakePhotos implements PhotoSource {
-  FakePhotos([this.path = '/photo.jpg']);
-  String? path;
+  FakePhotos([String? path = '/photo.jpg']) : paths = [?path];
+  List<String> paths;
   int taken = 0;
 
   @override
-  Future<String?> take() async {
+  Future<List<String>> take() async {
     taken++;
-    return path;
+    return paths;
   }
 
   @override
-  Future<String?> pick() async => path;
+  Future<List<String>> pick() async => paths.take(1).toList();
 }
 
 /// Stands in for the on-phone text reader: one reading with one word, or none.

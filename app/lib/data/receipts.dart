@@ -31,10 +31,11 @@ abstract interface class ReceiptReader {
   Future<OcrPhoto> read(String imagePath);
 }
 
-/// Takes or picks a receipt photo; returns its file path, or null if the user cancelled.
+/// Scans or picks a receipt; returns the pages' image files, top to bottom (a long receipt
+/// can be scanned in parts), or none if the user cancelled.
 abstract interface class PhotoSource {
-  Future<String?> take();
-  Future<String?> pick();
+  Future<List<String>> take();
+  Future<List<String>> pick();
 }
 
 enum LineMatch {

@@ -60,7 +60,7 @@ Future<void> main() async {
       receipts: ReceiptTools(
         api: auth == null ? null : HttpReceiptApi(apiUrl, auth.accessToken),
         reader: MlKitReceiptReader(),
-        photos: PickerPhotoSource(),
+        photos: ScannerPhotoSource(),
       ),
     ),
   );

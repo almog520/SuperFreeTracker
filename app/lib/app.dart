@@ -29,9 +29,9 @@ class _NoReader implements ReceiptReader {
 class _NoPhotos implements PhotoSource {
   const _NoPhotos();
   @override
-  Future<String?> take() async => null;
+  Future<List<String>> take() async => const [];
   @override
-  Future<String?> pick() async => null;
+  Future<List<String>> pick() async => const [];
 }
 
 /// The whole app, with its dependencies passed in so tests can use fakes.

@@ -162,6 +162,30 @@ void main() {
       expect(api.lastReading, hasLength(2));
     });
 
+    testWidgets('a receipt scanned in three parts is read as one, with no room for more', (
+      tester,
+    ) async {
+      final api = FakeReceiptApi();
+      await pumpApp(
+        tester,
+        auth: FakeAuth(saved: true),
+        receipts: fakeReceipts(
+          api: api,
+          photos: FakePhotos()..paths = ['/top.jpg', '/middle.jpg', '/bottom.jpg'],
+        ),
+      );
+      await openReceipts(tester, en);
+      await scanOne(tester);
+      expect(api.photoCounts, [3]);
+      await tester.scrollUntilVisible(
+        find.byKey(const Key('line-3')),
+        300,
+        scrollable: find.byType(Scrollable).last,
+      );
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('add-photo')), findsNothing);
+    });
+
     testWidgets('an unreadable second photo keeps the receipt as it was', (tester) async {
       final api = FakeReceiptApi();
       final reader = FakeReader();
@@ -261,6 +285,8 @@ void main() {
         receipts: fakeReceipts(api: api),
       );
       await openReceipts(tester, en);
+      await tester.ensureVisible(find.byKey(const Key('my-receipts')));
+      await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('my-receipts')));
       await tester.pumpAndSettle();
       expect(find.text(en.receiptsEmptyTitle), findsOneWidget);
