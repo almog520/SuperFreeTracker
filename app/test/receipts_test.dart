@@ -136,10 +136,11 @@ void main() {
 
     testWidgets('a second photo of a long receipt is read with the first', (tester) async {
       final api = FakeReceiptApi();
+      final photos = FakePhotos();
       await pumpApp(
         tester,
         auth: FakeAuth(saved: true),
-        receipts: fakeReceipts(api: api),
+        receipts: fakeReceipts(api: api, photos: photos),
       );
       await openReceipts(tester, en);
       await scanOne(tester);
@@ -155,6 +156,7 @@ void main() {
       await tester.tap(find.byKey(const Key('add-photo-camera')));
       await tester.pumpAndSettle();
       expect(api.photoCounts, [1, 2]);
+      expect(photos.sources, [PhotoFrom.camera, PhotoFrom.camera]);
       expect(find.textContaining(en.photoCount(2)), findsOneWidget);
 
       await tester.tap(find.byKey(const Key('save-receipt')));
@@ -162,29 +164,31 @@ void main() {
       expect(api.lastReading, hasLength(2));
     });
 
-    testWidgets('a receipt scanned in three parts is read as one, with no room for more', (
-      tester,
-    ) async {
-      final api = FakeReceiptApi();
-      await pumpApp(
-        tester,
-        auth: FakeAuth(saved: true),
-        receipts: fakeReceipts(
-          api: api,
-          photos: FakePhotos()..paths = ['/top.jpg', '/middle.jpg', '/bottom.jpg'],
-        ),
-      );
-      await openReceipts(tester, en);
-      await scanOne(tester);
-      expect(api.photoCounts, [3]);
-      await tester.scrollUntilVisible(
-        find.byKey(const Key('line-3')),
-        300,
-        scrollable: find.byType(Scrollable).last,
-      );
-      await tester.pumpAndSettle();
-      expect(find.byKey(const Key('add-photo')), findsNothing);
-    });
+    testWidgets(
+      'a receipt scanned as a document in three parts is read as one, with no room for more',
+      (tester) async {
+        final api = FakeReceiptApi();
+        await pumpApp(
+          tester,
+          auth: FakeAuth(saved: true),
+          receipts: fakeReceipts(
+            api: api,
+            photos: FakePhotos()..paths = ['/top.jpg', '/middle.jpg', '/bottom.jpg'],
+          ),
+        );
+        await openReceipts(tester, en);
+        await tester.tap(find.byKey(const Key('receipt-scan')));
+        await tester.pumpAndSettle();
+        expect(api.photoCounts, [3]);
+        await tester.scrollUntilVisible(
+          find.byKey(const Key('line-3')),
+          300,
+          scrollable: find.byType(Scrollable).last,
+        );
+        await tester.pumpAndSettle();
+        expect(find.byKey(const Key('add-photo')), findsNothing);
+      },
+    );
 
     testWidgets('an unreadable second photo keeps the receipt as it was', (tester) async {
       final api = FakeReceiptApi();

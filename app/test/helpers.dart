@@ -176,14 +176,14 @@ class FakePhotos implements PhotoSource {
   List<String> paths;
   int taken = 0;
 
-  @override
-  Future<List<String>> take() async {
-    taken++;
-    return paths;
-  }
+  final List<PhotoFrom> sources = [];
 
   @override
-  Future<List<String>> pick() async => paths.take(1).toList();
+  Future<List<String>> get(PhotoFrom from) async {
+    taken++;
+    sources.add(from);
+    return from == PhotoFrom.scanner ? paths : paths.take(1).toList();
+  }
 }
 
 /// Stands in for the on-phone text reader: one reading with one word, or none.

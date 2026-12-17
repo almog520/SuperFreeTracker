@@ -473,10 +473,13 @@ class L10nEn extends L10n {
 
   @override
   String get receiptTips =>
-      'Lay the receipt flat, in good light. The scanner finds its edges, crops it and straightens it. A long receipt can be scanned in up to 3 parts: start at the top, then add a page for the rest, with a few lines of overlap.';
+      'For the best reading: lay the receipt flat, in good light, with its whole width in the photo. A long receipt can be photographed in parts: start at the top, then add the rest on the next screen. Scanning as a document suits short, flat receipts: it crops and straightens them, but can bend a curled one.';
 
   @override
-  String get takePhoto => 'Scan the receipt';
+  String get takePhoto => 'Take a photo';
+
+  @override
+  String get scanDocument => 'Scan as a document';
 
   @override
   String get chooseFromGallery => 'Choose from gallery';

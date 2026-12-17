@@ -900,14 +900,20 @@ abstract class L10n {
   /// No description provided for @receiptTips.
   ///
   /// In en, this message translates to:
-  /// **'Lay the receipt flat, in good light. The scanner finds its edges, crops it and straightens it. A long receipt can be scanned in up to 3 parts: start at the top, then add a page for the rest, with a few lines of overlap.'**
+  /// **'For the best reading: lay the receipt flat, in good light, with its whole width in the photo. A long receipt can be photographed in parts: start at the top, then add the rest on the next screen. Scanning as a document suits short, flat receipts: it crops and straightens them, but can bend a curled one.'**
   String get receiptTips;
 
   /// No description provided for @takePhoto.
   ///
   /// In en, this message translates to:
-  /// **'Scan the receipt'**
+  /// **'Take a photo'**
   String get takePhoto;
+
+  /// No description provided for @scanDocument.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan as a document'**
+  String get scanDocument;
 
   /// No description provided for @chooseFromGallery.
   ///

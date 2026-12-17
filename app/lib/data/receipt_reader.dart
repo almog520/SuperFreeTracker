@@ -68,14 +68,24 @@ String? _enhance(String path) {
   return dst;
 }
 
-/// Google's document scanner (free, on the phone): it finds the receipt's edges, crops it
-/// out of the background, straightens it, and lets a long receipt be scanned in parts. Or a
-/// photo from the gallery.
+/// The phone's camera app (best for a long receipt: it reads the photo as it is), Google's
+/// document scanner (free, on the phone: it crops and straightens a flat page, but bends a
+/// curled receipt), or the gallery.
 class ScannerPhotoSource implements PhotoSource {
   final _picker = ImagePicker();
 
   @override
-  Future<List<String>> take() async {
+  Future<List<String>> get(PhotoFrom from) async => switch (from) {
+    PhotoFrom.scanner => _scan(),
+    PhotoFrom.camera => _pick(ImageSource.camera),
+    PhotoFrom.gallery => _pick(ImageSource.gallery),
+  };
+
+  Future<List<String>> _pick(ImageSource source) async => [
+    ?(await _picker.pickImage(source: source, requestFullMetadata: false))?.path,
+  ];
+
+  Future<List<String>> _scan() async {
     final scanner = DocumentScanner(
       options: DocumentScannerOptions(
         pageLimit: maxPages,
@@ -93,11 +103,6 @@ class ScannerPhotoSource implements PhotoSource {
       await scanner.close();
     }
   }
-
-  @override
-  Future<List<String>> pick() async => [
-    ?(await _picker.pickImage(source: ImageSource.gallery, requestFullMetadata: false))?.path,
-  ];
 
   /// The service reads up to 3 photos of one receipt.
   static const maxPages = 3;

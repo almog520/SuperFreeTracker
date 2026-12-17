@@ -34,11 +34,11 @@ String lineName(BuildContext context, ReceiptLine line) {
 class ReceiptPanel extends StatelessWidget {
   const ReceiptPanel({super.key});
 
-  Future<void> _scan(BuildContext context, {required bool camera}) async {
+  Future<void> _scan(BuildContext context, PhotoFrom from) async {
     final tools = context.read<ReceiptTools>();
     List<String> paths;
     try {
-      paths = camera ? await tools.photos.take() : await tools.photos.pick();
+      paths = await tools.photos.get(from);
     } catch (_) {
       if (context.mounted) {
         ScaffoldMessenger.of(context)
@@ -88,15 +88,22 @@ class ReceiptPanel extends StatelessWidget {
         PrimaryButton(
           key: const Key('receipt-camera'),
           label: l.takePhoto,
+          icon: Icons.photo_camera_outlined,
+          onPressed: () => _scan(context, PhotoFrom.camera),
+        ),
+        const SizedBox(height: Space.md),
+        SecondaryButton(
+          key: const Key('receipt-scan'),
+          label: l.scanDocument,
           icon: Icons.document_scanner_outlined,
-          onPressed: () => _scan(context, camera: true),
+          onPressed: () => _scan(context, PhotoFrom.scanner),
         ),
         const SizedBox(height: Space.md),
         SecondaryButton(
           key: const Key('receipt-gallery'),
           label: l.chooseFromGallery,
           icon: Icons.photo_library_outlined,
-          onPressed: () => _scan(context, camera: false),
+          onPressed: () => _scan(context, PhotoFrom.gallery),
         ),
         const SizedBox(height: Space.lg),
         _Note(icon: Icons.lightbulb_outline, text: l.receiptTips),
@@ -427,7 +434,7 @@ class _AddPhoto extends StatelessWidget {
   Future<void> _add(BuildContext context) async {
     final l = L10n.of(context);
     final photos = context.read<ReceiptTools>().photos;
-    final camera = await showModalBottomSheet<bool>(
+    final from = await showModalBottomSheet<PhotoFrom>(
       context: context,
       showDragHandle: true,
       builder: (c) => SafeArea(
@@ -436,24 +443,30 @@ class _AddPhoto extends StatelessWidget {
           children: [
             ListTile(
               key: const Key('add-photo-camera'),
-              leading: const Icon(Icons.document_scanner_outlined),
+              leading: const Icon(Icons.photo_camera_outlined),
               title: Text(l.takePhoto),
-              onTap: () => Navigator.of(c).pop(true),
+              onTap: () => Navigator.of(c).pop(PhotoFrom.camera),
+            ),
+            ListTile(
+              key: const Key('add-photo-scan'),
+              leading: const Icon(Icons.document_scanner_outlined),
+              title: Text(l.scanDocument),
+              onTap: () => Navigator.of(c).pop(PhotoFrom.scanner),
             ),
             ListTile(
               key: const Key('add-photo-gallery'),
               leading: const Icon(Icons.photo_library_outlined),
               title: Text(l.chooseFromGallery),
-              onTap: () => Navigator.of(c).pop(false),
+              onTap: () => Navigator.of(c).pop(PhotoFrom.gallery),
             ),
           ],
         ),
       ),
     );
-    if (camera == null) return;
+    if (from == null) return;
     List<String> paths;
     try {
-      paths = camera ? await photos.take() : await photos.pick();
+      paths = await photos.get(from);
     } catch (_) {
       paths = const [];
     }
