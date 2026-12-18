@@ -1,6 +1,6 @@
 # Data checks
 
-Generated 2026-12-18T05:52+00:00 for 2026-12-18 (Israel) by `backend/scripts/check_data.py`. Limits are in `backend/src/sft/checks.py`.
+Generated 2026-12-18T11:25+00:00 for 2026-12-18 (Israel) by `backend/scripts/check_data.py`. Limits are in `backend/src/sft/checks.py`.
 
 **0 errors, 26 warnings.**
 
@@ -10,7 +10,7 @@ Generated 2026-12-18T05:52+00:00 for 2026-12-18 (Israel) by `backend/scripts/che
 | Rami Levy | 2026-12-18 | 0 | 1 |
 | Victory | 2026-12-17 | 0 | 1 |
 | Yochananof | 2026-12-18 | 0 | 1 |
-| Osher Ad | 2026-12-17 | 0 | 0 |
+| Osher Ad | 2026-12-18 | 0 | 0 |
 | Yeinot Bitan / Carrefour | 2026-12-17 | 0 | 3 |
 | Hatzi Hinam | 2026-12-17 | 0 | 0 |
 | Tiv Taam | 2026-12-18 | 0 | 0 |
@@ -45,7 +45,7 @@ Generated 2026-12-18T05:52+00:00 for 2026-12-18 (Israel) by `backend/scripts/che
 - **Super Bareket**: 1 active branches have no location, so they may be in the area unseen
 - **Keshet Teamim**: 1 in-area branches have never published a price file
 - **Keshet Teamim**: 1 branches without prices from the last 2 days: 91 (never)
-- **Keshet Teamim**: 1,867 of 73,057 current prices are below ₪0.10 or above ₪3,000
+- **Keshet Teamim**: 1,867 of 73,056 current prices are below ₪0.10 or above ₪3,000
 - **Keshet Teamim**: 1 of 6 branches have no promotions from the last 2 days
 - **Keshet Teamim**: 7 active branches have no location, so they may be in the area unseen
 - **Good Pharm**: 64 of 55,314 current prices are below ₪0.10 or above ₪3,000
