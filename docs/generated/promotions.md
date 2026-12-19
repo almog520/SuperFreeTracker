@@ -1,27 +1,27 @@
 # Promotion load
 
-Generated 2026-12-19T05:41+00:00 by `backend/scripts/load_promos.py`.
+Generated 2026-12-19T10:38+00:00 by `backend/scripts/load_promos.py`.
 
-Database: 40,789 promotions, 184,744 promotion items, 265,976 branch links, 288 MB. Removed 716 ended promotions.
+Database: 40,789 promotions, 184,745 promotion items, 265,976 branch links, 288 MB. Removed 0 ended promotions.
 
 | Chain | Branches loaded | File date(s) | Promotions | Priced | Club only | Items written | Unknown items | Errors | Seconds |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Shufersal | 82/82 | 2026-12-19 | 85,496 | 78,242 | 250 | 35 | 0 | 0 | 214 |
-| Rami Levy | 14/14 | 2026-12-19 | 19,955 | 16,072 | 116 | 17 | 8,863 | 0 | 62 |
-| Victory | 15/15 | 2026-12-18 | 14,924 | 14,814 | 50 | 6,773 | 442 | 0 | 38 |
-| Yochananof | 0/7 |  | 0 | 0 | 0 | 0 | 0 | 7 | 2 |
-| Osher Ad | 0/3 |  | 0 | 0 | 0 | 0 | 0 | 3 | 3 |
-| Yeinot Bitan / Carrefour | 28/28 | 2026-12-18 | 49,422 | 46,189 | 1,402 | 93 | 80,034 | 0 | 75 |
-| Hatzi Hinam | 8/8 | 2026-12-18 | 7,930 | 7,869 | 0 | 16 | 29,204 | 0 | 19 |
-| Tiv Taam | 0/24 |  | 0 | 0 | 0 | 0 | 0 | 24 | 3 |
-| Super Sapir (incl. Neto Hischon) | 7/7 | 2026-12-19 | 2,257 | 2,257 | 0 | 270 | 0 | 0 | 17 |
-| Fresh Market / Super Dosh | 0/31 |  | 0 | 0 | 0 | 0 | 0 | 31 | 3 |
-| Super Yuda | 0/17 |  | 0 | 0 | 0 | 0 | 0 | 17 | 2 |
-| City Market | 10/12 | 2026-12-19 | 1,027 | 1,027 | 0 | 29 | 0 | 2 | 22 |
-| Super Bareket | 6/6 | 2026-12-19 | 4,187 | 4,184 | 0 | 15 | 0 | 0 | 15 |
-| Keshet Teamim | 1/6 | 2026-12-19 | 1,892 | 1,690 | 0 | 0 | 638 | 5 | 13 |
-| Good Pharm | 17/17 | 2026-12-19 | 6,097 | 5,833 | 0 | 14 | 0 | 0 | 39 |
-| Super-Pharm | 10/10 | 2026-12-18 | 7,873 | 7,582 | 171 | 563 | 72 | 0 | 43 |
+| Shufersal | 82/82 | 2026-12-19 | 85,496 | 78,242 | 250 | 6 | 0 | 0 | 308 |
+| Rami Levy | 14/14 | 2026-12-19 | 19,955 | 16,072 | 116 | 20 | 8,863 | 0 | 174 |
+| Victory | 15/15 | 2026-12-18 | 14,924 | 14,814 | 50 | 6,763 | 442 | 0 | 57 |
+| Yochananof | 0/7 |  | 0 | 0 | 0 | 0 | 0 | 7 | 4 |
+| Osher Ad | 3/3 | 2026-12-19 | 2,448 | 2,445 | 0 | 1 | 1,298 | 0 | 16 |
+| Yeinot Bitan / Carrefour | 28/28 | 2026-12-18 | 49,422 | 46,189 | 1,402 | 6 | 80,034 | 0 | 118 |
+| Hatzi Hinam | 8/8 | 2026-12-18 | 7,930 | 7,869 | 0 | 0 | 29,204 | 0 | 30 |
+| Tiv Taam | 0/24 |  | 0 | 0 | 0 | 0 | 0 | 24 | 10 |
+| Super Sapir (incl. Neto Hischon) | 7/7 | 2026-12-19 | 2,257 | 2,257 | 0 | 12 | 0 | 0 | 27 |
+| Fresh Market / Super Dosh | 0/31 |  | 0 | 0 | 0 | 0 | 0 | 31 | 7 |
+| Super Yuda | 0/17 |  | 0 | 0 | 0 | 0 | 0 | 17 | 11 |
+| City Market | 10/12 | 2026-12-19 | 1,027 | 1,027 | 0 | 0 | 0 | 2 | 35 |
+| Super Bareket | 6/6 | 2026-12-19 | 4,187 | 4,184 | 0 | 0 | 0 | 0 | 23 |
+| Keshet Teamim | 1/6 | 2026-12-19 | 1,892 | 1,690 | 0 | 0 | 638 | 5 | 22 |
+| Good Pharm | 17/17 | 2026-12-19 | 6,097 | 5,833 | 0 | 0 | 0 | 0 | 61 |
+| Super-Pharm | 10/10 | 2026-12-18 | 7,873 | 7,582 | 171 | 214 | 72 | 0 | 72 |
 
 Promotions are counted per branch (a chain-wide deal counts once per branch). Unknown items are promotion items with no price at any branch yet; they are skipped. Items written: promotion items new or changed since the last load.
 
@@ -73,6 +73,7 @@ Items with a deal cheaper than the regular price, for any shopper and for a shop
 
 - **Rami Levy**: `00000059092513`, `07290019621225`, `07290116059846`, `07290120091634`, `07290122884357`
 - **Victory**: `07290002974239`, `07290019393634`, `07290019393665`, `victory:25675120037`, `victory:3405204`
+- **Osher Ad**: `00000072992357`, `06112017100384`, `07290020030252`, `07290118379133`, `07297619005004`
 - **Yeinot Bitan / Carrefour**: `00000059092513`, `03609231792615`, `03664944329558`, `07290020657039`, `07296021145193`
 - **Hatzi Hinam**: `00612477571763`, `07297010046569`, `07297449935250`, `07297449950949`, `07297449981189`
 - **Keshet Teamim**: `00000090076527`, `04810206007002`, `06258850032465`, `07290015381116`, `07742230478893`
@@ -87,9 +88,6 @@ Items with a deal cheaper than the regular price, for any shopper and for a shop
 - **Yochananof**: yochananof branch 32: no PromoFull file listed
 - **Yochananof**: yochananof branch 35: no PromoFull file listed
 - **Yochananof**: yochananof branch 73: no PromoFull file listed
-- **Osher Ad**: osher-ad branch 24: no PromoFull file listed
-- **Osher Ad**: osher-ad branch 25: no PromoFull file listed
-- **Osher Ad**: osher-ad branch 32: no PromoFull file listed
 - **Tiv Taam**: tiv-taam branch 14: no PromoFull file listed
 - **Tiv Taam**: tiv-taam branch 156: no PromoFull file listed
 - **Tiv Taam**: tiv-taam branch 20: no PromoFull file listed
@@ -140,4 +138,7 @@ Items with a deal cheaper than the regular price, for any shopper and for a shop
 - **Fresh Market / Super Dosh**: fresh-market branch 36: no PromoFull file listed
 - **Fresh Market / Super Dosh**: fresh-market branch 37: no PromoFull file listed
 - **Fresh Market / Super Dosh**: fresh-market branch 39: no PromoFull file listed
-- … and 29 more
+- **Fresh Market / Super Dosh**: fresh-market branch 40: no PromoFull file listed
+- **Fresh Market / Super Dosh**: fresh-market branch 41: no PromoFull file listed
+- **Fresh Market / Super Dosh**: fresh-market branch 46: no PromoFull file listed
+- … and 26 more
