@@ -556,4 +556,30 @@ def resolve(lines: list[Line], known: dict[str, dict]) -> list[dict]:
         d.pop("candidates", None)
         d.pop("reads", None)
         out.append(d)
+    _fill_missing_amounts(out)
     return out
+
+
+def _fill_missing_amounts(out: list[dict]) -> None:
+    """An item whose amount OCR could not read (faint print) takes the amount of the same
+    item on a neighbouring line (a product bought twice is printed twice), else the store's
+    shelf price that day. Either way it is marked as estimated, for the user to check."""
+    for i, d in enumerate(out):
+        if d["kind"] != "item" or d.get("amount") is not None or d.get("weight") is not None:
+            continue
+        twins = [
+            n
+            for n in out[max(0, i - 3) : i + 4]
+            if n is not d
+            and n["kind"] == "item"
+            and n.get("code") == d.get("code")
+            and n.get("amount") is not None
+            and n.get("weight") is None
+        ]
+        if twins:
+            d["amount"] = twins[0]["amount"]
+        elif d.get("price") is not None:
+            d["amount"] = d["price"]
+        else:
+            continue
+        d["estimated"] = True

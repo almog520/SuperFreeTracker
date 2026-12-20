@@ -188,6 +188,8 @@ def read(body: ReceiptScan, conn, now: date) -> dict:
                 "product_id": d.get("product_id"),
                 "name": d.get("product"),
                 "amount": _agorot(d.get("amount")),
+                # the amount was not read but filled in (a repeated item or the shelf price)
+                "estimated": d.get("estimated", False),
                 "weight_kg": d.get("weight"),
                 "unit_price": _agorot(d.get("unit_price")),
                 "shelf_price": _agorot(d.get("price")),

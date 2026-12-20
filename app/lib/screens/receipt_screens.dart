@@ -385,6 +385,14 @@ class _ReviewList extends StatelessWidget {
             ],
           ),
         ),
+        if (r.toCheck > 0) ...[
+          const SizedBox(height: Space.md),
+          _WarningNote(
+            key: const Key('check-note'),
+            icon: Icons.price_change_outlined,
+            text: l.receiptCheckPrices(r.toCheck),
+          ),
+        ],
         if (r.unmatched > 0) ...[
           const SizedBox(height: Space.md),
           Container(
@@ -572,6 +580,36 @@ class _TotalRow extends StatelessWidget {
 }
 
 /// One line of a receipt. With [showMatch], says whether the product and price were found.
+/// A highlighted note above the receipt's lines.
+class _WarningNote extends StatelessWidget {
+  const _WarningNote({super.key, required this.icon, required this.text});
+
+  final IconData icon;
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    final on = context.sft.onWarningContainer;
+    return Container(
+      padding: const EdgeInsets.all(Space.md),
+      decoration: BoxDecoration(
+        color: context.sft.warningContainer,
+        borderRadius: BorderRadius.circular(Corner.md),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(icon, color: on),
+          const SizedBox(width: Space.sm),
+          Expanded(
+            child: Text(text, style: context.text.bodyMedium?.copyWith(color: on)),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
 class ReceiptLineTile extends StatelessWidget {
   const ReceiptLineTile({super.key, required this.line, this.showMatch = false, this.onTap});
 
@@ -613,6 +651,7 @@ class ReceiptLineTile extends StatelessWidget {
       );
     }
     final details = <String>[
+      if (showMatch && line.checkAmount) l.lineCheckPrice,
       if (line.weightKg != null && line.unitPrice != null)
         l.weighed(_kg(line.weightKg!), formatPrice(context, line.unitPrice!)),
       if (showMatch)
@@ -626,6 +665,7 @@ class ReceiptLineTile extends StatelessWidget {
         },
     ].where((s) => s.isNotEmpty).join(' · ');
     final (icon, color) = switch (line.match) {
+      _ when line.checkAmount => (Icons.price_change_outlined, context.sft.warning),
       _ when line.productId == null => (Icons.help_outline, context.sft.warning),
       LineMatch.price => (Icons.check_circle, context.sft.saving),
       _ => (Icons.check_circle_outline, context.colors.primary),

@@ -166,6 +166,8 @@
   "lineMatchPrice": "זהה למחיר על המדף",
   "lineMatchProduct": "מחיר על המדף {price}",
   "lineMatchNone": "לא זוהה",
+  "lineCheckPrice": "המחיר לא ברור בצילום: בדקו אותו",
+  "receiptCheckPrices": "{count, plural, =1{מחיר אחד לא היה ברור בצילום} other{{count} מחירים לא היו ברורים בצילום}}. כשאפשר, הם מולאו מאותו פריט או ממחיר החנות: הקישו כדי לבדוק.",
   "discount": "הנחה",
   "unknownItem": "פריט {code}",
   "unknownItemNoCode": "פריט לא מזוהה",

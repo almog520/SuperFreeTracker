@@ -81,6 +81,7 @@ class ReceiptLine {
     this.match,
     this.options = const [],
     this.qty,
+    this.checkAmount = false,
   });
 
   factory ReceiptLine.fromJson(Map<String, dynamic> j) => ReceiptLine(
@@ -100,6 +101,9 @@ class ReceiptLine {
     },
     options: [for (final o in (j['options'] as List? ?? const [])) ReceiptOption.fromJson(o)],
     qty: (j['qty'] as num?)?.toDouble(),
+    // the amount wasn't readable: filled in by the service (a repeated item, the shelf
+    // price) or not at all
+    checkAmount: j['amount'] == null || j['estimated'] == true,
   );
 
   final String kind;
@@ -113,6 +117,9 @@ class ReceiptLine {
   final LineMatch? match;
   final List<ReceiptOption> options;
   final double? qty;
+
+  /// The amount couldn't be read on the photo: the user should check it.
+  final bool checkAmount;
 
   bool get isDiscount => kind == 'discount';
 
@@ -129,6 +136,7 @@ class ReceiptLine {
     match: LineMatch.product,
     options: options,
     qty: qty,
+    checkAmount: checkAmount,
   );
 
   ReceiptLine withAmount(int value) => ReceiptLine(

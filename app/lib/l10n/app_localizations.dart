@@ -1083,6 +1083,18 @@ abstract class L10n {
   /// **'Not recognized'**
   String get lineMatchNone;
 
+  /// No description provided for @lineCheckPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Price not clear in the photo: check it'**
+  String get lineCheckPrice;
+
+  /// No description provided for @receiptCheckPrices.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 price wasn\'t clear in the photo} other{{count} prices weren\'t clear in the photo}}. They\'re filled in from the same item or the store\'s price where possible: tap to check.'**
+  String receiptCheckPrices(int count);
+
   /// No description provided for @discount.
   ///
   /// In en, this message translates to:

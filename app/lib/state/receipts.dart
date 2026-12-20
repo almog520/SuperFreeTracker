@@ -69,6 +69,9 @@ class ReceiptReview extends ChangeNotifier {
 
   int get unmatched => _lines.where((l) => !l.isDiscount && l.productId == null).length;
 
+  /// Lines whose amount couldn't be read on the photo.
+  int get toCheck => _lines.where((l) => l.checkAmount).length;
+
   /// How many photos of this receipt were read.
   int get photos => _photos.length;
 

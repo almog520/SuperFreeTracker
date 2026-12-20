@@ -117,6 +117,54 @@ void main() {
       expect(find.text(en.receiptTotalOff('₪30.11', '₪29.11')), findsOneWidget);
     });
 
+    testWidgets('a price that was not clear in the photo is flagged until it is checked', (
+      tester,
+    ) async {
+      final api = FakeReceiptApi();
+      api.scan = (_) {
+        final s = sampleScan();
+        return ReceiptScan(
+          date: s.date,
+          datePrinted: s.datePrinted,
+          time: s.time,
+          total: s.total,
+          store: s.store,
+          stores: s.stores,
+          lines: [
+            ReceiptLine.fromJson({
+              'kind': 'item',
+              'amount': 690,
+              'estimated': true,
+              'code': '7290000000015',
+              'product_id': 1,
+              'name': 'חלב 3% 1 ליטר',
+              'shelf_price': 690,
+              'match': 'price',
+            }),
+            ...s.lines.skip(1),
+          ],
+        );
+      };
+      await pumpApp(
+        tester,
+        auth: FakeAuth(saved: true),
+        receipts: fakeReceipts(api: api),
+      );
+      await openReceipts(tester, en);
+      await scanOne(tester);
+      expect(find.byKey(const Key('check-note')), findsOneWidget);
+      expect(find.text(en.receiptCheckPrices(1)), findsOneWidget);
+      expect(find.textContaining(en.lineCheckPrice), findsOneWidget);
+
+      await editLine(tester, 0);
+      await tester.enterText(find.byKey(const Key('line-amount')), '6.90');
+      await tester.ensureVisible(find.byKey(const Key('line-done')));
+      await tester.tap(find.byKey(const Key('line-done')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('check-note')), findsNothing);
+      expect(find.textContaining(en.lineCheckPrice), findsNothing);
+    });
+
     testWidgets('removing a line can be undone', (tester) async {
       await pumpApp(tester, auth: FakeAuth(saved: true), receipts: fakeReceipts());
       await openReceipts(tester, en);

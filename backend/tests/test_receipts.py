@@ -306,3 +306,22 @@ def test_a_missed_total_row_does_not_take_the_amount_before_vat():
     passes = [one]
     slots = line_up(passes, code_column(passes))
     assert find_total(slots, build_lines(slots)) == 118.00
+
+
+def test_a_price_not_read_is_filled_from_the_same_item_or_the_shelf_price():
+    """Faint print: the first two of three identical items lost their amount."""
+    coin = "7290016408980"
+    lines = [
+        Line("item", 100, coin, True, {coin: 1}, None, candidates=[coin]),
+        Line("item", 130, coin, True, {coin: 1}, None, candidates=[coin]),
+        Line("item", 160, coin, True, {coin: 1}, 4.90, candidates=[coin]),
+        Line("item", 190, "7290000051352", True, {}, None, candidates=["7290000051352"]),
+        Line("item", 220, "7290004131074", True, {}, None, candidates=["7290004131074"]),
+    ]
+    known = {
+        coin: {"name": "coins", "price": 5.50},
+        "7290000051352": {"name": "milk", "price": 6.90},
+        "7290004131074": {"name": "bread", "price": None},
+    }
+    got = [(d.get("amount"), d.get("estimated", False)) for d in resolve(lines, known)]
+    assert got == [(4.90, True), (4.90, True), (4.90, False), (6.90, True), (None, False)]

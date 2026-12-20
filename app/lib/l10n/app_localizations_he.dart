@@ -584,6 +584,20 @@ class L10nHe extends L10n {
   String get lineMatchNone => 'לא זוהה';
 
   @override
+  String get lineCheckPrice => 'המחיר לא ברור בצילום: בדקו אותו';
+
+  @override
+  String receiptCheckPrices(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count מחירים לא היו ברורים בצילום',
+      one: 'מחיר אחד לא היה ברור בצילום',
+    );
+    return '$_temp0. כשאפשר, הם מולאו מאותו פריט או ממחיר החנות: הקישו כדי לבדוק.';
+  }
+
+  @override
   String get discount => 'הנחה';
 
   @override

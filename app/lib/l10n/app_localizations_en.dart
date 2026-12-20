@@ -593,6 +593,20 @@ class L10nEn extends L10n {
   String get lineMatchNone => 'Not recognized';
 
   @override
+  String get lineCheckPrice => 'Price not clear in the photo: check it';
+
+  @override
+  String receiptCheckPrices(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count prices weren\'t clear in the photo',
+      one: '1 price wasn\'t clear in the photo',
+    );
+    return '$_temp0. They\'re filled in from the same item or the store\'s price where possible: tap to check.';
+  }
+
+  @override
   String get discount => 'Discount';
 
   @override
