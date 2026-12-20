@@ -1,27 +1,27 @@
 # Promotion load
 
-Generated 2026-12-20T05:38+00:00 by `backend/scripts/load_promos.py`.
+Generated 2026-12-20T10:52+00:00 by `backend/scripts/load_promos.py`.
 
-Database: 40,807 promotions, 183,367 promotion items, 265,464 branch links, 288 MB. Removed 77 ended promotions.
+Database: 40,809 promotions, 183,424 promotion items, 265,730 branch links, 289 MB. Removed 0 ended promotions.
 
 | Chain | Branches loaded | File date(s) | Promotions | Priced | Club only | Items written | Unknown items | Errors | Seconds |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Shufersal | 82/82 | 2026-12-20 | 85,401 | 78,156 | 178 | 118 | 0 | 0 | 270 |
-| Rami Levy | 12/14 | 2026-12-20 | 17,902 | 14,535 | 116 | 27 | 8,164 | 2 | 74 |
-| Victory | 15/15 | 2026-12-19 | 14,938 | 14,828 | 50 | 6,773 | 437 | 0 | 48 |
-| Yochananof | 0/7 |  | 0 | 0 | 0 | 0 | 0 | 7 | 3 |
-| Osher Ad | 0/3 |  | 0 | 0 | 0 | 0 | 0 | 3 | 3 |
-| Yeinot Bitan / Carrefour | 24/28 | 2026-12-19 | 42,334 | 39,562 | 1,212 | 18 | 68,429 | 1 | 83 |
-| Hatzi Hinam | 8/8 | 2026-12-19 | 7,931 | 7,870 | 0 | 14 | 29,095 | 0 | 25 |
-| Tiv Taam | 0/24 |  | 0 | 0 | 0 | 0 | 0 | 24 | 3 |
-| Super Sapir (incl. Neto Hischon) | 7/7 | 2026-12-20 | 2,216 | 2,216 | 0 | 107 | 0 | 0 | 23 |
-| Fresh Market / Super Dosh | 0/31 |  | 0 | 0 | 0 | 0 | 0 | 31 | 3 |
-| Super Yuda | 0/17 |  | 0 | 0 | 0 | 0 | 0 | 17 | 3 |
-| City Market | 10/12 | 2026-12-20 | 904 | 904 | 0 | 5 | 0 | 2 | 30 |
-| Super Bareket | 6/6 | 2026-12-20 | 4,171 | 4,168 | 0 | 0 | 0 | 0 | 20 |
-| Keshet Teamim | 1/6 | 2026-12-20 | 1,891 | 1,689 | 0 | 0 | 638 | 5 | 14 |
-| Good Pharm | 17/17 | 2026-12-20 | 6,050 | 5,787 | 0 | 1 | 0 | 0 | 52 |
-| Super-Pharm | 10/10 | 2026-12-19 | 7,892 | 7,600 | 171 | 432 | 72 | 0 | 52 |
+| Shufersal | 83/83 | 2026-12-20 | 85,667 | 78,390 | 181 | 63 | 0 | 0 | 307 |
+| Rami Levy | 0/14 |  | 0 | 0 | 0 | 0 | 0 | 1 | 94 |
+| Victory | 15/15 | 2026-12-19 | 14,938 | 14,828 | 50 | 6,757 | 437 | 0 | 54 |
+| Yochananof | 0/7 |  | 0 | 0 | 0 | 0 | 0 | 1 | 94 |
+| Osher Ad | 0/3 |  | 0 | 0 | 0 | 0 | 0 | 1 | 94 |
+| Yeinot Bitan / Carrefour | 24/28 | 2026-12-19 | 42,334 | 39,562 | 1,212 | 6 | 68,429 | 1 | 96 |
+| Hatzi Hinam | 8/8 | 2026-12-19 | 7,931 | 7,870 | 0 | 0 | 29,095 | 0 | 28 |
+| Tiv Taam | 0/24 |  | 0 | 0 | 0 | 0 | 0 | 1 | 94 |
+| Super Sapir (incl. Neto Hischon) | 7/7 | 2026-12-20 | 2,216 | 2,216 | 0 | 12 | 0 | 0 | 26 |
+| Fresh Market / Super Dosh | 0/31 |  | 0 | 0 | 0 | 0 | 0 | 1 | 94 |
+| Super Yuda | 0/17 |  | 0 | 0 | 0 | 0 | 0 | 1 | 94 |
+| City Market | 10/12 | 2026-12-20 | 904 | 904 | 0 | 0 | 0 | 2 | 33 |
+| Super Bareket | 6/6 | 2026-12-20 | 4,171 | 4,168 | 0 | 0 | 0 | 0 | 22 |
+| Keshet Teamim | 0/6 |  | 0 | 0 | 0 | 0 | 0 | 1 | 94 |
+| Good Pharm | 17/17 | 2026-12-20 | 6,050 | 5,787 | 0 | 0 | 0 | 0 | 56 |
+| Super-Pharm | 10/10 | 2026-12-19 | 7,892 | 7,600 | 171 | 213 | 72 | 0 | 66 |
 
 Promotions are counted per branch (a chain-wide deal counts once per branch). Unknown items are promotion items with no price at any branch yet; they are skipped. Items written: promotion items new or changed since the last load.
 
@@ -71,73 +71,20 @@ Items with a deal cheaper than the regular price, for any shopper and for a shop
 
 ## Sample unknown item keys (one branch per chain)
 
-- **Rami Levy**: `00000059092513`, `07290019621225`, `07290116059853`, `07290120093980`, `07290122884364`
 - **Victory**: `07290002974239`, `07290019393641`, `07290019926948`, `victory:25675120044`, `victory:76840100125`
 - **Yeinot Bitan / Carrefour**: `00000059092513`, `03609231257725`, `03664944362555`, `07290100850909`, `07296021145209`
 - **Hatzi Hinam**: `00612477571763`, `07297010046613`, `07297449935298`, `07297449950963`, `07297449981196`
-- **Keshet Teamim**: `00000090076527`, `04810206007002`, `06258850032465`, `07290015381116`, `07742230478893`
 - **Super-Pharm**: `00810023678663`, `00810023678670`, `08809543253360`, `08809543253377`, `08809543253506`
 
 ## Errors
 
-- **Rami Levy**: rami-levy branch 731: no PromoFull file listed
-- **Rami Levy**: rami-levy branch 735: no PromoFull file listed
-- **Yochananof**: yochananof branch 15: no PromoFull file listed
-- **Yochananof**: yochananof branch 19: no PromoFull file listed
-- **Yochananof**: yochananof branch 25: no PromoFull file listed
-- **Yochananof**: yochananof branch 29: no PromoFull file listed
-- **Yochananof**: yochananof branch 32: no PromoFull file listed
-- **Yochananof**: yochananof branch 35: no PromoFull file listed
-- **Yochananof**: yochananof branch 73: no PromoFull file listed
-- **Osher Ad**: osher-ad branch 24: no PromoFull file listed
-- **Osher Ad**: osher-ad branch 25: no PromoFull file listed
-- **Osher Ad**: osher-ad branch 32: no PromoFull file listed
+- **Rami Levy**: chain failed: PortalError: GET https://url.publishedprices.co.il/login failed after 3 attempts: timed out
+- **Yochananof**: chain failed: PortalError: GET https://url.publishedprices.co.il/login failed after 3 attempts: timed out
+- **Osher Ad**: chain failed: PortalError: GET https://url.publishedprices.co.il/login failed after 3 attempts: timed out
 - **Yeinot Bitan / Carrefour**: yeinot-bitan: 4 branches not in the Kaggle promo file (408, 426, 63, 752)
-- **Tiv Taam**: tiv-taam branch 14: no PromoFull file listed
-- **Tiv Taam**: tiv-taam branch 156: no PromoFull file listed
-- **Tiv Taam**: tiv-taam branch 20: no PromoFull file listed
-- **Tiv Taam**: tiv-taam branch 514: no PromoFull file listed
-- **Tiv Taam**: tiv-taam branch 519: no PromoFull file listed
-- **Tiv Taam**: tiv-taam branch 57: no PromoFull file listed
-- **Tiv Taam**: tiv-taam branch 58: no PromoFull file listed
-- **Tiv Taam**: tiv-taam branch 59: no PromoFull file listed
-- **Tiv Taam**: tiv-taam branch 6: no PromoFull file listed
-- **Tiv Taam**: tiv-taam branch 61: no PromoFull file listed
-- **Tiv Taam**: tiv-taam branch 63: no PromoFull file listed
-- **Tiv Taam**: tiv-taam branch 68: no PromoFull file listed
-- **Tiv Taam**: tiv-taam branch 70: no PromoFull file listed
-- **Tiv Taam**: tiv-taam branch 71: no PromoFull file listed
-- **Tiv Taam**: tiv-taam branch 73: no PromoFull file listed
-- **Tiv Taam**: tiv-taam branch 74: no PromoFull file listed
-- **Tiv Taam**: tiv-taam branch 75: no PromoFull file listed
-- **Tiv Taam**: tiv-taam branch 79: no PromoFull file listed
-- **Tiv Taam**: tiv-taam branch 80: no PromoFull file listed
-- **Tiv Taam**: tiv-taam branch 82: no PromoFull file listed
-- **Tiv Taam**: tiv-taam branch 88: no PromoFull file listed
-- **Tiv Taam**: tiv-taam branch 89: no PromoFull file listed
-- **Tiv Taam**: tiv-taam branch 91: no PromoFull file listed
-- **Tiv Taam**: tiv-taam branch 96: no PromoFull file listed
-- **Fresh Market / Super Dosh**: fresh-market branch 10: no PromoFull file listed
-- **Fresh Market / Super Dosh**: fresh-market branch 23: no PromoFull file listed
-- **Fresh Market / Super Dosh**: fresh-market branch 300: no PromoFull file listed
-- **Fresh Market / Super Dosh**: fresh-market branch 301: no PromoFull file listed
-- **Fresh Market / Super Dosh**: fresh-market branch 302: no PromoFull file listed
-- **Fresh Market / Super Dosh**: fresh-market branch 304: no PromoFull file listed
-- **Fresh Market / Super Dosh**: fresh-market branch 306: no PromoFull file listed
-- **Fresh Market / Super Dosh**: fresh-market branch 309: no PromoFull file listed
-- **Fresh Market / Super Dosh**: fresh-market branch 311: no PromoFull file listed
-- **Fresh Market / Super Dosh**: fresh-market branch 312: no PromoFull file listed
-- **Fresh Market / Super Dosh**: fresh-market branch 313: no PromoFull file listed
-- **Fresh Market / Super Dosh**: fresh-market branch 314: no PromoFull file listed
-- **Fresh Market / Super Dosh**: fresh-market branch 315: no PromoFull file listed
-- **Fresh Market / Super Dosh**: fresh-market branch 316: no PromoFull file listed
-- **Fresh Market / Super Dosh**: fresh-market branch 318: no PromoFull file listed
-- **Fresh Market / Super Dosh**: fresh-market branch 319: no PromoFull file listed
-- **Fresh Market / Super Dosh**: fresh-market branch 323: no PromoFull file listed
-- **Fresh Market / Super Dosh**: fresh-market branch 324: no PromoFull file listed
-- **Fresh Market / Super Dosh**: fresh-market branch 327: no PromoFull file listed
-- **Fresh Market / Super Dosh**: fresh-market branch 328: no PromoFull file listed
-- **Fresh Market / Super Dosh**: fresh-market branch 330: no PromoFull file listed
-- **Fresh Market / Super Dosh**: fresh-market branch 346: no PromoFull file listed
-- **Fresh Market / Super Dosh**: fresh-market branch 35: no PromoFull file listed
-- … and 32 more
+- **Tiv Taam**: chain failed: PortalError: GET https://url.publishedprices.co.il/login failed after 3 attempts: timed out
+- **Fresh Market / Super Dosh**: chain failed: PortalError: GET https://url.publishedprices.co.il/login failed after 3 attempts: timed out
+- **Super Yuda**: chain failed: PortalError: GET https://url.publishedprices.co.il/login failed after 3 attempts: timed out
+- **City Market**: city-market branch 18: no PromoFull file listed
+- **City Market**: city-market branch 6: no PromoFull file listed
+- **Keshet Teamim**: chain failed: PortalError: GET https://url.publishedprices.co.il/login failed after 3 attempts: timed out
