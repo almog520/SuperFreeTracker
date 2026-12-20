@@ -1,6 +1,6 @@
 # Data checks
 
-Generated 2026-12-20T05:39+00:00 for 2026-12-20 (Israel) by `backend/scripts/check_data.py`. Limits are in `backend/src/sft/checks.py`.
+Generated 2026-12-20T10:53+00:00 for 2026-12-20 (Israel) by `backend/scripts/check_data.py`. Limits are in `backend/src/sft/checks.py`.
 
 **0 errors, 26 warnings.**
 
@@ -50,4 +50,4 @@ Generated 2026-12-20T05:39+00:00 for 2026-12-20 (Israel) by `backend/scripts/che
 - **Keshet Teamim**: 7 active branches have no location, so they may be in the area unseen
 - **Good Pharm**: 68 of 55,275 current prices are below ₪0.10 or above ₪3,000
 - **Good Pharm**: 17 active branches have no location, so they may be in the area unseen
-- **Super-Pharm**: 3 active branches have no location, so they may be in the area unseen
+- **Super-Pharm**: 2 active branches have no location, so they may be in the area unseen
