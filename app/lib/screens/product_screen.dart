@@ -164,11 +164,14 @@ class PriceChart extends StatelessWidget {
   final PriceHistory history;
   final DateTime? today;
 
+  /// Today's date; tests fix it so screenshots don't change with the calendar.
+  static DateTime Function() clock = DateTime.now;
+
   @override
   Widget build(BuildContext context) {
     final periods = [...history.periods]..sort((a, b) => a.from.compareTo(b.from));
     final start = periods.first.from;
-    final end = today ?? DateUtils.dateOnly(DateTime.now());
+    final end = today ?? DateUtils.dateOnly(clock());
     double x(DateTime d) => d.difference(start).inHours / 24;
     final spots = [
       for (final p in periods) FlSpot(x(p.from), p.price / 100),

@@ -8,6 +8,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:superfreetracker/app.dart';
+import 'package:superfreetracker/screens/product_screen.dart';
 
 import '../helpers.dart';
 
@@ -52,6 +53,7 @@ final _screens = <String, (_Open, List<int>)>{
 
 void main() {
   setUpAll(() async {
+    PriceChart.clock = () => DateTime(2026, 12, 16);
     await _loadFonts();
     final base = (goldenFileComparator as LocalFileComparator).basedir;
     goldenFileComparator = _TolerantComparator(base.resolve('goldens_test.dart'));
