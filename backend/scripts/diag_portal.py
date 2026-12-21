@@ -60,7 +60,13 @@ def cerberus_listing(slug: str) -> None:
         if m:
             k = f"{m.group(1)}-{norm_code(m.group(2))}"
             stores[k] = max(stores.get(k, ""), m.group(3))
-    print("  newest PriceFull per chain-branch:", sorted(stores.items()))
+    by_store: dict[str, list[str]] = {}
+    for r in ad.iter_files(file_type=FileType.PRICE_FULL):
+        by_store.setdefault(norm_code(r.store_id), []).append(r.name.split("-", 1)[1])
+    for k in sorted(by_store, key=lambda x: int(x) if x.isdigit() else 0):
+        print(f"   branch {k}: {by_store[k]}")
+    times = [r.get("time") or r.get("ftime") for r in rows[:3]]
+    print("  sample row keys/times:", list(rows[0].keys()) if rows else None, times)
     for sub in dirs[:5]:
         sub_rows = ad._list_dir(f"{folder.rstrip('/')}/{sub}", search="PriceFull")
         print(f"  sub-folder {sub}: {len(sub_rows)} PriceFull rows, e.g. {[r.get('fname') for r in sub_rows[:5]]}")
@@ -86,6 +92,7 @@ def main() -> None:
             df = df[df["file_name"].notna()]
             df["day"] = df["file_name"].map(file_date)
             print(f"  {key}: days {sorted(set(map(str, df['day'])))[-5:]}")
+            print("   files:", sorted(set(df["file_name"]))[:40])
             print("   newest file per branch:", df.groupby(df["storeid"].map(norm_code))["day"].max().astype(str).to_dict())
         except Exception as exc:  # noqa: BLE001
             print(f"  {key}: failed: {type(exc).__name__}: {exc}")
