@@ -58,11 +58,16 @@ def test_load_prices_end_to_end(db_url, monkeypatch, tmp_path):
             yield snap(
                 "shufersal", "2", d, [("7290000000015", "חלב", "7.50"), ("2001", "עגבניה", "8.90")]
             )
+        elif broken:
+            raise RuntimeError("portal timed out")
         else:
             yield LookupError("victory branch 5: not in the Kaggle price file")
 
+    broken = False
     monkeypatch.setattr(mod, "snapshots_for", fake_snapshots)
-    assert mod.main() == 1  # Victory loaded nothing: the run is marked failed
+    # Victory's file is not out yet: not a failure (the data checks catch a chain that stays
+    # without files).
+    assert mod.main() == 0
 
     assert asked["shufersal"] == {"1", "2"}  # only in-area branches are requested
     with psycopg.connect(db_url) as c:
@@ -78,6 +83,9 @@ def test_load_prices_end_to_end(db_url, monkeypatch, tmp_path):
         ]
     report = (tmp_path / "report.md").read_text(encoding="utf-8")
     assert "| Shufersal | 2/2 | 2026-12-13 |" in report
+
+    broken = True  # Victory's source breaks: the run is marked failed
+    assert mod.main() == 1
     assert "not in the Kaggle price file" in report
 
 

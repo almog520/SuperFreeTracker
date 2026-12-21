@@ -119,3 +119,17 @@ def test_database_size(conn, monkeypatch):
     assert check_database(conn)[0].level == "warning"
     monkeypatch.setattr(checks, "DB_ERROR_MB", 0)
     assert check_database(conn)[0].level == "error"
+
+
+def test_known_issue_turns_a_chains_errors_into_warnings(conn, monkeypatch):
+    from dataclasses import replace
+
+    broken = replace(SHUF, known_issue="portal rejects the login")
+    monkeypatch.setattr(checks, "CHAINS", (broken,))
+    monkeypatch.setattr(checks, "check_database", lambda c: [])
+    for s in (1, 2):
+        load(conn, s, date(2026, 12, 1), 1000)  # stale: would be an error
+    found = checks.run_checks(conn, TODAY)
+    assert messages(found, "error") == []
+    assert "known issue: portal rejects the login" in messages(found, "warning")
+    assert any("prices from the last 2 days" in m for m in messages(found, "warning"))

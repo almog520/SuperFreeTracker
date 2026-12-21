@@ -12,6 +12,10 @@ Sources:
   cosmetics and health). The app lets shoppers leave pharmacies out of comparisons.
 - ``max_branches``: keep only this many in-area branches, nearest first, to save database
   space. ``None`` keeps every branch in the area.
+- ``known_issue``: a source problem we already know about and cannot fix on our side (e.g. the
+  chain's portal rejects its public login). The chain is still loaded every run, so it comes back
+  by itself once the source is fixed, but its failures are warnings, not errors, so they do not
+  turn the daily workflow red and hide new problems. Remove it once the chain loads again.
 """
 
 from __future__ import annotations
@@ -32,6 +36,7 @@ class Chain:
     # chains; backfill for all)
     sector: str = "supermarket"  # supermarket | pharmacy
     max_branches: int | None = None
+    known_issue: str | None = None
 
     @property
     def source(self) -> str:
@@ -149,6 +154,10 @@ CHAINS: tuple[Chain, ...] = (
         "super-yuda",
         "SUPER_YUDA",
         kaggle_folder="superyuda",
+        known_issue=(
+            "since 2026-12-21 the Cerberus portal rejects the published login (yuda_ho), and"
+            " Kaggle has no branch files for it either"
+        ),
     ),  # fmt: skip
     Chain(
         "city-market",
@@ -209,3 +218,19 @@ CHAINS: tuple[Chain, ...] = (
 SECTORS = ("supermarket", "pharmacy")
 
 BY_KEY = {c.key: c for c in CHAINS}
+
+
+def failed_chains(stats: dict[str, dict]) -> list[str]:
+    """Names of chains whose load broke: in-area branches, none loaded, and at least one error
+    other than "no file listed yet". A file not listed yet is normal (Fresh Market, for one,
+    clears its folder at midnight and uploads during the day); a chain that stays without
+    files is caught by the data checks, which allow for that lag. Chains with a
+    ``known_issue`` are left out."""
+    out = []
+    for key, s in stats.items():
+        chain = BY_KEY.get(key)
+        if chain and chain.known_issue:
+            continue
+        if s["branches"] and not s["loaded"] and len(s["errors"]) > s["unlisted"]:
+            out.append(s["name"])
+    return out

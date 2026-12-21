@@ -39,3 +39,30 @@ def test_super_pharm_is_a_capped_pharmacy_from_kaggle():
     assert sp.max_branches == 10
     assert {c.sector for c in CHAINS} <= set(SECTORS)
     assert all(c.max_branches is None for c in CHAINS if c.key != "super-pharm")
+
+
+def _stats(name, branches, loaded, errors, unlisted):
+    from collections import defaultdict
+
+    s = defaultdict(int, name=name, errors=errors, branches=branches, loaded=loaded)
+    s["unlisted"] = unlisted
+    return s
+
+
+def test_failed_chains_ignores_files_not_listed_yet_and_known_issues():
+    from sft.chains import failed_chains
+
+    stats = {
+        # Fresh Market's morning: the portal lists no files yet. Not a failure.
+        "fresh-market": _stats("Fresh Market", 11, 0, ["no PriceFull file listed"] * 11, 11),
+        # A portal outage: the whole chain failed.
+        "tiv-taam": _stats("Tiv Taam", 24, 0, ["chain failed: PortalError: timed out"], 0),
+        # Some branches loaded: fine.
+        "rami-levy": _stats("Rami Levy", 14, 13, ["no PriceFull file listed"], 1),
+        # Known issue: reported as a warning by the loaders, not a failure.
+        "super-yuda": _stats("Super Yuda", 17, 0, ["chain failed: login rejected"], 0),
+        # No in-area branches.
+        "osher-ad": _stats("Osher Ad", 0, 0, [], 0),
+    }
+    assert BY_KEY["super-yuda"].known_issue
+    assert failed_chains(stats) == ["Tiv Taam"]
