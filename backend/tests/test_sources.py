@@ -106,3 +106,16 @@ def test_kaggle_promos_are_read_in_chunks_per_branch(monkeypatch):
     (snap,) = out[1:]
     assert (snap.branch_code, str(snap.day)) == ("5", "2026-12-11")  # newest file only
     assert [p.promotion_id for p in snap.promos] == ["P3"]
+
+
+def test_new_style_kaggle_token_moves_to_kaggle_api_token():
+    from sft.sources import use_kaggle_access_token
+
+    token = "KGAT_" + "0" * 32
+    env = {"KAGGLE_USERNAME": "me", "KAGGLE_KEY": token}
+    use_kaggle_access_token(env)
+    assert env == {"KAGGLE_USERNAME": "me", "KAGGLE_API_TOKEN": token}
+
+    legacy = {"KAGGLE_USERNAME": "me", "KAGGLE_KEY": "a" * 32}
+    use_kaggle_access_token(legacy)
+    assert legacy == {"KAGGLE_USERNAME": "me", "KAGGLE_KEY": "a" * 32}
