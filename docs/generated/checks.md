@@ -1,13 +1,13 @@
 # Data checks
 
-Generated 2026-12-21T21:58+00:00 for 2026-12-21 (Israel) by `backend/scripts/check_data.py`. Limits are in `backend/src/sft/checks.py`.
+Generated 2026-12-22T05:26+00:00 for 2026-12-22 (Israel) by `backend/scripts/check_data.py`. Limits are in `backend/src/sft/checks.py`.
 
 **3 errors, 27 warnings.**
 
 | Chain | Newest prices | Errors | Warnings |
 | --- | --- | --- | --- |
-| Shufersal | 2026-12-21 | 0 | 1 |
-| Rami Levy | 2026-12-21 | 0 | 1 |
+| Shufersal | 2026-12-22 | 0 | 1 |
+| Rami Levy | 2026-12-22 | 0 | 1 |
 | Victory | 2026-12-20 | 0 | 1 |
 | Yochananof | 2026-12-21 | 0 | 1 |
 | Osher Ad | 2026-12-21 | 0 | 0 |
