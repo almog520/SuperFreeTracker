@@ -1,17 +1,17 @@
 # Data checks
 
-Generated 2026-12-22T20:09+00:00 for 2026-12-22 (Israel) by `backend/scripts/check_data.py`. Limits are in `backend/src/sft/checks.py`.
+Generated 2026-12-23T05:29+00:00 for 2026-12-23 (Israel) by `backend/scripts/check_data.py`. Limits are in `backend/src/sft/checks.py`.
 
-**3 errors, 27 warnings.**
+**3 errors, 28 warnings.**
 
 | Chain | Newest prices | Errors | Warnings |
 | --- | --- | --- | --- |
-| Shufersal | 2026-12-22 | 0 | 1 |
-| Rami Levy | 2026-12-22 | 0 | 1 |
+| Shufersal | 2026-12-23 | 0 | 1 |
+| Rami Levy | 2026-12-23 | 0 | 1 |
 | Victory | 2026-12-20 | 0 | 1 |
 | Yochananof | 2026-12-21 | 0 | 1 |
 | Osher Ad | 2026-12-21 | 0 | 0 |
-| Yeinot Bitan / Carrefour | 2026-12-20 | 0 | 3 |
+| Yeinot Bitan / Carrefour | 2026-12-20 | 0 | 4 |
 | Hatzi Hinam | 2026-12-20 | 0 | 0 |
 | Tiv Taam | 2026-12-21 | 0 | 0 |
 | Super Sapir (incl. Neto Hischon) | 2026-12-21 | 0 | 1 |
@@ -36,7 +36,8 @@ Generated 2026-12-22T20:09+00:00 for 2026-12-22 (Israel) by `backend/scripts/che
 - **Victory**: 6 active branches have no location, so they may be in the area unseen
 - **Yochananof**: 13 active branches have no location, so they may be in the area unseen
 - **Yeinot Bitan / Carrefour**: 9 in-area branches have never published a price file
-- **Yeinot Bitan / Carrefour**: 9 branches without prices from the last 4 days: 402 (never), 405 (never), 408 (never), 409 (never), 410 (never), 426 (never), 430 (never), 444 (never), 469 (never)
+- **Yeinot Bitan / Carrefour**: 10 branches without prices from the last 4 days: 402 (never), 405 (never), 408 (never), 409 (never), 410 (never), 426 (never), 430 (never), 444 (never), 469 (never), 63 (2026-12-18)
+- **Yeinot Bitan / Carrefour**: 1 of 28 branches have no promotions from the last 4 days
 - **Yeinot Bitan / Carrefour**: 8 active branches have no location, so they may be in the area unseen
 - **Super Sapir (incl. Neto Hischon)**: 14 active branches have no location, so they may be in the area unseen
 - **Fresh Market / Super Dosh**: 20 in-area branches have never published a price file
