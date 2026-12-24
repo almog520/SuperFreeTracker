@@ -6,6 +6,7 @@ the Kaggle dataset (see docs/backfill.md).
 
 from __future__ import annotations
 
+import os
 import tempfile
 from contextlib import contextmanager
 from pathlib import Path
@@ -49,11 +50,22 @@ def stores_direct(chain: Chain) -> list[dict]:
 
 
 def kaggle_api():
+    use_kaggle_access_token()
     from kaggle.api.kaggle_api_extended import KaggleApi
 
     api = KaggleApi()
     api.authenticate()
     return api
+
+
+def use_kaggle_access_token(env=os.environ) -> None:
+    """Kaggle's new API tokens (``KGAT_...``) must be in KAGGLE_API_TOKEN. kaggle 2.2.6
+    (Dec 2026) stopped accepting one in KAGGLE_KEY, where the repository secret puts it, so move
+    it there. A legacy key (32 hex characters) is left alone."""
+    key = (env.get("KAGGLE_KEY") or "").strip()
+    if key.upper().startswith("KGAT_"):
+        env.setdefault("KAGGLE_API_TOKEN", key)
+        env.pop("KAGGLE_KEY")
 
 
 def kaggle_csv(api, file_name: str, usecols: list[str] | None = None, version: int | None = None):

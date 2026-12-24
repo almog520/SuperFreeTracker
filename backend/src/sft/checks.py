@@ -33,7 +33,13 @@ class Finding:
 def run_checks(conn: psycopg.Connection, today: date) -> list[Finding]:
     out: list[Finding] = []
     for chain in CHAINS:
-        out += check_chain(conn, chain, today)
+        found = check_chain(conn, chain, today)
+        if chain.known_issue:
+            # A source problem we already know about: report it, but don't fail the workflow.
+            found = [Finding("warning", chain.key, f"known issue: {chain.known_issue}")] + [
+                Finding("warning", f.chain, f.message) for f in found
+            ]
+        out += found
     out += check_database(conn)
     return out
 

@@ -16,7 +16,7 @@ from collections import defaultdict
 from datetime import UTC, datetime
 from pathlib import Path
 
-from sft.chains import CHAINS
+from sft.chains import BY_KEY, CHAINS, failed_chains
 from sft.db import alive, connect
 from sft.merge import StaleSnapshot
 from sft.migrate import migrate
@@ -63,6 +63,7 @@ def main() -> int:
                 for item in snapshots_for(chain, set(codes), api_holder):
                     if isinstance(item, Exception):
                         st["errors"].append(str(item))
+                        st["unlisted"] += isinstance(item, LookupError)  # not published yet
                         continue
                     conn = alive(conn)  # a big Kaggle download leaves it idle for minutes
                     try:
@@ -92,7 +93,13 @@ def main() -> int:
     report = render(stats, sizes)
     (OUT / "report.md").write_text(report, encoding="utf-8")
     print(report)
-    dead = [s["name"] for s in stats.values() if s["branches"] and not s["loaded"]]
+    for key in stats:
+        chain = BY_KEY[key]
+        if chain.known_issue and stats[key]["branches"] and not stats[key]["loaded"]:
+            print(
+                f"::warning::{chain.name_en}: no prices loaded (known issue: {chain.known_issue})"
+            )
+    dead = failed_chains(stats)
     if dead:
         print(f"::error::No prices loaded for: {', '.join(dead)}")
         return 1

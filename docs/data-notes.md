@@ -135,3 +135,23 @@ report in [generated/promotions.md](generated/promotions.md). First full load, D
    branch, plus many incremental Price and Promo files. The daily job uses only the newest Full
    file per branch, which is enough for daily history.
 9. **Weighed items** are 4% to 9% of rows (`is_weighted`).
+
+## Source problems seen in December 2026
+
+Found by a probe from a GitHub runner on 2026-12-21.
+
+- **Cerberus portal outage, Dec 19 to 20.** `url.publishedprices.co.il` timed out or listed no
+  files for every Cerberus chain (Tiv Taam, Yochananof, Osher Ad, Rami Levy, Keshet Teamim,
+  Fresh Market, Super Yuda). Other projects saw the same timeouts. It recovered by itself.
+- **Fresh Market** now names files `PriceFull7290876100000-001-<branch>-<date>-<time>.gz` and
+  keeps only the current day in its folder: on Dec 21 no file was older than 00:10, and those
+  were uploaded around 10:30 Israel time, with a second round from 15:00. So the morning run
+  finds nothing and the afternoon/evening run loads the day. A branch with no file listed yet
+  is therefore not a load failure (`failed_chains` in `sft/chains.py`); the data checks still
+  error when a chain stays without prices past `MAX_LAG_DAYS`. Branches 10, 40 and 46 no longer
+  appear in the listing at all.
+- **Super Yuda** (`yuda_ho`, folder `/Yuda`): since Dec 21 the portal rejects the published
+  password. The `israeli-prices` library and the `il-supermarket-scraper` project still list
+  the same one, and the Kaggle dataset only has an aggregate file (`...-999-...`), no branches.
+  The chain is marked `known_issue` so it is still tried every run but only warns. Remove the
+  mark once it loads again, or update the password if the government's list changes it.

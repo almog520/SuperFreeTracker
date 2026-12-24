@@ -15,7 +15,7 @@ from collections import defaultdict
 from datetime import UTC, date, datetime
 from pathlib import Path
 
-from sft.chains import CHAINS
+from sft.chains import BY_KEY, CHAINS, failed_chains
 from sft.db import alive, connect
 from sft.migrate import migrate
 from sft.promo_db import StalePromos, cleanup, save_store_promos
@@ -57,6 +57,7 @@ def main() -> int:
                 for snap in snaps:
                     if isinstance(snap, Exception):
                         st["errors"].append(str(snap))
+                        st["unlisted"] += isinstance(snap, LookupError)  # not published yet
                         continue
                     conn = alive(conn)  # a big Kaggle download leaves it idle for minutes
                     try:
@@ -99,7 +100,13 @@ def main() -> int:
     report = render(stats, savings, clubs, sizes, removed)
     (OUT / "report.md").write_text(report, encoding="utf-8")
     print(report)
-    dead = [s["name"] for s in stats.values() if s["branches"] and not s["loaded"]]
+    for key in stats:
+        chain = BY_KEY[key]
+        if chain.known_issue and stats[key]["branches"] and not stats[key]["loaded"]:
+            print(
+                f"::warning::{chain.name_en}: no promotions loaded (known issue: {chain.known_issue})"
+            )
+    dead = failed_chains(stats)
     if dead:
         print(f"::error::No promotions loaded for: {', '.join(dead)}")
         return 1
