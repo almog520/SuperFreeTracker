@@ -1,27 +1,27 @@
 # Price load
 
-Generated 2026-12-24T11:44+00:00 by `backend/scripts/load_prices.py`.
+Generated 2026-12-24T19:51+00:00 by `backend/scripts/load_prices.py`.
 
-Database: 110,899 products, 1,683,858 price rows (1,553,032 current), 304 MB.
+Database: 110,910 products, 1,684,236 price rows (1,553,205 current), 304 MB.
 
 | Chain | Branches loaded | Price date(s) | Items | New rows | Price changes | Removed | Errors | Seconds |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Shufersal | 84/84 | 2026-12-24 | 415,894 | 1,552 | 0 | 0 | 0 | 304 |
-| Rami Levy | 14/14 | 2026-12-24 | 99,915 | 97 | 35 | 2 | 0 | 81 |
-| Victory | 15/15 | 2026-12-23 | 71,632 | 0 | 0 | 0 | 0 | 55 |
-| Yochananof | 7/7 | 2026-12-24 | 68,744 | 0 | 0 | 0 | 0 | 40 |
-| Osher Ad | 3/3 | 2026-12-24 | 17,658 | 0 | 0 | 0 | 0 | 16 |
-| Yeinot Bitan / Carrefour | 19/28 | 2026-12-23 | 112,057 | 0 | 0 | 0 | 1 | 80 |
-| Hatzi Hinam | 8/8 | 2026-12-23 | 55,977 | 0 | 0 | 0 | 0 | 29 |
-| Tiv Taam | 24/24 | 2026-12-24 | 204,121 | 0 | 0 | 0 | 0 | 167 |
-| Super Sapir (incl. Neto Hischon) | 7/7 | 2026-12-24 | 20,567 | 0 | 0 | 0 | 0 | 28 |
-| Fresh Market / Super Dosh | 11/31 | 2026-12-24 | 105,310 | 0 | 0 | 0 | 20 | 65 |
+| Shufersal | 84/84 | 2026-12-24 | 415,894 | 0 | 0 | 0 | 0 | 319 |
+| Rami Levy | 14/14 | 2026-12-24 | 100,074 | 351 | 189 | 3 | 0 | 72 |
+| Victory | 15/15 | 2026-12-23 | 71,632 | 0 | 0 | 0 | 0 | 58 |
+| Yochananof | 7/7 | 2026-12-24 | 68,744 | 0 | 0 | 0 | 0 | 45 |
+| Osher Ad | 3/3 | 2026-12-24 | 17,672 | 27 | 13 | 0 | 0 | 16 |
+| Yeinot Bitan / Carrefour | 19/28 | 2026-12-23 | 112,057 | 0 | 0 | 0 | 1 | 90 |
+| Hatzi Hinam | 8/8 | 2026-12-23 | 55,977 | 0 | 0 | 0 | 0 | 30 |
+| Tiv Taam | 24/24 | 2026-12-24 | 204,121 | 0 | 0 | 0 | 0 | 137 |
+| Super Sapir (incl. Neto Hischon) | 7/7 | 2026-12-24 | 20,567 | 0 | 0 | 0 | 0 | 27 |
+| Fresh Market / Super Dosh | 11/31 | 2026-12-24 | 105,310 | 0 | 0 | 0 | 20 | 64 |
 | Super Yuda | 0/17 |  | 0 | 0 | 0 | 0 | 1 | 4 |
 | City Market | 10/12 | 2026-12-24 | 34,484 | 0 | 0 | 0 | 2 | 38 |
-| Super Bareket | 5/6 | 2026-12-24 | 29,301 | 0 | 0 | 0 | 1 | 23 |
-| Keshet Teamim | 5/6 | 2026-12-24 | 73,348 | 0 | 0 | 0 | 1 | 36 |
-| Good Pharm | 17/17 | 2026-12-24 | 55,729 | 0 | 0 | 0 | 0 | 64 |
-| Super-Pharm | 10/10 | 2026-12-23 | 83,365 | 0 | 0 | 0 | 0 | 63 |
+| Super Bareket | 5/6 | 2026-12-24 | 29,301 | 0 | 0 | 0 | 1 | 24 |
+| Keshet Teamim | 5/6 | 2026-12-24 | 73,348 | 0 | 0 | 0 | 1 | 39 |
+| Good Pharm | 17/17 | 2026-12-24 | 55,729 | 0 | 0 | 0 | 0 | 66 |
+| Super-Pharm | 10/10 | 2026-12-23 | 83,365 | 0 | 0 | 0 | 0 | 83 |
 
 ## Errors
 
