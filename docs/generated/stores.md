@@ -1,39 +1,39 @@
 # Stores within 10 km of Holon
 
-Generated 2026-12-20T08:29+00:00 by `backend/scripts/load_stores.py`. Active branches in the database: 1574; in the area: 288. New geocoding lookups this run: 5.
+Generated 2026-12-24T09:49+00:00 by `backend/scripts/load_stores.py`. Active branches in the database: 1576; in the area: 289. New geocoding lookups this run: 1.
 
 | Chain | Source | Branches | In area | Address | Street | City only | No location | Online | Closed since last run |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Shufersal | direct | 417 | 83 | 96 | 21 | 294 | 6 | 1 | 0 |
-| Rami Levy | direct | error: PortalError: GET https://url.publishedprices.co.il/login failed after 3 attempts: timed out | | | | | | | |
+| Shufersal | direct | 419 | 84 | 98 | 21 | 294 | 6 | 1 | 0 |
+| Rami Levy | direct | error: FileNotFound: rami-levy: no Stores file | | | | | | | |
 | Victory | kaggle | 70 | 15 | 24 | 0 | 39 | 7 | 1 | 0 |
-| Yochananof | direct | error: PortalError: GET https://url.publishedprices.co.il/login failed after 3 attempts: timed out | | | | | | | |
-| Osher Ad | direct | error: PortalError: GET https://url.publishedprices.co.il/login failed after 3 attempts: timed out | | | | | | | |
+| Yochananof | direct | 52 | 7 | 1 | 1 | 37 | 13 | 0 | 0 |
+| Osher Ad | direct | error: FileNotFound: osher-ad: no Stores file | | | | | | | |
 | Yeinot Bitan / Carrefour | kaggle | 147 | 28 | 36 | 9 | 91 | 11 | 3 | 0 |
 | Hatzi Hinam | kaggle | 13 | 8 | 7 | 0 | 5 | 1 | 1 | 0 |
-| Tiv Taam | direct | error: PortalError: GET https://url.publishedprices.co.il/login failed after 3 attempts: timed out | | | | | | | |
+| Tiv Taam | direct | 54 | 24 | 23 | 3 | 28 | 0 | 0 | 0 |
 | Super Sapir (incl. Neto Hischon) | direct | 130 | 7 | 10 | 1 | 47 | 72 | 58 | 0 |
-| Fresh Market / Super Dosh | direct | error: PortalError: GET https://url.publishedprices.co.il/login failed after 3 attempts: timed out | | | | | | | |
-| Super Yuda | direct | error: PortalError: GET https://url.publishedprices.co.il/login failed after 3 attempts: timed out | | | | | | | |
+| Fresh Market / Super Dosh | direct | 73 | 31 | 35 | 2 | 36 | 0 | 0 | 0 |
+| Super Yuda | direct | error: PortalError: cerberus: login rejected for user 'yuda_ho' | | | | | | | |
 | City Market | direct | 34 | 12 | 12 | 0 | 17 | 5 | 0 | 0 |
 | Super Bareket | direct | 15 | 6 | 8 | 0 | 6 | 1 | 0 | 0 |
-| Keshet Teamim | direct | error: PortalError: GET https://url.publishedprices.co.il/login failed after 3 attempts: timed out | | | | | | | |
+| Keshet Teamim | direct | 28 | 6 | 5 | 1 | 13 | 9 | 2 | 0 |
 | Good Pharm | direct | 85 | 17 | 21 | 0 | 46 | 18 | 1 | 0 |
-| Super-Pharm | kaggle | 307 | 10 (nearest kept; 57 more left out) | 80 | 13 | 211 | 3 | 1 | 0 |
+| Super-Pharm | kaggle | 307 | 10 (nearest kept; 57 more left out) | 78 | 13 | 214 | 2 | 1 | 0 |
 
 ## Sub-chains
 
-- **Shufersal**: שופרסל שלי (1): 71, ישבשכונה (15): 9, יש Good (18): 11, שופרסל דיל (2): 77, שערי רווחה (3): 2, Cash&Carry (32): 2, Be (5): 98, יש חסד (6): 22, שופרסל אקספרס (7): 94, יוניברס (8): 31
-- **Super Sapir (incl. Neto Hischon)**: ? (000): 12, סופר ספיר (001): 9, ספיר בשכונה (002): 10, נטו חיסכון (003): 14, ד.מ. (004): 20, זכיין סופר ספיר (008): 4, זכיין ספיר בשכונה (009): 1, נטו בשכונה (010): 5, וולט (012): 46, זכיין קניין (015): 1, זכיין קנין ספיר בשכונה (016): 2, זכין קנין סופר ספיר (017): 1, ספיר פלוס (018): 3, פארם פלוס (019): 1, ספיר סיטי (024): 1
+- **Shufersal**: שופרסל שלי (1): 71, ישבשכונה (15): 9, יש Good (18): 11, שופרסל דיל (2): 77, שערי רווחה (3): 2, Cash&Carry (32): 2, Be (5): 98, יש חסד (6): 23, שופרסלאקספרס (7): 95, יוניברס (8): 31
+- **Super Sapir (incl. Neto Hischon)**: ? (000): 9, סופר ספיר (001): 9, ספיר בשכונה (002): 8, נטו חיסכון (003): 14, ד.מ. (004): 20, זכיין סופר ספיר (008): 4, זכיין ספיר בשכונה (009): 3, נטו בשכונה (010): 5, וולט (012): 49, זכיין קנין ספיר בשכונה (016): 2, זכין קנין סופר ספיר (017): 1, ספיר פלוס (018): 3, פארם פלוס (019): 1, לא פעיל (099): 2
 - **Super Bareket**: רשת ברקת (001): 7, ברקת שכונתי (002): 8
 
 ## Branches in the area
 
-### Shufersal (83)
+### Shufersal (84)
 
 | Code | Name | Address | City | km | Precision |
 | --- | --- | --- | --- | --- | --- |
-| 82 | אקספרס חולון | שמריהו לוין 2 | חולון | 0.77 | address |
+| 82 | אקספרסחולון | שמריהו לוין 2 | חולון | 0.77 | address |
 | 18 | דיל חולון-קרן היסוד | קרן היסוד 1 ק.שר | חולון | 0.78 | street |
 | 123 | דיל חולון- גולדה | גולדהמאיר  7 | חולון | 0.95 | city |
 | 247 | שלי חולון- רבינוביץ | רבינוביץ 58 | חולון | 1.53 | address |
@@ -85,10 +85,11 @@ Generated 2026-12-20T08:29+00:00 by `backend/scripts/load_stores.py`. Active bra
 | 3 | שלי גבעתיים- סירקין | סירקין 17 | גבעתיים | 8.24 | address |
 | 30 | שלי רמת גן- קריניצי | יוסף ספיר 9 | רמת גן | 8.25 | address |
 | 695 | BE  אסותא רמת החייל | אסותא רמת החייל | תל אביב - יפו | 8.29 | city |
-| 305 | אקספרס ת"א- יהודה המכבי | יהודה מכבי81 | תל אביב - יפו | 8.29 | city |
+| 305 | אקספרס ת"א- יהודה המכבי | יהודה מכבי 81 | תל אביב - יפו | 8.29 | city |
 | 239 | אקספרס יפו- הדרור | הדרור 2 | תל אביב - יפו | 8.29 | city |
 | 70 | שלי רמת גן- מרום נווה | תרצה 19 ר"ג | רמת גן | 8.33 | street |
 | 510 | Be פארם רקפות ראשל"צ | 8 חיים חפר | ראשון לציון | 8.43 | address |
+| 758 | אקספרס רקפות ראשון לציון | 8 חיים חפר | ראשון לציון | 8.43 | address |
 | 596 | אקספרס אבן גבירול | 124 אבן גבירול | תל אביב - יפו | 8.47 | address |
 | 325 | אקספרס ששת הימים נס ציונ | ששת הימים 1 | נס ציונה | 8.5 | address |
 | 7 | שלי ת"א- ארלוזורוב | ארלוזרוב 53 | תל אביב - יפו | 8.53 | street |
@@ -137,6 +138,18 @@ Generated 2026-12-20T08:29+00:00 by `backend/scripts/load_stores.py`. Active bra
 | 29 | רמת גן | הרצל 42 | רמת גן | 8.64 | address |
 | 65 | דיזנגוף | דיזנגוף 224 | תל אביב - יפו | 8.68 | address |
 
+### Yochananof (7)
+
+| Code | Name | Address | City | km | Precision |
+| --- | --- | --- | --- | --- | --- |
+| 73 | חולון המרכבה | unknown | חולון | 0.95 | city |
+| 29 | בת ים | בת ים | בת ים | 2.83 | city |
+| 15 | אור יהודה | רחוב הפלדה 1 | אור יהודה | 7.19 | address |
+| 19 | אור יהודה גדול | אור יהודה | אור יהודה | 8.03 | city |
+| 32 | בן צבי תל אביב | unknown | תל אביב - יפו | 8.29 | city |
+| 35 | תל אביב  נחלת יצחק | unknown | תל אביב - יפו | 8.29 | city |
+| 25 | נס ציונה | נס ציונה | נס ציונה | 9.21 | city |
+
 ### Yeinot Bitan / Carrefour (28)
 
 | Code | Name | Address | City | km | Precision |
@@ -183,6 +196,35 @@ Generated 2026-12-20T08:29+00:00 by `backend/scripts/load_stores.py`. Active bra
 | 205 | כל בו חצי חינם לחי | הלחי 16 ראשל"צ , ישראל | ראשון לציון | 5.97 | city |
 | 207 | תוצרת חקלאית ירקות לחי | לחי 16 , ראשון לציון , ישראל | ראשון לציון | 5.97 | city |
 
+### Tiv Taam (24)
+
+| Code | Name | Address | City | km | Precision |
+| --- | --- | --- | --- | --- | --- |
+| 20 | חולון עזריאלי | הרוקמים 26 | חולון | 1.84 | address |
+| 79 | חולון סיטי קוגל | שדרות לוי אשכול 30 | חולון | 2.52 | address |
+| 6 | בת ים | אהוד קינמון 14 | בת ים | 2.88 | address |
+| 14 | ראשון מזרח | המכבים 62 צומת בית דגן | ראשון לציון | 3.97 | street |
+| 96 | פרוטיאה בים - ראשל"צ | הטיילת (אחי דקר) 13 | ראשון לציון | 4.71 | address |
+| 70 | יפו | שדרות ירושלים 4 | תל אביב - יפו | 5.44 | address |
+| 514 | ליקוט ראשון מזרח |  | ראשון לציון | 5.97 | city |
+| 91 | המסגר | המסגר 37 | תל אביב - יפו | 6.06 | address |
+| 57 | מאז"ה | מאז"ה 40 | תל אביב - יפו | 6.27 | street |
+| 82 | דלי כורזין גבעתיים | תפוצות ישראל 6 | גבעתיים | 6.45 | address |
+| 80 | יגאל אלון דלי | יגאל אלון 94 | תל אביב - יפו | 6.59 | address |
+| 88 | רמת אפעל | דרך שיבא 16 | רמת גן | 7.13 | street |
+| 63 | אבן גבירול 64 | אבן גבירול 64 | תל אביב - יפו | 7.66 | address |
+| 71 | פרישמן | פרישמן 13 | תל אביב - יפו | 7.76 | address |
+| 156 | עדן גן העיר | אבן גבירול 71 | תל אביב - יפו | 8.0 | address |
+| 74 | ארלוזורוב | ארלוזורוב 149 | תל אביב - יפו | 8.13 | address |
+| 68 | סירקין 13 | סירקין 13 | גבעתיים | 8.17 | address |
+| 75 | יהודה מכבי | יהודה מכבי 69 | תל אביב - יפו | 8.29 | city |
+| 89 | קינג גורג | קינג גורג 8 | תל אביב - יפו | 8.29 | city |
+| 519 | ליקוט רמת החייל |  | תל אביב - יפו | 8.29 | city |
+| 58 | בן-יהודה 130 | בן יהודה 130 פינת בן גוריון | תל אביב - יפו | 8.3 | address |
+| 61 | חשמונאים 91 | חשמונאים 91 | תל אביב - יפו | 8.48 | address |
+| 59 | בן יהודה 181 | בן יהודה 181 | תל אביב - יפו | 8.88 | address |
+| 73 | פנקס 2 | אבן גבירול 164 | תל אביב - יפו | 8.89 | address |
+
 ### Super Sapir (incl. Neto Hischon) (7)
 
 | Code | Name | Address | City | km | Precision |
@@ -194,6 +236,42 @@ Generated 2026-12-20T08:29+00:00 by `backend/scripts/load_stores.py`. Active bra
 | 152 | המכולת בת ים זכיין ת. | הים 2 | בת ים | 4.14 | address |
 | 67 | סופר ספיר ראשל"צ ת. | ז'בוטינסקי 18 | ראשון לציון | 5.63 | address |
 | 154 | המכולת סביון ת. | האיריס 9 | אור יהודה | 8.03 | city |
+
+### Fresh Market / Super Dosh (31)
+
+| Code | Name | Address | City | km | Precision |
+| --- | --- | --- | --- | --- | --- |
+| 323 | סופר יודה גאולים | גאולים 46 | חולון | 0.3 | address |
+| 39 | סופר דוש חולון | דוד שלתיאל | חולון | 1.05 | street |
+| 324 | סופר יודה רמת השרון | אוסישקין 43 | חולון | 1.46 | address |
+| 35 | סופר דוש קניון בת ים | יוספטל 92 | בת ים | 2.31 | address |
+| 23 | סופר דוש וולפסון | הלוחמים 1 | חולון | 2.78 | address |
+| 36 | סופר דוש בתימון | ניסינבאום 35 | בת ים | 2.83 | city |
+| 37 | סופר דוש העצמאות | שדרות העצמאות 10 | בת ים | 3.83 | address |
+| 46 | סופר כרמים | היקב 12 | ראשון לציון | 4.09 | address |
+| 346 | סופר יודה נוריות | שער ראשון 5 | ראשון לציון | 4.73 | address |
+| 328 | סופר יודה אשלים | התזמורת 29 | ראשון לציון | 5.05 | address |
+| 318 | סופר יודה הרצל | הרצל 50 | תל אביב - יפו | 5.43 | address |
+| 327 | סופר יודה המשתלה | משה לוינסקי 15 | תל אביב - יפו | 5.48 | street |
+| 312 | יודה - נחלת בנימין | נחלת בנימין 39 | תל אביב - יפו | 6.15 | address |
+| 51 | פרש מרקט עין דור | עין דור 6 | ראשון לציון | 6.27 | address |
+| 315 | סופר יודה אלנבי | אלנבי 27 | תל אביב - יפו | 6.96 | address |
+| 306 | סופר יודה בן ציון | בן ציון 3 | תל אביב - יפו | 7.04 | address |
+| 309 | יודה - בן יהודה 32 | בן יהודה 32 | תל אביב - יפו | 7.38 | address |
+| 316 | סופר יודה פינסקר | פינסקר 59 | תל אביב - יפו | 7.38 | address |
+| 313 | סופר יודה בוגרשוב | בוגרשוב 19 | תל אביב - יפו | 7.45 | address |
+| 319 | יודה - דיזנגוף 100 | דיזנגוף 100 | תל אביב - יפו | 7.63 | address |
+| 330 | סופר יודה כיכר רבין | פרישמן 77 | תל אביב - יפו | 7.65 | address |
+| 304 | סופר יודה ריינס | ריינס 62 | תל אביב - יפו | 8.05 | address |
+| 301 | סופר יודה אבן גבירול | אבן גבירול 73 | תל אביב - יפו | 8.06 | address |
+| 40 | פרשמרקט מרום נווה | לנדאו 7 | רמת גן | 8.17 | address |
+| 41 | טיפ טופ בבלי | תלמוד בבלי 17 | תל אביב - יפו | 8.29 | city |
+| 311 | יודה - יהודה מכבי | יהודה מכבי 72 | תל אביב - יפו | 8.29 | city |
+| 314 | סופר יודה בארט | אהרן בארט 6 | תל אביב - יפו | 8.29 | city |
+| 302 | יודה - דיזינגוף 215 | דיזינגוף 215 | תל אביב - יפו | 8.7 | address |
+| 48 | חביב קרייתאונו | זידמן 2 | קרית אונו | 9.05 | city |
+| 10 | היפר דודו באר יעקב | דרך צהל 22 אזור תעשיה | באר יעקב | 9.3 | city |
+| 300 | סופר יודה ישעיהו | ישעיהו 1 | תל אביב - יפו | 9.37 | address |
 
 ### City Market (12)
 
@@ -222,6 +300,17 @@ Generated 2026-12-20T08:29+00:00 by `backend/scripts/load_stores.py`. Active bra
 | 8 | ראשון לציון גנים | הנגבה 24 | ראשון לציון | 5.97 | city |
 | 68 | רמת גן | unknown | רמת גן | 7.69 | city |
 | 5 | נס ציונה | החרש 9 | נס ציונה | 9.99 | address |
+
+### Keshet Teamim (6)
+
+| Code | Name | Address | City | km | Precision |
+| --- | --- | --- | --- | --- | --- |
+| 13 | ראשון לציון | ברשבסקי 33| | ראשון לציון | 5.13 | address |
+| 5 | קרית אליעזר | תל אביב 11 | תל אביב - יפו | 5.47 | address |
+| 24 | ראשון לציון מערב | לח"י 4 | ראשון לציון | 5.97 | city |
+| 91 | פודטראק עזריאלי | קניון עזריאלי | תל אביב - יפו | 7.2 | street |
+| 104 | קולינריק רמת גן | ביאליק 39 | רמת גן | 8.7 | address |
+| 102 | קולינריק קרית אונו | המייסדים 3 | קרית אונו | 8.96 | address |
 
 ### Good Pharm (17)
 
