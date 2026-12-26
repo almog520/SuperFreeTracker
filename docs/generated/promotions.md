@@ -1,27 +1,27 @@
 # Promotion load
 
-Generated 2026-12-26T11:36+00:00 by `backend/scripts/load_promos.py`.
+Generated 2026-12-26T18:48+00:00 by `backend/scripts/load_promos.py`.
 
 Database: 41,492 promotions, 185,790 promotion items, 264,555 branch links, 307 MB. Removed 0 ended promotions.
 
 | Chain | Branches loaded | File date(s) | Promotions | Priced | Club only | Items written | Unknown items | Errors | Seconds |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Shufersal | 84/84 | 2026-12-26 | 84,239 | 76,823 | 181 | 6 | 0 | 0 | 220 |
-| Rami Levy | 13/14 | 2026-12-26 | 19,289 | 15,647 | 150 | 2 | 8,435 | 1 | 45 |
-| Victory | 15/15 | 2026-12-25 | 14,972 | 14,862 | 64 | 6,797 | 416 | 0 | 38 |
-| Yochananof | 7/7 | 2026-12-26 | 8,984 | 8,666 | 93 | 0 | 0 | 0 | 20 |
-| Osher Ad | 3/3 | 2026-12-26 | 2,522 | 2,519 | 0 | 0 | 1,343 | 0 | 9 |
-| Yeinot Bitan / Carrefour | 28/28 | 2026-12-25 | 47,734 | 44,599 | 1,392 | 6 | 77,755 | 0 | 74 |
-| Hatzi Hinam | 8/8 | 2026-12-25 | 8,439 | 8,379 | 0 | 0 | 28,664 | 0 | 19 |
-| Tiv Taam | 24/24 | 2026-12-26 | 22,951 | 22,748 | 12,837 | 104 | 0 | 0 | 110 |
-| Super Sapir (incl. Neto Hischon) | 7/7 | 2026-12-26 | 2,340 | 2,340 | 0 | 14 | 0 | 0 | 18 |
-| Fresh Market / Super Dosh | 10/31 | 2026-12-26 | 14,023 | 13,758 | 6 | 0 | 3,400 | 21 | 33 |
+| Shufersal | 84/84 | 2026-12-26 | 84,239 | 76,823 | 181 | 6 | 0 | 0 | 308 |
+| Rami Levy | 13/14 | 2026-12-26 | 19,289 | 15,647 | 150 | 2 | 8,435 | 1 | 66 |
+| Victory | 15/15 | 2026-12-25 | 14,972 | 14,862 | 64 | 6,797 | 416 | 0 | 54 |
+| Yochananof | 7/7 | 2026-12-26 | 8,984 | 8,666 | 93 | 0 | 0 | 0 | 27 |
+| Osher Ad | 3/3 | 2026-12-26 | 2,522 | 2,519 | 0 | 0 | 1,343 | 0 | 13 |
+| Yeinot Bitan / Carrefour | 28/28 | 2026-12-25 | 47,734 | 44,599 | 1,392 | 6 | 77,755 | 0 | 110 |
+| Hatzi Hinam | 8/8 | 2026-12-25 | 8,439 | 8,379 | 0 | 0 | 28,664 | 0 | 28 |
+| Tiv Taam | 24/24 | 2026-12-26 | 22,951 | 22,748 | 12,837 | 104 | 0 | 0 | 130 |
+| Super Sapir (incl. Neto Hischon) | 7/7 | 2026-12-26 | 2,340 | 2,340 | 0 | 14 | 0 | 0 | 26 |
+| Fresh Market / Super Dosh | 10/31 | 2026-12-26 | 14,023 | 13,758 | 6 | 0 | 3,400 | 21 | 45 |
 | Super Yuda | 0/17 |  | 0 | 0 | 0 | 0 | 0 | 1 | 4 |
-| City Market | 10/12 | 2026-12-26 | 905 | 905 | 0 | 0 | 0 | 2 | 22 |
-| Super Bareket | 6/6 | 2026-12-26 | 4,235 | 4,233 | 0 | 0 | 0 | 0 | 15 |
-| Keshet Teamim | 5/6 | 2026-12-26 | 10,689 | 9,855 | 1,909 | 0 | 3,391 | 1 | 21 |
-| Good Pharm | 17/17 | 2026-12-26 | 6,321 | 6,051 | 0 | 0 | 0 | 0 | 39 |
-| Super-Pharm | 10/10 | 2026-12-25 | 7,900 | 7,598 | 172 | 210 | 69 | 0 | 39 |
+| City Market | 10/12 | 2026-12-26 | 905 | 905 | 0 | 0 | 0 | 2 | 33 |
+| Super Bareket | 6/6 | 2026-12-26 | 4,235 | 4,233 | 0 | 0 | 0 | 0 | 22 |
+| Keshet Teamim | 5/6 | 2026-12-26 | 10,689 | 9,855 | 1,909 | 0 | 3,391 | 1 | 25 |
+| Good Pharm | 17/17 | 2026-12-26 | 6,321 | 6,051 | 0 | 0 | 0 | 0 | 59 |
+| Super-Pharm | 10/10 | 2026-12-25 | 7,900 | 7,598 | 172 | 210 | 69 | 0 | 69 |
 
 Promotions are counted per branch (a chain-wide deal counts once per branch). Unknown items are promotion items with no price at any branch yet; they are skipped. Items written: promotion items new or changed since the last load.
 
