@@ -1,27 +1,27 @@
 # Data checks
 
-Generated 2026-12-25T19:57+00:00 for 2026-12-25 (Israel) by `backend/scripts/check_data.py`. Limits are in `backend/src/sft/checks.py`.
+Generated 2026-12-26T06:00+00:00 for 2026-12-26 (Israel) by `backend/scripts/check_data.py`. Limits are in `backend/src/sft/checks.py`.
 
 **0 errors, 30 warnings.**
 
 | Chain | Newest prices | Errors | Warnings |
 | --- | --- | --- | --- |
-| Shufersal | 2026-12-25 | 0 | 1 |
-| Rami Levy | 2026-12-25 | 0 | 1 |
-| Victory | 2026-12-24 | 0 | 1 |
-| Yochananof | 2026-12-25 | 0 | 1 |
+| Shufersal | 2026-12-26 | 0 | 1 |
+| Rami Levy | 2026-12-26 | 0 | 1 |
+| Victory | 2026-12-25 | 0 | 1 |
+| Yochananof | 2026-12-26 | 0 | 1 |
 | Osher Ad | 2026-12-25 | 0 | 0 |
-| Yeinot Bitan / Carrefour | 2026-12-24 | 0 | 3 |
-| Hatzi Hinam | 2026-12-24 | 0 | 0 |
-| Tiv Taam | 2026-12-25 | 0 | 0 |
-| Super Sapir (incl. Neto Hischon) | 2026-12-25 | 0 | 1 |
-| Fresh Market / Super Dosh | 2026-12-25 | 0 | 3 |
+| Yeinot Bitan / Carrefour | 2026-12-25 | 0 | 3 |
+| Hatzi Hinam | 2026-12-25 | 0 | 0 |
+| Tiv Taam | 2026-12-26 | 0 | 0 |
+| Super Sapir (incl. Neto Hischon) | 2026-12-26 | 0 | 1 |
+| Fresh Market / Super Dosh | 2026-12-26 | 0 | 3 |
 | Super Yuda | 2026-12-18 | 0 | 4 |
-| City Market | 2026-12-25 | 0 | 4 |
-| Super Bareket | 2026-12-25 | 0 | 3 |
-| Keshet Teamim | 2026-12-25 | 0 | 5 |
-| Good Pharm | 2026-12-25 | 0 | 2 |
-| Super-Pharm | 2026-12-24 | 0 | 1 |
+| City Market | 2026-12-26 | 0 | 4 |
+| Super Bareket | 2026-12-26 | 0 | 3 |
+| Keshet Teamim | 2026-12-26 | 0 | 5 |
+| Good Pharm | 2026-12-26 | 0 | 2 |
+| Super-Pharm | 2026-12-25 | 0 | 1 |
 
 ## Warnings
 
@@ -49,9 +49,9 @@ Generated 2026-12-25T19:57+00:00 for 2026-12-25 (Israel) by `backend/scripts/che
 - **Super Bareket**: 1 active branches have no location, so they may be in the area unseen
 - **Keshet Teamim**: 1 in-area branches have never published a price file
 - **Keshet Teamim**: 1 branches without prices from the last 2 days: 91 (never)
-- **Keshet Teamim**: 1,878 of 73,345 current prices are below ₪0.10 or above ₪3,000
+- **Keshet Teamim**: 1,880 of 73,407 current prices are below ₪0.10 or above ₪3,000
 - **Keshet Teamim**: 1 of 6 branches have no promotions from the last 2 days
 - **Keshet Teamim**: 7 active branches have no location, so they may be in the area unseen
-- **Good Pharm**: 73 of 56,132 current prices are below ₪0.10 or above ₪3,000
+- **Good Pharm**: 74 of 56,904 current prices are below ₪0.10 or above ₪3,000
 - **Good Pharm**: 17 active branches have no location, so they may be in the area unseen
 - **Super-Pharm**: 1 active branches have no location, so they may be in the area unseen
