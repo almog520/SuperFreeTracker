@@ -1,6 +1,6 @@
 # Data checks
 
-Generated 2026-12-26T06:00+00:00 for 2026-12-26 (Israel) by `backend/scripts/check_data.py`. Limits are in `backend/src/sft/checks.py`.
+Generated 2026-12-26T11:37+00:00 for 2026-12-26 (Israel) by `backend/scripts/check_data.py`. Limits are in `backend/src/sft/checks.py`.
 
 **0 errors, 30 warnings.**
 
@@ -10,7 +10,7 @@ Generated 2026-12-26T06:00+00:00 for 2026-12-26 (Israel) by `backend/scripts/che
 | Rami Levy | 2026-12-26 | 0 | 1 |
 | Victory | 2026-12-25 | 0 | 1 |
 | Yochananof | 2026-12-26 | 0 | 1 |
-| Osher Ad | 2026-12-25 | 0 | 0 |
+| Osher Ad | 2026-12-26 | 0 | 0 |
 | Yeinot Bitan / Carrefour | 2026-12-25 | 0 | 3 |
 | Hatzi Hinam | 2026-12-25 | 0 | 0 |
 | Tiv Taam | 2026-12-26 | 0 | 0 |
