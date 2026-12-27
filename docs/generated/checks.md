@@ -1,6 +1,6 @@
 # Data checks
 
-Generated 2026-12-27T05:55+00:00 for 2026-12-27 (Israel) by `backend/scripts/check_data.py`. Limits are in `backend/src/sft/checks.py`.
+Generated 2026-12-27T12:07+00:00 for 2026-12-27 (Israel) by `backend/scripts/check_data.py`. Limits are in `backend/src/sft/checks.py`.
 
 **1 errors, 30 warnings.**
 
@@ -10,7 +10,7 @@ Generated 2026-12-27T05:55+00:00 for 2026-12-27 (Israel) by `backend/scripts/che
 | Rami Levy | 2026-12-27 | 0 | 1 |
 | Victory | 2026-12-26 | 0 | 1 |
 | Yochananof | 2026-12-27 | 0 | 1 |
-| Osher Ad | 2026-12-26 | 0 | 0 |
+| Osher Ad | 2026-12-27 | 0 | 0 |
 | Yeinot Bitan / Carrefour | 2026-12-26 | 0 | 3 |
 | Hatzi Hinam | 2026-12-26 | 0 | 0 |
 | Tiv Taam | 2026-12-27 | 0 | 0 |
@@ -58,4 +58,4 @@ Generated 2026-12-27T05:55+00:00 for 2026-12-27 (Israel) by `backend/scripts/che
 - **Keshet Teamim**: 7 active branches have no location, so they may be in the area unseen
 - **Good Pharm**: 74 of 56,305 current prices are below ₪0.10 or above ₪3,000
 - **Good Pharm**: 17 active branches have no location, so they may be in the area unseen
-- **Super-Pharm**: 1 active branches have no location, so they may be in the area unseen
+- **Super-Pharm**: 3 active branches have no location, so they may be in the area unseen
