@@ -1,6 +1,6 @@
 # Stores within 10 km of Holon
 
-Generated 2026-12-24T09:49+00:00 by `backend/scripts/load_stores.py`. Active branches in the database: 1576; in the area: 289. New geocoding lookups this run: 1.
+Generated 2026-12-27T08:58+00:00 by `backend/scripts/load_stores.py`. Active branches in the database: 1577; in the area: 289. New geocoding lookups this run: 12.
 
 | Chain | Source | Branches | In area | Address | Street | City only | No location | Online | Closed since last run |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -11,7 +11,7 @@ Generated 2026-12-24T09:49+00:00 by `backend/scripts/load_stores.py`. Active bra
 | Osher Ad | direct | error: FileNotFound: osher-ad: no Stores file | | | | | | | |
 | Yeinot Bitan / Carrefour | kaggle | 147 | 28 | 36 | 9 | 91 | 11 | 3 | 0 |
 | Hatzi Hinam | kaggle | 13 | 8 | 7 | 0 | 5 | 1 | 1 | 0 |
-| Tiv Taam | direct | 54 | 24 | 23 | 3 | 28 | 0 | 0 | 0 |
+| Tiv Taam | direct | 55 | 24 | 23 | 3 | 29 | 0 | 0 | 0 |
 | Super Sapir (incl. Neto Hischon) | direct | 130 | 7 | 10 | 1 | 47 | 72 | 58 | 0 |
 | Fresh Market / Super Dosh | direct | 73 | 31 | 35 | 2 | 36 | 0 | 0 | 0 |
 | Super Yuda | direct | error: PortalError: cerberus: login rejected for user 'yuda_ho' | | | | | | | |
@@ -19,11 +19,11 @@ Generated 2026-12-24T09:49+00:00 by `backend/scripts/load_stores.py`. Active bra
 | Super Bareket | direct | 15 | 6 | 8 | 0 | 6 | 1 | 0 | 0 |
 | Keshet Teamim | direct | 28 | 6 | 5 | 1 | 13 | 9 | 2 | 0 |
 | Good Pharm | direct | 85 | 17 | 21 | 0 | 46 | 18 | 1 | 0 |
-| Super-Pharm | kaggle | 307 | 10 (nearest kept; 57 more left out) | 78 | 13 | 214 | 2 | 1 | 0 |
+| Super-Pharm | kaggle | 307 | 10 (nearest kept; 57 more left out) | 79 | 13 | 211 | 4 | 1 | 0 |
 
 ## Sub-chains
 
-- **Shufersal**: שופרסל שלי (1): 71, ישבשכונה (15): 9, יש Good (18): 11, שופרסל דיל (2): 77, שערי רווחה (3): 2, Cash&Carry (32): 2, Be (5): 98, יש חסד (6): 23, שופרסלאקספרס (7): 95, יוניברס (8): 31
+- **Shufersal**: שופרסל שלי (1): 71, ישבשכונה (15): 9, יש Good (18): 11, שופרסל דיל (2): 75, שערי רווחה (3): 2, Cash&Carry (32): 2, שופרסל דיל אקסטרא (4): 2, Be (5): 98, יש חסד (6): 23, שופרסל אקספרס (7): 95, יוניברס (8): 31
 - **Super Sapir (incl. Neto Hischon)**: ? (000): 9, סופר ספיר (001): 9, ספיר בשכונה (002): 8, נטו חיסכון (003): 14, ד.מ. (004): 20, זכיין סופר ספיר (008): 4, זכיין ספיר בשכונה (009): 3, נטו בשכונה (010): 5, וולט (012): 49, זכיין קנין ספיר בשכונה (016): 2, זכין קנין סופר ספיר (017): 1, ספיר פלוס (018): 3, פארם פלוס (019): 1, לא פעיל (099): 2
 - **Super Bareket**: רשת ברקת (001): 7, ברקת שכונתי (002): 8
 
@@ -33,9 +33,9 @@ Generated 2026-12-24T09:49+00:00 by `backend/scripts/load_stores.py`. Active bra
 
 | Code | Name | Address | City | km | Precision |
 | --- | --- | --- | --- | --- | --- |
-| 82 | אקספרסחולון | שמריהו לוין 2 | חולון | 0.77 | address |
+| 123 | דיל חולון- גולדה | גולדה מאיר  7 | חולון | 0.24 | address |
+| 82 | אקספרס חולון | שמריהו לוין 2 | חולון | 0.77 | address |
 | 18 | דיל חולון-קרן היסוד | קרן היסוד 1 ק.שר | חולון | 0.78 | street |
-| 123 | דיל חולון- גולדה | גולדהמאיר  7 | חולון | 0.95 | city |
 | 247 | שלי חולון- רבינוביץ | רבינוביץ 58 | חולון | 1.53 | address |
 | 265 | אקספרס חולון - זלמן ארן | זלמן ארן 1 | חולון | 1.53 | address |
 | 631 | סניף וולפסון | הלוחמים 62 | חולון | 2.16 | address |
@@ -69,7 +69,6 @@ Generated 2026-12-24T09:49+00:00 by `backend/scripts/load_stores.py`. Active bra
 | 207 | יש אור יהודה - אליהו סעדו | אליהו סעדון 128 | אור יהודה | 7.39 | address |
 | 279 | אקספרס-ת"א דרויאנוב | רח' דרויאנוב 5 | תל אביב - יפו | 7.4 | address |
 | 379 | אקספרס גבעתיים- כצנלסון | כצנלסון 19 | גבעתיים | 7.53 | address |
-| 345 | BE מידטאון | שדרות מנחם בגין 144 | תל אביב - יפו | 7.63 | address |
 | 768 | אקספרס קרניצי רמת גן |  | רמת גן | 7.69 | city |
 | 117 | שלי תל אביב-איכילוב | ויצמן 6 | תל אביב - יפו | 7.75 | address |
 | 670 | BE (פ.י) איכילוב | וייצמן 6 | תל אביב - יפו | 7.75 | address |
@@ -85,6 +84,7 @@ Generated 2026-12-24T09:49+00:00 by `backend/scripts/load_stores.py`. Active bra
 | 3 | שלי גבעתיים- סירקין | סירקין 17 | גבעתיים | 8.24 | address |
 | 30 | שלי רמת גן- קריניצי | יוסף ספיר 9 | רמת גן | 8.25 | address |
 | 695 | BE  אסותא רמת החייל | אסותא רמת החייל | תל אביב - יפו | 8.29 | city |
+| 345 | BE מידטאון | שדרות מנחםבגין 144 | תל אביב - יפו | 8.29 | city |
 | 305 | אקספרס ת"א- יהודה המכבי | יהודה מכבי 81 | תל אביב - יפו | 8.29 | city |
 | 239 | אקספרס יפו- הדרור | הדרור 2 | תל אביב - יפו | 8.29 | city |
 | 70 | שלי רמת גן- מרום נווה | תרצה 19 ר"ג | רמת גן | 8.33 | street |
@@ -112,7 +112,7 @@ Generated 2026-12-24T09:49+00:00 by `backend/scripts/load_stores.py`. Active bra
 | 611 | יש חסד בני ברק- השומר | השומר 10 | בני ברק | 9.85 | city |
 | 241 | יוניברס בני ברק איילון | הלח"י 28 | בני ברק | 9.85 | city |
 | 771 | גוד מרקט בני ברק | הרב כהנמן 64 | בני ברק | 9.92 | address |
-| 219 | יש חסד בני ברק- עזרא | עזרה בני ברק | בני ברק | 9.93 | street |
+| 219 | יש חסד בני ברק-עזרא | עזרה בני ברק | בני ברק | 9.93 | street |
 | 385 | אקספרס מאיר יערי תל אביב | מאיר יערי 19 | תל אביב - יפו | 9.95 | address |
 | 93 | שלי יהוד- סביונים | דרך משה דיין 7 | יהוד-מונוסון | 9.96 | street |
 | 256 | BE נס ציונה | הפטיש | נס ציונה | 9.96 | street |
