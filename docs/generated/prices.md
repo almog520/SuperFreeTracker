@@ -1,31 +1,58 @@
 # Price load
 
-Generated 2026-12-28T13:19+00:00 by `backend/scripts/load_prices.py`.
+Generated 2026-12-28T23:39+00:00 by `backend/scripts/load_prices.py`.
 
-Database: 111,803 products, 1,708,318 price rows (1,547,404 current), 311 MB.
+Database: 111,913 products, 1,710,519 price rows (1,547,083 current), 311 MB.
 
 | Chain | Branches loaded | Price date(s) | Items | New rows | Price changes | Removed | Errors | Seconds |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Shufersal | 84/84 | 2026-12-28 | 411,323 | 0 | 0 | 0 | 0 | 293 |
-| Rami Levy | 14/14 | 2026-12-28 | 99,671 | 239 | 198 | 6 | 0 | 125 |
-| Victory | 15/15 | 2026-12-27 | 71,389 | 0 | 0 | 0 | 0 | 54 |
-| Yochananof | 7/7 | 2026-12-28 | 68,553 | 0 | 0 | 0 | 0 | 44 |
-| Osher Ad | 3/3 | 2026-12-28 | 17,630 | 100 | 79 | 45 | 0 | 17 |
-| Yeinot Bitan / Carrefour | 19/28 | 2026-12-27 | 111,869 | 0 | 0 | 0 | 1 | 76 |
-| Hatzi Hinam | 8/8 | 2026-12-27 | 56,113 | 0 | 0 | 0 | 0 | 28 |
-| Tiv Taam | 24/24 | 2026-12-28 | 204,335 | 0 | 0 | 0 | 0 | 141 |
-| Super Sapir (incl. Neto Hischon) | 7/7 | 2026-12-28 | 20,579 | 259 | 2 | 278 | 0 | 27 |
-| Fresh Market / Super Dosh | 11/31 | 2026-12-28 | 105,280 | 0 | 0 | 0 | 20 | 89 |
-| Super Yuda | 0/17 |  | 0 | 0 | 0 | 0 | 1 | 5 |
-| City Market | 10/12 | 2026-12-28 | 33,837 | 0 | 0 | 0 | 2 | 38 |
-| Super Bareket | 5/6 | 2026-12-28 | 29,304 | 0 | 0 | 0 | 1 | 23 |
-| Keshet Teamim | 5/6 | 2026-12-28 | 73,527 | 0 | 0 | 0 | 1 | 91 |
-| Good Pharm | 17/17 | 2026-12-28 | 56,482 | 0 | 0 | 0 | 0 | 63 |
-| Super-Pharm | 10/10 | 2026-12-27 | 82,582 | 0 | 0 | 0 | 0 | 63 |
+| Shufersal | 84/84 | 2026-12-28 | 411,323 | 0 | 0 | 0 | 0 | 295 |
+| Rami Levy | 14/14 | 2026-12-29 | 99,589 | 233 | 35 | 280 | 0 | 76 |
+| Victory | 15/15 | 2026-12-28 | 71,310 | 393 | 170 | 302 | 0 | 55 |
+| Yochananof | 7/7 | 2026-12-29 | 68,549 | 203 | 93 | 114 | 0 | 45 |
+| Osher Ad | 0/3 |  | 0 | 0 | 0 | 0 | 3 | 3 |
+| Yeinot Bitan / Carrefour | 19/28 | 2026-12-28 | 111,825 | 358 | 14 | 388 | 1 | 76 |
+| Hatzi Hinam | 8/8 | 2026-12-28 | 56,088 | 557 | 202 | 380 | 0 | 28 |
+| Tiv Taam | 0/24 |  | 0 | 0 | 0 | 0 | 24 | 2 |
+| Super Sapir (incl. Neto Hischon) | 7/7 | 2026-12-28 | 20,579 | 0 | 0 | 0 | 0 | 28 |
+| Fresh Market / Super Dosh | 10/31 | 2026-12-29 | 95,462 | 246 | 53 | 187 | 21 | 56 |
+| Super Yuda | 0/17 |  | 0 | 0 | 0 | 0 | 1 | 4 |
+| City Market | 10/12 | 2026-12-28 | 33,837 | 0 | 0 | 0 | 2 | 40 |
+| Super Bareket | 5/6 | 2026-12-28 | 29,304 | 0 | 0 | 0 | 1 | 24 |
+| Keshet Teamim | 4/6 | 2026-12-29 | 63,750 | 146 | 22 | 87 | 2 | 31 |
+| Good Pharm | 17/17 | 2026-12-28 | 56,482 | 0 | 0 | 0 | 0 | 68 |
+| Super-Pharm | 10/10 | 2026-12-28 | 82,452 | 65 | 18 | 177 | 0 | 61 |
 
 ## Errors
 
+- **Osher Ad**: osher-ad branch 24: no PriceFull file listed
+- **Osher Ad**: osher-ad branch 25: no PriceFull file listed
+- **Osher Ad**: osher-ad branch 32: no PriceFull file listed
 - **Yeinot Bitan / Carrefour**: yeinot-bitan: 9 branches not in the Kaggle price file (402, 405, 408, 409, 410, 426, 430, 444, 469)
+- **Tiv Taam**: tiv-taam branch 14: no PriceFull file listed
+- **Tiv Taam**: tiv-taam branch 156: no PriceFull file listed
+- **Tiv Taam**: tiv-taam branch 20: no PriceFull file listed
+- **Tiv Taam**: tiv-taam branch 514: no PriceFull file listed
+- **Tiv Taam**: tiv-taam branch 519: no PriceFull file listed
+- **Tiv Taam**: tiv-taam branch 57: no PriceFull file listed
+- **Tiv Taam**: tiv-taam branch 58: no PriceFull file listed
+- **Tiv Taam**: tiv-taam branch 59: no PriceFull file listed
+- **Tiv Taam**: tiv-taam branch 6: no PriceFull file listed
+- **Tiv Taam**: tiv-taam branch 61: no PriceFull file listed
+- **Tiv Taam**: tiv-taam branch 63: no PriceFull file listed
+- **Tiv Taam**: tiv-taam branch 68: no PriceFull file listed
+- **Tiv Taam**: tiv-taam branch 70: no PriceFull file listed
+- **Tiv Taam**: tiv-taam branch 71: no PriceFull file listed
+- **Tiv Taam**: tiv-taam branch 73: no PriceFull file listed
+- **Tiv Taam**: tiv-taam branch 74: no PriceFull file listed
+- **Tiv Taam**: tiv-taam branch 75: no PriceFull file listed
+- **Tiv Taam**: tiv-taam branch 79: no PriceFull file listed
+- **Tiv Taam**: tiv-taam branch 80: no PriceFull file listed
+- **Tiv Taam**: tiv-taam branch 82: no PriceFull file listed
+- **Tiv Taam**: tiv-taam branch 88: no PriceFull file listed
+- **Tiv Taam**: tiv-taam branch 89: no PriceFull file listed
+- **Tiv Taam**: tiv-taam branch 91: no PriceFull file listed
+- **Tiv Taam**: tiv-taam branch 96: no PriceFull file listed
 - **Fresh Market / Super Dosh**: fresh-market branch 300: no PriceFull file listed
 - **Fresh Market / Super Dosh**: fresh-market branch 301: no PriceFull file listed
 - **Fresh Market / Super Dosh**: fresh-market branch 302: no PriceFull file listed
@@ -46,8 +73,10 @@ Database: 111,803 products, 1,708,318 price rows (1,547,404 current), 311 MB.
 - **Fresh Market / Super Dosh**: fresh-market branch 328: no PriceFull file listed
 - **Fresh Market / Super Dosh**: fresh-market branch 330: no PriceFull file listed
 - **Fresh Market / Super Dosh**: fresh-market branch 346: no PriceFull file listed
+- **Fresh Market / Super Dosh**: fresh-market branch 41: no PriceFull file listed
 - **Super Yuda**: chain failed: PortalError: cerberus: login rejected for user 'yuda_ho'
 - **City Market**: city-market branch 18: no PriceFull file listed
 - **City Market**: city-market branch 6: no PriceFull file listed
 - **Super Bareket**: super-bareket branch 8: no PriceFull file listed
+- **Keshet Teamim**: keshet-teamim branch 104: no PriceFull file listed
 - **Keshet Teamim**: keshet-teamim branch 91: no PriceFull file listed
