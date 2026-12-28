@@ -119,3 +119,69 @@ def test_load_snapshot_retries_a_deadlock(db_url, monkeypatch):
         monkeypatch.setattr("time.sleep", lambda s: None)
         assert load_snapshot(conn, 1, snap).inserted == 1
         assert len(calls) == 2
+
+
+def test_short_list_is_held_for_three_days_then_accepted(db_url):
+    from sft.prices import load_snapshot
+
+    seed(db_url)
+    full = [(f"72900000{i:05d}", f"מוצר {i}", "5.00") for i in range(10)]
+    short = full[:4]
+
+    def day(d, items):
+        with psycopg.connect(db_url) as c:  # as in a new daily run
+            return load_snapshot(c, 1, snap("shufersal", "1", date(2026, 12, d), items))
+
+    def state():
+        with psycopg.connect(db_url) as c:
+            current, loaded, held = c.execute(
+                "select (select count(*) from price_history where valid_to is null),"
+                " (select max(price_date) from price_load),"
+                " (select max(price_date) from price_hold)"
+            ).fetchone()
+            return current, loaded.day, held and held.day
+
+    assert day(10, full).inserted == 10
+    assert day(10, short).held  # a second, short file on the same day
+    assert state() == (10, 10, 10)
+    for d in (11, 12, 13):
+        assert day(d, short).held
+        assert state() == (10, 10, d)  # the app still shows, and dates, the prices of the 10th
+    assert day(14, short).removed == 6  # the prices would be 4 days old: accept the short list
+    assert state() == (4, 14, None)
+    assert not day(15, short).held  # now the usual size
+
+
+def test_full_list_ends_a_hold_and_leaves_no_gap_in_the_history(db_url):
+    from sft.prices import load_snapshot
+
+    seed(db_url)
+    full = [(f"72900000{i:05d}", f"מוצר {i}", "5.00") for i in range(10)]
+    with psycopg.connect(db_url) as c:
+        for d, items, held in ((10, full, False), (11, full[:4], True), (12, full, False)):
+            r = load_snapshot(c, 1, snap("shufersal", "1", date(2026, 12, d), items))
+            assert r.held is held
+            assert (r.changed, r.removed) == (0, 0)
+        assert c.execute("select count(*) from price_hold").fetchone()[0] == 0
+        assert c.execute("select count(*), max(valid_to) from price_history").fetchone() == (
+            10,
+            None,
+        )
+
+
+def test_held_list_is_reported_and_does_not_fail_the_load(db_url, monkeypatch, tmp_path):
+    seed(db_url)
+    mod = load_script()
+    monkeypatch.setattr(mod, "OUT", tmp_path)
+    monkeypatch.setenv("CHAINS", "shufersal")
+    full = [(f"72900000{i:05d}", f"מוצר {i}", "5.00") for i in range(10)]
+    today = {}
+    monkeypatch.setattr(
+        mod, "snapshots_for", lambda *a: iter([snap("shufersal", "1", today["d"], today["items"])])
+    )
+    today |= {"d": date(2026, 12, 12), "items": full}
+    assert mod.main() == 0
+    today |= {"d": date(2026, 12, 13), "items": full[:4]}
+    assert mod.main() == 0
+    report = (tmp_path / "report.md").read_text(encoding="utf-8")
+    assert "branch 1: 4 items on 2026-12-13, under half the last list" in report

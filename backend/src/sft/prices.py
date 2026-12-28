@@ -18,6 +18,11 @@ from sft.chains import Chain
 from sft.merge import MergeResult, ProductRow, merge_store_snapshot, to_agorot, upsert_products
 from sft.sources import kaggle_csv_filtered, norm_code
 
+# A list with under half the items of the branch's current one is more often a bad file than a real
+# change, so it is held back while the current prices are at most this many days older than it.
+MIN_KEEP_RATIO = 0.5
+MAX_HOLD_DAYS = 3
+
 
 @dataclass
 class PriceLine:
@@ -108,8 +113,38 @@ def file_date(file_name: str) -> date | None:
         return None
 
 
+def hold_short_list(conn, store_pk: int, snap: Snapshot) -> bool:
+    """Record the snapshot in price_hold instead of merging it, if it is suspiciously short.
+    Any list that is not held clears the branch's hold. The caller commits."""
+    items = len({line.product.item_key for line in snap.lines})
+    current = conn.execute(
+        "select price_date, item_count from price_load where store_pk = %s"
+        " order by price_date desc limit 1",
+        (store_pk,),
+    ).fetchone()
+    if current is not None:
+        day, usual = current
+        if snap.price_date < day:
+            return False  # the merge refuses it as stale
+        if items < MIN_KEEP_RATIO * usual and (snap.price_date - day).days <= MAX_HOLD_DAYS:
+            conn.execute(
+                """
+                insert into price_hold (store_pk, price_date, source_file, item_count)
+                values (%s, %s, %s, %s)
+                on conflict (store_pk) do update set
+                    price_date = excluded.price_date, source_file = excluded.source_file,
+                    item_count = excluded.item_count, held_at = now()
+                """,
+                (store_pk, snap.price_date, snap.source_file, items),
+            )
+            return True
+    conn.execute("delete from price_hold where store_pk = %s", (store_pk,))
+    return False
+
+
 def load_snapshot(conn, store_pk: int, snap: Snapshot, attempts: int = 3) -> MergeResult:
-    """Upsert a snapshot's products, then merge its prices into the branch's history.
+    """Upsert a snapshot's products, then merge its prices into the branch's history, unless the
+    list is so short that the previous prices are kept (``held``).
     Retried on a deadlock with another loader (the work is idempotent)."""
     import time
 
@@ -117,6 +152,9 @@ def load_snapshot(conn, store_pk: int, snap: Snapshot, attempts: int = 3) -> Mer
 
     for attempt in range(1, attempts + 1):
         try:
+            if hold_short_list(conn, store_pk, snap):
+                conn.commit()
+                return MergeResult(held=True)
             ids = upsert_products(conn, [line.product for line in snap.lines])
             conn.commit()
             prices = {

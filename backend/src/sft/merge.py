@@ -46,6 +46,7 @@ class MergeResult:
     removed: int = 0  # current rows closed because the product disappeared
     corrected: int = 0  # same-day rows updated in place
     unchanged: int = 0
+    held: bool = False  # list much shorter than the last one: previous prices kept
 
 
 def to_agorot(value) -> int | None:

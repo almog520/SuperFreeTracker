@@ -162,3 +162,19 @@ def test_known_issue_turns_a_chains_errors_into_warnings(conn, monkeypatch):
     assert messages(found, "error") == []
     assert "known issue: portal rejects the login" in messages(found, "warning")
     assert any("prices from the last 2 days" in m for m in messages(found, "warning"))
+
+
+def test_held_list_is_an_error_until_its_file_is_old(conn):
+    for s in (1, 2):
+        load(conn, s, date(2026, 12, 12), 1000)
+        promo_seen(conn, s, TODAY)
+    conn.execute(
+        "insert into price_hold (store_pk, price_date, item_count) values (1, %s, 140)", (TODAY,)
+    )
+    errors = messages(check_chain(conn, SHUF, TODAY), "error")
+    assert errors == [
+        "branch 1: list of 2026-12-13 has 140 items, down from 1,000;"
+        " still showing prices of 2026-12-12"
+    ]
+    later = messages(check_chain(conn, SHUF, date(2026, 12, 16)), "error")
+    assert not any("still showing" in m for m in later)

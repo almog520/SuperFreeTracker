@@ -107,6 +107,26 @@ def check_chain(conn, chain, today: date) -> list[Finding]:
         if items and prev and changed > MAX_CHANGED_SHARE * items:
             warn(f"branch {code}: {changed:,} of {items:,} prices changed in one day")
 
+    held = conn.execute(
+        """
+        select s.branch_code, s.name, h.price_date, h.item_count, l.price_date, l.item_count
+        from price_hold h join store s using (store_pk)
+        join lateral (
+            select price_date, item_count from price_load
+            where store_pk = s.store_pk order by price_date desc limit 1
+        ) l on true
+        where s.chain_key = %s and s.in_area and s.is_active and h.price_date >= %s::date - %s
+        order by s.branch_code
+        """,
+        (chain.key, today, lag),
+    ).fetchall()
+    for code, name, day, items, kept_day, kept in held:
+        label = f"branch {code} {name or ''}".strip()
+        err(
+            f"{label}: list of {day} has {items:,} items, down from {kept:,};"
+            f" still showing prices of {kept_day}"
+        )
+
     total, outliers = conn.execute(
         """
         select count(*), count(*) filter (where h.price_agorot < %s or h.price_agorot > %s)

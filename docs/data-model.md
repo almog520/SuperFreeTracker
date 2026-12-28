@@ -11,6 +11,7 @@ Tables in Neon Postgres, created by the migrations in `backend/sql/` (applied in
 | `product` | product | `item_key`: GTIN-14 for barcoded items, `<chain>:<code>` for internal codes |
 | `price_history` | price period of a product at a branch | `store_pk`, `product_id`, `price_agorot`, `valid_from`, `valid_to` |
 | `price_load` | branch and day loaded | `store_pk`, `price_date`, `source_file`, `item_count` |
+| `price_hold` | branch whose newest list was held back | `store_pk`, `price_date`, `item_count` |
 | `current_price` (view) | current price | `valid_to is null`, prices in shekels |
 | `club` | club or credit card of a chain | `chain_key` + `label` (as published), `club_type` (1 club, 2 credit card), `is_public` |
 | `promotion` | promotion of a chain | `chain_key` + `promotion_id`, `club_any`, `other_condition`, `min_basket_agorot`, `is_priced` |
@@ -46,8 +47,10 @@ current rows:
 | Product missing from the list | close its row (`valid_to = D`) |
 | Day D loaded again | rows that started on D are corrected in place |
 | D older than the branch's last loaded day | refused, nothing written |
+| List under half the branch's current one | held back (`price_hold`) while the current prices are at most 3 days older than it, then accepted |
 
-Each case has a test in `backend/tests/test_merge_db.py`.
+Each case has a test in `backend/tests/test_merge_db.py` (the last one in
+`test_load_prices_db.py`).
 
 ## Promotions and effective price
 

@@ -47,6 +47,7 @@ def clear_history(conn, store_pks: list[int]) -> None:
     with conn.transaction():
         conn.execute("delete from price_history where store_pk = any(%s)", (store_pks,))
         conn.execute("delete from price_load where store_pk = any(%s)", (store_pks,))
+        conn.execute("delete from price_hold where store_pk = any(%s)", (store_pks,))
     conn.commit()
 
 
@@ -114,6 +115,10 @@ def main() -> int:
                             r = load_snapshot(conn, pk, snap)
                         except StaleSnapshot:
                             st["stale"] += 1
+                            continue
+                        if r.held:
+                            notes.append(f"{chain.name_en} v{version}: branch {snap.branch_code}"
+                                         f" {snap.price_date}: short list held back")  # fmt: skip
                             continue
                         done.add((pk, snap.price_date, snap.source_file))
                         st["branches"] += 1
