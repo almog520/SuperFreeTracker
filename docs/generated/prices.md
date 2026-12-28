@@ -1,30 +1,33 @@
 # Price load
 
-Generated 2026-12-27T18:54+00:00 by `backend/scripts/load_prices.py`.
+Generated 2026-12-28T05:37+00:00 by `backend/scripts/load_prices.py`.
 
-Database: 111,655 products, 1,703,583 price rows (1,548,371 current), 309 MB.
+Database: 111,784 products, 1,707,720 price rows (1,547,414 current), 310 MB.
 
 | Chain | Branches loaded | Price date(s) | Items | New rows | Price changes | Removed | Errors | Seconds |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Shufersal | 84/84 | 2026-12-27 | 411,440 | 0 | 0 | 0 | 0 | 436 |
-| Rami Levy | 14/14 | 2026-12-27 | 99,818 | 200 | 93 | 2 | 0 | 104 |
-| Victory | 15/15 | 2026-12-26 | 71,400 | 0 | 0 | 0 | 0 | 71 |
-| Yochananof | 7/7 | 2026-12-27 | 68,568 | 0 | 0 | 0 | 0 | 58 |
-| Osher Ad | 3/3 | 2026-12-27 | 17,654 | 54 | 43 | 0 | 0 | 23 |
-| Yeinot Bitan / Carrefour | 19/28 | 2026-12-26 | 112,198 | 0 | 0 | 0 | 1 | 99 |
-| Hatzi Hinam | 8/8 | 2026-12-26 | 56,139 | 0 | 0 | 0 | 0 | 36 |
-| Tiv Taam | 24/24 | 2026-12-27 | 204,332 | 0 | 0 | 0 | 0 | 202 |
-| Super Sapir (incl. Neto Hischon) | 7/7 | 2026-12-27 | 20,600 | 0 | 0 | 0 | 0 | 47 |
-| Fresh Market / Super Dosh | 11/31 | 2026-12-27 | 105,314 | 0 | 0 | 0 | 20 | 88 |
-| Super Yuda | 0/17 |  | 0 | 0 | 0 | 0 | 1 | 4 |
-| City Market | 10/12 | 2026-12-27 | 34,117 | 0 | 0 | 0 | 2 | 52 |
-| Super Bareket | 5/6 | 2026-12-27 | 29,414 | 0 | 0 | 0 | 1 | 34 |
-| Keshet Teamim | 5/6 | 2026-12-27 | 73,519 | 0 | 0 | 0 | 1 | 43 |
-| Good Pharm | 17/17 | 2026-12-27 | 56,305 | 0 | 0 | 0 | 0 | 84 |
-| Super-Pharm | 10/10 | 2026-12-26 | 82,623 | 0 | 0 | 0 | 0 | 87 |
+| Shufersal | 84/84 | 2026-12-28 | 411,323 | 903 | 273 | 747 | 0 | 404 |
+| Rami Levy | 14/14 | 2026-12-28 | 99,636 | 112 | 35 | 259 | 0 | 132 |
+| Victory | 15/15 | 2026-12-27 | 71,389 | 4 | 0 | 15 | 0 | 66 |
+| Yochananof | 7/7 | 2026-12-28 | 68,553 | 247 | 152 | 110 | 0 | 61 |
+| Osher Ad | 0/3 |  | 0 | 0 | 0 | 0 | 3 | 2 |
+| Yeinot Bitan / Carrefour | 19/28 | 2026-12-27 | 111,869 | 82 | 1 | 410 | 1 | 99 |
+| Hatzi Hinam | 8/8 | 2026-12-27 | 56,113 | 254 | 7 | 273 | 0 | 35 |
+| Tiv Taam | 24/24 | 2026-12-28 | 204,335 | 496 | 158 | 335 | 0 | 157 |
+| Super Sapir (incl. Neto Hischon) | 7/7 | 2026-12-27 | 20,600 | 0 | 0 | 0 | 0 | 34 |
+| Fresh Market / Super Dosh | 11/31 | 2026-12-28 | 105,280 | 321 | 170 | 185 | 20 | 128 |
+| Super Yuda | 0/17 |  | 0 | 0 | 0 | 0 | 1 | 5 |
+| City Market | 10/12 | 2026-12-28 | 33,837 | 328 | 21 | 587 | 2 | 46 |
+| Super Bareket | 5/6 | 2026-12-28 | 29,304 | 283 | 0 | 393 | 1 | 28 |
+| Keshet Teamim | 5/6 | 2026-12-28 | 73,527 | 148 | 32 | 108 | 1 | 45 |
+| Good Pharm | 17/17 | 2026-12-28 | 56,482 | 949 | 0 | 772 | 0 | 79 |
+| Super-Pharm | 10/10 | 2026-12-27 | 82,582 | 10 | 1 | 50 | 0 | 90 |
 
 ## Errors
 
+- **Osher Ad**: osher-ad branch 24: no PriceFull file listed
+- **Osher Ad**: osher-ad branch 25: no PriceFull file listed
+- **Osher Ad**: osher-ad branch 32: no PriceFull file listed
 - **Yeinot Bitan / Carrefour**: yeinot-bitan: 9 branches not in the Kaggle price file (402, 405, 408, 409, 410, 426, 430, 444, 469)
 - **Fresh Market / Super Dosh**: fresh-market branch 300: no PriceFull file listed
 - **Fresh Market / Super Dosh**: fresh-market branch 301: no PriceFull file listed
