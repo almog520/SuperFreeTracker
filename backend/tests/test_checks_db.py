@@ -85,8 +85,37 @@ def test_item_count_collapse_and_many_changes(conn):
     promo_seen(conn, 1, TODAY)
     promo_seen(conn, 2, TODAY)
     found = check_chain(conn, SHUF, TODAY)
-    assert any("300 items, down from 1,000" in m for m in messages(found, "error"))
+    assert any("300 items, down from a typical 1,000" in m for m in messages(found, "error"))
     assert any("290 of 300 prices changed" in m for m in messages(found, "warning"))
+
+
+def test_short_list_stays_an_error_until_it_is_the_usual_size(conn):
+    for day in range(1, 8):
+        load(conn, 1, date(2026, 12, day), 1000)
+    flagged = {}
+    for day in range(8, 14):
+        load(conn, 1, date(2026, 12, day), 140)
+        load(conn, 2, date(2026, 12, day), 1000)
+        errors = messages(check_chain(conn, SHUF, date(2026, 12, day)), "error")
+        flagged[day] = any("140 items, down from a typical 1,000" in m for m in errors)
+    # On day 12, 4 of the 7 days before have the short list: it is the usual size now.
+    assert flagged == {8: True, 9: True, 10: True, 11: True, 12: False, 13: False}
+
+
+def test_one_odd_list_does_not_flag_the_normal_list_after_it(conn):
+    for day, items in ((10, 1000), (11, 1000), (12, 5000), (13, 1000)):
+        load(conn, 1, date(2026, 12, day), items)
+    load(conn, 2, TODAY, 1000)
+    promo_seen(conn, 1, TODAY)
+    assert messages(check_chain(conn, SHUF, TODAY), "error") == []
+
+
+def test_typical_size_falls_back_to_the_previous_list_after_a_gap(conn):
+    load(conn, 1, date(2026, 12, 1), 1000)
+    load(conn, 1, TODAY, 300)
+    load(conn, 2, TODAY, 1000)
+    errors = messages(check_chain(conn, SHUF, TODAY), "error")
+    assert any("300 items, down from a typical 1,000" in m for m in errors)
 
 
 def test_missing_promotions_and_unlocated_branches(conn):
