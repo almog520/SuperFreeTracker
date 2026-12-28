@@ -1,6 +1,6 @@
 # Data checks
 
-Generated 2026-12-28T05:58+00:00 for 2026-12-28 (Israel) by `backend/scripts/check_data.py`. Limits are in `backend/src/sft/checks.py`.
+Generated 2026-12-28T13:39+00:00 for 2026-12-28 (Israel) by `backend/scripts/check_data.py`. Limits are in `backend/src/sft/checks.py`.
 
 **0 errors, 30 warnings.**
 
@@ -10,11 +10,11 @@ Generated 2026-12-28T05:58+00:00 for 2026-12-28 (Israel) by `backend/scripts/che
 | Rami Levy | 2026-12-28 | 0 | 1 |
 | Victory | 2026-12-27 | 0 | 1 |
 | Yochananof | 2026-12-28 | 0 | 1 |
-| Osher Ad | 2026-12-27 | 0 | 0 |
+| Osher Ad | 2026-12-28 | 0 | 0 |
 | Yeinot Bitan / Carrefour | 2026-12-27 | 0 | 3 |
 | Hatzi Hinam | 2026-12-27 | 0 | 0 |
 | Tiv Taam | 2026-12-28 | 0 | 0 |
-| Super Sapir (incl. Neto Hischon) | 2026-12-27 | 0 | 1 |
+| Super Sapir (incl. Neto Hischon) | 2026-12-28 | 0 | 1 |
 | Fresh Market / Super Dosh | 2026-12-28 | 0 | 3 |
 | Super Yuda | 2026-12-18 | 0 | 4 |
 | City Market | 2026-12-28 | 0 | 4 |
