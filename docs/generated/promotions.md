@@ -1,27 +1,27 @@
 # Promotion load
 
-Generated 2026-12-31T00:23+00:00 by `backend/scripts/load_promos.py`.
+Generated 2026-12-31T05:46+00:00 by `backend/scripts/load_promos.py`.
 
-Database: 42,181 promotions, 189,655 promotion items, 265,920 branch links, 317 MB. Removed 235 ended promotions.
+Database: 42,223 promotions, 189,870 promotion items, 266,081 branch links, 318 MB. Removed 0 ended promotions.
 
 | Chain | Branches loaded | File date(s) | Promotions | Priced | Club only | Items written | Unknown items | Errors | Seconds |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Shufersal | 84/84 | 2026-12-30 | 85,119 | 77,424 | 180 | 6 | 0 | 0 | 254 |
-| Rami Levy | 14/14 | 2026-12-31 | 20,580 | 16,672 | 158 | 74 | 8,741 | 0 | 62 |
-| Victory | 15/15 | 2026-12-30 | 14,927 | 14,832 | 66 | 6,805 | 393 | 0 | 44 |
-| Yochananof | 7/7 | 2026-12-31 | 9,171 | 8,860 | 93 | 30 | 0 | 0 | 28 |
+| Shufersal | 84/84 | 2026-12-31 | 85,323 | 77,627 | 180 | 87 | 0 | 0 | 209 |
+| Rami Levy | 14/14 | 2026-12-31 | 20,580 | 16,672 | 158 | 8 | 8,741 | 0 | 58 |
+| Victory | 15/15 | 2026-12-30 | 14,927 | 14,832 | 66 | 6,795 | 393 | 0 | 36 |
+| Yochananof | 7/7 | 2026-12-31 | 9,171 | 8,860 | 93 | 0 | 0 | 0 | 27 |
 | Osher Ad | 0/3 |  | 0 | 0 | 0 | 0 | 0 | 3 | 4 |
-| Yeinot Bitan / Carrefour | 28/28 | 2026-12-30 | 47,498 | 44,391 | 1,390 | 69 | 77,279 | 0 | 88 |
-| Hatzi Hinam | 8/8 | 2026-12-30 | 7,976 | 7,916 | 0 | 27 | 30,575 | 0 | 22 |
-| Tiv Taam | 24/24 | 2026-12-31 | 23,036 | 22,855 | 12,893 | 122 | 0 | 0 | 111 |
-| Super Sapir (incl. Neto Hischon) | 7/7 | 2026-12-30 | 2,435 | 2,435 | 0 | 12 | 0 | 0 | 20 |
-| Fresh Market / Super Dosh | 11/31 | 2026-12-31 | 15,002 | 14,710 | 6 | 14 | 3,697 | 20 | 43 |
-| Super Yuda | 0/17 |  | 0 | 0 | 0 | 0 | 0 | 1 | 4 |
-| City Market | 10/12 | 2026-12-30 | 1,019 | 1,019 | 0 | 0 | 0 | 2 | 26 |
-| Super Bareket | 6/6 | 2026-12-30 | 4,207 | 4,205 | 0 | 8 | 0 | 0 | 18 |
-| Keshet Teamim | 5/6 | 2026-12-31 | 10,683 | 9,849 | 1,915 | 5 | 3,354 | 1 | 21 |
-| Good Pharm | 17/17 | 2026-12-30 | 6,838 | 6,573 | 0 | 0 | 0 | 0 | 45 |
-| Super-Pharm | 10/10 | 2026-12-30 | 7,687 | 7,406 | 169 | 2,671 | 76 | 0 | 55 |
+| Yeinot Bitan / Carrefour | 28/28 | 2026-12-30 | 47,498 | 44,391 | 1,390 | 6 | 77,279 | 0 | 71 |
+| Hatzi Hinam | 8/8 | 2026-12-30 | 7,976 | 7,916 | 0 | 0 | 30,575 | 0 | 18 |
+| Tiv Taam | 24/24 | 2026-12-31 | 23,036 | 22,855 | 12,893 | 104 | 0 | 0 | 149 |
+| Super Sapir (incl. Neto Hischon) | 7/7 | 2026-12-31 | 2,399 | 2,399 | 0 | 128 | 0 | 0 | 17 |
+| Fresh Market / Super Dosh | 11/31 | 2026-12-31 | 15,002 | 14,710 | 6 | 0 | 3,697 | 20 | 69 |
+| Super Yuda | 0/17 |  | 0 | 0 | 0 | 0 | 0 | 1 | 5 |
+| City Market | 10/12 | 2026-12-31 | 1,016 | 1,016 | 0 | 3 | 0 | 2 | 22 |
+| Super Bareket | 6/6 | 2026-12-31 | 4,172 | 4,170 | 0 | 7 | 0 | 0 | 15 |
+| Keshet Teamim | 5/6 | 2026-12-31 | 10,683 | 9,849 | 1,915 | 0 | 3,354 | 1 | 23 |
+| Good Pharm | 17/17 | 2026-12-31 | 6,869 | 6,604 | 0 | 8 | 0 | 0 | 38 |
+| Super-Pharm | 10/10 | 2026-12-30 | 7,687 | 7,406 | 169 | 218 | 76 | 0 | 78 |
 
 Promotions are counted per branch (a chain-wide deal counts once per branch). Unknown items are promotion items with no price at any branch yet; they are skipped. Items written: promotion items new or changed since the last load.
 
@@ -31,7 +31,7 @@ Items with a deal cheaper than the regular price, for any shopper and for a shop
 
 | Chain | Branch | Items | With deal, everyone | Avg saving % | With deal, clubs | Avg saving % |
 | --- | --- | --- | --- | --- | --- | --- |
-| Shufersal | 241 יוניברס בני ברק איילון | 9,025 | 4,107 | 20.6 | 4,107 | 20.6 |
+| Shufersal | 241 יוניברס בני ברק איילון | 9,033 | 4,115 | 20.7 | 4,115 | 20.7 |
 | Rami Levy | 50 חולון | 14,728 | 5,757 | 21.7 | 5,759 | 21.8 |
 | Victory | 76 בת ים | 6,512 | 2,686 | 24.3 | 2,693 | 24.4 |
 | Yochananof | 73 חולון המרכבה | 11,743 | 4,159 | 21.3 | 4,159 | 21.3 |
@@ -39,13 +39,13 @@ Items with a deal cheaper than the regular price, for any shopper and for a shop
 | Yeinot Bitan / Carrefour | 37 קרפור מרקט  אור יהודה | 7,643 | 2,199 | 21.5 | 2,212 | 21.8 |
 | Hatzi Hinam | 205 כל בו חצי חינם לחי | 11,097 | 2,761 | 27.9 | 2,761 | 27.9 |
 | Tiv Taam | 14 ראשון מזרח | 23,875 | 3,175 | 22.5 | 7,387 | 21.2 |
-| Super Sapir (incl. Neto Hischon) | 84 נטו ח. בת ים* ת. | 8,616 | 3,065 | 22.8 | 3,065 | 22.8 |
+| Super Sapir (incl. Neto Hischon) | 84 נטו ח. בת ים* ת. | 8,587 | 3,063 | 22.8 | 3,063 | 22.8 |
 | Fresh Market / Super Dosh | 35 סופר דוש קניון בת ים | 13,717 | 4,595 | 22.9 | 4,595 | 22.9 |
 | Super Yuda | 230 סופר יודה חולון | 5,550 | 1,021 | 23.7 | 1,021 | 23.7 |
-| City Market | 11 נרקיסים | 4,805 | 732 | 29.8 | 732 | 29.8 |
-| Super Bareket | 7 ראשון לציון בקר | 6,483 | 2,362 | 20.6 | 2,362 | 20.6 |
+| City Market | 11 נרקיסים | 4,789 | 728 | 29.8 | 728 | 29.8 |
+| Super Bareket | 6 תל אביב | 6,249 | 2,377 | 20.3 | 2,377 | 20.3 |
 | Keshet Teamim | 24 ראשון לציון מערב | 22,172 | 5,047 | 17.7 | 6,650 | 17.5 |
-| Good Pharm | 752 קרית אונו - קניון אונו | 4,359 | 153 | 31.2 | 153 | 31.2 |
+| Good Pharm | 752 קרית אונו - קניון אונו | 4,343 | 156 | 31.7 | 156 | 31.7 |
 | Super-Pharm | 136 סופר-פארם גאלרי רשל"צ | 9,711 | 3,573 | 27.0 | 3,635 | 27.3 |
 
 ## Clubs found
@@ -73,12 +73,12 @@ Items with a deal cheaper than the regular price, for any shopper and for a shop
 
 ## Sample unknown item keys (one branch per chain)
 
-- **Rami Levy**: `00000059092513`, `07290019509455`, `07290116059846`, `07290119673148`, `07290122884432`
+- **Rami Levy**: `00000059092513`, `07290020012807`, `07290116059884`, `07290120091634`, `07290122884395`
 - **Victory**: `07290001715727`, `07290019393450`, `07290019393641`, `07290019393665`, `victory:25675120044`
 - **Yeinot Bitan / Carrefour**: `00000059092513`, `03608144716244`, `03664944296850`, `07290100850909`, `07296021146411`
 - **Hatzi Hinam**: `00612477571763`, `07297010014841`, `07297449917713`, `07297449949608`, `07297449980960`
 - **Fresh Market / Super Dosh**: `00000087311396`, `07290018091302`, `07290110577636`, `07290119376001`, `fresh-market:2198062`
-- **Keshet Teamim**: `00000090076527`, `04650128030029`, `04823097812143`, `06942971507123`, `07622210834386`
+- **Keshet Teamim**: `00000090076527`, `04810206006968`, `06258850032465`, `07290015781237`, `07745588669883`
 - **Super-Pharm**: `00810023678663`, `00810023678670`, `08809543253360`, `08809543253377`, `08809543253506`
 
 ## Errors
