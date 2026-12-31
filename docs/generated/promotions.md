@@ -1,27 +1,27 @@
 # Promotion load
 
-Generated 2026-12-31T05:46+00:00 by `backend/scripts/load_promos.py`.
+Generated 2026-12-31T13:00+00:00 by `backend/scripts/load_promos.py`.
 
-Database: 42,223 promotions, 189,870 promotion items, 266,081 branch links, 318 MB. Removed 0 ended promotions.
+Database: 42,238 promotions, 189,887 promotion items, 266,113 branch links, 318 MB. Removed 0 ended promotions.
 
 | Chain | Branches loaded | File date(s) | Promotions | Priced | Club only | Items written | Unknown items | Errors | Seconds |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Shufersal | 84/84 | 2026-12-31 | 85,323 | 77,627 | 180 | 87 | 0 | 0 | 209 |
-| Rami Levy | 14/14 | 2026-12-31 | 20,580 | 16,672 | 158 | 8 | 8,741 | 0 | 58 |
-| Victory | 15/15 | 2026-12-30 | 14,927 | 14,832 | 66 | 6,795 | 393 | 0 | 36 |
-| Yochananof | 7/7 | 2026-12-31 | 9,171 | 8,860 | 93 | 0 | 0 | 0 | 27 |
-| Osher Ad | 0/3 |  | 0 | 0 | 0 | 0 | 0 | 3 | 4 |
-| Yeinot Bitan / Carrefour | 28/28 | 2026-12-30 | 47,498 | 44,391 | 1,390 | 6 | 77,279 | 0 | 71 |
-| Hatzi Hinam | 8/8 | 2026-12-30 | 7,976 | 7,916 | 0 | 0 | 30,575 | 0 | 18 |
-| Tiv Taam | 24/24 | 2026-12-31 | 23,036 | 22,855 | 12,893 | 104 | 0 | 0 | 149 |
-| Super Sapir (incl. Neto Hischon) | 7/7 | 2026-12-31 | 2,399 | 2,399 | 0 | 128 | 0 | 0 | 17 |
-| Fresh Market / Super Dosh | 11/31 | 2026-12-31 | 15,002 | 14,710 | 6 | 0 | 3,697 | 20 | 69 |
-| Super Yuda | 0/17 |  | 0 | 0 | 0 | 0 | 0 | 1 | 5 |
-| City Market | 10/12 | 2026-12-31 | 1,016 | 1,016 | 0 | 3 | 0 | 2 | 22 |
-| Super Bareket | 6/6 | 2026-12-31 | 4,172 | 4,170 | 0 | 7 | 0 | 0 | 15 |
-| Keshet Teamim | 5/6 | 2026-12-31 | 10,683 | 9,849 | 1,915 | 0 | 3,354 | 1 | 23 |
-| Good Pharm | 17/17 | 2026-12-31 | 6,869 | 6,604 | 0 | 8 | 0 | 0 | 38 |
-| Super-Pharm | 10/10 | 2026-12-30 | 7,687 | 7,406 | 169 | 218 | 76 | 0 | 78 |
+| Shufersal | 84/84 | 2026-12-31 | 85,323 | 77,627 | 180 | 6 | 0 | 0 | 232 |
+| Rami Levy | 14/14 | 2026-12-31 | 20,615 | 16,705 | 158 | 20 | 8,733 | 0 | 56 |
+| Victory | 15/15 | 2026-12-30 | 14,927 | 14,832 | 66 | 6,795 | 393 | 0 | 39 |
+| Yochananof | 7/7 | 2026-12-31 | 9,171 | 8,860 | 93 | 0 | 0 | 0 | 23 |
+| Osher Ad | 3/3 | 2026-12-31 | 2,545 | 2,542 | 0 | 5 | 1,344 | 0 | 11 |
+| Yeinot Bitan / Carrefour | 28/28 | 2026-12-30 | 47,498 | 44,391 | 1,390 | 6 | 77,279 | 0 | 77 |
+| Hatzi Hinam | 8/8 | 2026-12-30 | 7,976 | 7,916 | 0 | 0 | 30,575 | 0 | 20 |
+| Tiv Taam | 24/24 | 2026-12-31 | 23,036 | 22,855 | 12,893 | 104 | 0 | 0 | 115 |
+| Super Sapir (incl. Neto Hischon) | 7/7 | 2026-12-31 | 2,399 | 2,399 | 0 | 12 | 0 | 0 | 18 |
+| Fresh Market / Super Dosh | 11/31 | 2026-12-31 | 15,002 | 14,710 | 6 | 0 | 3,697 | 20 | 42 |
+| Super Yuda | 0/17 |  | 0 | 0 | 0 | 0 | 0 | 1 | 4 |
+| City Market | 10/12 | 2026-12-31 | 1,016 | 1,016 | 0 | 0 | 0 | 2 | 23 |
+| Super Bareket | 6/6 | 2026-12-31 | 4,172 | 4,170 | 0 | 0 | 0 | 0 | 16 |
+| Keshet Teamim | 5/6 | 2026-12-31 | 10,683 | 9,849 | 1,915 | 0 | 3,354 | 1 | 19 |
+| Good Pharm | 17/17 | 2026-12-31 | 6,869 | 6,604 | 0 | 0 | 0 | 0 | 40 |
+| Super-Pharm | 10/10 | 2026-12-30 | 7,687 | 7,406 | 169 | 218 | 76 | 0 | 40 |
 
 Promotions are counted per branch (a chain-wide deal counts once per branch). Unknown items are promotion items with no price at any branch yet; they are skipped. Items written: promotion items new or changed since the last load.
 
@@ -32,10 +32,10 @@ Items with a deal cheaper than the regular price, for any shopper and for a shop
 | Chain | Branch | Items | With deal, everyone | Avg saving % | With deal, clubs | Avg saving % |
 | --- | --- | --- | --- | --- | --- | --- |
 | Shufersal | 241 יוניברס בני ברק איילון | 9,033 | 4,115 | 20.7 | 4,115 | 20.7 |
-| Rami Levy | 50 חולון | 14,728 | 5,757 | 21.7 | 5,759 | 21.8 |
+| Rami Levy | 50 חולון | 14,741 | 5,757 | 21.7 | 5,759 | 21.8 |
 | Victory | 76 בת ים | 6,512 | 2,686 | 24.3 | 2,693 | 24.4 |
 | Yochananof | 73 חולון המרכבה | 11,743 | 4,159 | 21.3 | 4,159 | 21.3 |
-| Osher Ad | 25 ראשון לציון | 5,780 | 1,972 | 22.6 | 1,972 | 22.6 |
+| Osher Ad | 25 ראשון לציון | 5,781 | 1,975 | 22.6 | 1,975 | 22.6 |
 | Yeinot Bitan / Carrefour | 37 קרפור מרקט  אור יהודה | 7,643 | 2,199 | 21.5 | 2,212 | 21.8 |
 | Hatzi Hinam | 205 כל בו חצי חינם לחי | 11,097 | 2,761 | 27.9 | 2,761 | 27.9 |
 | Tiv Taam | 14 ראשון מזרח | 23,875 | 3,175 | 22.5 | 7,387 | 21.2 |
@@ -73,8 +73,9 @@ Items with a deal cheaper than the regular price, for any shopper and for a shop
 
 ## Sample unknown item keys (one branch per chain)
 
-- **Rami Levy**: `00000059092513`, `07290020012807`, `07290116059884`, `07290120091634`, `07290122884395`
+- **Rami Levy**: `00000059092513`, `07290019170983`, `07290116059853`, `07290120090637`, `07290122884425`
 - **Victory**: `07290001715727`, `07290019393450`, `07290019393641`, `07290019393665`, `victory:25675120044`
+- **Osher Ad**: `00000072992357`, `06112017105143`, `07290020449863`, `07290119376001`, `07297619004977`
 - **Yeinot Bitan / Carrefour**: `00000059092513`, `03608144716244`, `03664944296850`, `07290100850909`, `07296021146411`
 - **Hatzi Hinam**: `00612477571763`, `07297010014841`, `07297449917713`, `07297449949608`, `07297449980960`
 - **Fresh Market / Super Dosh**: `00000087311396`, `07290018091302`, `07290110577636`, `07290119376001`, `fresh-market:2198062`
@@ -83,9 +84,6 @@ Items with a deal cheaper than the regular price, for any shopper and for a shop
 
 ## Errors
 
-- **Osher Ad**: osher-ad branch 24: no PromoFull file listed
-- **Osher Ad**: osher-ad branch 25: no PromoFull file listed
-- **Osher Ad**: osher-ad branch 32: no PromoFull file listed
 - **Fresh Market / Super Dosh**: fresh-market branch 300: no PromoFull file listed
 - **Fresh Market / Super Dosh**: fresh-market branch 301: no PromoFull file listed
 - **Fresh Market / Super Dosh**: fresh-market branch 302: no PromoFull file listed
