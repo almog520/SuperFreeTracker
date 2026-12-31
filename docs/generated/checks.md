@@ -1,6 +1,6 @@
 # Data checks
 
-Generated 2026-12-31T13:00+00:00 for 2026-12-31 (Israel) by `backend/scripts/check_data.py`. Limits are in `backend/src/sft/checks.py`.
+Generated 2026-12-31T21:12+00:00 for 2026-12-31 (Israel) by `backend/scripts/check_data.py`. Limits are in `backend/src/sft/checks.py`.
 
 **0 errors, 30 warnings.**
 
