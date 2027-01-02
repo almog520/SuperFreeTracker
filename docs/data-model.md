@@ -6,7 +6,7 @@ Tables in Neon Postgres, created by the migrations in `backend/sql/` (applied in
 | Table | One row per | Key columns |
 | --- | --- | --- |
 | `chain` | chain | `chain_key`, `source` (`direct` or `kaggle`) |
-| `store` | branch | `chain_key` + `branch_code`, `sub_chain_name` (brand), `lat`/`lon`, `geo_precision`, `distance_km`, `in_area`, `is_online`, `is_active` |
+| `store` | branch | `chain_key` + `branch_code`, `sub_chain_name` (brand), `lat`/`lon`, `geo_precision`, `distance_km`, `in_area`, `is_online`, `is_active`, `no_sales_since` (set when the branch stopped selling: hidden in the app) |
 | `app_setting` | setting | `area_center_lat`, `area_center_lon`, `area_radius_km` |
 | `product` | product | `item_key`: GTIN-14 for barcoded items, `<chain>:<code>` for internal codes |
 | `price_history` | price period of a product at a branch | `store_pk`, `product_id`, `price_agorot`, `valid_from`, `valid_to` |

@@ -72,6 +72,8 @@ def stores_near(
     conn, lat: float, lon: float, radius_km: float, sectors: list[str] | None = None
 ) -> list[dict]:
     """Active, physical branches with prices within radius_km of the point, nearest first.
+    Branches that stopped selling (``no_sales_since``) are left out. That column is read through
+    to_jsonb so the API keeps working if it is deployed before the migration that adds it.
     ``sectors`` (e.g. ["supermarket"]) keeps only those kinds of chain; empty or None keeps all."""
     rows = conn.execute(
         f"""
@@ -83,6 +85,7 @@ def stores_near(
                        as prices_date
             from store s join chain c using (chain_key)
             where s.is_active and not coalesce(s.is_online, false) and s.lat is not null
+              and to_jsonb(s) ->> 'no_sales_since' is null
               and (cardinality(%(sectors)s::text[]) = 0 or c.sector = any(%(sectors)s::text[]))
         ) t
         where km <= %(r)s and prices_date is not null

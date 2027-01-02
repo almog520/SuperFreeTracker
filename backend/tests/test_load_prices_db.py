@@ -185,3 +185,27 @@ def test_held_list_is_reported_and_does_not_fail_the_load(db_url, monkeypatch, t
     assert mod.main() == 0
     report = (tmp_path / "report.md").read_text(encoding="utf-8")
     assert "branch 1: 4 items on 2026-12-13, under half the last list" in report
+
+
+def sale_snap(day, items, last_sale):
+    s = snap("shufersal", "1", day, [(f"72900000{i:05d}", f"מוצר {i}", "5.00") for i in items])
+    s.last_sale = last_sale
+    return s
+
+
+def test_branch_that_stopped_selling_is_marked_until_it_sells_again(db_url):
+    from sft.prices import load_snapshot
+
+    seed(db_url)
+    sold = date(2026, 12, 13)
+    with psycopg.connect(db_url) as c:
+
+        def after(day, items, last_sale):
+            load_snapshot(c, 1, sale_snap(day, items, last_sale))
+            return c.execute("select no_sales_since from store where store_pk = 1").fetchone()[0]
+
+        assert after(date(2026, 12, 20), range(10), sold) is None  # 7 days: not yet
+        assert after(date(2026, 12, 21), range(9), sold) == sold
+        assert after(date(2026, 12, 22), [], None) == sold  # an empty list changes nothing
+        assert after(date(2026, 12, 23), range(9), date(2026, 12, 23)) is None  # open again
+        assert after(date(2026, 12, 24), range(9), None) is None  # chain doesn't publish sales

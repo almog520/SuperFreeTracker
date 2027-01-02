@@ -15,6 +15,7 @@ from sft.chains import CHAINS
 
 # Days a branch's newest prices may lag behind today. Kaggle chains lag 1 to 2 days by nature.
 MAX_LAG_DAYS = {"direct": 2, "kaggle": 4}
+MAX_STOPPED_SHARE = 0.5  # error when more of a chain's in-area branches seem to have no sales
 MIN_FRESH_SHARE = 0.5  # error when fewer of a chain's in-area branches are fresh
 MIN_ITEM_RATIO = 0.5  # error when a branch's newest list has under half its typical items
 TYPICAL_DAYS = 7  # "typical" is the median list size over this many days before the newest list
@@ -84,6 +85,23 @@ def check_chain(conn, chain, today: date) -> list[Finding]:
     ).fetchall()
     if not rows:
         return out
+    # Branches that stopped selling are hidden in the app, so their shrinking or missing files
+    # are not errors. Many at once more likely means the chain's sale dates are wrong.
+    stopped = conn.execute(
+        "select store_pk, branch_code, name, no_sales_since from store where chain_key = %s"
+        " and in_area and is_active and no_sales_since is not null order by branch_code",
+        (chain.key,),
+    ).fetchall()
+    for _pk, code, name, since in stopped:
+        label = f"branch {code} {name or ''}".strip()
+        warn(f"{label}: no sales since {since}, so it is hidden in the app")
+    with_prices = sum(r[3] is not None for r in rows)
+    if len(stopped) > MAX_STOPPED_SHARE * with_prices:
+        err(f"{len(stopped)} of {with_prices} branches with prices are hidden for having no sales")
+    stopped_pks = {r[0] for r in stopped}
+    rows = [r for r in rows if r[0] not in stopped_pks]
+    if not rows:
+        return out
     # Branches that have never had a price file (e.g. 20 Fresh Market branches publish none)
     # are reported, but don't count: only branches that stopped publishing are an error.
     never = [r for r in rows if r[3] is None]
@@ -115,7 +133,8 @@ def check_chain(conn, chain, today: date) -> list[Finding]:
             select price_date, item_count from price_load
             where store_pk = s.store_pk order by price_date desc limit 1
         ) l on true
-        where s.chain_key = %s and s.in_area and s.is_active and h.price_date >= %s::date - %s
+        where s.chain_key = %s and s.in_area and s.is_active and s.no_sales_since is null
+          and h.price_date >= %s::date - %s
         order by s.branch_code
         """,
         (chain.key, today, lag),
@@ -141,7 +160,8 @@ def check_chain(conn, chain, today: date) -> list[Finding]:
     no_promo = conn.execute(
         """
         select count(*) from store s
-        where s.chain_key = %s and s.in_area and s.is_active and not exists (
+        where s.chain_key = %s and s.in_area and s.is_active and s.no_sales_since is null
+          and not exists (
             select 1 from promo_load pl
             where pl.store_pk = s.store_pk and pl.promo_date >= %s::date - %s)
         """,
