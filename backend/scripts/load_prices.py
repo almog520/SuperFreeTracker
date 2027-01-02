@@ -53,7 +53,9 @@ def main() -> int:
             if only and chain.key not in only:
                 continue
             codes = by_chain.get(chain.key, {})
-            st = stats[chain.key] = defaultdict(int, name=chain.name_en, errors=[], dates=set())
+            st = stats[chain.key] = defaultdict(
+                int, name=chain.name_en, errors=[], held=[], dates=set()
+            )
             st["branches"] = len(codes)
             if not codes:
                 continue
@@ -71,6 +73,12 @@ def main() -> int:
                     except StaleSnapshot as exc:
                         st["stale"] += 1
                         st["errors"].append(str(exc))
+                        continue
+                    if r.held:
+                        st["held"].append(
+                            f"branch {item.branch_code}: {len(item.lines):,} items on"
+                            f" {item.price_date}, under half the last list; previous prices kept"
+                        )
                         continue
                     st["loaded"] += 1
                     st["items"] += len(item.lines)
@@ -126,6 +134,10 @@ def render(stats: dict, sizes) -> str:
             f" {s['items']:,} | {s['inserted']:,} | {s['changed']:,} | {s['removed']:,} |"
             f" {len(s['errors'])} | {s.get('seconds', 0)} |"
         )
+    held = [(s["name"], h) for s in stats.values() for h in s["held"]]
+    if held:
+        lines += ["", "## Short lists held back", ""]
+        lines += [f"- **{name}**: {h}" for name, h in held]
     errors = [(s["name"], e) for s in stats.values() for e in s["errors"]]
     if errors:
         lines += ["", "## Errors", ""]

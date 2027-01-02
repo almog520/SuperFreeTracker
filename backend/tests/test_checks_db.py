@@ -85,8 +85,37 @@ def test_item_count_collapse_and_many_changes(conn):
     promo_seen(conn, 1, TODAY)
     promo_seen(conn, 2, TODAY)
     found = check_chain(conn, SHUF, TODAY)
-    assert any("300 items, down from 1,000" in m for m in messages(found, "error"))
+    assert any("300 items, down from a typical 1,000" in m for m in messages(found, "error"))
     assert any("290 of 300 prices changed" in m for m in messages(found, "warning"))
+
+
+def test_short_list_stays_an_error_until_it_is_the_usual_size(conn):
+    for day in range(1, 8):
+        load(conn, 1, date(2026, 12, day), 1000)
+    flagged = {}
+    for day in range(8, 14):
+        load(conn, 1, date(2026, 12, day), 140)
+        load(conn, 2, date(2026, 12, day), 1000)
+        errors = messages(check_chain(conn, SHUF, date(2026, 12, day)), "error")
+        flagged[day] = any("140 items, down from a typical 1,000" in m for m in errors)
+    # On day 12, 4 of the 7 days before have the short list: it is the usual size now.
+    assert flagged == {8: True, 9: True, 10: True, 11: True, 12: False, 13: False}
+
+
+def test_one_odd_list_does_not_flag_the_normal_list_after_it(conn):
+    for day, items in ((10, 1000), (11, 1000), (12, 5000), (13, 1000)):
+        load(conn, 1, date(2026, 12, day), items)
+    load(conn, 2, TODAY, 1000)
+    promo_seen(conn, 1, TODAY)
+    assert messages(check_chain(conn, SHUF, TODAY), "error") == []
+
+
+def test_typical_size_falls_back_to_the_previous_list_after_a_gap(conn):
+    load(conn, 1, date(2026, 12, 1), 1000)
+    load(conn, 1, TODAY, 300)
+    load(conn, 2, TODAY, 1000)
+    errors = messages(check_chain(conn, SHUF, TODAY), "error")
+    assert any("300 items, down from a typical 1,000" in m for m in errors)
 
 
 def test_missing_promotions_and_unlocated_branches(conn):
@@ -133,3 +162,19 @@ def test_known_issue_turns_a_chains_errors_into_warnings(conn, monkeypatch):
     assert messages(found, "error") == []
     assert "known issue: portal rejects the login" in messages(found, "warning")
     assert any("prices from the last 2 days" in m for m in messages(found, "warning"))
+
+
+def test_held_list_is_an_error_until_its_file_is_old(conn):
+    for s in (1, 2):
+        load(conn, s, date(2026, 12, 12), 1000)
+        promo_seen(conn, s, TODAY)
+    conn.execute(
+        "insert into price_hold (store_pk, price_date, item_count) values (1, %s, 140)", (TODAY,)
+    )
+    errors = messages(check_chain(conn, SHUF, TODAY), "error")
+    assert errors == [
+        "branch 1: list of 2026-12-13 has 140 items, down from 1,000;"
+        " still showing prices of 2026-12-12"
+    ]
+    later = messages(check_chain(conn, SHUF, date(2026, 12, 16)), "error")
+    assert not any("still showing" in m for m in later)

@@ -16,7 +16,8 @@ from sft.chains import CHAINS
 # Days a branch's newest prices may lag behind today. Kaggle chains lag 1 to 2 days by nature.
 MAX_LAG_DAYS = {"direct": 2, "kaggle": 4}
 MIN_FRESH_SHARE = 0.5  # error when fewer of a chain's in-area branches are fresh
-MIN_ITEM_RATIO = 0.5  # error when a branch's newest list has under half its previous items
+MIN_ITEM_RATIO = 0.5  # error when a branch's newest list has under half its typical items
+TYPICAL_DAYS = 7  # "typical" is the median list size over this many days before the newest list
 MAX_CHANGED_SHARE = 0.4  # warning when more of a branch's prices change in one day
 MIN_PRICE_AGOROT, MAX_PRICE_AGOROT = 10, 300_000  # ₪0.10 .. ₪3,000: outside is suspicious
 MAX_OUTLIER_SHARE = 0.001  # warning above 0.1% of a chain's current prices
@@ -57,7 +58,7 @@ def check_chain(conn, chain, today: date) -> list[Finding]:
     rows = conn.execute(
         """
         select s.store_pk, s.branch_code, s.name, l.price_date, l.item_count, l.changed,
-               prev.item_count
+               coalesce(typical.items, prev.item_count), prev.item_count
         from store s
         left join lateral (
             select price_date, item_count, changed from price_load
@@ -68,10 +69,18 @@ def check_chain(conn, chain, today: date) -> list[Finding]:
             where store_pk = s.store_pk and price_date < l.price_date
             order by price_date desc limit 1
         ) prev on true
+        -- The day before is not enough: a short list published two days running would look normal
+        -- on the second day. The median also stops the error once a new size has become usual.
+        left join lateral (
+            select percentile_disc(0.5) within group (order by item_count) as items
+            from price_load
+            where store_pk = s.store_pk and price_date < l.price_date
+              and price_date >= l.price_date - %s::int
+        ) typical on true
         where s.chain_key = %s and s.in_area and s.is_active
         order by s.branch_code
         """,
-        (chain.key,),
+        (TYPICAL_DAYS, chain.key),
     ).fetchall()
     if not rows:
         return out
@@ -91,11 +100,32 @@ def check_chain(conn, chain, today: date) -> list[Finding]:
     if stale:
         names = ", ".join(f"{r[1]} ({r[3] or 'never'})" for r in stale[:12])
         warn(f"{len(stale)} branches without prices from the last {lag} days: {names}")
-    for _pk, code, name, _day, items, changed, prev in rows:
-        if items is not None and prev and items < MIN_ITEM_RATIO * prev:
-            err(f"branch {code} {name or ''}: {items:,} items, down from {prev:,}".strip())
+    for _pk, code, name, _day, items, changed, typical, prev in rows:
+        if items is not None and typical and items < MIN_ITEM_RATIO * typical:
+            label = f"branch {code} {name or ''}".strip()
+            err(f"{label}: {items:,} items, down from a typical {typical:,}")
         if items and prev and changed > MAX_CHANGED_SHARE * items:
             warn(f"branch {code}: {changed:,} of {items:,} prices changed in one day")
+
+    held = conn.execute(
+        """
+        select s.branch_code, s.name, h.price_date, h.item_count, l.price_date, l.item_count
+        from price_hold h join store s using (store_pk)
+        join lateral (
+            select price_date, item_count from price_load
+            where store_pk = s.store_pk order by price_date desc limit 1
+        ) l on true
+        where s.chain_key = %s and s.in_area and s.is_active and h.price_date >= %s::date - %s
+        order by s.branch_code
+        """,
+        (chain.key, today, lag),
+    ).fetchall()
+    for code, name, day, items, kept_day, kept in held:
+        label = f"branch {code} {name or ''}".strip()
+        err(
+            f"{label}: list of {day} has {items:,} items, down from {kept:,};"
+            f" still showing prices of {kept_day}"
+        )
 
     total, outliers = conn.execute(
         """
