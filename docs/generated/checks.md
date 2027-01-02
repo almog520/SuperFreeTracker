@@ -1,31 +1,27 @@
 # Data checks
 
-Generated 2027-01-01T21:28+00:00 for 2027-01-01 (Israel) by `backend/scripts/check_data.py`. Limits are in `backend/src/sft/checks.py`.
+Generated 2027-01-02T05:46+00:00 for 2027-01-02 (Israel) by `backend/scripts/check_data.py`. Limits are in `backend/src/sft/checks.py`.
 
-**1 errors, 30 warnings.**
+**0 errors, 30 warnings.**
 
 | Chain | Newest prices | Errors | Warnings |
 | --- | --- | --- | --- |
-| Shufersal | 2027-01-01 | 0 | 1 |
-| Rami Levy | 2027-01-01 | 0 | 1 |
-| Victory | 2026-12-31 | 0 | 1 |
-| Yochananof | 2027-01-01 | 0 | 1 |
+| Shufersal | 2027-01-02 | 0 | 1 |
+| Rami Levy | 2027-01-02 | 0 | 1 |
+| Victory | 2027-01-01 | 0 | 1 |
+| Yochananof | 2027-01-02 | 0 | 1 |
 | Osher Ad | 2027-01-01 | 0 | 0 |
-| Yeinot Bitan / Carrefour | 2026-12-31 | 0 | 3 |
-| Hatzi Hinam | 2026-12-31 | 0 | 0 |
-| Tiv Taam | 2027-01-01 | 0 | 0 |
-| Super Sapir (incl. Neto Hischon) | 2027-01-01 | 0 | 1 |
-| Fresh Market / Super Dosh | 2027-01-01 | 0 | 3 |
+| Yeinot Bitan / Carrefour | 2027-01-01 | 0 | 3 |
+| Hatzi Hinam | 2027-01-01 | 0 | 0 |
+| Tiv Taam | 2027-01-02 | 0 | 0 |
+| Super Sapir (incl. Neto Hischon) | 2027-01-02 | 0 | 1 |
+| Fresh Market / Super Dosh | 2027-01-02 | 0 | 3 |
 | Super Yuda | 2026-12-18 | 0 | 4 |
-| City Market | 2027-01-01 | 1 | 4 |
-| Super Bareket | 2027-01-01 | 0 | 3 |
-| Keshet Teamim | 2027-01-01 | 0 | 5 |
-| Good Pharm | 2027-01-01 | 0 | 2 |
-| Super-Pharm | 2026-12-31 | 0 | 1 |
-
-## Errors
-
-- **City Market**: branch 45 קרית אונו: 416 items, down from 845
+| City Market | 2027-01-02 | 0 | 4 |
+| Super Bareket | 2027-01-02 | 0 | 3 |
+| Keshet Teamim | 2027-01-02 | 0 | 5 |
+| Good Pharm | 2027-01-02 | 0 | 2 |
+| Super-Pharm | 2027-01-01 | 0 | 1 |
 
 ## Warnings
 
@@ -39,7 +35,7 @@ Generated 2027-01-01T21:28+00:00 for 2027-01-01 (Israel) by `backend/scripts/che
 - **Super Sapir (incl. Neto Hischon)**: 14 active branches have no location, so they may be in the area unseen
 - **Fresh Market / Super Dosh**: 8 in-area branches have never published a price file
 - **Fresh Market / Super Dosh**: 8 branches without prices from the last 2 days: 302 (never), 316 (never), 318 (never), 319 (never), 324 (never), 328 (never), 330 (never), 346 (never)
-- **Fresh Market / Super Dosh**: 9 of 31 branches have no promotions from the last 2 days
+- **Fresh Market / Super Dosh**: 8 of 31 branches have no promotions from the last 2 days
 - **Super Yuda**: known issue: since 2026-12-21 the Cerberus portal rejects the published login (yuda_ho), and Kaggle has no branch files for it either
 - **Super Yuda**: only 0 of 17 in-area branches that publish prices have prices from the last 2 days
 - **Super Yuda**: 17 branches without prices from the last 2 days: 201 (2026-12-18), 202 (2026-12-18), 203 (2026-12-18), 204 (2026-12-18), 205 (2026-12-18), 206 (2026-12-18), 207 (2026-12-18), 208 (2026-12-18), 210 (2026-12-18), 212 (2026-12-18), 213 (2026-12-18), 214 (2026-12-18)
@@ -53,9 +49,9 @@ Generated 2027-01-01T21:28+00:00 for 2027-01-01 (Israel) by `backend/scripts/che
 - **Super Bareket**: 1 active branches have no location, so they may be in the area unseen
 - **Keshet Teamim**: 1 in-area branches have never published a price file
 - **Keshet Teamim**: 1 branches without prices from the last 2 days: 91 (never)
-- **Keshet Teamim**: 1,880 of 73,802 current prices are below ₪0.10 or above ₪3,000
+- **Keshet Teamim**: 1,882 of 73,752 current prices are below ₪0.10 or above ₪3,000
 - **Keshet Teamim**: 1 of 6 branches have no promotions from the last 2 days
 - **Keshet Teamim**: 7 active branches have no location, so they may be in the area unseen
-- **Good Pharm**: 77 of 56,436 current prices are below ₪0.10 or above ₪3,000
+- **Good Pharm**: 79 of 57,109 current prices are below ₪0.10 or above ₪3,000
 - **Good Pharm**: 17 active branches have no location, so they may be in the area unseen
 - **Super-Pharm**: 3 active branches have no location, so they may be in the area unseen
