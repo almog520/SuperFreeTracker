@@ -209,3 +209,26 @@ def test_branch_that_stopped_selling_is_marked_until_it_sells_again(db_url):
         assert after(date(2026, 12, 22), [], None) == sold  # an empty list changes nothing
         assert after(date(2026, 12, 23), range(9), date(2026, 12, 23)) is None  # open again
         assert after(date(2026, 12, 24), range(9), None) is None  # chain doesn't publish sales
+
+
+def test_short_list_of_a_branch_that_stopped_selling_is_not_held(db_url):
+    from sft.prices import load_snapshot
+
+    seed(db_url)
+    sold = date(2026, 12, 13)
+    with psycopg.connect(db_url) as c:
+        assert not load_snapshot(c, 1, sale_snap(date(2026, 12, 30), range(10), sold)).held
+        r = load_snapshot(c, 1, sale_snap(date(2026, 12, 31), range(4), sold))
+        assert (r.held, r.removed) == (False, 6)
+        r = load_snapshot(c, 1, sale_snap(date(2027, 1, 1), [], None))  # nothing left to list
+        assert (r.held, r.removed) == (False, 4)
+
+
+def test_short_list_with_recent_sales_is_still_held(db_url):
+    from sft.prices import load_snapshot
+
+    seed(db_url)
+    with psycopg.connect(db_url) as c:
+        for day, items, held in ((10, range(10), False), (11, range(4), True)):
+            d = date(2026, 12, day)
+            assert load_snapshot(c, 1, sale_snap(d, items, d)).held is held

@@ -130,7 +130,10 @@ def hold_short_list(conn, store_pk: int, snap: Snapshot) -> bool:
         day, usual = current
         if snap.price_date < day:
             return False  # the merge refuses it as stale
-        if items < MIN_KEEP_RATIO * usual and (snap.price_date - day).days <= MAX_HOLD_DAYS:
+        short = items < MIN_KEEP_RATIO * usual
+        recent = (snap.price_date - day).days <= MAX_HOLD_DAYS
+        # A branch that stopped selling really does shrink: don't keep its old prices alive.
+        if short and recent and not stopped_selling(conn, store_pk, snap):
             conn.execute(
                 """
                 insert into price_hold (store_pk, price_date, source_file, item_count)
@@ -144,6 +147,16 @@ def hold_short_list(conn, store_pk: int, snap: Snapshot) -> bool:
             return True
     conn.execute("delete from price_hold where store_pk = %s", (store_pk,))
     return False
+
+
+def stopped_selling(conn, store_pk: int, snap: Snapshot) -> bool:
+    """Whether the branch has stopped selling, by this list or, if it is empty, by earlier ones."""
+    if snap.lines:
+        return no_sales_since(snap) is not None
+    row = conn.execute(
+        "select no_sales_since from store where store_pk = %s", (store_pk,)
+    ).fetchone()
+    return row is not None and row[0] is not None
 
 
 def no_sales_since(snap: Snapshot) -> date | None:

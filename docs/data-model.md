@@ -47,7 +47,7 @@ current rows:
 | Product missing from the list | close its row (`valid_to = D`) |
 | Day D loaded again | rows that started on D are corrected in place |
 | D older than the branch's last loaded day | refused, nothing written |
-| List under half the branch's current one | held back (`price_hold`) while the current prices are at most 3 days older than it, then accepted |
+| List under half the branch's current one | held back (`price_hold`) while the current prices are at most 3 days older than it, then accepted. Not held if the branch stopped selling (`no_sales_since`) |
 
 Each case has a test in `backend/tests/test_merge_db.py` (the last one in
 `test_load_prices_db.py`).
