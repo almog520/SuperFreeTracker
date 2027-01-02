@@ -6,7 +6,7 @@ Tables in Neon Postgres, created by the migrations in `backend/sql/` (applied in
 | Table | One row per | Key columns |
 | --- | --- | --- |
 | `chain` | chain | `chain_key`, `source` (`direct` or `kaggle`) |
-| `store` | branch | `chain_key` + `branch_code`, `sub_chain_name` (brand), `lat`/`lon`, `geo_precision`, `distance_km`, `in_area`, `is_online`, `is_active` |
+| `store` | branch | `chain_key` + `branch_code`, `sub_chain_name` (brand), `lat`/`lon`, `geo_precision`, `distance_km`, `in_area`, `is_online`, `is_active`, `no_sales_since` (set when the branch stopped selling: hidden in the app) |
 | `app_setting` | setting | `area_center_lat`, `area_center_lon`, `area_radius_km` |
 | `product` | product | `item_key`: GTIN-14 for barcoded items, `<chain>:<code>` for internal codes |
 | `price_history` | price period of a product at a branch | `store_pk`, `product_id`, `price_agorot`, `valid_from`, `valid_to` |
@@ -47,7 +47,7 @@ current rows:
 | Product missing from the list | close its row (`valid_to = D`) |
 | Day D loaded again | rows that started on D are corrected in place |
 | D older than the branch's last loaded day | refused, nothing written |
-| List under half the branch's current one | held back (`price_hold`) while the current prices are at most 3 days older than it, then accepted |
+| List under half the branch's current one | held back (`price_hold`) while the current prices are at most 3 days older than it, then accepted. Not held if the branch stopped selling (`no_sales_since`) |
 
 Each case has a test in `backend/tests/test_merge_db.py` (the last one in
 `test_load_prices_db.py`).

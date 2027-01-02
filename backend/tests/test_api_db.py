@@ -112,6 +112,22 @@ def test_stores_near(client):
     assert client.get("/stores/near", params={"lat": 0, "lon": 0}).status_code == 422
 
 
+def test_branch_that_stopped_selling_is_hidden(client, db):
+    db.execute("update store set no_sales_since = '2026-12-01' where store_pk = 1")
+    db.commit()
+    near = client.get("/stores/near", params=HOLON | {"radius_km": 5}).json()
+    assert [r["store_id"] for r in near] == [2]
+    prices = client.get(f"/products/barcode/{MILK}", params=HOLON).json()["prices"]
+    assert 1 not in [p["store_id"] for p in prices]
+
+
+def test_stores_near_works_before_the_migration(client, db):
+    db.execute("alter table store drop column no_sales_since")
+    db.commit()
+    near = client.get("/stores/near", params=HOLON | {"radius_km": 5}).json()
+    assert [r["store_id"] for r in near] == [1, 2]
+
+
 def test_search(client, db):
     assert [p["name_he"] for p in client.get("/products/search", params={"q": "חלב"}).json()] == [
         "חלב 3%"

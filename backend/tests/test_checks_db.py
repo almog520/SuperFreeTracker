@@ -178,3 +178,29 @@ def test_held_list_is_an_error_until_its_file_is_old(conn):
     ]
     later = messages(check_chain(conn, SHUF, date(2026, 12, 16)), "error")
     assert not any("still showing" in m for m in later)
+
+
+def test_branch_that_stopped_selling_is_a_warning_not_an_error(conn):
+    conn.execute(
+        "insert into store (chain_key, branch_code, in_area, is_active, lat, lon)"
+        " values ('shufersal', '3', true, true, 32, 34.8)"
+    )
+    load(conn, 1, date(2026, 12, 12), 1000)
+    load(conn, 1, TODAY, 100)
+    for s in (2, 3):
+        load(conn, s, TODAY, 1000)
+        promo_seen(conn, s, TODAY)
+    conn.execute("update store set no_sales_since = '2026-12-01' where store_pk = 1")
+    found = check_chain(conn, SHUF, TODAY)
+    assert messages(found, "error") == []
+    assert messages(found, "warning") == [
+        "branch 1: no sales since 2026-12-01, so it is hidden in the app"
+    ]
+
+
+def test_many_branches_without_sales_is_an_error(conn):
+    for s in (1, 2):
+        load(conn, s, TODAY, 1000)
+    conn.execute("update store set no_sales_since = '2026-12-01'")
+    errors = messages(check_chain(conn, SHUF, TODAY), "error")
+    assert errors == ["2 of 2 branches with prices are hidden for having no sales"]

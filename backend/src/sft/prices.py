@@ -22,6 +22,9 @@ from sft.sources import kaggle_csv_filtered, norm_code
 # change, so it is held back while the current prices are at most this many days older than it.
 MIN_KEEP_RATIO = 0.5
 MAX_HOLD_DAYS = 3
+# A branch whose newest sale is more than this many days older than its price list has stopped
+# selling (closed, or its tills are disconnected), so its prices are not worth showing.
+MAX_DAYS_WITHOUT_SALES = 7
 
 
 @dataclass
@@ -37,6 +40,7 @@ class Snapshot:
     price_date: date
     source_file: str
     lines: list[PriceLine] = field(default_factory=list)
+    last_sale: date | None = None  # newest sale of any item; None if the chain doesn't say
 
 
 def _text(v) -> str | None:
@@ -126,7 +130,10 @@ def hold_short_list(conn, store_pk: int, snap: Snapshot) -> bool:
         day, usual = current
         if snap.price_date < day:
             return False  # the merge refuses it as stale
-        if items < MIN_KEEP_RATIO * usual and (snap.price_date - day).days <= MAX_HOLD_DAYS:
+        short = items < MIN_KEEP_RATIO * usual
+        recent = (snap.price_date - day).days <= MAX_HOLD_DAYS
+        # A branch that stopped selling really does shrink: don't keep its old prices alive.
+        if short and recent and not stopped_selling(conn, store_pk, snap):
             conn.execute(
                 """
                 insert into price_hold (store_pk, price_date, source_file, item_count)
@@ -142,6 +149,35 @@ def hold_short_list(conn, store_pk: int, snap: Snapshot) -> bool:
     return False
 
 
+def stopped_selling(conn, store_pk: int, snap: Snapshot) -> bool:
+    """Whether the branch has stopped selling, by this list or, if it is empty, by earlier ones."""
+    if snap.lines:
+        return no_sales_since(snap) is not None
+    row = conn.execute(
+        "select no_sales_since from store where store_pk = %s", (store_pk,)
+    ).fetchone()
+    return row is not None and row[0] is not None
+
+
+def no_sales_since(snap: Snapshot) -> date | None:
+    """The branch's last sale, if it has stopped selling; None if it sells or we can't tell."""
+    if snap.last_sale and (snap.price_date - snap.last_sale).days > MAX_DAYS_WITHOUT_SALES:
+        return snap.last_sale
+    return None
+
+
+def record_sales(conn, store_pk: int, snap: Snapshot) -> None:
+    """Set or clear store.no_sales_since. An empty list says nothing new, so it changes nothing:
+    it is what a branch that stopped selling ends up with. The caller commits."""
+    if snap.lines:
+        since = no_sales_since(snap)
+        conn.execute(
+            "update store set no_sales_since = %s"
+            " where store_pk = %s and no_sales_since is distinct from %s",
+            (since, store_pk, since),
+        )
+
+
 def load_snapshot(conn, store_pk: int, snap: Snapshot, attempts: int = 3) -> MergeResult:
     """Upsert a snapshot's products, then merge its prices into the branch's history, unless the
     list is so short that the previous prices are kept (``held``).
@@ -153,6 +189,7 @@ def load_snapshot(conn, store_pk: int, snap: Snapshot, attempts: int = 3) -> Mer
     for attempt in range(1, attempts + 1):
         try:
             if hold_short_list(conn, store_pk, snap):
+                record_sales(conn, store_pk, snap)
                 conn.commit()
                 return MergeResult(held=True)
             ids = upsert_products(conn, [line.product for line in snap.lines])
@@ -160,7 +197,10 @@ def load_snapshot(conn, store_pk: int, snap: Snapshot, attempts: int = 3) -> Mer
             prices = {
                 ids[line.product.item_key]: (line.price, line.unit_price) for line in snap.lines
             }
-            return merge_store_snapshot(conn, store_pk, snap.price_date, prices, snap.source_file)
+            result = merge_store_snapshot(conn, store_pk, snap.price_date, prices, snap.source_file)
+            record_sales(conn, store_pk, snap)
+            conn.commit()
+            return result
         except DeadlockDetected:
             conn.rollback()
             if attempt == attempts:
@@ -197,7 +237,8 @@ def snapshots_direct(chain: Chain, branch_codes: set[str]) -> Iterator[Snapshot 
                 payload = adapter.download(ref)
             pf = ilp.parse(payload)
             d = (ref.published_at.date() if ref.published_at else None) or file_date(ref.name)
-            snap = Snapshot(code, d, ref.name)
+            sales = [it.last_sale_time.date() for it in pf.items if it.last_sale_time]
+            snap = Snapshot(code, d, ref.name, last_sale=max(sales, default=None))
             for it in pf.items:
                 line = make_line(
                     chain, it.item_code, it.name, it.price, it.unit_price, it.manufacturer,
